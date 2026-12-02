@@ -736,6 +736,155 @@
       .synopsis-actions { align-items: stretch; flex-direction: column; }
       #checkSynopsisBtn { width: 100%; }
     }
+
+    /* ===== December 2026 refresh ===== */
+    /* clip (not hidden) so the pinned Check button can stick on phones */
+    .container { overflow: clip; }
+
+    .home-link {
+      display: inline-flex; align-items: center; gap: 6px; margin: 0 0 18px;
+      color: var(--ink-soft); font: 600 13px/1 'Lora', serif; text-decoration: none;
+    }
+    .home-link:hover { color: var(--crimson); text-decoration: underline; }
+
+    /* SPQR watermark sits fully inside the masthead */
+    .masthead::after {
+      right: clamp(18px, 4vw, 48px); bottom: 16px;
+      font-size: clamp(56px, 11vw, 124px); line-height: 1; letter-spacing: .02em;
+      color: rgba(87, 57, 26, .06);
+    }
+
+    /* Setup toggles: on = filled with a check, off = faded dashed outline */
+    fieldset { position: relative; }
+    .checkbox-group span { gap: 6px; }
+    .checkbox-group input:checked + span::before { content: '✓'; font-weight: 700; }
+    .checkbox-group input:not(:checked) + span {
+      border-style: dashed; border-color: #bfa57a; color: #7d6749; background: rgba(255, 250, 240, .5);
+    }
+    .checkbox-group input:not(:checked) + span::before { content: '+'; font-weight: 600; opacity: .7; }
+    .checkbox-group label:hover input:not(:checked) + span { opacity: 1; color: var(--ink); }
+    .group-tools {
+      position: absolute; top: -11px; right: 14px; display: flex; align-items: center; gap: 2px;
+      padding: 0 6px; border-radius: 6px; background: var(--paper);
+    }
+    .group-tools span { color: var(--line); }
+    .group-tools button {
+      width: auto; min-height: 0; padding: 3px 6px; border-radius: 5px;
+      background: none; color: var(--crimson); box-shadow: none;
+      font: 600 12px/1.2 'Lora', serif; text-decoration: underline; text-underline-offset: 2px;
+    }
+    .group-tools button:hover { background: rgba(140, 62, 53, .08); transform: none; box-shadow: none; }
+
+    /* Verb card: tighter, with a larger, darker dictionary entry */
+    #questionDisplay { margin-bottom: 20px; padding: clamp(20px, 3.5vw, 34px) clamp(18px, 4vw, 40px); }
+    #principalPartsDisplay {
+      margin-top: 12px; color: var(--ink);
+      font: 600 clamp(19px, 2.6vw, 24px)/1.4 'Lora', serif; letter-spacing: .01em;
+    }
+    #synopsisPrincipalParts { color: var(--ink); font-size: 1.2em; font-weight: 600; }
+
+    /* Answer feedback banner */
+    #resultBanner {
+      max-width: 640px; margin: 18px auto 0; padding: 12px 16px;
+      border: 1px solid; border-radius: 12px; animation: fadeIn .25s ease both;
+    }
+    #resultBanner.is-correct { color: #2c5e38; border-color: #9cc3a3; background: #edf5ec; }
+    #resultBanner.is-incorrect { color: #8a3128; border-color: #dba79b; background: #fbefe9; }
+    .result-headline { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 12px; font: 700 20px/1.3 'Lora', serif; }
+    .result-delta { font: 600 13px/1.3 'Lora', serif; opacity: .85; }
+    .result-form { margin-top: 6px; color: var(--ink); font: 600 24px/1.2 'Cinzel', serif; }
+    .result-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+    .result-chip {
+      padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px;
+      color: var(--ink); background: #fffaf0; font: 600 14px/1.4 'Lora', serif;
+    }
+    .result-chip.missed { border: 2px solid #c0574c; }
+    #correctAnswerDisplay:empty { display: none; }
+    .answer-actions { grid-template-columns: 1fr auto; }
+    .answer-actions:has(#correctAnswerDisplay:empty) { grid-template-columns: 1fr; justify-items: end; }
+    .option-button.answer-reveal {
+      border: 2px solid #3f7a4c; color: #2c5e38; background: #f1f8f0;
+      box-shadow: 0 0 0 3px rgba(63, 122, 76, .16);
+    }
+    .option-button.answer-reveal::after { content: ' ✓'; }
+
+    /* Quit button in the game bars */
+    #topBar, .synopsis-topbar { grid-template-columns: 1fr auto 1fr auto; align-items: center; column-gap: 18px; }
+    .quit-btn {
+      width: auto; min-height: 0; padding: 7px 12px; border: 1px solid rgba(255, 248, 232, .45); border-radius: 8px;
+      color: #fff8e8; background: transparent; box-shadow: none; font: 600 12px/1 'Lora', serif;
+    }
+    .quit-btn:hover { background: rgba(255, 255, 255, .12); transform: none; box-shadow: none; }
+
+    /* Results: category breakdown and actions */
+    .breakdown-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .breakdown-item { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-deep); }
+    .breakdown-label { display: block; color: var(--ink-soft); font: 700 10px/1 'Inter', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+    .breakdown-score { display: block; margin: 8px 0 10px; color: var(--ink); font: 600 22px/1 'Cinzel', serif; }
+    .breakdown-bar { height: 6px; overflow: hidden; border-radius: 6px; background: rgba(115, 95, 69, .15); }
+    .breakdown-bar i { display: block; height: 100%; border-radius: 6px; }
+    .breakdown-bar i.good { background: #3f7a4c; }
+    .breakdown-bar i.mid { background: var(--gold); }
+    .breakdown-bar i.low { background: #b3544b; }
+    .breakdown-tip { margin: 12px 0 0; color: var(--ink-soft); font: 500 15px/1.5 'Lora', serif; }
+    .breakdown-tip strong { color: var(--crimson); }
+    .final-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+    .final-actions #restartBtn { margin-top: 0; }
+    #retryMissedBtn { background: var(--paper); color: var(--crimson); border: 1px solid var(--crimson); box-shadow: none; }
+    #retryMissedBtn:hover { background: #fbeee9; }
+    .final-actions .home-link { margin: 0 0 0 6px; }
+
+    @media (max-width: 760px) {
+      .breakdown-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 620px) {
+      /* Shorter intro */
+      .masthead { padding: 18px 20px 20px; }
+      .home-link { margin-bottom: 12px; }
+      .masthead .eyebrow { margin-bottom: 8px; font-size: 10px; }
+      .masthead h1 { font-size: 26px; line-height: 1.12; }
+      .masthead .lede { margin-top: 8px; font-size: 14px; line-height: 1.5; }
+      .masthead::after { display: none; }
+      .setup-content { padding-top: 20px; }
+      .section-heading { gap: 6px; margin-bottom: 18px; }
+      .section-heading h2 { font-size: 22px; }
+      .filter-grid { gap: 18px; }
+
+      /* Compact answer rows */
+      .practice-content { padding: 14px 14px 0; }
+      #questionDisplay { margin-bottom: 12px; padding: 18px 14px; }
+      #verbFormDisplay { font-size: clamp(32px, 10vw, 42px); }
+      #answerChoices.matrix-columns { grid-template-columns: 1fr; gap: 8px; }
+      #answerChoices.matrix-columns .practice-option {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 10px 12px 12px;
+      }
+      #answerChoices.matrix-columns #optionPerson { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      #answerChoices.matrix-columns .practice-option h3 { grid-column: 1 / -1; margin: 0 0 2px; }
+      #answerChoices.matrix-columns .option-button { width: 100%; min-height: 40px; margin: 0; padding: 8px 6px; }
+
+      /* Check answer stays pinned to the bottom of the screen */
+      .answer-actions {
+        position: sticky; bottom: 0; z-index: 5; grid-template-columns: 1fr;
+        margin: 12px -14px 0; padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--line); background: rgba(247, 236, 213, .97);
+        box-shadow: 0 -8px 20px rgba(67, 46, 18, .08);
+      }
+      .answer-actions:has(#correctAnswerDisplay:empty) { justify-items: stretch; }
+      #correctAnswerDisplay { text-align: center; }
+
+      #topBar, .synopsis-topbar { grid-template-columns: 1fr auto auto; column-gap: 12px; }
+      .breakdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .final-actions > button { width: 100%; }
+      .final-actions .home-link { margin: 4px auto 0; }
+    }
+
+    @media (max-width: 520px) {
+      #topBar .round-label, .synopsis-topbar .round-label { grid-column: 1 / -1; grid-row: 1; }
+      #scoreDisplay, #synopsisScoreDisplay { grid-column: 1; grid-row: 2; }
+      #timerDisplay, #synopsisTimerDisplay { grid-column: 2; grid-row: 2; }
+      .quit-btn { grid-column: 3; grid-row: 2; }
+    }
   </style>
 </head>
 <body>
@@ -743,6 +892,7 @@
     <!-- SETUP VIEW -->
     <main id="setupView" class="view fade-in">
       <header class="masthead">
+        <a class="home-link" href="../../index.html">← Qualis Artifex home</a>
         <p class="eyebrow">Qualis Artifex · Latin Studio</p>
         <h1>Master the architecture of Latin verbs.</h1>
         <p class="lede">Build a focused practice set, identify each form, and review your results—all in one deliberate study session.</p>
@@ -890,6 +1040,7 @@
         <span id="scoreDisplay">Score: 0 / 0</span>
         <span id="roundDisplay" class="round-label">Question 1 of 5</span>
         <span id="timerDisplay">Time: 0s</span>
+        <button type="button" class="quit-btn" title="Leave this session and go back to setup">✕ Quit</button>
         <div class="progress-track" aria-hidden="true"><div id="progressFill" class="progress-fill"></div></div>
       </div>
       <div class="practice-content">
@@ -899,6 +1050,7 @@
           <div id="principalPartsDisplay"></div>
           <!-- Input for the hard mode. Hidden by default; shown only in Hard Mode -->
           <input type="text" id="verbInput" class="verb-input" placeholder="Type the Latin form" aria-label="Latin verb form" autocomplete="off" spellcheck="false">
+          <div id="resultBanner" class="hidden" role="status" aria-live="polite"></div>
         </section>
         <!-- Answer option containers in the order: Person, Number, Tense, Voice, Mood -->
         <div id="answerChoices" class="matrix-columns">
@@ -921,6 +1073,7 @@
         <span id="synopsisScoreDisplay">Round 1 of 1</span>
         <span class="round-label">Verb synopsis</span>
         <span id="synopsisTimerDisplay">Time 00:00</span>
+        <button type="button" class="quit-btn" title="Leave this session and go back to setup">✕ Quit</button>
       </div>
       <div class="synopsis-content">
         <header class="synopsis-intro">
@@ -997,6 +1150,11 @@
           <div class="stat-card"><span>Time</span><p id="finalTimeDisplay"></p></div>
         </div>
       </header>
+      <section id="categoryBreakdown" class="hidden" aria-labelledby="breakdownHeading">
+        <h2 id="breakdownHeading" class="review-heading">By category</h2>
+        <div id="breakdownBars" class="breakdown-grid"></div>
+        <p id="breakdownTip" class="breakdown-tip"></p>
+      </section>
       <h2 class="review-heading">Answer review</h2>
       <div class="table-wrap">
         <table id="recordTable">
@@ -1004,7 +1162,11 @@
           <tbody id="recordTableBody"><!-- Records inserted dynamically --></tbody>
         </table>
       </div>
-      <button id="restartBtn" type="button">Practice again</button>
+      <div class="final-actions">
+        <button id="retryMissedBtn" type="button" class="hidden">Retry the ones I missed</button>
+        <button id="restartBtn" type="button">New session</button>
+        <a class="home-link" href="../../index.html">← Qualis Artifex home</a>
+      </div>
     </main>
     
     <!-- Confetti Canvas -->
@@ -1797,7 +1959,9 @@
     let synopsisNumber = "s";
     // Holds the principal parts of the current verb for recording purposes
     let currentPrincipalParts = [];
-    
+    // Questions queued by "Retry the ones I missed": [{ pp, answer }]
+    let retryQueue = [];
+
     /***********************
      * TIMER FUNCTIONS
      ***********************/
@@ -1863,7 +2027,9 @@
     }
     
     function nextQuestion() {
-      const randomVerb = verbLibrary[Math.floor(Math.random() * verbLibrary.length)].principalParts;
+      // "Retry the ones I missed" replays saved questions before drawing new ones
+      const retryItem = retryQueue.length ? retryQueue.shift() : null;
+      const randomVerb = retryItem ? retryItem.pp : verbLibrary[Math.floor(Math.random() * verbLibrary.length)].principalParts;
       document.getElementById("pp1").value = randomVerb[0];
       document.getElementById("pp2").value = randomVerb[1];
       document.getElementById("pp3").value = randomVerb[2];
@@ -1893,12 +2059,15 @@
         allowedNumber.includes(row.number)
       );
       
-      if (filteredForms.length === 0) {
-        alert("No forms available with the current filter settings. Please adjust your filters.");
-        return;
+      if (retryItem) {
+        currentAnswer = retryItem.answer;
+      } else {
+        if (filteredForms.length === 0) {
+          alert("No forms available with the current filter settings. Please adjust your filters.");
+          return;
+        }
+        currentAnswer = filteredForms[Math.floor(Math.random() * filteredForms.length)];
       }
-      
-      currentAnswer = filteredForms[Math.floor(Math.random() * filteredForms.length)];
       answerRevealed = false;
 
       currentRound++;
@@ -1913,6 +2082,7 @@
       document.getElementById("principalPartsDisplay").textContent = "(" + randomVerb.join(", ") + ")";
       document.getElementById("correctAnswerDisplay").textContent = "";
       delete document.getElementById("correctAnswerDisplay").dataset.result;
+      hideResultBanner();
       // Reset option headers and remove previous option buttons
       resetOptionHeaders();
 
@@ -1947,12 +2117,11 @@
           window.setTimeout(() => inputEl.focus(), 50);
         }
         // Display the selected morphological categories directly in the headers
-        const numberLabel = (currentAnswer.number === "s") ? "Singular" : "Plural";
-        displayFixedValue("optionPerson", currentAnswer.person);
-        displayFixedValue("optionNumber", numberLabel);
-        displayFixedValue("optionTense", currentAnswer.tense);
-        displayFixedValue("optionVoice", currentAnswer.voice);
-        displayFixedValue("optionMood", currentAnswer.mood);
+        displayFixedValue("optionPerson", prettyValue(currentAnswer.person));
+        displayFixedValue("optionNumber", prettyValue(currentAnswer.number));
+        displayFixedValue("optionTense", prettyValue(currentAnswer.tense));
+        displayFixedValue("optionVoice", prettyValue(currentAnswer.voice));
+        displayFixedValue("optionMood", prettyValue(currentAnswer.mood));
       }
 
       document.getElementById("questionKicker").textContent = hardMode ? "Produce the requested form" : "Identify this form";
@@ -2199,18 +2368,14 @@
           markMatrixSelection("optionVoice", voiceOk);
           markMatrixSelection("optionMood", moodOk);
           const isCorrect = personOk && numberOk && tenseOk && voiceOk && moodOk;
-          const easyDisplay = "Correct Answer: " +
-            "Person: " + currentAnswer.person + ", " +
-            "Number: " + (currentAnswer.number === "s" ? "Singular" : "Plural") + ", " +
-            "Tense: " + currentAnswer.tense + ", " +
-            "Voice: " + currentAnswer.voice + ", " +
-            "Mood: " + currentAnswer.mood;
-          document.getElementById("correctAnswerDisplay").textContent = easyDisplay;
-          document.getElementById("correctAnswerDisplay").dataset.result = isCorrect ? "correct" : "incorrect";
+          const missed = { person: !personOk, number: !numberOk, tense: !tenseOk, voice: !voiceOk, mood: !moodOk };
+          revealCorrectOptions(missed);
+          document.getElementById("correctAnswerDisplay").textContent = "";
           flashFeedback(isCorrect);
           if (isCorrect) sessionCorrectCount++;
           answerRevealed = true;
           updateScoreDisplay();
+          showResultBanner(isCorrect, missed, null);
           document.getElementById("progressFill").style.width = ((currentRound / totalRounds) * 100) + "%";
           document.getElementById("checkAnswerBtn").textContent = (currentRound < totalRounds) ? "Next verb →" : "See results →";
           // Record this question for review
@@ -2238,7 +2403,9 @@
               voice: currentAnswer.voice,
               mood: currentAnswer.mood
             },
-            result: isCorrect ? "Correct" : "Incorrect"
+            result: isCorrect ? "Correct" : "Incorrect",
+            pp: currentPrincipalParts,
+            answer: currentAnswer
           };
           sessionRecords.push(record);
         } else {
@@ -2256,19 +2423,12 @@
           const typed = removeDiacritics(userInput).toLowerCase();
           const correct = removeDiacritics(expected).toLowerCase();
           const isCorrect = (typed === correct);
-          const numberLabel = (currentAnswer.number === "s") ? "Singular" : "Plural";
-          const info = "Person: " + currentAnswer.person + ", " +
-                       "Number: " + numberLabel + ", " +
-                       "Tense: " + currentAnswer.tense + ", " +
-                       "Voice: " + currentAnswer.voice + ", " +
-                       "Mood: " + currentAnswer.mood;
-          const feedbackHTML = "Correct form: " + expected + "<br>(" + info + ")";
-          document.getElementById("correctAnswerDisplay").innerHTML = feedbackHTML;
-          document.getElementById("correctAnswerDisplay").dataset.result = isCorrect ? "correct" : "incorrect";
+          document.getElementById("correctAnswerDisplay").textContent = "";
           flashFeedback(isCorrect);
           if (isCorrect) sessionCorrectCount++;
           answerRevealed = true;
           updateScoreDisplay();
+          showResultBanner(isCorrect, {}, expected);
           document.getElementById("progressFill").style.width = ((currentRound / totalRounds) * 100) + "%";
           document.getElementById("checkAnswerBtn").textContent = (currentRound < totalRounds) ? "Next verb →" : "See results →";
           const record = {
@@ -2283,7 +2443,9 @@
             },
             studentAnswer: userInput,
             correctAnswer: expected,
-            result: isCorrect ? "Correct" : "Incorrect"
+            result: isCorrect ? "Correct" : "Incorrect",
+            pp: currentPrincipalParts,
+            answer: currentAnswer
           };
           sessionRecords.push(record);
         }
@@ -2326,7 +2488,13 @@
       const seconds = String(elapsed % 60).padStart(2, "0");
       document.getElementById("finalTimeDisplay").textContent = minutes + ":" + seconds;
       buildRecordTable();
-      
+      renderBreakdown();
+      const missedCount = sessionRecords.filter(r => r.result !== "Correct" && r.answer).length;
+      const retryBtn = document.getElementById("retryMissedBtn");
+      retryBtn.classList.toggle("hidden", missedCount === 0);
+      retryBtn.textContent = missedCount === 1 ? "Retry the one I missed" : "Retry the " + missedCount + " I missed";
+      window.scrollTo(0, 0);
+
       if (sessionCorrectCount === totalPossibleScore) {
         showConfetti();
         const optimeMsg = document.createElement("h1");
@@ -2355,25 +2523,11 @@
           tdStudent.textContent = record.studentAnswer;
           tdCorrect.textContent = record.correctAnswer;
         } else if (record.mode === "easy") {
-          tdStudent.textContent = "Person: " + record.studentAnswer.person +
-            ", Number: " + (record.studentAnswer.number === "s" ? "Singular" : "Plural") +
-            ", Tense: " + record.studentAnswer.tense +
-            ", Voice: " + record.studentAnswer.voice +
-            ", Mood: " + record.studentAnswer.mood;
-          tdCorrect.textContent = "Person: " + record.correctAnswer.person +
-            ", Number: " + (record.correctAnswer.number === "s" ? "Singular" : "Plural") +
-            ", Tense: " + record.correctAnswer.tense +
-            ", Voice: " + record.correctAnswer.voice +
-            ", Mood: " + record.correctAnswer.mood;
+          tdStudent.textContent = describeForm(record.studentAnswer);
+          tdCorrect.textContent = describeForm(record.correctAnswer);
         } else {
           tdStudent.textContent = record.studentAnswer;
-          const numberLabel = (record.categories.number === "s") ? "Singular" : "Plural";
-          const info = "Person: " + record.categories.person +
-            ", Number: " + numberLabel +
-            ", Tense: " + record.categories.tense +
-            ", Voice: " + record.categories.voice +
-            ", Mood: " + record.categories.mood;
-          tdCorrect.textContent = record.correctAnswer + " (" + info + ")";
+          tdCorrect.textContent = record.correctAnswer + " (" + describeForm(record.categories) + ")";
         }
         tr.appendChild(tdStudent);
         tr.appendChild(tdCorrect);
@@ -2435,6 +2589,120 @@
       }, 3000);
     }
     
+    /***********************
+     * FEEDBACK, RESULTS & NAVIGATION HELPERS
+     ***********************/
+    const CATEGORY_ORDER = ["person", "number", "tense", "voice", "mood"];
+    const CATEGORY_CONTAINERS = { person: "optionPerson", number: "optionNumber", tense: "optionTense", voice: "optionVoice", mood: "optionMood" };
+
+    // "present/future" -> "Present / Future"
+    function prettyValue(value) {
+      return String(value).split("/").map(v => formatOptionLabel(v.trim())).join(" / ");
+    }
+    function describeForm(ans) {
+      return CATEGORY_ORDER.map(c => prettyValue(ans[c])).join(" · ");
+    }
+
+    // Outline the right answer in green wherever the student's pick was wrong
+    function revealCorrectOptions(missed) {
+      CATEGORY_ORDER.forEach(c => {
+        if (!missed[c]) return;
+        document.querySelectorAll("#" + CATEGORY_CONTAINERS[c] + " .option-button").forEach(btn => {
+          if (isAnswerCorrect(btn.dataset.value, currentAnswer[c])) btn.classList.add("answer-reveal");
+        });
+      });
+    }
+
+    function showResultBanner(isCorrect, missed, form) {
+      const banner = document.getElementById("resultBanner");
+      const answered = currentRound;
+      const chips = CATEGORY_ORDER.map(c =>
+        '<span class="result-chip' + (missed[c] ? ' missed' : '') + '" title="' + formatOptionLabel(c) + '">' + prettyValue(currentAnswer[c]) + '</span>'
+      ).join("");
+      banner.className = isCorrect ? "is-correct" : "is-incorrect";
+      banner.innerHTML =
+        '<div class="result-headline"><span>' + (isCorrect ? "✓ Correct" : "✗ Not quite") + '</span>' +
+        '<span class="result-delta">' + (isCorrect ? "+1 point" : "+0") + ' · Score ' + sessionCorrectCount + ' / ' + answered + '</span></div>' +
+        (form ? '<div class="result-form">' + form + '</div>' : '') +
+        '<div class="result-chips" aria-label="Correct answer">' + chips + '</div>';
+      // On a phone, make sure the student can see the banner
+      if (banner.getBoundingClientRect().top < 0) banner.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    function hideResultBanner() {
+      const banner = document.getElementById("resultBanner");
+      banner.className = "hidden";
+      banner.innerHTML = "";
+    }
+
+    function renderBreakdown() {
+      const section = document.getElementById("categoryBreakdown");
+      const graded = sessionRecords.filter(r => r.mode === "easy");
+      if (!graded.length) { section.classList.add("hidden"); return; }
+      const totals = CATEGORY_ORDER.map(c => {
+        const right = graded.filter(r => isAnswerCorrect(r.studentAnswer[c], r.correctAnswer[c])).length;
+        return { c, right, pct: right / graded.length };
+      });
+      document.getElementById("breakdownBars").innerHTML = totals.map(t =>
+        '<div class="breakdown-item"><span class="breakdown-label">' + formatOptionLabel(t.c) + '</span>' +
+        '<span class="breakdown-score">' + t.right + ' / ' + graded.length + '</span>' +
+        '<div class="breakdown-bar"><i class="' + (t.pct >= .8 ? "good" : t.pct >= .5 ? "mid" : "low") + '" style="width:' + Math.max(4, t.pct * 100) + '%"></i></div></div>'
+      ).join("");
+      const weakest = totals.filter(t => t.pct < 1).sort((a, b) => a.pct - b.pct)[0];
+      document.getElementById("breakdownTip").innerHTML = weakest
+        ? 'Practice next: <strong>' + formatOptionLabel(weakest.c) + '</strong> (' + weakest.right + ' of ' + graded.length + ' right).'
+        : 'Every category perfect. Optimē!';
+      section.classList.remove("hidden");
+    }
+
+    function showOnly(viewId) {
+      ["setupView", "practiceView", "synopsisView", "finalView"].forEach(id =>
+        document.getElementById(id).classList.toggle("hidden", id !== viewId));
+      const optimeMsg = document.querySelector("#finalView .optime-message");
+      if (optimeMsg) optimeMsg.remove();
+      window.scrollTo(0, 0);
+    }
+
+    function quitSession() {
+      const answered = sessionRecords.length;
+      if (answered && !window.confirm("Quit this session? Your " + answered + " answer" + (answered === 1 ? "" : "s") + " so far won't be kept.")) return;
+      stopTimer();
+      retryQueue = [];
+      showOnly("setupView");
+    }
+
+    function retryMissed() {
+      const missed = sessionRecords.filter(r => r.result !== "Correct" && r.answer);
+      if (!missed.length) return;
+      retryQueue = missed.map(r => ({ pp: r.pp, answer: r.answer }));
+      totalRounds = retryQueue.length;
+      currentRound = 0;
+      sessionCorrectCount = 0;
+      sessionRecords = [];
+      answerRevealed = false;
+      showOnly("practiceView");
+      updateScoreDisplay();
+      startTimer();
+      nextQuestion();
+    }
+
+    // "Select all · Clear" on every setup group with checkboxes
+    document.querySelectorAll("#setupView fieldset").forEach(fieldset => {
+      const boxes = fieldset.querySelectorAll('input[type="checkbox"]');
+      if (boxes.length < 2) return;
+      const name = fieldset.querySelector("legend").textContent.trim();
+      const tools = document.createElement("div");
+      tools.className = "group-tools";
+      tools.innerHTML = '<button type="button" data-set="all" aria-label="Select all ' + name + '">Select all</button><span aria-hidden="true">·</span><button type="button" data-set="none" aria-label="Clear ' + name + '">Clear</button>';
+      tools.addEventListener("click", event => {
+        const btn = event.target.closest("button");
+        if (btn) boxes.forEach(box => { box.checked = btn.dataset.set === "all"; });
+      });
+      fieldset.appendChild(tools);
+    });
+
+    document.querySelectorAll(".quit-btn").forEach(btn => btn.addEventListener("click", quitSession));
+    document.getElementById("retryMissedBtn").addEventListener("click", retryMissed);
+
     /***********************
      * EVENT LISTENERS
      ***********************/
