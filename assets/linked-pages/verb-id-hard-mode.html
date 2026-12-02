@@ -879,6 +879,98 @@
       .final-actions .home-link { margin: 4px auto 0; }
     }
 
+    /* Category colors: each answer group has its own hue so the eye finds it fast */
+    #optionPerson { --cat: #b0502a; --cat-tint: #fcefe8; }
+    #optionNumber { --cat: #56702a; --cat-tint: #f1f5e6; }
+    #optionTense  { --cat: #2c5a8c; --cat-tint: #ebf1f8; }
+    #optionVoice  { --cat: #8a5d06; --cat-tint: #fbf2dc; }
+    #optionMood   { --cat: #7a3a6b; --cat-tint: #f7ecf4; }
+    #answerChoices .practice-option {
+      border: 1px solid color-mix(in srgb, var(--cat) 30%, transparent);
+      border-top: 4px solid var(--cat);
+      background: var(--cat-tint);
+    }
+    #answerChoices .practice-option h3 { color: var(--cat); }
+    #answerChoices .practice-option h3::before {
+      content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px;
+      border-radius: 50%; background: var(--cat); vertical-align: 1px;
+    }
+    #answerChoices .option-button { border-color: color-mix(in srgb, var(--cat) 28%, #fff); background: #fffdf8; }
+    #answerChoices .option-button:hover { border-color: var(--cat); }
+    #answerChoices .option-button.selected {
+      border-color: var(--cat); color: #fff; background: var(--cat);
+      box-shadow: 0 4px 10px color-mix(in srgb, var(--cat) 30%, transparent);
+    }
+    #answerChoices .option-button.selected.answer-correct {
+      border-color: #2f6840; background: linear-gradient(145deg, #4f8a5c, #346b43);
+    }
+    #answerChoices .option-button.selected.answer-incorrect {
+      border-color: #8c342e; background: linear-gradient(145deg, #b3544b, #923a33);
+    }
+    #answerChoices .option-button.answer-reveal {
+      border: 2px solid #3f7a4c; color: #2c5e38; background: #f1f8f0;
+    }
+
+    /* Phones, Matrix Select: the whole question fits on one screen, no scrolling */
+    @media (max-width: 620px) {
+      #practiceView.matrix-mode {
+        display: flex; flex-direction: column;
+        height: calc(100vh - 5px); height: calc(100dvh - 5px);
+        min-height: 0; overflow: hidden;
+      }
+      #practiceView.matrix-mode #topBar {
+        grid-template-columns: auto 1fr auto auto; column-gap: 10px; padding: 8px 12px 0;
+      }
+      #practiceView.matrix-mode #topBar .round-label { grid-column: 2; grid-row: 1; margin: 0; text-align: center; font-size: 11px; }
+      #practiceView.matrix-mode #scoreDisplay { grid-column: 1; grid-row: 1; font-size: 12px; }
+      #practiceView.matrix-mode #timerDisplay { grid-column: 3; grid-row: 1; font-size: 12px; }
+      #practiceView.matrix-mode .quit-btn { grid-column: 4; grid-row: 1; padding: 5px 9px; }
+      #practiceView.matrix-mode .progress-track { margin-top: 8px; }
+
+      #practiceView.matrix-mode .practice-content {
+        flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; padding: 8px 10px 0;
+      }
+      #practiceView.matrix-mode #questionDisplay { flex: none; margin: 0; padding: 8px 10px 10px; border-radius: 12px; }
+      #practiceView.matrix-mode .question-kicker { display: none; }
+      #practiceView.matrix-mode #verbFormDisplay { font-size: clamp(26px, 8.5vw, 36px); }
+      #practiceView.matrix-mode #principalPartsDisplay { margin-top: 2px; font-size: 16px; line-height: 1.3; }
+      #practiceView.matrix-mode #resultBanner { margin: 6px 0 0; padding: 4px 8px; border-radius: 8px; }
+      #practiceView.matrix-mode .result-headline { font-size: 15px; }
+      #practiceView.matrix-mode .result-chips { display: none; }
+
+      #practiceView.matrix-mode #answerChoices {
+        flex: 1; min-height: 0;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: "person person" "number voice" "tense tense" "mood mood";
+        grid-template-rows: 1fr 1fr 1.8fr 1fr;
+        gap: 6px;
+      }
+      #practiceView.matrix-mode #optionPerson { grid-area: person; }
+      #practiceView.matrix-mode #optionNumber { grid-area: number; }
+      #practiceView.matrix-mode #optionVoice  { grid-area: voice; }
+      #practiceView.matrix-mode #optionTense  { grid-area: tense; }
+      #practiceView.matrix-mode #optionMood   { grid-area: mood; }
+      #practiceView.matrix-mode #answerChoices .practice-option {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto; grid-auto-rows: minmax(0, 1fr);
+        gap: 5px; min-height: 0; padding: 6px 8px 8px; border-radius: 10px;
+      }
+      #practiceView.matrix-mode #answerChoices #optionPerson,
+      #practiceView.matrix-mode #answerChoices #optionTense { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      #practiceView.matrix-mode #answerChoices .practice-option h3 { grid-column: 1 / -1; margin: 0; font-size: 10px; }
+      #practiceView.matrix-mode #answerChoices .option-button {
+        width: 100%; height: 100%; min-height: 0; margin: 0; padding: 2px 4px;
+        font-size: 14px; line-height: 1.1;
+      }
+
+      #practiceView.matrix-mode .answer-actions {
+        position: static; flex: none; margin: 6px -10px 0;
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      }
+      #practiceView.matrix-mode #correctAnswerDisplay { font-size: 13px; line-height: 1.3; }
+      #practiceView.matrix-mode #checkAnswerBtn { min-height: 46px; }
+    }
+
     @media (max-width: 520px) {
       #topBar .round-label, .synopsis-topbar .round-label { grid-column: 1 / -1; grid-row: 1; }
       #scoreDisplay, #synopsisScoreDisplay { grid-column: 1; grid-row: 2; }
@@ -2086,6 +2178,7 @@
       // Reset option headers and remove previous option buttons
       resetOptionHeaders();
 
+      document.getElementById("practiceView").classList.toggle("matrix-mode", !hardMode);
       const verbFormEl = document.getElementById("verbFormDisplay");
       const inputEl = document.getElementById("verbInput");
       if (!hardMode) {
