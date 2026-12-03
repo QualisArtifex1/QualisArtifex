@@ -206,7 +206,8 @@
   }
 
   /* ---------- Footer: tips behind "How to play" ---------- */
-  footer{position:relative;z-index:30}
+  footer{position:relative;z-index:30;flex-wrap:wrap;row-gap:10px}
+  footer .actions{margin-left:auto}
   .footer-left{position:relative;display:flex;align-items:center;gap:14px;min-width:0}
   footer .home-link{display:inline}
   #helpBtn{color:var(--ink);background:rgba(250,255,252,.86);border-color:var(--line);box-shadow:0 4px 16px rgba(18,51,47,.07)}
@@ -248,6 +249,10 @@
   #showSignInBtn{color:var(--green-dark);background:#fff;border-color:#c9ddd7;box-shadow:none}
   .start-row:has(#showSignInBtn[style*="none"]){grid-template-columns:1fr}
   .start-note{margin:4px 0 0;color:var(--muted);font-size:12px}
+  .start-account{display:flex;gap:14px;justify-content:center;margin-top:-2px}
+  .start-account[hidden]{display:none}
+  .start-account button{min-height:0;padding:4px;background:none;border:0;box-shadow:none;color:var(--green-dark);font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+  .start-account button[hidden]{display:none}
   #startCodesBtn{width:100%;min-height:44px;font-size:14px;color:var(--ink);background:#fffaf0;border-color:#efd9a8}
   #startCodesCount{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:999px;background:#f5e6c4;color:#7a5a14;font-size:12px;font-weight:800}
   .egg-known{margin:0 0 14px;text-align:center}
@@ -345,7 +350,7 @@
   .chip.acc-chip{flex-direction:column;gap:2px!important;min-width:84px;padding:6px 10px 8px!important;border-radius:16px!important;font-size:12px!important}
   .chip.acc-chip canvas{display:block}
   .chip.acc-chip.is-selected canvas{background:radial-gradient(circle,rgba(255,255,255,.35),transparent 70%)}
-  #soundBtn,#musicBtn,#eggBtn{color:var(--ink);background:rgba(250,255,252,.86);border-color:var(--line);box-shadow:0 4px 16px rgba(18,51,47,.07)}
+  #soundBtn,#musicBtn,#eggBtn,#teacherDashBtn,#logoutBtn{color:var(--ink);background:rgba(250,255,252,.86);border-color:var(--line);box-shadow:0 4px 16px rgba(18,51,47,.07)}
   /* Easter eggs box: phones and tablets have no keyboard to type codes on,
      so they get a button that opens a small box to type a code into. */
   #eggBtn{display:none}
@@ -379,7 +384,7 @@
 
     /* The footer becomes a bottom sheet opened by the menu button. */
     footer{
-      position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-direction:column;align-items:stretch;gap:14px;
+      position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-direction:column;align-items:stretch;gap:14px;flex-wrap:nowrap;
       max-width:none;padding:16px 16px calc(18px + env(safe-area-inset-bottom));
       background:rgba(250,255,252,.98);border-radius:22px 22px 0 0;box-shadow:0 -18px 50px rgba(10,45,40,.3);
       transform:translateY(105%);transition:transform .25s ease;visibility:hidden
@@ -398,10 +403,10 @@
     footer .home-link{display:block;order:3;padding:2px 0 0;text-align:center}
     .footer-left{display:contents}
     #helpBtn{display:none}
-    #soundBtn,#musicBtn,#eggBtn{order:2;min-height:46px;font-size:14px;background:#f3faf7}
+    #soundBtn,#musicBtn,#eggBtn,#teacherDashBtn,#logoutBtn{order:2;min-height:46px;font-size:14px;background:#f3faf7}
     footer .legend{position:static;display:flex;order:1;width:auto;padding:0;background:none;border:0;box-shadow:none}
     footer .legend .tag{font-size:13px;background:rgba(250,255,252,.72)}
-    .menu-head{order:0}.actions{order:2}
+    .menu-head{order:0}.actions{order:2}footer .actions{margin-left:0}
     #restartBtn{order:-1}
     #clearUnlocksBtn{min-height:46px;padding:9px 14px;text-decoration:none;color:#4d6863;background:#f3faf7;border:1px solid var(--line);font-size:14px}
     header{flex-wrap:wrap;row-gap:5px}
@@ -510,6 +515,8 @@
     <button type="button" id="soundBtn" aria-pressed="true">🔊 Sound on</button>
     <button type="button" id="musicBtn" aria-pressed="true">🎵 Music on</button>
     <button type="button" id="eggBtn" aria-haspopup="dialog">🥚 Easter eggs</button>
+    <button type="button" id="teacherDashBtn" style="display:none;">📊 Dashboard</button>
+    <button type="button" id="logoutBtn" style="display:none;">↩ Log out</button>
     <div class="legend" id="howToPlay">
       <span class="tag tag-keys">Left/Right choose a tile — <b>Enter</b> jumps</span>
       <span class="tag tag-touch">Tap a tile to jump — or swipe to move, tap to jump</span>
@@ -1775,7 +1782,7 @@ function fillKnownCodes(){
   if(!box) return;
   const heard = readGossipSeen().filter(c => GOSSIP_CODES.includes(c));
   const locked = GOSSIP_CODES.length - heard.length;
-  box.innerHTML = `<p class="ek-label">Codes you've heard · ${heard.length} of ${GOSSIP_CODES.length}</p><div class="ek-list"></div>`;
+  box.innerHTML = `<p class="ek-label">Your codes · ${heard.length} of ${GOSSIP_CODES.length}</p><div class="ek-list"></div>`;
   const list = box.querySelector(".ek-list");
   for(const code of heard){
     const b = document.createElement("button");
@@ -1786,8 +1793,8 @@ function fillKnownCodes(){
   }
   for(let i = 0; i < locked; i++){ const sp = document.createElement("span"); sp.className = "ek-locked"; sp.textContent = "?"; sp.setAttribute("aria-hidden", "true"); list.appendChild(sp); }
   const tip = document.createElement("p"); tip.className = "ek-tip";
-  tip.textContent = heard.length ? (locked ? "Tap a code to try it. Win more runs to hear the rest from the frogs in the meadow." : "Tap a code to try it. You've heard every code!")
-                                 : "You haven't heard any codes yet. Win a run and listen to the frogs in the meadow.";
+  tip.textContent = heard.length ? (locked ? "Tap a code to try it. Win more runs to hear the rest from the frogs in the meadow." : "Tap a code to try it. You've found every code!")
+                                 : "You haven't found any codes yet. Win a run and listen to the frogs in the meadow.";
   box.appendChild(tip);
 }
 function tryKnownCode(code){
@@ -5891,6 +5898,30 @@ function pickGossipCode(){
   refreshCodesCount();
   return code;
 }
+// A code typed in (on the keyboard or in the Easter eggs box) goes on the
+// player's list too, even if no meadow frog has mentioned it yet.
+function learnCode(code){
+  if(!GOSSIP_CODES.includes(code)) return;
+  const seen = readGossipSeen();
+  if(seen.includes(code)) return;
+  seen.push(code);
+  try { localStorage.setItem("latinFrogGossip", JSON.stringify(seen)); } catch(_) {}
+  progressChanged();
+  refreshCodesCount();
+  const panel = document.getElementById("eggPanel");
+  if(panel && !panel.hidden) fillKnownCodes();
+}
+(function(){
+  let typed = "";
+  window.addEventListener("keydown", (e) => {
+    const tag = (e.target && e.target.tagName) || "";
+    if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.isComposing) return;
+    if(!e.key || e.key.length !== 1) return;
+    typed = (typed + e.key.toLowerCase()).slice(-16);
+    const hit = GOSSIP_CODES.find(c => typed.endsWith(c));
+    if(hit){ learnCode(hit); typed = ""; }
+  });
+})();
 function updateFrogThought(){
   const el = document.getElementById("frogThought");
   if(!el) return;
@@ -6118,6 +6149,10 @@ window.addEventListener("error", (e)=>{   console.error("Window error:", e.error
     </div>
     <button type="button" id="startCodesBtn">🥚 My secret codes <span id="startCodesCount"></span></button>
     <p class="start-note" id="startNote">Sign in to save your best time. You can play without an account.</p>
+    <div class="start-account" id="startAccount" hidden>
+      <button type="button" id="startDashBtn" hidden>📊 Dashboard</button>
+      <button type="button" id="startLogoutBtn">Log out</button>
+    </div>
   </div>
   <div id="loginBox" style="background:#fff; padding:20px; border-radius:8px; display:none; flex-direction:column; gap:10px; width:320px; text-align:center;">
     <button type="button" id="backToStartBtn">← Back</button>
@@ -6143,8 +6178,6 @@ window.addEventListener("error", (e)=>{   console.error("Window error:", e.error
     <button id="guestBtn" style="padding:8px;">Play as Guest</button>
   </div>
 </div>
-<button id="teacherDashBtn" style="position:fixed; top:10px; right:10px; z-index:10001; display:none;">Dashboard</button>
-<button id="logoutBtn" style="position:fixed; top:10px; right:110px; z-index:10001; display:none;">Logout</button>
 <div id="teacherOverlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); display:none; align-items:center; justify-content:center; z-index:10000;">
   <div style="background:#fff; padding:20px; border-radius:8px; width:80%; max-height:80%; overflow:auto;">
     <div class="dash-head">
@@ -6256,6 +6289,8 @@ window.addEventListener("error", (e)=>{   console.error("Window error:", e.error
   }
   function showLogin(){ showStartPanel(); document.getElementById("loginOverlay").style.display = "flex"; }
   function setStartUser(user){
+    document.getElementById("startAccount").hidden = !user;
+    document.getElementById("startDashBtn").hidden = !isTeacher(user);
     document.getElementById("showSignInBtn").style.display = user ? "none" : "";
     document.getElementById("startNote").textContent = user
       ? "Signed in as " + (user.email || user.displayName || "you") + ". Your best time will be saved."
@@ -6400,8 +6435,11 @@ window.addEventListener("error", (e)=>{   console.error("Window error:", e.error
     hideLogin();
   });
   // Teacher dashboard button loads data from Firestore
+  document.getElementById("startDashBtn").addEventListener("click", function(){ document.getElementById("teacherDashBtn").click(); });
+  document.getElementById("startLogoutBtn").addEventListener("click", function(){ document.getElementById("logoutBtn").click(); });
   document.getElementById("teacherDashBtn").addEventListener("click", function(){
     if (!isTeacher(auth.currentUser)) return;
+    if (document.body.classList.contains("menu-open")) document.getElementById("menuCloseBtn").click();
     db.collection("users").get().then(function(snapshot){
       const records = [];
       snapshot.forEach(function(doc){ records.push(Object.assign({id: doc.id}, doc.data())); });
@@ -6453,10 +6491,11 @@ window.addEventListener("error", (e)=>{   console.error("Window error:", e.error
         hideLogin();
         document.getElementById("restartBtn").click();
       }
-      document.getElementById("logoutBtn").style.display = "block";
+      document.getElementById("logoutBtn").style.display = "";
       if (isTeacher(user)) {
-        document.getElementById("teacherDashBtn").style.display = "block";
+        document.getElementById("teacherDashBtn").style.display = "";
       }
+      window.dispatchEvent(new Event("resize"));
     } else {
       currentUser = null;
       setStartUser(null);
@@ -6464,6 +6503,7 @@ window.addEventListener("error", (e)=>{   console.error("Window error:", e.error
       if (!isGuest || document.getElementById("loginOverlay").style.display !== "none") showLogin();
       document.getElementById("logoutBtn").style.display = "none";
       document.getElementById("teacherDashBtn").style.display = "none";
+      window.dispatchEvent(new Event("resize"));
     }
   });
   // Show the login overlay on initial load if no one is signed in
