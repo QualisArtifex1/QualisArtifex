@@ -79,6 +79,10 @@
   button:focus-visible,input:focus-visible{outline:3px solid rgba(244,201,93,.8);outline-offset:2px}
   #clearUnlocksBtn{color:#4d6863;background:rgba(250,255,252,.74);border-color:var(--line);box-shadow:none}
   #practiceBtn{color:#173a34;background:linear-gradient(180deg,#f7d878,#edbf45);border-color:#dbab31}
+  #musicCredit{position:fixed;z-index:35;max-width:calc(100vw - 24px);padding:4px 10px;border-radius:999px;background:rgba(20,12,10,.62);color:#ffe6c8;font-size:11px;font-weight:650;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:auto}
+  #musicCredit:hover{text-decoration:underline}
+  .tag-credit{font-size:11px!important;color:var(--muted)!important}
+  .tag-credit a{color:inherit}
   .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#fff3f1;color:#852d27;border:1px solid #efb7b2;padding:10px 16px;border-radius:12px;box-shadow:var(--shadow);font-size:13px;z-index:9999;display:none}
   #accOverlay>div,#practiceOverlay>div,#loginBox,#teacherOverlay>div{
     border:1px solid rgba(255,255,255,.86)!important;border-radius:24px!important;
@@ -522,6 +526,7 @@
       <span class="tag tag-touch">Tap a tile to jump — or swipe to move, tap to jump</span>
       <span class="tag tag-order">Order — Nom Gen Dat Acc Abl (Sg) → Nom Gen Dat Acc Abl (Pl)</span>
       <span class="tag">Wrong tile = splash!</span>
+      <span class="tag tag-credit">Music credit: <a href="https://commons.wikimedia.org/wiki/File:PMLP02751-S002-02-Mozart_Requiem_Mass.ogg" target="_blank" rel="noopener">Mozart, Requiem K. 626: Dies irae</a> (IMSLP recording, CC BY-SA 3.0)</span>
     </div>
     </div>
     <div class="actions">
@@ -536,6 +541,7 @@
   </footer>
 </div>
 <div class="toast" id="toast"></div>
+<a id="musicCredit" hidden href="https://commons.wikimedia.org/wiki/File:PMLP02751-S002-02-Mozart_Requiem_Mass.ogg" target="_blank" rel="noopener">♪ Mozart, Requiem K. 626: Dies irae · IMSLP recording, CC BY-SA 3.0</a>
 <div id="frogThought" role="status" aria-live="polite"></div>
 <div id="eggPanel" hidden role="dialog" aria-modal="true" aria-labelledby="eggTitle">
   <form id="eggForm" autocomplete="off">
@@ -1603,6 +1609,12 @@ const SONGS = {
   }
 };
 SONGS.neon = {...SONGS.summer, bpm: 164};
+// Vesuvius chase: the Dies Irae chant over a driving bass, doubled in octaves.
+SONGS.vesuvius = {
+  bpm: 152, lead: .5, drums: "full", bass: "octave", double: true,
+  chords: ["Dm","C","Dm","Am","Dm","C","Gm","A"],
+  melody: "F5:2 E5:2 F5:2 D5:2 | E5:2 C5:2 D5:4 | F5:2 F5:2 G5:2 F5:2 | E5:2 D5:2 C5:2 E5:2 | F5:2 E5:2 F5:2 D5:2 | E5:2 C5:2 D5:4 | A5:2 G5:2 F5:2 E5:2 | D5:2 C#5:2 D5:4"
+};
 
 // Expand a song into 64 eighth-note steps of events.
 function buildSong(song){
@@ -1612,6 +1624,7 @@ function buildSong(song){
     const [n, d] = tok.split(":"); const len = +(d || 1);
     const midi = noteMidi(n);
     if(midi !== null) steps[pos].push({inst: "lead", midi, len});
+    if(midi !== null && song.double) steps[pos].push({inst: "lead", midi: midi - 12, len});
     pos += len;
   }
   song.chords.forEach((ch, bar) => {
@@ -1701,10 +1714,73 @@ function musicTick(){
     MUSIC.step = (MUSIC.step + 1) % 64;
   }
 }
+// Real recordings used instead of a chiptune where we have one.  If a file
+// can't load or play, the chiptune version plays instead.
+const RECORDINGS = {vesuvius: "../audio/mozart-dies-irae.mp3"};
+const REC = {el: null, gain: null, key: null, failed: {}};
+function recordingFailed(key){
+  REC.failed[key] = true;
+  stopRecording();
+  if(MUSIC.name === key){ MUSIC.name = null; playSeasonMusic(key); }
+}
+function startRecording(key){
+  try {
+    if(!REC.el){
+      REC.el = new Audio(); REC.el.loop = true; REC.el.preload = "auto";
+      REC.gain = ac.createGain(); REC.gain.gain.value = 1.5;
+      ac.createMediaElementSource(REC.el).connect(REC.gain).connect(musicBus);
+      REC.el.addEventListener("error", () => { if(REC.key) recordingFailed(REC.key); });
+    }
+    if(REC.key !== key){ REC.el.src = RECORDINGS[key]; REC.key = key; }
+    REC.el.currentTime = 0;
+    const pr = REC.el.play();
+    if(pr && pr.catch) pr.catch(() => recordingFailed(key));
+    showMusicCredit(true);
+  } catch(_) { recordingFailed(key); }
+}
+function stopRecording(){
+  if(REC.el && !REC.el.paused) REC.el.pause();
+  showMusicCredit(false);
+}
+function showMusicCredit(on){
+  const el = document.getElementById("musicCredit");
+  if(!el) return;
+  el.hidden = !on;
+  if(on) placeMusicCredit();
+}
+function placeMusicCredit(){
+  const el = document.getElementById("musicCredit"), cv = document.getElementById("canvas");
+  if(!el || el.hidden || !cv) return;
+  const r = cv.getBoundingClientRect();
+  // Only where there's room below the bridge (the How to play list always
+  // carries the credit too).
+  let room = true;
+  if(typeof bridge !== "undefined" && bridge){
+    const bottom = bridge.y0 + TILE_ROWS * (bridge.tileSize + bridge.spacing) + 18;
+    room = (H - bottom) >= 28;
+  }
+  el.style.display = room ? "" : "none";
+  el.style.left = (r.left + 10) + "px";
+  el.style.top = (r.bottom - 30) + "px";
+}
+window.addEventListener("resize", placeMusicCredit);
 // Start (or switch to) a season's song.  Safe to call repeatedly.
 function playSeasonMusic(name){
+  // While the Vesuvius chase is on, the bridges keep the Dies Irae.
+  if(window.__vesuviusOn && phase === PHASE_BRIDGES) name = "vesuvius";
   const key = SONGS[name] ? name : "spring";
   if(MUSIC.name === key && MUSIC.timer) return;
+  if(RECORDINGS[key] && !REC.failed[key]){
+    MUSIC.name = key; MUSIC.song = SONGS[key]; MUSIC.steps = null;
+    musicBus.gain.cancelScheduledValues(ac.currentTime);
+    musicBus.gain.setValueAtTime(0, ac.currentTime);
+    musicBus.gain.linearRampToValueAtTime(musicOn ? .5 : 0, ac.currentTime + .4);
+    startRecording(key);
+    if(!MUSIC.timer) MUSIC.timer = setInterval(musicTick, 40);
+    window.__musicStarted = true;
+    return;
+  }
+  stopRecording();
   MUSIC.name = key; MUSIC.song = SONGS[key]; MUSIC.steps = buildSong(SONGS[key]);
   MUSIC.step = 0; MUSIC.nextTime = ac.currentTime + .1;
   // Brief fade so songs change smoothly.
@@ -4508,7 +4584,7 @@ const frog = {
 };
 
 function confirmSelection(){
-  if(!bridge || vesuvius.active || frog.jumping || frog.sinkStart || (typeof gameOverFX !== "undefined" && gameOverFX.active)) return;
+  if(!bridge || frog.jumping || frog.sinkStart || (typeof gameOverFX !== "undefined" && gameOverFX.active)) return;
   const r = targetRow; const c = selectedCol;
   const {x,y} = getTileCenter(r,c,true);
   startJump(x,y, ()=>{
@@ -5993,12 +6069,14 @@ function updateFrogThought(){
   if(!el.classList.contains("show")) el.classList.add("show");
 }
 /***********************
- * VESUVIUS — Easter egg eruption.
- * The volcano erupts, lava rolls down over the river, the frog flees across
- * the bridge, and a Roman galley sails up to rescue it ("Fortes fortuna
- * iuvat!", as Pliny the Elder said when he sailed towards the eruption).
- * Once the lava cools the frog hops back and the run carries on; the run
- * clock is paused while it plays.
+ * VESUVIUS — Easter egg "lava chase".
+ * Typing the code wakes the volcano on the far bank.  While it's on, lava
+ * pours down the river and over the bridge behind the frog as the player
+ * keeps answering.  If the lava reaches the frog it loses a life and starts
+ * the bridge again (just like a wrong tile).  The frog wears a pillow on its
+ * head (Pliny wrote that people did this against the falling stones), a
+ * Roman galley waits at the far end of each bridge ("Fortes fortuna
+ * iuvat!"), and the music changes to the Dies Irae.  Type it again to stop.
  ***********************/
 const vesuvius = {active: false};
 const V_TAU = Math.PI * 2;
@@ -6010,117 +6088,139 @@ function vMix(a, b, k){
   return "rgb(" + pa.map((v, i) => Math.round(v + (pb[i] - v) * k)).join(",") + ")";
 }
 
+
+function toggleVesuvius(){ if(vesuvius.active) stopVesuvius(); else startVesuvius(); }
 function startVesuvius(){
   if(vesuvius.active) return;
-  if(phase !== PHASE_BRIDGES || !bridge || frog.jumping || frog.sinkStart || (typeof gameOverFX !== "undefined" && gameOverFX.active)){
-    showToast("🌋 Vesuvius rumbles… type it while you're crossing a bridge");
-    return;
-  }
-  const b = bridge;
-  const bw = TILE_COLS * (b.tileW + b.spacing) - b.spacing;
-  const left = b.x0 - 18, right = b.x0 + bw + 18;
-  const side = (W - right) >= left ? 1 : -1;               // ship arrives on the roomier side
-  const room = side > 0 ? W - right : left;
-  const shipW = Math.max(110, Math.min(200, Math.max(room * 0.92, W * 0.34)));
-  const s = shipW / 200;
-  let targetX = side > 0 ? right + room / 2 : left - room / 2;
-  if(room < shipW * 0.8) targetX = side > 0 ? W - shipW * 0.42 : shipW * 0.42;
-  const riverH = RIVER_Y2 - RIVER_Y1;
-  const waterY = Math.min(RIVER_Y2 - 14 * s, RIVER_Y1 + riverH * 0.8);
-
-  // The frog's escape: hop down the bridge from wherever it is, then back.
-  const sx = b.tileW + b.spacing, sy = b.tileSize + b.spacing;
-  const col = Math.max(0, Math.min(TILE_COLS - 1, Math.round((frog.x - b.x0 - b.tileW / 2) / sx)));
-  const flee = [];
-  for(let r = 0; r < TILE_ROWS; r++){
-    const y = b.y0 + r * sy + b.tileSize / 2;
-    if(y > frog.y + 2){
-      const wob = (flee.length % 2 ? 1 : -1) * Math.min(b.tileW * 0.22, 14);
-      flee.push({x: b.x0 + col * sx + b.tileW / 2 + wob, y});
-    }
-  }
-  const safeY = b.y0 + sy * TILE_ROWS + b.tileSize / 2 + 18;
-  if(frog.y < safeY - 2) flee.push({x: b.x0 + bw / 2, y: Math.min(safeY, H - 14)});
-  const home = {x: frog.x, y: frog.y, onBridge: frog.onBridge};
-  const back = flee.slice(0, -1).reverse().concat([{x: home.x, y: home.y}]);
-
   Object.assign(vesuvius, {
-    active: true, t: 0, bridge: b, side, shipW, s, targetX, waterY,
-    startX: side > 0 ? W + shipW * 0.7 : -shipW * 0.7,
-    volX: side > 0 ? W * 0.24 : W * 0.76,
-    home, flee, back: flee.length ? back : [], fled: false, returning: false, hopping: false,
-    plume: [], blobs: [], ash: [], steam: [], fired: {},
+    active: true, t: 0, bridge: null, p: 0, lastK: 0, caughtAt: 0, toldPliny: false,
+    plume: [], blobs: [], ash: [], steam: [],
     crust: Array.from({length: 46}, () => ({u: Math.random(), v: Math.random(), r: 7 + Math.random() * 16, a: Math.random() * V_TAU, sq: .45 + Math.random() * .4})),
     veins: Array.from({length: 9}, (_, i) => ({u: (i + .3 + Math.random() * .4) / 9, ph: Math.random() * V_TAU, w: 1.4 + Math.random() * 1.6})),
     reduce: matchMedia("(prefers-reduced-motion: reduce)").matches
   });
-  showToast("🌋 Vesuvius erupts! Run, frog, run!", 3200);
+  window.__vesuviusOn = true;
+  if(window.__musicStarted && phase === PHASE_BRIDGES) playSeasonMusic("vesuvius");
+  showToast("🌋 Vesuvius erupts! Outrun the lava!", 3200);
   noise(1.8, {gain: .32, freq: 90});
   tone(52, 1.8, {type: "sawtooth", gain: .1, slideTo: 34});
+  noise(1.1, {gain: .4, freq: 150, at: .55});
 }
-
-function vHopChain(list, done){
-  const next = () => {
-    if(!vesuvius.active) return;
-    const p = list.shift();
-    if(!p){ vesuvius.hopping = false; if(done) done(); return; }
-    startJump(p.x, p.y, next);
-  };
-  vesuvius.hopping = true;
-  next();
-}
-
-function endVesuvius(restore){
-  if(!vesuvius.active) return;
+function stopVesuvius(){
   vesuvius.active = false;
-  if(restore && bridge === vesuvius.bridge){
-    frog.jumping = false;
-    frog.x = vesuvius.home.x; frog.y = vesuvius.home.y; frog.onBridge = vesuvius.home.onBridge;
-  }
+  window.__vesuviusOn = false;
+  if(window.__musicStarted) playSeasonMusic(seasonName());
+  showToast("🌋 Vesuvius falls quiet");
+}
+
+// Lava position is measured in rows from the frog's starting bank.
+function vDir(){ return jakeModeActive ? -1 : 1; }
+function vRowStep(){ return bridge.tileSize + bridge.spacing; }
+function vFrontY(){ return startY + vDir() * vesuvius.p * vRowStep(); }
+function vFrogK(){ return vDir() * (frog.y - startY) / vRowStep(); }
+function vResetLava(){
+  const d = vDir(), dist = d > 0 ? startY + 26 : H + 26 - startY;
+  vesuvius.p = -dist / vRowStep();
+  vesuvius.lastK = 0;
+  vesuvius.wait = 3.5;               // a head start to read the first row
+}
+function vLavaEdge(x, front, time, dir){
+  return front + dir * (Math.sin(x * .031 + time * 1.4) * 5 + Math.sin(x * .012 - time * .6 + 1.3) * 9 + Math.abs(Math.sin(x * .0065 + 2.1)) * 12 - 10);
+}
+function vBridgeBox(){
+  const bw = TILE_COLS * (bridge.tileW + bridge.spacing) - bridge.spacing, bh = TILE_ROWS * (bridge.tileSize + bridge.spacing) - bridge.spacing;
+  return {x: bridge.x0 - 18, y: bridge.y0 - 18, w: bw + 36, h: bh + 36};
+}
+// A new bridge: the lava starts again from the far bank and the galley sails
+// up to the end the frog is heading for.
+function vNewBridge(){
+  const v = vesuvius;
+  v.bridge = bridge;
+  vResetLava();
+  const box = vBridgeBox();
+  const left = box.x, right = box.x + box.w;
+  const side = (W - right) >= left ? 1 : -1;
+  const room = side > 0 ? W - right : left;
+  const shipW = Math.max(100, Math.min(190, room * .9));
+  const riverH = RIVER_Y2 - RIVER_Y1;
+  Object.assign(v, {
+    side, room, shipW, s: shipW / 200, shipT: 0,
+    targetX: room >= shipW * .75 ? (side > 0 ? right + room / 2 : left - room / 2) : (side > 0 ? W - shipW * .35 : shipW * .35),
+    startShipX: side > 0 ? W + shipW * .7 : -shipW * .7,
+    waterY: jakeModeActive ? RIVER_Y1 + riverH * .3 : Math.min(RIVER_Y2 - 14 * shipW / 200, RIVER_Y1 + riverH * .84),
+    bubbleFs: Math.min(19, (room - 16) / 14.6),
+    volX: side > 0 ? Math.max(W * .14, box.x * .55) : Math.min(W * .86, W - (W - right) * .55)
+  });
+}
+
+function vCaught(){
+  const v = vesuvius;
+  v.caughtAt = performance.now();
+  const R = frog.r || 20;
+  addFloatText(frog.x, frog.y - R * 1.3, "🔥 Too hot!");
+  for(let i = 0; i < 10; i++) v.steam.push({x: frog.x + (Math.random() - .5) * R * 2, y: frog.y, r: 6 + Math.random() * 8, vy: -20 - Math.random() * 20, vx: (Math.random() - .5) * 14, t: 0, life: 1 + Math.random() * .6});
+  noise(.7, {gain: .16, freq: 2400});
+  mistakes++;
+  frog.sinkStart = performance.now();
+  breakHeart();
+  setTimeout(() => {
+    frog.sinkStart = 0;
+    vesuvius.caughtAt = 0;
+    frog.lives--;
+    loseLifeSound();
+    if(frog.lives <= 0) triggerGameOver();
+    else { resetToBridgeStart(); if(bridge) vResetLava(); }
+  }, 850);
 }
 
 function updateVesuvius(dt){
   const v = vesuvius;
-  if(phase !== PHASE_BRIDGES || bridge !== v.bridge){ endVesuvius(false); return; }
-  v.t += dt;
-  const t = v.t;
-  // Pause the run clock while the show plays.
-  runStartTime += dt * 1000;
-  const once = (k, at, fn) => { if(!v.fired[k] && t >= at){ v.fired[k] = true; fn(); } };
-  once("boom", .55, () => { noise(1.1, {gain: .42, freq: 150}); tone(78, .9, {type: "square", gain: .08, slideTo: 30}); });
-  once("flee", 1.2, () => { if(v.flee.length) vHopChain(v.flee.slice(), () => { v.fled = true; }); else v.fled = true; });
-  once("fanfare", 7.5, () => { tone(392, .2, {type: "triangle", gain: .16}); tone(523, .2, {type: "triangle", gain: .16, at: .2}); tone(659, .45, {type: "triangle", gain: .18, at: .4}); });
-  if(!v.fired.home && t >= 10.4 && !v.hopping && !frog.jumping){
-    v.fired.home = true; v.returning = true;
-    vHopChain(v.back.slice(), () => { v.homeDone = true; });
+  // The Dies Irae plays on the bridges; the meadow keeps its own song.
+  if(window.__musicStarted){
+    if(phase === PHASE_BRIDGES && MUSIC.name !== "vesuvius") playSeasonMusic("vesuvius");
+    else if(phase !== PHASE_BRIDGES && MUSIC.name === "vesuvius") playSeasonMusic(seasonName());
   }
-  if(t > 14.2 && (v.homeDone || !v.back.length) && !frog.jumping){ endVesuvius(true); return; }
-  if(t > 18) { endVesuvius(true); return; }
+  if(phase !== PHASE_BRIDGES || !bridge) return;
+  if(bridge !== v.bridge) vNewBridge();
+  v.t += dt; v.shipT += dt;
+  const time = performance.now() / 1000, dir = vDir();
 
-  const erupt = vSmooth(.3, 1.0, t) * (1 - vSmooth(8.5, 11, t));
+  // Lava creeps after the frog.  It slows for no one: if the frog gets far
+  // ahead the flow speeds up to keep the chase on.
+  const busy = frog.sinkStart || (typeof gameOverFX !== "undefined" && gameOverFX.active) || v.caughtAt;
+  const k = vFrogK();
+  if(k < v.lastK - .5) vResetLava();          // sent back to the start
+  v.lastK = k;
+  if(!busy && v.wait > 0) v.wait -= dt;
+  else if(!busy){
+    const gap = k - v.p;
+    const base = (1 / 4) * (1 + level * .06);
+    v.p += dt * base * (1 + Math.max(0, gap - 2.6) * .55);
+    const edge = vLavaEdge(frog.x, vFrontY(), time, dir);
+    if(!frog.jumping && dir * (edge - frog.y) >= -(frog.r || 20) * .2) vCaught();
+  }
+  if(v.shipT > 4.3 && !v.toldPliny && v.bubbleFs < 11){ v.toldPliny = true; showToast("⛵ Pliny the Elder: “Fortes fortuna iuvat!”", 3200); }
+
   const {cy} = vVolcano();
-  // Smoke plume and lava bombs from the crater.
-  if(erupt > .05 && Math.random() < erupt * .9) v.plume.push({x: v.volX + (Math.random() - .5) * 8, y: cy, r: 5 + Math.random() * 5, vx: (Math.random() - .3) * 14 - v.side * 8, vy: -26 - Math.random() * 26, life: 3.2 + Math.random() * 1.5, t: 0, shade: 40 + Math.random() * 40});
-  if(erupt > .3 && Math.random() < erupt * .45) v.blobs.push({x: v.volX, y: cy, vx: (Math.random() - .5) * 120, vy: -90 - Math.random() * 110, t: 0, r: 2 + Math.random() * 2.5});
-  // Ash and embers drifting over the whole scene.
-  if(erupt > .1) if(Math.random() < erupt * .8) v.ash.push({x: Math.random() * W * 1.1 - W * .05, y: -8, vx: -v.side * (6 + Math.random() * 14), vy: 26 + Math.random() * 40, r: .8 + Math.random() * 1.8, ember: Math.random() < .3, t: 0, ph: Math.random() * V_TAU});
+  const erupt = vSmooth(.3, 1.0, v.t);
+  if(Math.random() < erupt * .7) v.plume.push({x: v.volX + (Math.random() - .5) * 8, y: cy, r: 5 + Math.random() * 5, vx: (Math.random() - .3) * 14 - v.side * 8, vy: -26 - Math.random() * 26, life: 3.2 + Math.random() * 1.5, t: 0, shade: 40 + Math.random() * 40});
+  if(Math.random() < erupt * .3) v.blobs.push({x: v.volX, y: cy, vx: (Math.random() - .5) * 120, vy: -90 - Math.random() * 110, t: 0, r: 2 + Math.random() * 2.5});
+  if(Math.random() < erupt * .6) v.ash.push({x: Math.random() * W * 1.1 - W * .05, y: -8, vx: -v.side * (6 + Math.random() * 14), vy: 26 + Math.random() * 40, r: .8 + Math.random() * 1.8, ember: Math.random() < .3, t: 0, ph: Math.random() * V_TAU});
   for(let i = v.plume.length - 1; i >= 0; i--){ const p = v.plume[i]; p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy *= .995; p.r += dt * 9; if(p.t > p.life) v.plume.splice(i, 1); }
   for(let i = v.blobs.length - 1; i >= 0; i--){ const p = v.blobs[i]; p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 260 * dt; if(p.y > RIVER_Y1 + 4 || p.t > 3) v.blobs.splice(i, 1); }
   for(let i = v.ash.length - 1; i >= 0; i--){ const p = v.ash[i]; p.t += dt; p.x += (p.vx + Math.sin(p.t * 2 + p.ph) * 10) * dt; p.y += p.vy * dt; if(p.y > H + 10) v.ash.splice(i, 1); }
-  // Steam where the lava front meets the water.
-  const front = vLavaFront(t);
-  const hot = 1 - vSmooth(8, 10.5, t);
-  if(front > RIVER_Y1 && hot > .2 && Math.random() < .7 * hot){
+  // Steam where the lava meets the water.
+  const front = vFrontY();
+  if(front > RIVER_Y1 - 10 && front < RIVER_Y2 + 10 && Math.random() < .6){
     const x = Math.random() * W;
-    v.steam.push({x, y: vLavaEdge(x, front, performance.now() / 1000), r: 6 + Math.random() * 8, vy: -14 - Math.random() * 16, vx: (Math.random() - .5) * 10, t: 0, life: 1.4 + Math.random()});
-    if(Math.random() < .04) noise(.35, {gain: .035, freq: 3200});
+    v.steam.push({x, y: vLavaEdge(x, front, time, dir), r: 6 + Math.random() * 8, vy: -14 - Math.random() * 16, vx: (Math.random() - .5) * 10, t: 0, life: 1.2 + Math.random()});
   }
   for(let i = v.steam.length - 1; i >= 0; i--){ const p = v.steam[i]; p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += dt * 12; if(p.t > p.life) v.steam.splice(i, 1); }
 }
 
 function vesuviusShake(){
   const v = vesuvius;
-  if(!v.active || v.reduce) return null;
+  if(!v.active || v.reduce || phase !== PHASE_BRIDGES) return null;
   const k = (1 - vSmooth(.2, 1.8, v.t)) * vSmooth(0, .25, v.t);
   if(k <= .01) return null;
   const a = 4.5 * k;
@@ -6131,19 +6231,10 @@ function vVolcano(){
   const volH = Math.max(70, RIVER_Y1 + 18), base = RIVER_Y1 + volH * .22;
   return {volH, base, cy: Math.max(6, base - volH), baseW: volH * 2.6};
 }
-function vLavaFront(t){
-  const max = RIVER_Y1 + (RIVER_Y2 - RIVER_Y1) * .52;
-  return max * vEaseOut((t - 1) / 5.2);
-}
-function vLavaEdge(x, front, time){
-  return front + Math.sin(x * .031 + time * 1.4) * 5 + Math.sin(x * .012 - time * .6 + 1.3) * 11 + Math.abs(Math.sin(x * .0065 + 2.1)) * 16 - 12;
-}
 
-// Sky darkens and the volcano erupts behind the far bank.
+// Sky darkens behind the volcano.
 function drawVesuviusSky(now){
-  const v = vesuvius, t = v.t, time = now / 1000;
-  const erupt = vSmooth(.3, 1.0, t) * (1 - vSmooth(8.5, 11, t));
-  const dark = vSmooth(0, 1.2, t) * (1 - vSmooth(10, 12.5, t));
+  const dark = vSmooth(0, 1.2, vesuvius.t);
   ctx.save();
   const sky = ctx.createLinearGradient(0, 0, 0, RIVER_Y1 + 40);
   sky.addColorStop(0, "rgba(40,18,16," + (.55 * dark) + ")");
@@ -6151,13 +6242,14 @@ function drawVesuviusSky(now){
   ctx.fillStyle = sky; ctx.fillRect(0, 0, W, RIVER_Y1 + 40);
   ctx.restore();
 }
+
 // The volcano itself stands in front of the trees on the far bank.
 function drawVesuviusVolcano(now){
   const v = vesuvius, t = v.t, time = now / 1000;
-  const erupt = vSmooth(.3, 1.0, t) * (1 - vSmooth(8.5, 11, t));
+  const erupt = vSmooth(.3, 1.0, t) * (.82 + .18 * Math.sin(time * 5));
   const {volH, base, cy, baseW} = vVolcano(), cx = v.volX;
   ctx.save();
-  const rise = vEaseOut(t / .8) * (1 - vSmooth(12.5, 13.6, t));
+  const rise = vEaseOut(t / .8);
   ctx.globalAlpha = rise;
   const cone = ctx.createLinearGradient(0, cy, 0, base);
   cone.addColorStop(0, "#4a3a35"); cone.addColorStop(1, "#2b221f");
@@ -6204,80 +6296,80 @@ function drawVesuviusVolcano(now){
   ctx.restore();
 }
 
-// The lava flow over the far bank and down the river (drawn under the bridge).
-function drawVesuviusLava(now){
-  const v = vesuvius, t = v.t, time = now / 1000;
-  const front = vLavaFront(t);
-  if(front < 3) return;
-  const cool = vSmooth(8, 10.5, t), fade = 1 - vSmooth(9.6, 11.6, t);
-  if(fade <= 0) return;
+// The lava flow.  Drawn twice: over the river and banks (under the bridge),
+// then over the planks the frog has already crossed.
+function drawVesuviusLava(now, onBridge){
+  const v = vesuvius;
+  if(!bridge || !v.bridge) return;
+  const dir = vDir(), front = vFrontY(), time = now / 1000;
+  const far = dir > 0 ? -14 : H + 14;
+  if(dir * (front - far) < 4) return;
   ctx.save();
-  ctx.globalAlpha = fade;
-  // Light cast on the water ahead of the flow
-  if(cool < 1){
-    const lg = ctx.createLinearGradient(0, front - 10, 0, front + 90);
-    lg.addColorStop(0, "rgba(255,110,20," + (.38 * (1 - cool)) + ")");
-    lg.addColorStop(1, "rgba(255,110,20,0)");
-    ctx.fillStyle = lg; ctx.fillRect(0, front - 10, W, 100);
+  if(onBridge){
+    const b = vBridgeBox();
+    ctx.beginPath(); ctx.rect(b.x, b.y, b.w, b.h); ctx.clip();
+    ctx.globalAlpha = .92;
+  } else {
+    // Heat glow on the water ahead of the flow
+    const lg = ctx.createLinearGradient(0, front, 0, front + dir * 100);
+    lg.addColorStop(0, "rgba(255,110,20,.4)"); lg.addColorStop(1, "rgba(255,110,20,0)");
+    ctx.fillStyle = lg; ctx.fillRect(0, Math.min(front, front + dir * 100), W, 100);
   }
   ctx.beginPath();
-  ctx.moveTo(0, -10); ctx.lineTo(W, -10);
-  for(let x = W; x >= -12; x -= 12) ctx.lineTo(x, vLavaEdge(x, front, time));
+  ctx.moveTo(-14, far); ctx.lineTo(W + 14, far);
+  for(let x = W + 14; x >= -14; x -= 12) ctx.lineTo(x, vLavaEdge(x, front, time, dir));
   ctx.closePath();
-  const g = ctx.createLinearGradient(0, 0, 0, front + 20);
-  g.addColorStop(0, vMix("#6e1200", "#231b19", cool));
-  g.addColorStop(.55, vMix("#c22a00", "#2e2421", cool));
-  g.addColorStop(.9, vMix("#ff6a00", "#3a2e2a", cool));
-  g.addColorStop(1, vMix("#ffd36b", "#4a3c36", cool));
+  const g = ctx.createLinearGradient(0, far, 0, front);
+  g.addColorStop(0, "#4a0d00"); g.addColorStop(.55, "#b82600"); g.addColorStop(.88, "#ff6a00"); g.addColorStop(1, "#ffd36b");
   ctx.fillStyle = g; ctx.fill();
   ctx.save(); ctx.clip();
-  // Bright veins that flow downhill
   ctx.lineCap = "round";
+  const span = front - far;
   for(const vn of v.veins){
-    ctx.strokeStyle = "rgba(255," + Math.round(180 + 50 * Math.sin(time * 2 + vn.ph)) + ",70," + (.55 * (1 - cool)) + ")";
+    ctx.strokeStyle = "rgba(255," + Math.round(180 + 50 * Math.sin(time * 2 + vn.ph)) + ",70,.55)";
     ctx.lineWidth = vn.w;
     ctx.beginPath();
-    for(let y = 0; y <= front + 20; y += 10){
-      const x = vn.u * W + Math.sin(y * .035 + vn.ph - time * 1.6) * 9 + Math.sin(y * .011 + vn.ph) * 16;
-      if(y === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    for(let i = 0; i <= 40; i++){
+      const y = far + span * i / 40;
+      const x = vn.u * W + Math.sin(y * .035 + vn.ph - dir * time * 1.6) * 9 + Math.sin(y * .011 + vn.ph) * 16;
+      if(i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
     ctx.stroke();
   }
-  // Crust plates that drift down with the flow and thicken as it cools
   for(const c of v.crust){
-    const y = ((c.v + time * .05) % 1) * front * .96;
-    const x = c.u * W;
-    ctx.save(); ctx.translate(x, y); ctx.rotate(c.a);
-    ctx.fillStyle = "rgba(38,18,12," + (.32 + .55 * cool) + ")";
+    const y = far + ((c.v + time * .05) % 1) * span * .96;
+    ctx.save(); ctx.translate(c.u * W, y); ctx.rotate(c.a);
+    ctx.fillStyle = "rgba(38,18,12,.42)";
     ctx.beginPath(); ctx.ellipse(0, 0, c.r, c.r * c.sq, 0, 0, V_TAU); ctx.fill();
-    if(cool < 1){ ctx.strokeStyle = "rgba(255,150,40," + (.45 * (1 - cool)) + ")"; ctx.lineWidth = 1.2; ctx.stroke(); }
+    ctx.strokeStyle = "rgba(255,150,40,.45)"; ctx.lineWidth = 1.2; ctx.stroke();
     ctx.restore();
   }
   ctx.restore();
   // Molten leading edge
-  if(cool < 1){
-    ctx.beginPath();
-    for(let x = -12; x <= W + 12; x += 12){ const y = vLavaEdge(x, front, time); if(x < 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
-    ctx.strokeStyle = "rgba(255,226,140," + (1 - cool) + ")"; ctx.lineWidth = 4;
-    ctx.shadowColor = "#ff6a00"; ctx.shadowBlur = 16; ctx.stroke(); ctx.shadowBlur = 0;
-  }
-  // Steam
-  for(const p of v.steam){
-    const a = Math.min(1, p.t * 3) * (1 - p.t / p.life) * .55;
-    ctx.fillStyle = "rgba(240,240,236," + a + ")";
-    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, V_TAU); ctx.fill();
+  ctx.beginPath();
+  for(let x = -14; x <= W + 14; x += 12){ const y = vLavaEdge(x, front, time, dir); if(x < 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+  ctx.strokeStyle = "rgba(255,226,140,1)"; ctx.lineWidth = 4;
+  ctx.shadowColor = "#ff6a00"; ctx.shadowBlur = 16; ctx.stroke(); ctx.shadowBlur = 0;
+  if(!onBridge){
+    for(const p of v.steam){
+      const a = Math.min(1, p.t * 3) * (1 - p.t / p.life) * .55;
+      ctx.fillStyle = "rgba(240,240,236," + a + ")";
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, V_TAU); ctx.fill();
+    }
+    // Ash and embers stay behind the bridge so the answers are easy to read.
+    for(const p of v.ash){
+      if(p.ember){ ctx.fillStyle = "rgba(255," + Math.round(150 + 60 * Math.sin(p.t * 9 + p.ph)) + ",60,.9)"; ctx.shadowColor = "#ff5a00"; ctx.shadowBlur = 6; }
+      else { ctx.fillStyle = "rgba(70,64,62,.75)"; ctx.shadowBlur = 0; }
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, V_TAU); ctx.fill();
+    }
   }
   ctx.restore();
 }
 
 function vShipPos(){
-  const v = vesuvius, t = v.t;
-  let x;
-  if(t < 4) x = v.startX;
-  else if(t < 11.6) x = v.startX + (v.targetX - v.startX) * vEaseOut((t - 4) / 3.5);
-  else { const k = vClamp01((t - 11.6) / 2.6); x = v.targetX + (v.startX - v.targetX) * k * k; }
-  const moving = (t > 4 && t < 7.2) || t > 11.6;
-  return {x, y: v.waterY, moving, dir: (t > 11.6 ? 1 : -1) * v.side};
+  const v = vesuvius;
+  const k = vEaseOut((v.shipT - .5) / 4);
+  return {x: v.startShipX + (v.targetX - v.startShipX) * k, y: v.waterY, moving: k > 0 && k < .98, dir: -v.side};
 }
 
 // A Roman galley with a frog captain at the stern.
@@ -6374,7 +6466,7 @@ function drawVesuviusShip(now){
 // stones, so the frog does too (drawn in the frog's own coordinates).
 function drawVesuviusPillow(R, t){
   const v = vesuvius;
-  const k = vEaseOut((v.t - .5) / .35) * (1 - vSmooth(13, 13.6, v.t));
+  const k = vEaseOut((v.t - .3) / .35);
   if(k <= 0) return;
   const c = ctx;
   c.save();
@@ -6408,8 +6500,7 @@ function drawVesuviusPillow(R, t){
   c.restore();
 }
 
-function vThoughtBubble(text, wantX, ax, ay, boxBottomY, pop){
-  const fs = Math.max(13, Math.min(19, W / 34));
+function vThoughtBubble(text, wantX, ax, ay, boxBottomY, pop, fs){
   ctx.save();
   ctx.font = "italic 700 " + fs + "px Georgia, 'Times New Roman', serif";
   const tw = ctx.measureText(text).width;
@@ -6443,25 +6534,21 @@ function vThoughtBubble(text, wantX, ax, ay, boxBottomY, pop){
   ctx.restore();
 }
 
-// Ash, the frog's fright, the glow and the captain's thought (above everything).
+// Danger glow, the frog's first fright and the captain's thought.
 function drawVesuviusOverlay(now){
-  const v = vesuvius, t = v.t;
+  const v = vesuvius, t = v.t, time = now / 1000;
+  if(!v.bridge) return;
   ctx.save();
-  const heat = vSmooth(0, 1, t) * (1 - vSmooth(9, 12, t));
-  if(heat > 0){
-    const vg = ctx.createRadialGradient(W / 2, H * .55, Math.min(W, H) * .35, W / 2, H * .55, Math.max(W, H) * .75);
-    vg.addColorStop(0, "rgba(255,80,0,0)"); vg.addColorStop(1, "rgba(120,20,0," + (.35 * heat) + ")");
+  const gap = vFrogK() - v.p;
+  const danger = (1 - vClamp01((gap - .6) / 2.2)) * vSmooth(0, 1, t);
+  if(danger > 0){
+    const a = .42 * danger * (.75 + .25 * Math.sin(time * 9));
+    const vg = ctx.createRadialGradient(W / 2, H * .55, Math.min(W, H) * .32, W / 2, H * .55, Math.max(W, H) * .75);
+    vg.addColorStop(0, "rgba(255,80,0,0)"); vg.addColorStop(1, "rgba(150,20,0," + a + ")");
     ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   }
-  for(const p of v.ash){
-    if(p.ember){ ctx.fillStyle = "rgba(255," + Math.round(150 + 60 * Math.sin(p.t * 9 + p.ph)) + ",60,.9)"; ctx.shadowColor = "#ff5a00"; ctx.shadowBlur = 6; }
-    else { ctx.fillStyle = "rgba(70,64,62,.75)"; ctx.shadowBlur = 0; }
-    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, V_TAU); ctx.fill();
-  }
-  ctx.shadowBlur = 0;
-  // "!" over the frog as the ground starts to shake
   if(t > .3 && t < 1.6){
-    const k = vEaseOut((t - .3) / .25), y = frog.y - (frog.r || 20) * 1.9;
+    const k = vEaseOut((t - .3) / .25), y = frog.y - (frog.r || 20) * 2.1;
     ctx.save();
     ctx.translate(frog.x, y); ctx.scale(k, k);
     ctx.fillStyle = "#fff"; ctx.strokeStyle = "#c62828"; ctx.lineWidth = 2;
@@ -6471,11 +6558,11 @@ function drawVesuviusOverlay(now){
     ctx.restore();
   }
   ctx.restore();
-  if(t > 7.4 && t < 11.4){
+  if(v.bubbleFs >= 11 && v.shipT > 4.3 && v.shipT < 8.6){
     const p = vShipPos();
-    const pop = Math.min(1, vEaseOut((t - 7.4) / .35)) * (1 - vSmooth(11.1, 11.4, t));
+    const pop = Math.min(1, vEaseOut((v.shipT - 4.3) / .35)) * (1 - vSmooth(8.3, 8.6, v.shipT));
     const capX = p.x + (-62 * v.s) * p.dir, capY = p.y - 40 * v.s;
-    vThoughtBubble("Fortes fortuna iuvat!", p.x, capX, capY, p.y - 128 * v.s - 14, pop);
+    vThoughtBubble("Fortes fortuna iuvat!", v.targetX, capX, capY, p.y - 128 * v.s - 14, pop, v.bubbleFs);
   }
 }
 
@@ -6535,16 +6622,17 @@ function loop(now){
       updateFishes(dt);
       drawFishes();
     }
-    if(vesuvius.active) drawVesuviusLava(now);
+    if(vesuvius.active) drawVesuviusLava(now, false);
     drawSeasonTrees(now);
     if(vesuvius.active) drawVesuviusVolcano(now);
     // Falling snow, leaves or petals (behind the bridge so answers stay clear)
     updateSeasonFX(dt);
     drawSeasonDrifters(now);
     drawSeasonFrame();
+    if(vesuvius.active) drawVesuviusShip(now);
     drawBridge();
     drawBridgeSeason(now);
-    if(vesuvius.active) drawVesuviusShip(now);
+    if(vesuvius.active) drawVesuviusLava(now, true);
     drawBugs(now);
     updateJump(dt);
     // Draw the frog first so ripples and lighting overlay the correct position.
@@ -7343,7 +7431,7 @@ window.updateUserStats = async function(runTime, unlockCount, easterCount) {
 
   // Register built-ins
   register("hard", activateHardMode);
-  register("vesuvius", () => { if(typeof WIN.startVesuvius === "function") WIN.startVesuvius(); else togglePompeii(); });
+  register("vesuvius", () => { if(typeof WIN.toggleVesuvius === "function") WIN.toggleVesuvius(); else togglePompeii(); });
   register("orator", toggleCicero);
   register("speculum", toggleMirror);
   register("retro mode", toggleRetro); // primary trigger
