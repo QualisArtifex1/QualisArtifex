@@ -734,13 +734,13 @@ const DAY_COLORS = {
 // hand‑picked to provide a gentle nighttime appearance without losing
 // visibility of game elements.
 const NIGHT_COLORS = {
-  sky: "#173e4b",
-  grass1: "#245a4a",
-  grass2: "#19493e",
-  meadow1: "#2a6350",
-  meadow2: "#205142",
-  river1: "#23617a",
-  river2: "#194a68"
+  sky: "#0d2236",
+  grass1: "#1a4238",
+  grass2: "#12352e",
+  meadow1: "#1f4a3e",
+  meadow2: "#173b33",
+  river1: "#1a4762",
+  river2: "#123653"
 };
 
 // Time state for the day/night cycle.  The value oscillates between 0 and 2
@@ -856,6 +856,34 @@ function lerpColor(c1, c2, t){
  * invoked each frame from within the main loop prior to rendering.  It
  * computes `starAlpha` which controls the visibility of the night sky stars.
  */
+// How dark it is: 0 at midday, 1 at midnight.
+function nightLevel(){ return dayTime <= 1 ? dayTime : 2 - dayTime; }
+// Night shade: tints the scenery deep blue (the bridge, drawn after this,
+// stays bright and readable), then adds the moon and stars on top.
+function drawNightShade(now){
+  if(typeof MODES !== "undefined" && MODES.nox.active) return;
+  const p = nightLevel(), k = Math.max(0, Math.min(1, (p - .3) / .6));
+  if(k <= 0) return;
+  const e = k * k * (3 - 2 * k);
+  ctx.save();
+  ctx.fillStyle = "rgba(8,14,44," + (.42 * e) + ")";
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+  drawStars(now);
+  if(e > .3){
+    const a = (e - .3) / .7, mx = W * .9, my = Math.max(26, (typeof RIVER_Y1 === "number" ? RIVER_Y1 : 80) * .45);
+    ctx.save();
+    ctx.globalAlpha = a;
+    const mg = ctx.createRadialGradient(mx, my, 6, mx, my, 50);
+    mg.addColorStop(0, "rgba(230,236,255,.45)"); mg.addColorStop(1, "rgba(230,236,255,0)");
+    ctx.fillStyle = mg; ctx.fillRect(mx - 50, my - 50, 100, 100);
+    ctx.fillStyle = "#f3f1dc"; ctx.beginPath(); ctx.arc(mx, my, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(200,200,180,.45)";
+    for(const [dx, dy, r] of [[-4, -3, 2.6], [3, 4, 2], [4, -5, 1.5]]){ ctx.beginPath(); ctx.arc(mx + dx, my + dy, r, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+  }
+}
+
 function updateDayNight(dt){
   // Advance time and wrap every two units (day→night→day)
   dayTime += dt / DAY_LENGTH;
@@ -1033,6 +1061,11 @@ const ACHIEVEMENTS = {
     name: "Unstoppable",
     description: "???",
     unlock: "brickSkin"
+  },
+  ghostFrog: {
+    name: "Ghost Frog",
+    description: "Beat the game under the stars.",
+    unlock: "ghostSkin"
   }
 };
 let unlocks = {};
@@ -3295,7 +3328,11 @@ function evaluateAchievements(){
         achieved = (window.currentSeason === 'winter');
       } else if(key === 'mythicalSkin'){
         // Mythical skin unlocks only if all other achievements are complete
-        achieved = Object.keys(ACHIEVEMENTS).every(k => k === 'mythicalSkin' || unlocks[k]);
+        // (the later Ghost Frog isn't needed, so nobody loses progress).
+        achieved = Object.keys(ACHIEVEMENTS).every(k => k === 'mythicalSkin' || k === 'ghostFrog' || unlocks[k]);
+      } else if(key === 'ghostFrog'){
+        // Ghost Frog: finish a run at night, or with Nox mode on.
+        achieved = nightLevel() >= .6 || (typeof MODES !== 'undefined' && MODES.nox.active);
       } else if(key === 'persistentScholar'){
         // Persistent Scholar unlocks after three consecutive runs with no mistakes
         achieved = (stats.streak >= 3);
@@ -3352,7 +3389,7 @@ function evaluateAchievements(){
     // distinguished from accessories.  This will be overwritten by
     // the player's selection via the accessory chooser.
     const last = newlyUnlocked[newlyUnlocked.length - 1];
-    if(last === 'mythicalSkin' || last === 'upsideDown' || last === 'metalSkin' || last === 'brickSkin'){
+    if(SKIN_ITEMS.includes(last)){
       nextAvatar.skin = last;
       nextAvatar.accessory = null;
     } else {
@@ -3367,7 +3404,7 @@ function evaluateAchievements(){
      * of the meadow phase.
      */
     if (phase === PHASE_MEADOW && meadow && meadow.players && meadow.players.length > 0) {
-      if(last === 'mythicalSkin' || last === 'upsideDown' || last === 'metalSkin' || last === 'brickSkin'){
+      if(SKIN_ITEMS.includes(last)){
         meadow.players[0].skin = last;
         meadow.players[0].accessory = null;
       } else {
@@ -3509,7 +3546,7 @@ function showAccessorySelectOverlay(options){
     if(selected === 'none'){
       nextAvatar.accessory = null;
       nextAvatar.skin = null;
-    } else if(selected === 'mythicalSkin' || selected === 'upsideDown' || selected === 'metalSkin' || selected === 'brickSkin'){
+    } else if(SKIN_ITEMS.includes(selected)){
       // Treat these unlocks as skins
       nextAvatar.skin = selected;
       nextAvatar.accessory = null;
@@ -3569,6 +3606,7 @@ function prepareNewRun(){
   if(unlocks.jakeMode){ options.push('upsideDown'); }
   if(unlocks.hardMode){ options.push('metalSkin'); }
   if(unlocks.unstoppable){ options.push('brickSkin'); }
+  if(unlocks.ghostFrog){ options.push('ghostSkin'); }
   // Always include 'none'
   options.push('none');
   const unique = [...new Set(options)];
@@ -3641,9 +3679,10 @@ const ACCESSORY_INFO = {
   mythicalSkin:{name:"Mythical Skin", icon:"✨"},
   upsideDown:{name:"Upside-Down Frog", icon:"🙃"},
   metalSkin:{name:"Metal Skin", icon:"🤖"},
-  brickSkin:{name:"Brick Skin", icon:"🧱"}
+  brickSkin:{name:"Brick Skin", icon:"🧱"},
+  ghostSkin:{name:"Ghost Frog", icon:"👻"}
 };
-const SKIN_ITEMS = ["mythicalSkin","upsideDown","metalSkin","brickSkin"];
+const SKIN_ITEMS = ["mythicalSkin","upsideDown","metalSkin","brickSkin","ghostSkin"];
 function accessoryName(k){ return (ACCESSORY_INFO[k] || {}).name || k; }
 
 // Natural blinking: each frog keeps its own blink timer.
@@ -3712,7 +3751,60 @@ function frogToes(c, R, dir, spread, len, fill, ink){
   }
 }
 
+// Ghost Frog: a floating white sheet-ghost with a domed head, a wavy
+// skirt instead of legs, and big frog eyes on top.
+function paintGhostFrog(c, o){
+  const R = o.R, t = o.t || 0;
+  c.save();
+  c.translate(0, Math.sin(t*2.4)*R*.06);
+  // Soft glow
+  const glow = c.createRadialGradient(0, 0, R*.4, 0, 0, R*1.6);
+  glow.addColorStop(0, "rgba(220,240,255,.35)"); glow.addColorStop(1, "rgba(220,240,255,0)");
+  c.fillStyle = glow; c.beginPath(); c.arc(0, 0, R*1.6, 0, Math.PI*2); c.fill();
+  // Body: dome on top, straight sides, scalloped hem that ripples
+  const body = () => {
+    c.beginPath();
+    c.moveTo(-R*.95, R*.1);
+    c.bezierCurveTo(-R*.95, -R*.95, R*.95, -R*.95, R*.95, R*.1);
+    c.lineTo(R*.95, R*.78);
+    const n = 4, w = R*1.9/n;
+    for(let i = 0; i < n; i++){
+      const x0 = R*.95 - i*w, wob = Math.sin(t*6 + i*1.7)*R*.06;
+      c.quadraticCurveTo(x0 - w*.25, R*1.08 + wob, x0 - w*.5, R*.86);
+      c.quadraticCurveTo(x0 - w*.75, R*1.08 - wob, x0 - w, R*.78);
+    }
+    c.closePath();
+  };
+  const g = c.createLinearGradient(0, -R, 0, R);
+  g.addColorStop(0, "#ffffff"); g.addColorStop(.7, "#f1f6ff"); g.addColorStop(1, "#d9e6f7");
+  c.globalAlpha = .94;
+  body(); c.fillStyle = g; c.fill();
+  c.globalAlpha = 1;
+  c.strokeStyle = "rgba(120,145,190,.7)"; c.lineWidth = Math.max(1.1, R*.06); c.stroke();
+  // Little arms waving at the sides
+  for(const s of [-1, 1]){
+    const wave = Math.sin(t*3 + s)*R*.12;
+    c.fillStyle = "#f4f8ff"; c.beginPath(); c.ellipse(s*R*1.02, R*.32 + wave, R*.18, R*.28, s*.5, 0, Math.PI*2); c.fill(); c.stroke();
+  }
+  // Frog eye bumps with big blue pupils that look around
+  for(const s of [-1, 1]){
+    const ex = s*R*.4, ey = -R*.66;
+    c.fillStyle = "#ffffff"; c.beginPath(); c.arc(ex, ey, R*.34, 0, Math.PI*2); c.fill(); c.stroke();
+    const px = ex + (o.lookX || Math.sin(t*.9))*R*.1, py = ey + (o.lookY || 0)*R*.08;
+    c.fillStyle = "#2747c9"; c.beginPath(); c.ellipse(px, py, R*.15, R*.17, 0, 0, Math.PI*2); c.fill();
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(px - R*.05, py - R*.06, R*.05, 0, Math.PI*2); c.fill();
+    const b = o.blink || 0;
+    if(b > 0){ c.fillStyle = "#f4f8ff"; c.fillRect(ex - R*.34, ey - R*.34, R*.68, R*.68*b); }
+  }
+  // Rosy cheeks and a small "oOo" mouth
+  c.fillStyle = "rgba(255,150,170,.35)";
+  c.beginPath(); c.ellipse(-R*.55, -R*.12, R*.13, R*.07, 0, 0, Math.PI*2); c.ellipse(R*.55, -R*.12, R*.13, R*.07, 0, 0, Math.PI*2); c.fill();
+  c.fillStyle = "#3a4a78"; c.beginPath(); c.ellipse(0, -R*.12, R*.1, R*.13 + Math.sin(t*3)*R*.02, 0, 0, Math.PI*2); c.fill();
+  c.restore();
+}
+
 function paintFrog(c, o){
+  if(o.skin === "ghostSkin"){ paintGhostFrog(c, o); return; }
   const R = o.R, fill = frogFill(c, o), ink = frogInk(o), t = o.t || 0;
   const e = o.legExt || 0, arm = o.armExt || 0;
   c.save();
@@ -7504,6 +7596,7 @@ function loop(now){
     updateSeasonFX(dt);
     drawSeasonDrifters(now);
     drawSeasonFrame();
+    drawNightShade(now);
     drawModesBack(now, dt);
     if(vesuvius.active) drawVesuviusShip(now);
     drawBridge();
