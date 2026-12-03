@@ -1616,6 +1616,29 @@ SONGS.vesuvius = {
   melody: "F5:2 E5:2 F5:2 D5:2 | E5:2 C5:2 D5:4 | F5:2 F5:2 G5:2 F5:2 | E5:2 D5:2 C5:2 E5:2 | F5:2 E5:2 F5:2 D5:2 | E5:2 C5:2 D5:4 | A5:2 G5:2 F5:2 E5:2 | D5:2 C#5:2 D5:4"
 };
 
+// Easter-egg mode songs.
+SONGS.testudo = {
+  bpm: 108, lead: .5, drums: "march", bass: "octave",
+  chords: ["Dm","Dm","C","C","Bb","Bb","A","A"],
+  melody: "D5:2 D5 D5 F5:2 A5:2 | G5:2 F5 E5 F5:2 D5:2 | C5:2 C5 C5 E5:2 G5:2 | F5:2 E5 D5 E5:4 | D5:2 D5 F5 Bb5:2 A5:2 | G5:2 F5 G5 F5:2 D5:2 | E5:2 C#5 D5 E5:2 A4:2 | D5:2 E5:2 C#5:2 A4:2"
+};
+SONGS.colosseum = {
+  bpm: 128, lead: .25, drums: "full", bass: "walk", arp: true,
+  chords: ["C","F","G","C","Am","F","G","C"],
+  melody: "C5 C5 E5 G5:2 G5 E5 G5 | A5:2 F5 A5 C6:4 | B5:2 G5 B5 D6:2 B5 G5 | C6:4 G5:2 E5:2 | A5 A5 C6 A5 E5:2 C5:2 | F5 A5 C6 F6 E6:2 C6:2 | D6:2 B5 G5 D6 C6 B5 G5 | C6:2 G5:2 C6:4"
+};
+SONGS.aquila = {
+  bpm: 92, lead: "triangle", drums: "soft", bass: "half", bells: true,
+  chords: ["Bb","F","Gm","Eb","Bb","Eb","F","Bb"],
+  melody: "Bb4:3 D5 F5:4 | F5:3 Eb5 C5:4 | D5:2 G5:2 F5:2 D5:2 | Eb5:6 G5:2 | F5:3 D5 Bb5:4 | G5:2 Eb5:2 C5:2 Eb5:2 | D5:2 C5:2 A4:2 C5:2 | Bb4:8"
+};
+// Nox: slow, quiet and eerie, with a soft heartbeat and a tolling bell.
+SONGS.nox = {
+  bpm: 60, lead: "triangle", drums: "heart", bass: "whole", gain: .55,
+  chords: ["Em","Em","C","B","Am","Em","C","B"],
+  melody: "E5:3 G5 F#5:4 | R:2 E5 B4 E5:4 | R:2 G5 A5 B5:3 C6 | B5:8 | A5:3 C6 B5:2 A5:2 | G5:2 F#5 E5 R:4 | E5 G5 C6 B5 A5:2 G5:2 | F#5:2 D#5:2 B4:4"
+};
+
 // Expand a song into 64 eighth-note steps of events.
 function buildSong(song){
   const steps = Array.from({length: 64}, () => []);
@@ -1647,6 +1670,13 @@ function buildSong(song){
         if(i % 2 === 0) steps[at + i].push({inst: "hat"});
       } else if(song.drums === "bells"){
         if(i % 2 === 0) steps[at + i].push({inst: "jingle"});
+      } else if(song.drums === "march"){
+        if(i === 0 || i === 4) steps[at + i].push({inst: "kick"});
+        if(i === 2 || i === 3 || i === 6 || i === 7) steps[at + i].push({inst: "snare"});
+      } else if(song.drums === "heart"){
+        if(i === 0) steps[at + i].push({inst: "kick", soft: true});
+        if(i === 1) steps[at + i].push({inst: "kick", soft: true});
+        if(i === 0 && bar % 2 === 0) steps[at + i].push({inst: "toll", midi: 40 + r});
       }
     }
   });
@@ -1674,10 +1704,21 @@ function noiseBuffer(){
   return noiseBuf;
 }
 function musicVoice(ev, t, stepDur, song){
+  const sg = song.gain || 1;
+  if(ev.inst === "toll"){
+    // A distant church bell: two detuned sines with a long tail.
+    for(const [mul, v] of [[1, .05], [2.76, .018], [5.4, .008]]){
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(midiFreq(ev.midi + 12) * mul, t);
+      g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v * sg, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + 4);
+      o.connect(g).connect(musicBus); o.start(t); o.stop(t + 4.1);
+    }
+    return;
+  }
   if(ev.inst === "kick"){
     const o = ac.createOscillator(), g = ac.createGain();
-    o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + .12);
-    g.gain.setValueAtTime(.32, t); g.gain.exponentialRampToValueAtTime(.001, t + .14);
+    o.frequency.setValueAtTime(ev.soft ? 80 : 150, t); o.frequency.exponentialRampToValueAtTime(ev.soft ? 38 : 45, t + .12);
+    g.gain.setValueAtTime((ev.soft ? .28 : .32) * sg, t); g.gain.exponentialRampToValueAtTime(.001, t + .14);
     o.connect(g).connect(musicBus); o.start(t); o.stop(t + .15); return;
   }
   if(ev.inst === "snare" || ev.inst === "hat" || ev.inst === "jingle"){
@@ -1686,7 +1727,7 @@ function musicVoice(ev, t, stepDur, song){
     const dur = ev.inst === "snare" ? .1 : ev.inst === "jingle" ? .09 : .035;
     f.type = ev.inst === "snare" ? "bandpass" : "highpass"; f.frequency.value = ev.inst === "snare" ? 1800 : ev.inst === "jingle" ? 9000 : 7000;
     const vol = ev.inst === "snare" ? .12 : ev.inst === "jingle" ? .045 : .05;
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    g.gain.setValueAtTime(vol * sg, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
     src.connect(f).connect(g).connect(musicBus); src.start(t, Math.random()*.5, dur + .02); return;
   }
   const o = ac.createOscillator(), g = ac.createGain();
@@ -1697,6 +1738,7 @@ function musicVoice(ev, t, stepDur, song){
   } else if(ev.inst === "bass"){ o.type = "triangle"; vol = .2; }
   else if(ev.inst === "arp"){ o.setPeriodicWave(pulseWave(.125)); vol = .025; }
   else if(ev.inst === "bell"){ o.type = "sine"; vol = .05; release = stepDur*1.5; }
+  vol *= sg;
   o.frequency.setValueAtTime(midiFreq(ev.midi), t);
   g.gain.setValueAtTime(.0001, t);
   g.gain.linearRampToValueAtTime(vol, t + .008);
@@ -1766,8 +1808,9 @@ function placeMusicCredit(){
 window.addEventListener("resize", placeMusicCredit);
 // Start (or switch to) a season's song.  Safe to call repeatedly.
 function playSeasonMusic(name){
-  // While the Vesuvius chase is on, the bridges keep the Dies Irae.
-  if(window.__vesuviusOn && phase === PHASE_BRIDGES) name = "vesuvius";
+  // While an Easter-egg mode is on, the bridges play that mode's song.
+  const ms = typeof window.__modeSong === "function" ? window.__modeSong() : (window.__vesuviusOn ? "vesuvius" : null);
+  if(ms && phase === PHASE_BRIDGES) name = ms;
   const key = SONGS[name] ? name : "spring";
   if(MUSIC.name === key && MUSIC.timer) return;
   if(RECORDINGS[key] && !REC.failed[key]){
@@ -4593,6 +4636,8 @@ function confirmSelection(){
     if(tile.correct){
       tile.glow=1; addGlowBurst(x,y); chime(); frog.happyUntil = performance.now() + 550;
       addFloatText(x, y - bridge.tileSize/2, endingLabel(tile.ending));
+      oratorOnAnswer(true, r);
+      modesOnAnswer(true, r);
       if(jakeModeActive){
         // In Jake mode we move upwards through rows.  Finishing when
         // we reach row 0.
@@ -4614,7 +4659,10 @@ function confirmSelection(){
         }
       }
     } else {
-      tile.fallStart=performance.now(); plop(); wrongStep(x,y);
+      const blocked = testudoBlock(tile, x, y);
+      if(!blocked){ tile.fallStart=performance.now(); plop(); wrongStep(x,y); }
+      oratorOnAnswer(false, r);
+      modesOnAnswer(false, r, blocked);
     }
   });
 }
@@ -4828,6 +4876,8 @@ function loadBridge(levelIdx, keepTimer=false){
 }
 function finishBridge(success){
   if(success){
+    oratorOnBridgeDone();
+    modesOnBridgeDone();
     level++;
     if(level < (practiceMode ? practiceLevelIndices.length : TOTAL_BRIDGES)) bridgeDoneSound();
     // Determine the total number of bridges for this run.  In
@@ -5852,6 +5902,7 @@ function drawFrog(){
   paintFrog(ctx, {R, color: frog.color, skin: frog.skin, rainbow: frog.rainbow, pattern: frog.pattern, accessory: frog.accessory,
     legExt, armExt, blink: sink ? 0 : frogBlink(frog, now), lookX, lookY, mouth, t});
   if(vesuvius.active) drawVesuviusPillow(R, t);
+  drawModeGear(R, t);
   ctx.restore();
 }
 
@@ -5962,7 +6013,7 @@ document.addEventListener("input", (e) => { if(e.target && e.target.id === "dash
  * Easter-egg code it has heard of.  Each player hears a different code
  * every win until they've heard them all (saved with their progress).  Only the fun Easter eggs are listed here.
  ***********************/
-const GOSSIP_CODES = ["cerberus", "jake", "cornish", "vesuvius", "speculum", "orator", "retro", "phosphor", "hard", "skip"];
+const GOSSIP_CODES = ["cerberus", "jake", "cornish", "vesuvius", "speculum", "orator", "retro", "phosphor", "hard", "skip", "testudo", "colosseum", "aquila", "nox"];
 function pickGossipCode(){
   let seen = [];
   seen = readGossipSeen();
@@ -6175,11 +6226,6 @@ function vCaught(){
 
 function updateVesuvius(dt){
   const v = vesuvius;
-  // The Dies Irae plays on the bridges; the meadow keeps its own song.
-  if(window.__musicStarted){
-    if(phase === PHASE_BRIDGES && MUSIC.name !== "vesuvius") playSeasonMusic("vesuvius");
-    else if(phase !== PHASE_BRIDGES && MUSIC.name === "vesuvius") playSeasonMusic(seasonName());
-  }
   if(phase !== PHASE_BRIDGES || !bridge) return;
   if(bridge !== v.bridge) vNewBridge();
   v.t += dt; v.shipT += dt;
@@ -6566,6 +6612,806 @@ function drawVesuviusOverlay(now){
   }
 }
 
+/***********************
+ * ORATOR — Easter egg: Cicero the frog.
+ * A big frog in a toga stands on the Rostra beside the river (on phones he
+ * pops up from the bottom corner to speak).  He names the case of every
+ * correct answer in Latin, groans at mistakes, and fills quiet moments with
+ * real lines of Cicero, each with an English gloss underneath.
+ ***********************/
+const orator = {active: false};
+const ORATOR_QUOTES = [
+  ["O tempora! O mores!", "Oh, the times! Oh, the customs!"],
+  ["Quo usque tandem, Catilina?", "How long, Catiline, will you abuse our patience?"],
+  ["Cedant arma togae.", "Let weapons yield to the toga."],
+  ["Silent enim leges inter arma.", "In times of war, the laws fall silent."],
+  ["Historia magistra vitae.", "History is the teacher of life."],
+  ["Salus populi suprema lex esto.", "Let the good of the people be the highest law."],
+  ["Si hortum in bibliotheca habes, deerit nihil.", "If you have a garden in your library, you'll lack nothing."],
+  ["Summum ius, summa iniuria.", "The strictest law is often the greatest wrong."],
+  ["Otium cum dignitate.", "Leisure with dignity."]
+];
+const ORATOR_CASES = [["Nominativus", "Nominative"], ["Genetivus", "Genitive"], ["Dativus", "Dative"], ["Accusativus", "Accusative"], ["Ablativus", "Ablative"]];
+const ORATOR_PRAISE = [["Optime!", "Excellent!"], ["Recte!", "Correct!"], ["Bene!", "Good!"], ["Euge!", "Well done!"]];
+const ORATOR_GROAN = [["O tempora! O mores!", "Oh, the times! Oh, the customs!"], ["Eheu!", "Alas!"], ["Quo usque tandem?", "How long must this go on?"]];
+const O_TAU = Math.PI * 2;
+
+function toggleOrator(){ if(orator.active) stopOrator(); else startOrator(); }
+function startOrator(){
+  Object.assign(orator, {active: true, vis: 0, speech: null, idle: 4, mood: 0, moodT: 0, blipT: 0, blink: 0, lastQuote: -1});
+  showToast("🎙 Cicero takes the Rostra!");
+  tone(523, .16, {type: "square", gain: .06}); tone(659, .16, {type: "square", gain: .06, at: .16}); tone(784, .32, {type: "square", gain: .07, at: .32});
+  oratorSay("Salvete, discipuli!", "Greetings, students!", 0, .5);
+}
+function stopOrator(){
+  orator.active = false;
+  showToast("🎙 Cicero takes a bow");
+}
+function oratorSay(la, en, mood, delay){
+  const o = orator;
+  o.speech = {la, en, t: -(delay || 0), dur: Math.max(2.4, 1.4 + (la.length + en.length) * .045)};
+  if(mood){ o.mood = mood; o.moodT = 2; }
+  o.idle = o.cameo ? 20 : 11;
+}
+function oratorQuote(){
+  let i; do { i = Math.floor(Math.random() * ORATOR_QUOTES.length); } while(i === orator.lastQuote && ORATOR_QUOTES.length > 1);
+  orator.lastQuote = i;
+  oratorSay(ORATOR_QUOTES[i][0], ORATOR_QUOTES[i][1], 0);
+}
+// Called from the game when a tile is answered.
+function oratorOnAnswer(correct, row){
+  if(!orator.active) return;
+  if(correct){
+    const ci = (typeof caseOrder !== "undefined" ? caseOrder[row] : row);
+    const c = ORATOR_CASES[ci % 5], pl = ci >= 5;
+    const p = ORATOR_PRAISE[Math.floor(Math.random() * ORATOR_PRAISE.length)];
+    oratorSay(p[0] + " " + c[0] + (pl ? " pluralis." : " singularis."), p[1] + " " + c[1] + (pl ? " plural." : " singular."), 1);
+  } else {
+    const g = ORATOR_GROAN[Math.floor(Math.random() * ORATOR_GROAN.length)];
+    oratorSay(g[0], g[1], -1);
+  }
+}
+function oratorOnBridgeDone(){
+  if(orator.active) oratorSay("Pontem vicisti!", "You have conquered the bridge!", 1);
+}
+
+function oratorLayout(){
+  let left = W * .2, right = W * .8;
+  if(bridge){
+    const bw = TILE_COLS * (bridge.tileW + bridge.spacing) - bridge.spacing;
+    left = bridge.x0 - 18; right = bridge.x0 + bw + 18;
+  }
+  const side = (W - right) >= left ? 1 : -1;
+  const room = side > 0 ? W - right : left;
+  if(room >= 150){
+    const h = Math.min(H * .52, room * 1.5, 340);
+    return {stage: true, side, room, h, x: side > 0 ? right + room / 2 : room / 2, y: Math.min(H - 4, RIVER_Y2 + (H - RIVER_Y2) * .7), bubbleMax: Math.max(room - 16, 230)};
+  }
+  // Phones: a cameo from the bottom corner, only while he's speaking.
+  const h = Math.min(W * .56, H * .34);
+  return {stage: false, side: 1, room, h, x: W - h * .36, y: H + h * .02, bubbleMax: W * .82};
+}
+
+function wrapText(text, maxW){
+  const words = text.split(" "), lines = [];
+  let line = "";
+  for(const w of words){
+    const test = line ? line + " " + w : w;
+    if(line && ctx.measureText(test).width > maxW){ lines.push(line); line = w; } else line = test;
+  }
+  if(line) lines.push(line);
+  return lines;
+}
+
+function drawOratorBubble(L, headX, headY, sp){
+  const k = vEaseOut((sp.t) / .25) * (1 - vSmooth(sp.dur - .25, sp.dur, sp.t));
+  if(k <= 0) return;
+  const fs = Math.max(13, Math.min(18, W / 48)), gs = fs * .74;
+  ctx.save();
+  ctx.font = "italic 700 " + fs + "px Georgia, 'Times New Roman', serif";
+  const maxW = Math.min(L.bubbleMax, W - 24) - 24;
+  const la = wrapText(sp.la, maxW);
+  const laW = Math.max(...la.map(l => ctx.measureText(l).width));
+  ctx.font = "500 " + gs + "px system-ui, sans-serif";
+  const en = wrapText(sp.en, maxW);
+  const enW = Math.max(...en.map(l => ctx.measureText(l).width));
+  const bw = Math.max(laW, enW) + 24, bh = la.length * fs * 1.22 + en.length * gs * 1.3 + 20;
+  let bx = headX - bw / 2;
+  bx = Math.max(10, Math.min(W - bw - 10, bx));
+  let by = headY - bh - 18;
+  if(by < 8) by = 8;
+  ctx.translate(headX, headY); ctx.scale(k, k); ctx.translate(-headX, -headY);
+  ctx.shadowColor = "rgba(0,0,0,.28)"; ctx.shadowBlur = 12; ctx.shadowOffsetY = 3;
+  ctx.fillStyle = "#fffdf5"; ctx.strokeStyle = "#6a2a7a"; ctx.lineWidth = 2;
+  ctx.beginPath();
+  const r = 12;
+  ctx.moveTo(bx + r, by); ctx.arcTo(bx + bw, by, bx + bw, by + bh, r); ctx.arcTo(bx + bw, by + bh, bx, by + bh, r);
+  const tx = Math.max(bx + 18, Math.min(bx + bw - 18, headX));
+  ctx.lineTo(tx + 10, by + bh); ctx.lineTo(headX + (tx - headX) * .3, headY - 4); ctx.lineTo(tx - 10, by + bh);
+  ctx.arcTo(bx, by + bh, bx, by, r); ctx.arcTo(bx, by, bx + bw, by, r);
+  ctx.closePath(); ctx.fill(); ctx.shadowColor = "transparent"; ctx.stroke();
+  ctx.textAlign = "center"; ctx.textBaseline = "top";
+  let y = by + 10;
+  ctx.fillStyle = "#3b1747"; ctx.font = "italic 700 " + fs + "px Georgia, 'Times New Roman', serif";
+  for(const l of la){ ctx.fillText(l, bx + bw / 2, y); y += fs * 1.22; }
+  y += 2;
+  ctx.fillStyle = "#5d6b68"; ctx.font = "500 " + gs + "px system-ui, sans-serif";
+  for(const l of en){ ctx.fillText(l, bx + bw / 2, y); y += gs * 1.3; }
+  ctx.restore();
+}
+
+function drawOrator(now, dt){
+  const o = orator, time = now / 1000;
+  // Speech, mood and idle chatter
+  if(o.speech){ o.speech.t += dt; if(o.speech.t > o.speech.dur) o.speech = null; }
+  if(o.moodT > 0){ o.moodT -= dt; if(o.moodT <= 0) o.mood = 0; }
+  const L = oratorLayout();
+  if(!o.speech){ o.idle -= dt; if(o.idle <= 0) oratorQuote(); }
+  o.cameo = !L.stage;
+  const speaking = !!(o.speech && o.speech.t > 0 && o.speech.t < Math.min(o.speech.dur - .4, .6 + o.speech.la.length * .07));
+  if(speaking){ o.blipT -= dt; if(o.blipT <= 0){ o.blipT = .09; tone(170 + Math.random() * 90, .05, {type: "square", gain: .02}); } }
+  const want = L.stage || (o.speech && o.speech.t > -.4) ? 1 : 0;
+  o.vis += (want - o.vis) * Math.min(1, dt * 5);
+  if(o.vis < .01) return;
+  if(Math.random() < dt * .35) o.blink = .14;
+  if(o.blink > 0) o.blink -= dt;
+
+  const U = L.h / 100, face = -L.side;     // faces the bridge
+  const x = L.x, base = L.y + (1 - o.vis) * L.h * 1.05;
+  ctx.save();
+  ctx.translate(x, base);
+  // ---- Rostra (speaker's platform decorated with a ship's bronze ram) ----
+  const marble = ctx.createLinearGradient(-32 * U, 0, 32 * U, 0);
+  marble.addColorStop(0, "#d8d1c2"); marble.addColorStop(.5, "#f5f1e8"); marble.addColorStop(1, "#cbc3b2");
+  ctx.fillStyle = marble; ctx.strokeStyle = "rgba(90,80,60,.45)"; ctx.lineWidth = Math.max(1, U * .5);
+  ctx.fillRect(-30 * U, -26 * U, 60 * U, 26 * U); ctx.strokeRect(-30 * U, -26 * U, 60 * U, 26 * U);
+  ctx.fillRect(-35 * U, -31 * U, 70 * U, 5 * U); ctx.strokeRect(-35 * U, -31 * U, 70 * U, 5 * U);
+  ctx.strokeStyle = "rgba(120,110,90,.3)";
+  for(let i = -2; i <= 2; i++){ ctx.beginPath(); ctx.moveTo(i * 10 * U, -24 * U); ctx.lineTo(i * 10 * U, -2 * U); ctx.stroke(); }
+  ctx.save(); ctx.scale(face, 1);
+  ctx.fillStyle = "#9c6b2f"; ctx.strokeStyle = "#5e3d14"; ctx.lineWidth = Math.max(1, U * .6);
+  ctx.beginPath(); ctx.moveTo(26 * U, -19 * U); ctx.lineTo(42 * U, -14 * U); ctx.lineTo(26 * U, -8 * U); ctx.quadraticCurveTo(30 * U, -13 * U, 26 * U, -19 * U); ctx.fill(); ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = "#7a6a4a"; ctx.font = "700 " + Math.max(7, 3.6 * U) + "px Georgia, serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("ROSTRA", 0, -28.4 * U);
+
+  ctx.translate(0, -31 * U);
+  ctx.scale(face, 1);
+  const sway = Math.sin(time * 1.6) * .03 + (speaking ? Math.sin(time * 5) * .02 : 0);
+  ctx.rotate(sway);
+  const green = "#5cb85c", greenDark = "#2f7a33", belly = "#d6efc4";
+  // Feet
+  ctx.fillStyle = green; ctx.strokeStyle = greenDark; ctx.lineWidth = Math.max(1, U * .7);
+  for(const fx of [-11, 11]){ ctx.beginPath(); ctx.ellipse(fx * U, -1.5 * U, 8 * U, 3 * U, 0, 0, O_TAU); ctx.fill(); ctx.stroke(); }
+  // Arm holding a scroll (behind the toga's front)
+  ctx.lineCap = "round";
+  ctx.strokeStyle = green; ctx.lineWidth = 7 * U;
+  ctx.beginPath(); ctx.moveTo(-17 * U, -44 * U); ctx.lineTo(-20 * U, -30 * U); ctx.stroke();
+  ctx.fillStyle = "#e8d39a"; ctx.strokeStyle = "#9a7c3a"; ctx.lineWidth = Math.max(1, U * .6);
+  ctx.beginPath(); ctx.ellipse(-21 * U, -27 * U, 4 * U, 9 * U, .4, 0, O_TAU); ctx.fill(); ctx.stroke();
+  // Toga
+  const tg = ctx.createLinearGradient(-26 * U, 0, 26 * U, 0);
+  tg.addColorStop(0, "#e6e0d0"); tg.addColorStop(.45, "#fbf8f0"); tg.addColorStop(1, "#ddd6c4");
+  ctx.fillStyle = tg; ctx.strokeStyle = "rgba(110,100,80,.55)"; ctx.lineWidth = Math.max(1, U * .6);
+  ctx.beginPath();
+  ctx.moveTo(-24 * U, -3 * U);
+  ctx.quadraticCurveTo(-27 * U, -30 * U, -20 * U, -50 * U);
+  ctx.quadraticCurveTo(-12 * U, -58 * U, 0, -58 * U);
+  ctx.quadraticCurveTo(14 * U, -58 * U, 19 * U, -50 * U);
+  ctx.quadraticCurveTo(26 * U, -28 * U, 24 * U, -3 * U);
+  ctx.quadraticCurveTo(0, 1 * U, -24 * U, -3 * U);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  // Folds
+  ctx.strokeStyle = "rgba(140,128,105,.45)"; ctx.lineWidth = Math.max(1, U * .55);
+  for(const [a, b, c] of [[-14, -46, -8], [-6, -44, 2], [4, -40, 12], [12, -34, 16]]){
+    ctx.beginPath(); ctx.moveTo(a * U, b * U); ctx.quadraticCurveTo((a + c) / 2 * U + 4 * U, (b - 2) / 2 * U, c * U, -4 * U); ctx.stroke();
+  }
+  // Draped sash over the shoulder with the purple stripe of a senator's toga
+  ctx.fillStyle = "#f4efe2"; ctx.strokeStyle = "rgba(110,100,80,.5)";
+  ctx.beginPath(); ctx.moveTo(-20 * U, -50 * U); ctx.quadraticCurveTo(-4 * U, -58 * U, 6 * U, -56 * U); ctx.quadraticCurveTo(14 * U, -34 * U, 24 * U, -14 * U); ctx.lineTo(16 * U, -12 * U); ctx.quadraticCurveTo(6 * U, -30 * U, -20 * U, -46 * U); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = "#6a2a7a"; ctx.lineWidth = 2.2 * U;
+  ctx.beginPath(); ctx.moveTo(-19 * U, -47.5 * U); ctx.quadraticCurveTo(6 * U, -31 * U, 18 * U, -12.5 * U); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-23 * U, -4.5 * U); ctx.quadraticCurveTo(0, -.5 * U, 23 * U, -4.5 * U); ctx.stroke();
+  // Raised orator's arm
+  const wave = Math.sin(time * (speaking ? 6 : 1.8)) * (speaking ? .16 : .06);
+  const shX = 17 * U, shY = -52 * U;
+  const ang = -1.05 + wave + (o.mood < 0 ? .5 : 0);
+  const hx = shX + Math.cos(ang) * 26 * U, hy = shY + Math.sin(ang) * 26 * U;
+  ctx.strokeStyle = green; ctx.lineWidth = 7 * U;
+  ctx.beginPath(); ctx.moveTo(shX, shY); ctx.quadraticCurveTo(shX + 12 * U, shY - 2 * U, hx, hy); ctx.stroke();
+  ctx.fillStyle = green; ctx.strokeStyle = greenDark; ctx.lineWidth = Math.max(1, U * .6);
+  for(let f = -1; f <= 1; f++){ ctx.beginPath(); ctx.arc(hx + Math.cos(ang + f * .45) * 5 * U, hy + Math.sin(ang + f * .45) * 5 * U, 2.6 * U, 0, O_TAU); ctx.fill(); }
+  ctx.beginPath(); ctx.arc(hx, hy, 4.4 * U, 0, O_TAU); ctx.fill(); ctx.stroke();
+  // Head
+  const hY = -70 * U;
+  ctx.fillStyle = green; ctx.strokeStyle = greenDark; ctx.lineWidth = Math.max(1.2, U * .8);
+  ctx.beginPath(); ctx.ellipse(0, hY, 23 * U, 14 * U, 0, 0, O_TAU); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = belly; ctx.beginPath(); ctx.ellipse(0, hY + 6 * U, 15 * U, 6 * U, 0, 0, Math.PI); ctx.fill();
+  // Laurel wreath
+  const lr = 24 * U;
+  for(let i = 0; i <= 12; i++){
+    const a = Math.PI * (1.08 + i * .07);
+    const lx = Math.cos(a) * lr, ly = hY - 9 * U + Math.sin(a) * lr * .72;
+    ctx.save(); ctx.translate(lx, ly); ctx.rotate(a + Math.PI / 2 + (i % 2 ? .5 : -.5));
+    ctx.fillStyle = i % 2 ? "#3f8a3a" : "#c9a227";
+    ctx.beginPath(); ctx.ellipse(0, 0, 4.2 * U, 1.8 * U, 0, 0, O_TAU); ctx.fill();
+    ctx.restore();
+  }
+  // Eyes on top of the head
+  for(const ex of [-11, 11]){
+    ctx.fillStyle = green; ctx.strokeStyle = greenDark;
+    ctx.beginPath(); ctx.arc(ex * U, hY - 11 * U, 7.5 * U, 0, O_TAU); ctx.fill(); ctx.stroke();
+    if(o.blink > 0){ ctx.strokeStyle = "#1d3b1f"; ctx.lineWidth = 1.4 * U; ctx.beginPath(); ctx.moveTo((ex - 4.5) * U, hY - 11 * U); ctx.lineTo((ex + 4.5) * U, hY - 11 * U); ctx.stroke(); }
+    else {
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(ex * U, hY - 11.5 * U, 5.4 * U, 0, O_TAU); ctx.fill();
+      ctx.fillStyle = "#16201a"; ctx.beginPath(); ctx.arc((ex + 1.4) * U, hY - 11.5 * U, 2.6 * U, 0, O_TAU); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc((ex + 2.2) * U, hY - 12.6 * U, .9 * U, 0, O_TAU); ctx.fill();
+    }
+    // Brows show his mood
+    ctx.strokeStyle = "#24502a"; ctx.lineWidth = 1.6 * U; ctx.lineCap = "round";
+    const inner = ex < 0 ? 1 : -1, tilt = o.mood < 0 ? 3 : o.mood > 0 ? -2 : 0;
+    ctx.beginPath(); ctx.moveTo((ex - 5 * inner) * U, hY - 20 * U - (o.mood > 0 ? 1.5 * U : 0)); ctx.lineTo((ex + 4 * inner) * U, hY - 20 * U + tilt * U); ctx.stroke();
+  }
+  // Mouth
+  if(speaking){
+    const open = (.35 + .65 * Math.abs(Math.sin(time * 14))) * 6 * U;
+    ctx.fillStyle = "#7a1f2b"; ctx.beginPath(); ctx.ellipse(2 * U, hY + 3 * U, 9 * U, open / 2 + 1, 0, 0, O_TAU); ctx.fill();
+    ctx.fillStyle = "#e0707f"; ctx.beginPath(); ctx.ellipse(2 * U, hY + 3 * U + open * .25, 5 * U, open * .2 + .5, 0, 0, O_TAU); ctx.fill();
+  } else {
+    ctx.strokeStyle = "#1d4a22"; ctx.lineWidth = 1.5 * U;
+    ctx.beginPath();
+    if(o.mood < 0) ctx.arc(2 * U, hY + 8 * U, 8 * U, Math.PI * 1.2, Math.PI * 1.8);
+    else ctx.arc(2 * U, hY - 1 * U, 10 * U, .25, Math.PI - .25);
+    ctx.stroke();
+  }
+  if(o.mood > 0){ ctx.fillStyle = "rgba(255,120,140,.35)"; for(const cx of [-15, 17]){ ctx.beginPath(); ctx.ellipse(cx * U, hY + 3 * U, 4 * U, 2.4 * U, 0, 0, O_TAU); ctx.fill(); } }
+  ctx.restore();
+
+  if(o.speech && o.speech.t > 0) drawOratorBubble(L, x + face * 4 * L.h / 100, base - (31 + 98) * L.h / 100, o.speech);
+}
+
+/***********************
+ * MORE EASTER-EGG MODES: testudo, colosseum, aquila, nox.
+ * Each can be switched on and off by typing its code, and they can be
+ * combined.  Each has its own music (see SONGS) and sound effects.
+ *   testudo   – helmet and shield wall: one wrong answer per bridge bounces off.
+ *   colosseum – a crowd of frogs cheers, throws petals and boos.
+ *   aquila    – a standard bearer marches ahead; each correct row adds an honour.
+ *   nox       – night: only the lantern light around the frog shows the bridge.
+ ***********************/
+const MODES = {
+  testudo:   {active: false, shields: 0, bridge: null, bits: []},
+  colosseum: {active: false, excite: 0, mood: 0, moodT: 0, streak: 0, crowd: [], crowdKey: "", petals: [], thumbs: [], shout: null},
+  aquila:    {active: false, bridge: null, discs: 0, by: null, flinch: 0, pop: 0, flyer: null, flyT: 6},
+  nox:       {active: false, flies: [], wisps: [], ghost: null, ghostT: 12, owlT: 5, cricketT: 1, canvas: null}
+};
+const MODE_SONG_KEYS = ["vesuvius", "nox", "colosseum", "aquila", "testudo"];
+// Which mode's music the bridges should play (most dramatic wins).
+function modeSong(){
+  if(window.__vesuviusOn) return "vesuvius";
+  for(const k of ["nox", "colosseum", "aquila", "testudo"]) if(MODES[k].active) return k;
+  return null;
+}
+function syncModeMusic(){
+  if(!window.__musicStarted) return;
+  const want = phase === PHASE_BRIDGES ? modeSong() : null;
+  if(want){ if(MUSIC.name !== want) playSeasonMusic(want); }
+  else if(MODE_SONG_KEYS.includes(MUSIC.name)) playSeasonMusic(seasonName());
+  if(!(MODES.colosseum.active && phase === PHASE_BRIDGES)) setMurmur(0);
+}
+function toggleMode(key, onMsg, offMsg, onStart){
+  const m = MODES[key];
+  m.active = !m.active;
+  showToast(m.active ? onMsg : offMsg, 3000);
+  if(m.active && onStart) onStart(m);
+  if(key === "colosseum"){ if(m.active) startMurmur(); else stopMurmur(); }
+  if(window.__musicStarted) playSeasonMusic(seasonName());
+}
+function toggleTestudo(){ toggleMode("testudo", "🛡️ Testudo! One wrong answer on each bridge bounces off your shields.", "🛡️ Testudo: shields down", (m) => { m.bridge = null; sfxClang(); }); }
+function toggleColosseum(){ toggleMode("colosseum", "🏟️ Colosseum! The crowd is watching…", "🏟️ The crowd goes home", (m) => { m.excite = .8; m.streak = 0; sfxCheer(.6); }); }
+function toggleAquila(){ toggleMode("aquila", "🦅 Aquila! Your standard bearer marches ahead.", "🦅 The eagle returns to camp", (m) => { m.bridge = null; m.by = null; sfxCornu(); }); }
+function toggleNox(){ toggleMode("nox", "🌙 Nox… stay close to your lantern.", "☀️ Dawn breaks", () => { sfxOwl(); }); }
+
+/* ---------- Sound effects ---------- */
+function sfxNoiseSwell(dur, peak, freq, q, at){
+  if(!soundOn) return;
+  const t = ac.currentTime + (at || 0);
+  const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  src.buffer = noiseBuffer(); src.loop = true;
+  f.type = "bandpass"; f.frequency.value = freq; f.Q.value = q;
+  g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(peak, t + .2); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  src.connect(f).connect(g).connect(master); src.start(t); src.stop(t + dur + .05);
+}
+function sfxCheer(k){
+  sfxNoiseSwell(1.3 + k, .12 + .14 * k, 1100, .5);
+  for(let i = 0; i < 2 + Math.round(k * 4); i++) tone(850 + Math.random() * 700, .3 + Math.random() * .3, {type: "triangle", gain: .025, at: Math.random() * .5, slideTo: 1400 + Math.random() * 600});
+  for(let i = 0; i < 6 + k * 10; i++) noise(.035, {gain: .05, freq: 2600, at: Math.random() * (1 + k)});
+}
+function sfxBoo(){
+  if(!soundOn) return;
+  const t = ac.currentTime;
+  for(let i = 0; i < 7; i++){
+    const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+    const fr = 100 + Math.random() * 70, st = t + Math.random() * .15;
+    o.type = "sawtooth"; o.frequency.setValueAtTime(fr, st); o.frequency.linearRampToValueAtTime(fr * .8, st + 1.3);
+    f.type = "lowpass"; f.frequency.value = 480;
+    g.gain.setValueAtTime(.0001, st); g.gain.linearRampToValueAtTime(.04, st + .2); g.gain.exponentialRampToValueAtTime(.0001, st + 1.45);
+    o.connect(f).connect(g).connect(master); o.start(st); o.stop(st + 1.5);
+  }
+}
+let murmur = null;
+function startMurmur(){
+  if(murmur) return;
+  try {
+    const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    src.buffer = noiseBuffer(); src.loop = true;
+    f.type = "bandpass"; f.frequency.value = 520; f.Q.value = .7; g.gain.value = 0;
+    src.connect(f).connect(g).connect(master); src.start();
+    murmur = {src, g};
+  } catch(_) {}
+}
+function setMurmur(level){ if(murmur) murmur.g.gain.setTargetAtTime(level, ac.currentTime, .25); }
+function stopMurmur(){ if(!murmur) return; const m = murmur; murmur = null; m.g.gain.setTargetAtTime(0, ac.currentTime, .15); setTimeout(() => { try { m.src.stop(); } catch(_) {} }, 900); }
+function sfxClang(){ tone(1240, .32, {type: "square", gain: .05}); tone(1860, .38, {type: "square", gain: .035, at: .01}); noise(.12, {gain: .12, freq: 4200}); }
+function sfxTing(){ tone(1760, .3, {gain: .07}); tone(2637, .35, {gain: .04, at: .04}); }
+function sfxEagle(){ tone(2300, .32, {type: "sawtooth", gain: .028, slideTo: 1500}); tone(2500, .45, {type: "sawtooth", gain: .028, slideTo: 1400, at: .38}); }
+function sfxCornu(){ tone(233, .28, {type: "sawtooth", gain: .05}); tone(349, .28, {type: "sawtooth", gain: .05, at: .28}); tone(466, .75, {type: "sawtooth", gain: .055, at: .56}); }
+function sfxOwl(){ tone(392, .32, {gain: .07, slideTo: 360}); tone(370, .55, {gain: .07, slideTo: 330, at: .42}); }
+function sfxCricket(){ for(let i = 0; i < 3; i++) tone(4400, .025, {type: "square", gain: .006, at: i * .055}); }
+function sfxGhost(){ tone(300, 1.8, {gain: .03, slideTo: 440, attack: .4}); tone(306, 1.8, {gain: .025, slideTo: 452, attack: .5}); }
+
+/* ---------- Game hooks ---------- */
+function modesOnAnswer(correct, row, blocked){
+  const C = MODES.colosseum, A = MODES.aquila;
+  if(C.active){
+    if(correct){
+      C.streak++;
+      C.excite = Math.min(1, .55 + C.streak * .1); C.mood = 1; C.moodT = 1.4;
+      sfxCheer(Math.min(1, .3 + C.streak * .12));
+      colosseumPetals(8 + Math.min(20, C.streak * 3));
+      if(C.streak % 5 === 0) C.shout = {text: "IO TRIUMPHE!", t: 0, dur: 1.8};
+    } else {
+      C.streak = 0; C.excite = .6; C.mood = -1; C.moodT = 1.8;
+      sfxBoo();
+      const pool = C.crowd.slice().sort(() => Math.random() - .5).slice(0, 7);
+      for(const p of pool) C.thumbs.push({x: p.x, y: p.y - p.r * 2, t: -Math.random() * .3});
+    }
+  }
+  if(A.active){
+    if(correct){ A.discs = Math.min(10, A.discs + 1); A.pop = 1; sfxTing(); }
+    else A.flinch = .7;
+  }
+}
+function modesOnBridgeDone(){
+  const C = MODES.colosseum, A = MODES.aquila;
+  if(C.active){ C.excite = 1; C.mood = 1; C.moodT = 2.2; sfxCheer(1); colosseumPetals(40); C.shout = {text: "VICTOR!", t: 0, dur: 1.8}; }
+  if(A.active && A.by !== null){ sfxEagle(); sfxCornu(); addGlowBurst(A.bx || W / 2, A.by, "#ffd54f"); }
+}
+// Testudo: the first wrong answer on each bridge bounces off the shields.
+function testudoBlock(tile, x, y){
+  const T = MODES.testudo;
+  if(!T.active || T.bridge !== bridge || T.shields <= 0) return false;
+  T.shields--;
+  tile.fallStart = performance.now();
+  mistakes++;
+  sfxClang();
+  addFloatText(x, y - bridge.tileSize / 2, "🛡️ Blocked!");
+  for(let i = 0; i < 14; i++){
+    const a = Math.random() * V_TAU, sp = 60 + Math.random() * 140;
+    T.bits.push({x, y: y - (frog.r || 20) * 1.4, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 90, r: 2 + Math.random() * 4, rot: Math.random() * 6, vr: (Math.random() - .5) * 12, col: Math.random() < .7 ? "#b71c1c" : "#e7bb52", t: 0});
+  }
+  const back = {x: frog.jFrom.x, y: frog.jFrom.y};
+  startJump(back.x, back.y, () => { frog.onBridge = Math.abs(back.y - startY) > 2; });
+  return true;
+}
+function updateModes(){
+  const T = MODES.testudo, A = MODES.aquila;
+  if(T.active && bridge && T.bridge !== bridge){ T.bridge = bridge; T.shields = 1; }
+  if(A.active && bridge && A.bridge !== bridge){ A.bridge = bridge; A.discs = 0; A.by = null; }
+}
+
+/* ---------- Testudo gear (drawn in the frog's own coordinates) ---------- */
+function drawShield(c, w, h, R){
+  const r = Math.min(w, h) * .18;
+  const g = c.createLinearGradient(-w / 2, 0, w / 2, 0);
+  g.addColorStop(0, "#8e1414"); g.addColorStop(.5, "#c62828"); g.addColorStop(1, "#8e1414");
+  c.fillStyle = g; c.strokeStyle = "#e7bb52"; c.lineWidth = Math.max(1.2, R * .08);
+  pathRoundRect(c, -w / 2, -h / 2, w, h, r); c.fill(); c.stroke();
+  c.strokeStyle = "rgba(231,187,82,.9)"; c.lineWidth = Math.max(1, R * .06);
+  const zig = (sx) => { c.beginPath(); c.moveTo(sx * w * .12, -h * .3); c.lineTo(sx * w * .3, -h * .05); c.lineTo(sx * w * .2, h * .02); c.lineTo(sx * w * .38, h * .3); c.stroke(); };
+  if(w > h){ zig(-1); zig(1); }
+  c.fillStyle = "#f2cf6b"; c.strokeStyle = "#8a6a1c"; c.lineWidth = Math.max(1, R * .05);
+  c.beginPath(); c.arc(0, 0, Math.min(w, h) * .2, 0, V_TAU); c.fill(); c.stroke();
+}
+function drawModeGear(R, t){
+  const T = MODES.testudo;
+  if(!T.active) return;
+  const c = ctx;
+  // Bronze helmet with a red crest
+  c.save(); c.translate(0, -R * .72);
+  const hg = c.createLinearGradient(0, -R * .5, 0, 0);
+  hg.addColorStop(0, "#f0c56a"); hg.addColorStop(1, "#a8742a");
+  c.fillStyle = "#c62828";
+  c.beginPath(); c.moveTo(-R * .66, -R * .2); c.quadraticCurveTo(0, -R * 1.15, R * .66, -R * .2); c.quadraticCurveTo(0, -R * .6, -R * .66, -R * .2); c.fill();
+  c.strokeStyle = "rgba(120,10,10,.55)"; c.lineWidth = Math.max(1, R * .04);
+  for(let i = -4; i <= 4; i++){ c.beginPath(); c.moveTo(i * R * .12, -R * .48); c.lineTo(i * R * .15, -R * .75 + Math.abs(i) * R * .07); c.stroke(); }
+  c.fillStyle = hg; c.strokeStyle = "#6e4a14"; c.lineWidth = Math.max(1, R * .06);
+  c.beginPath(); c.ellipse(0, 0, R * .74, R * .46, 0, Math.PI, 0); c.closePath(); c.fill(); c.stroke();
+  c.beginPath(); c.ellipse(0, 0, R * .84, R * .1, 0, 0, V_TAU); c.fill(); c.stroke();
+  c.restore();
+  // Shield wall while this bridge's shield is unused
+  if(T.bridge === bridge && T.shields > 0){
+    const bob = Math.sin(t * 3) * R * .04;
+    c.save(); c.translate(0, -R * 1.5 + bob); c.rotate(Math.sin(t * 2.2) * .03); drawShield(c, R * 2.5, R * .62, R); c.restore();
+    for(const sx of [-1, 1]){ c.save(); c.translate(sx * R * 1.3, -R * .2); c.rotate(sx * .06); drawShield(c, R * .5, R * 1.5, R); c.restore(); }
+  }
+}
+
+/* ---------- Colosseum ---------- */
+function colosseumLayout(){
+  const C = MODES.colosseum;
+  const key = [W, H, bridge ? bridge.x0 : 0, RIVER_Y1, RIVER_Y2].map(v => Math.round(v)).join(",");
+  if(key === C.crowdKey) return;
+  C.crowdKey = key; C.crowd = [];
+  let left = W * .2, right = W * .8;
+  if(bridge){ const bw = TILE_COLS * (bridge.tileW + bridge.spacing) - bridge.spacing; left = bridge.x0 - 24; right = bridge.x0 + bw + 24; }
+  C.segs = [[0, left], [right, W]].filter(s => s[1] - s[0] > 20);
+  const bands = [
+    {top: true, rows: RIVER_Y1 > 70 ? 2 : 1, y0: RIVER_Y1 - 12},
+    {top: false, rows: (H - RIVER_Y2) > 70 ? 2 : 1, y0: RIVER_Y2 + 14}
+  ];
+  for(const b of bands){
+    const space = b.top ? RIVER_Y1 - 14 : H - RIVER_Y2 - 14;
+    const rowH = Math.max(14, Math.min(28, space / b.rows));
+    const r = rowH * .4;
+    for(let k = 0; k < b.rows; k++){
+      const y = b.top ? b.y0 - rowH * (k + .45) : b.y0 + rowH * (k + .5);
+      for(const [a, z] of C.segs){
+        for(let x = a + r * 1.2 + (k % 2) * r; x < z - r; x += r * 2.3){
+          C.crowd.push({x: x + (Math.random() - .5) * r * .4, y, r: r * (b.top ? 1 - k * .1 : 1 + k * .08), col: FROG_COLORS[Math.floor(Math.random() * FROG_COLORS.length)], ph: Math.random() * V_TAU, flag: Math.random() < .12 ? (Math.random() < .5 ? "#c62828" : "#e7bb52") : null, top: b.top, k});
+        }
+      }
+    }
+  }
+  C.crowd.sort((p, q) => (p.top === q.top ? (p.top ? q.k - p.k : p.k - q.k) : 0));
+}
+function colosseumPetals(n){
+  const C = MODES.colosseum;
+  if(!C.crowd.length) return;
+  const cx = bridge ? bridge.x0 + (TILE_COLS * (bridge.tileW + bridge.spacing)) / 2 : W / 2;
+  for(let i = 0; i < n; i++){
+    const p = C.crowd[Math.floor(Math.random() * C.crowd.length)];
+    C.petals.push({x: p.x, y: p.y, vx: (cx - p.x) * (.25 + Math.random() * .35) + (Math.random() - .5) * 40, vy: (p.top ? 20 : -160) - Math.random() * 120, rot: Math.random() * 6, vr: (Math.random() - .5) * 10, col: ["#e53950", "#ff8fab", "#ffffff", "#c2185b"][i % 4], t: 0, life: 2.2 + Math.random()});
+  }
+}
+function drawArenaWall(a, z, y, h){
+  const g = ctx.createLinearGradient(0, y, 0, y + h);
+  g.addColorStop(0, "#e8d8b4"); g.addColorStop(1, "#bfa77a");
+  ctx.fillStyle = g; ctx.fillRect(a, y, z - a, h);
+  ctx.fillStyle = "rgba(90,66,34,.55)";
+  const aw = Math.max(8, h * .55);
+  for(let x = a + aw * .4; x < z - aw * .6; x += aw * 1.6){
+    ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(x, y + h * .5); ctx.arc(x + aw / 2, y + h * .5, aw / 2, Math.PI, 0); ctx.lineTo(x + aw, y + h); ctx.fill();
+  }
+  ctx.fillStyle = "rgba(120,90,50,.6)"; ctx.fillRect(a, y, z - a, Math.max(1.5, h * .12));
+}
+function drawCrowdFrog(p, time, C){
+  const cheer = C.mood > 0 ? C.excite : C.excite * .3, boo = C.mood < 0;
+  const jump = cheer * Math.abs(Math.sin(time * 9 + p.ph)) * p.r * .9;
+  const x = p.x, y = p.y - jump;
+  if(cheer > .25){
+    ctx.strokeStyle = p.col; ctx.lineWidth = Math.max(1.5, p.r * .35); ctx.lineCap = "round";
+    const wv = Math.sin(time * 12 + p.ph) * p.r * .4;
+    ctx.beginPath(); ctx.moveTo(x - p.r * .8, y + p.r * .3); ctx.lineTo(x - p.r * 1.3 + wv, y - p.r * .9);
+    ctx.moveTo(x + p.r * .8, y + p.r * .3); ctx.lineTo(x + p.r * 1.3 - wv, y - p.r * .9); ctx.stroke();
+  }
+  if(p.flag){
+    ctx.strokeStyle = "#6b4423"; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(x + p.r, y + p.r * .4); ctx.lineTo(x + p.r * 1.3, y - p.r * 2.2); ctx.stroke();
+    ctx.fillStyle = p.flag; ctx.beginPath(); ctx.moveTo(x + p.r * 1.3, y - p.r * 2.2); ctx.lineTo(x + p.r * 2.6, y - p.r * 1.85 + Math.sin(time * 7 + p.ph) * 2); ctx.lineTo(x + p.r * 1.25, y - p.r * 1.4); ctx.fill();
+  }
+  ctx.fillStyle = p.col; ctx.strokeStyle = "rgba(20,50,30,.55)"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.ellipse(x, y, p.r, p.r * .8, 0, 0, V_TAU); ctx.fill(); ctx.stroke();
+  for(const ex of [-.45, .45]){
+    ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(x + ex * p.r, y - p.r * .6, p.r * .36, 0, V_TAU); ctx.fill();
+    if(boo){ ctx.strokeStyle = "#1d3b1f"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x + (ex - .2) * p.r, y - p.r * .62); ctx.lineTo(x + (ex + .2) * p.r, y - p.r * .56); ctx.stroke(); }
+    else { ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x + ex * p.r, y - p.r * .62, p.r * .24, 0, V_TAU); ctx.fill(); ctx.fillStyle = "#111"; ctx.beginPath(); ctx.arc(x + ex * p.r, y - p.r * .62, p.r * .11, 0, V_TAU); ctx.fill(); }
+  }
+  if(cheer > .3){ ctx.fillStyle = "#7a1f2b"; ctx.beginPath(); ctx.ellipse(x, y + p.r * .2, p.r * .35, p.r * .22, 0, 0, Math.PI); ctx.fill(); }
+}
+function drawColosseumBack(now, dt){
+  const C = MODES.colosseum, time = now / 1000;
+  colosseumLayout();
+  C.excite = Math.max(.12, C.excite - dt * .35);
+  if(C.moodT > 0){ C.moodT -= dt; if(C.moodT <= 0) C.mood = 0; }
+  setMurmur(.035 + C.excite * .09);
+  ctx.save();
+  // Arena walls with arches along both banks, crowd peeking over them
+  for(const [a, z] of C.segs){
+    drawArenaWall(a, RIVER_Y1 - 16, 16, 16);
+    // pennants on poles
+    for(let x = a + 18; x < z - 10; x += 70){
+      ctx.strokeStyle = "#6b4423"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x, RIVER_Y1 - 14); ctx.lineTo(x, RIVER_Y1 - 46); ctx.stroke();
+      ctx.fillStyle = (Math.round(x) % 2) ? "#c62828" : "#e7bb52";
+      ctx.beginPath(); ctx.moveTo(x, RIVER_Y1 - 46); ctx.lineTo(x + 16, RIVER_Y1 - 41 + Math.sin(time * 5 + x) * 2); ctx.lineTo(x, RIVER_Y1 - 36); ctx.fill();
+    }
+  }
+  for(const p of C.crowd) if(p.top) drawCrowdFrog(p, time, C);
+  for(const [a, z] of C.segs) drawArenaWall(a, RIVER_Y1 - 12, 12, 12);
+  for(const [a, z] of C.segs) drawArenaWall(a, RIVER_Y2 + 2, 12, 12);
+  for(const p of C.crowd) if(!p.top) drawCrowdFrog(p, time, C);
+  ctx.restore();
+}
+function drawColosseumFront(now, dt){
+  const C = MODES.colosseum;
+  ctx.save();
+  for(let i = C.petals.length - 1; i >= 0; i--){
+    const p = C.petals[i]; p.t += dt;
+    p.vy += 120 * dt; p.vx *= (1 - dt * .6); p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+    if(p.t > p.life || p.y > H + 10){ C.petals.splice(i, 1); continue; }
+    ctx.globalAlpha = Math.min(1, (p.life - p.t) * 2);
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.col;
+    ctx.beginPath(); ctx.ellipse(0, 0, 4, 2.3, 0, 0, V_TAU); ctx.fill(); ctx.restore();
+  }
+  ctx.globalAlpha = 1;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  for(let i = C.thumbs.length - 1; i >= 0; i--){
+    const th = C.thumbs[i]; th.t += dt;
+    if(th.t > 1.6){ C.thumbs.splice(i, 1); continue; }
+    if(th.t < 0) continue;
+    ctx.globalAlpha = Math.min(1, th.t * 4) * Math.min(1, (1.6 - th.t) * 3);
+    ctx.font = "18px system-ui, sans-serif";
+    ctx.fillText("👎", th.x, th.y - th.t * 14);
+  }
+  ctx.globalAlpha = 1;
+  if(C.shout){
+    const s = C.shout; s.t += dt;
+    if(s.t > s.dur) C.shout = null;
+    else {
+      const k = vEaseOut(s.t / .3) * (1 - vSmooth(s.dur - .3, s.dur, s.t));
+      const fs = Math.min(64, W / 9);
+      ctx.save(); ctx.translate(W / 2, H * .32); ctx.scale(k, k);
+      ctx.font = "900 " + fs + "px Georgia, 'Times New Roman', serif";
+      const g = ctx.createLinearGradient(0, -fs / 2, 0, fs / 2); g.addColorStop(0, "#fff4c2"); g.addColorStop(1, "#d4a017");
+      ctx.lineWidth = fs * .12; ctx.strokeStyle = "#5a1a1a"; ctx.strokeText(s.text, 0, 0);
+      ctx.fillStyle = g; ctx.fillText(s.text, 0, 0);
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+}
+
+/* ---------- Aquila ---------- */
+function drawEagle(x, y, s, flap, crowned){
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const g = ctx.createLinearGradient(0, -14, 0, 12); g.addColorStop(0, "#fff1a8"); g.addColorStop(1, "#b8860b");
+  ctx.fillStyle = g; ctx.strokeStyle = "#7a5a10"; ctx.lineWidth = .9;
+  for(const sx of [-1, 1]){
+    ctx.beginPath(); ctx.moveTo(sx * 3, -2); ctx.lineTo(sx * 16, -12 - flap * 3); ctx.lineTo(sx * 18, -6 - flap * 2); ctx.lineTo(sx * 14, -4); ctx.lineTo(sx * 16, 1); ctx.lineTo(sx * 10, 0); ctx.lineTo(sx * 11, 5); ctx.lineTo(sx * 3, 3); ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+  ctx.beginPath(); ctx.ellipse(0, 1, 4, 7, 0, 0, V_TAU); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-3, 7); ctx.lineTo(0, 12); ctx.lineTo(3, 7); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(1.5, -7, 3, 0, V_TAU); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#7a5a10"; ctx.beginPath(); ctx.moveTo(4, -7.5); ctx.lineTo(7, -6.5); ctx.lineTo(4, -5.5); ctx.fill();
+  if(crowned){ ctx.strokeStyle = "#3f8a3a"; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0, 1, 11, Math.PI * .15, Math.PI * .85); ctx.stroke(); }
+  ctx.restore();
+}
+function drawAquilaFlyer(now, dt){
+  const A = MODES.aquila, time = now / 1000;
+  A.flyT -= dt;
+  if(!A.flyer && A.flyT <= 0){
+    const dir = Math.random() < .5 ? 1 : -1;
+    A.flyer = {x: dir > 0 ? -60 : W + 60, dir, y: Math.max(24, RIVER_Y1 * .45)};
+    A.flyT = 16 + Math.random() * 8;
+    tone(2100, .3, {type: "sawtooth", gain: .015, slideTo: 1500});
+  }
+  if(A.flyer){
+    const f = A.flyer; f.x += f.dir * dt * Math.max(90, W * .16);
+    if(f.x < -80 || f.x > W + 80){ A.flyer = null; return; }
+    ctx.save();
+    ctx.fillStyle = "rgba(10,30,30,.13)";
+    ctx.beginPath(); ctx.ellipse(f.x - f.dir * 30, RIVER_Y1 + (RIVER_Y2 - RIVER_Y1) * .45, 26, 7, 0, 0, V_TAU); ctx.fill();
+    ctx.fillStyle = "rgba(45,32,20,.85)";
+    ctx.translate(f.x, f.y + Math.sin(time * 2) * 4); ctx.scale(f.dir, 1);
+    const fl = Math.sin(time * 5) * 6;
+    ctx.beginPath(); ctx.moveTo(-14, 0); ctx.quadraticCurveTo(-4, -10 - fl, 0, -2); ctx.quadraticCurveTo(4, -10 - fl, 14, 0); ctx.quadraticCurveTo(4, -2, 0, 2); ctx.quadraticCurveTo(-4, -2, -14, 0); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(2, 0, 7, 2.5, 0, 0, V_TAU); ctx.fill();
+    ctx.restore();
+  }
+}
+function drawAquilaBearer(now, dt){
+  const A = MODES.aquila, time = now / 1000;
+  if(!bridge) return;
+  const sy = bridge.tileSize + bridge.spacing, bw = TILE_COLS * (bridge.tileW + bridge.spacing) - bridge.spacing;
+  let row = jakeModeActive ? targetRow - 1 : targetRow + 1;
+  row = Math.max(0, Math.min(TILE_ROWS - 1, row));
+  const ty = bridge.y0 + row * sy + bridge.tileSize / 2;
+  A.by = A.by === null ? ty : A.by + (ty - A.by) * Math.min(1, dt * 4);
+  // On narrow screens the bearer shrinks to fit beside the bridge.
+  const room = W - (bridge.x0 + bw);
+  const R = Math.max(7, Math.min(16, bridge.tileSize * .4, (room - 4) / 2.2));
+  A.bx = bridge.x0 + bw + Math.min(R * 1.3, room - R * 1.2);
+  const poleOff = room < R * 4 ? -R * .8 : R * .8;
+  if(A.flinch > 0) A.flinch -= dt;
+  if(A.pop > 0) A.pop = Math.max(0, A.pop - dt * 2.5);
+  const marching = Math.abs(ty - A.by) > 1;
+  const bob = Math.abs(Math.sin(time * (marching ? 10 : 2.4))) * (marching ? 3 : 1);
+  const x = A.bx, y = A.by - bob;
+  ctx.save();
+  // Shadow
+  ctx.fillStyle = "rgba(20,30,25,.25)"; ctx.beginPath(); ctx.ellipse(x, A.by + R * .9, R * .9, R * .25, 0, 0, V_TAU); ctx.fill();
+  // Standard pole (tilts when the frog makes a mistake)
+  const tilt = A.flinch > 0 ? Math.sin(A.flinch * 18) * .12 : Math.sin(time * 1.5) * .02;
+  const poleH = Math.max(54, Math.min(95, sy * 1.7));
+  ctx.save(); ctx.translate(x + poleOff, y - R * .1); ctx.rotate(tilt);
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "#3b2410"; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, R * .9); ctx.lineTo(0, -poleH); ctx.stroke();
+  ctx.strokeStyle = "#e0b04a"; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(0, R * .9); ctx.lineTo(0, -poleH); ctx.stroke();
+  // Red banner (vexillum) hanging from a crossbar
+  const vw = R * 1.9, vh = R * 1.5, vy = -poleH + 14;
+  ctx.fillStyle = "#e7bb52"; ctx.fillRect(-vw / 2 - 2, vy - 2, vw + 4, 2.5);
+  ctx.fillStyle = "#b71c1c"; ctx.strokeStyle = "#e7bb52"; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(-vw / 2, vy); ctx.lineTo(vw / 2, vy); ctx.lineTo(vw / 2, vy + vh); ctx.lineTo(0, vy + vh * .8); ctx.lineTo(-vw / 2, vy + vh); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#ffe08a"; ctx.font = "800 " + Math.max(7, R * .5) + "px Georgia, serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("SPQR", 0, vy + vh * .42);
+  // Battle honours (phalerae), one per correct row
+  const gap = Math.min(7, (poleH - vh - 18) / 10);
+  for(let i = 0; i < A.discs; i++){
+    const dy = vy + vh + 6 + i * gap, big = (i === A.discs - 1) ? 1 + A.pop * .6 : 1;
+    ctx.fillStyle = "#e7bb52"; ctx.strokeStyle = "#8a6a1c"; ctx.lineWidth = .8;
+    ctx.beginPath(); ctx.arc(0, dy, 2.9 * big, 0, V_TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.beginPath(); ctx.arc(-.8, dy - .8, .9, 0, V_TAU); ctx.fill();
+  }
+  drawEagle(0, -poleH, Math.max(.75, R / 11), Math.sin(time * 3) * .5 + (A.flinch > 0 ? -1 : 0), A.discs >= 10);
+  ctx.restore();
+  // Aquilifer: a frog in a lion-skin hood and red tunic
+  ctx.fillStyle = "#b71c1c"; ctx.strokeStyle = "#5a0e0e"; ctx.lineWidth = 1;
+  pathRoundRect(ctx, x - R * .7, y, R * 1.4, R * .95, R * .3); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#5cb85c"; ctx.strokeStyle = "#2f7a33";
+  ctx.beginPath(); ctx.ellipse(x, y - R * .2, R * .85, R * .6, 0, 0, V_TAU); ctx.fill(); ctx.stroke();
+  for(const ex of [-.4, .4]){ ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x + ex * R, y - R * .55, R * .26, 0, V_TAU); ctx.fill(); ctx.fillStyle = "#111"; ctx.beginPath(); ctx.arc(x + ex * R + 1, y - R * .55, R * .12, 0, V_TAU); ctx.fill(); }
+  ctx.fillStyle = "#c98a3c"; ctx.strokeStyle = "#7a4f1a";
+  ctx.beginPath(); ctx.ellipse(x, y - R * .78, R * .95, R * .42, 0, Math.PI, 0); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x - R * .75, y - R * .95, R * .22, 0, V_TAU); ctx.arc(x + R * .75, y - R * .95, R * .22, 0, V_TAU); ctx.fill();
+  ctx.restore();
+}
+
+/* ---------- Nox ---------- */
+function noxSeed(){
+  const N = MODES.nox;
+  N.flies = Array.from({length: 16}, () => ({x: Math.random() * W, y: RIVER_Y1 + Math.random() * (H - RIVER_Y1), a: Math.random() * V_TAU, sp: 10 + Math.random() * 18, ph: Math.random() * V_TAU, rate: 1.5 + Math.random() * 2}));
+  N.wisps = Array.from({length: 2}, (_, i) => ({x: W * (.2 + .6 * i), y: RIVER_Y1 + (RIVER_Y2 - RIVER_Y1) * (.3 + .4 * Math.random()), ph: Math.random() * V_TAU}));
+  N.seedKey = W + "x" + H;
+}
+function drawNoxDark(now, dt){
+  const N = MODES.nox, time = now / 1000;
+  if(N.seedKey !== W + "x" + H) noxSeed();
+  // Night noises
+  N.owlT -= dt; N.cricketT -= dt; N.ghostT -= dt;
+  if(N.owlT <= 0){ N.owlT = 9 + Math.random() * 8; sfxOwl(); }
+  if(N.cricketT <= 0){ N.cricketT = .9 + Math.random() * 2.2; sfxCricket(); }
+  if(!N.ghost && N.ghostT <= 0){
+    const dir = Math.random() < .5 ? 1 : -1;
+    N.ghost = {x: dir > 0 ? -40 : W + 40, dir, y: RIVER_Y1 + (RIVER_Y2 - RIVER_Y1) * (.25 + Math.random() * .5), t: 0};
+    N.ghostT = 18 + Math.random() * 10; sfxGhost();
+  }
+  // Darkness with a lantern-lit pool around the frog and the row ahead
+  if(!N.canvas) N.canvas = document.createElement("canvas");
+  const cv = N.canvas, pw = Math.max(1, Math.round(W * DPR)), ph = Math.max(1, Math.round(H * DPR));
+  if(cv.width !== pw || cv.height !== ph){ cv.width = pw; cv.height = ph; }
+  const n = cv.getContext("2d");
+  n.setTransform(DPR, 0, 0, DPR, 0, 0);
+  n.globalCompositeOperation = "source-over";
+  n.clearRect(0, 0, W, H);
+  n.fillStyle = "rgba(3,6,18,.93)"; n.fillRect(0, 0, W, H);
+  n.globalCompositeOperation = "destination-out";
+  const flick = 1 + Math.sin(time * 13) * .025 + Math.sin(time * 7.3) * .02;
+  let cx = frog.x, cy = frog.y, rx = 110, ry = 80;
+  if(bridge){
+    const sy = bridge.tileSize + bridge.spacing, bw = TILE_COLS * (bridge.tileW + bridge.spacing) - bridge.spacing;
+    const tr = Math.max(0, Math.min(TILE_ROWS - 1, targetRow));
+    const rowY = bridge.y0 + tr * sy + bridge.tileSize / 2;
+    const midX = bridge.x0 + bw / 2;
+    cx = frog.x * .3 + midX * .7; cy = (frog.y + rowY) / 2;
+    ry = (sy * 1.25 + Math.abs(frog.y - rowY) / 2) * flick;
+    rx = (bw / 2 + 70) * flick;
+  }
+  n.save(); n.translate(cx, cy); n.scale(rx / ry, 1);
+  const g = n.createRadialGradient(0, 0, ry * .45, 0, 0, ry);
+  g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(.6, "rgba(0,0,0,.85)"); g.addColorStop(1, "rgba(0,0,0,0)");
+  n.fillStyle = g; n.beginPath(); n.arc(0, 0, ry, 0, V_TAU); n.fill();
+  n.restore();
+  ctx.drawImage(cv, 0, 0, W, H);
+  // Warm lantern glow
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  const lg = ctx.createRadialGradient(frog.x, frog.y, 4, frog.x, frog.y, 120 * flick);
+  lg.addColorStop(0, "rgba(255,190,90,.22)"); lg.addColorStop(1, "rgba(255,160,60,0)");
+  ctx.fillStyle = lg; ctx.fillRect(frog.x - 130, frog.y - 130, 260, 260);
+  // Moon and stars
+  const mx = W * .12, my = Math.max(22, RIVER_Y1 * .4);
+  const mg = ctx.createRadialGradient(mx, my, 4, mx, my, 46); mg.addColorStop(0, "rgba(230,235,255,.35)"); mg.addColorStop(1, "rgba(230,235,255,0)");
+  ctx.fillStyle = mg; ctx.fillRect(mx - 50, my - 50, 100, 100);
+  ctx.globalCompositeOperation = "source-over";
+  ctx.fillStyle = "#eef0dc"; ctx.beginPath(); ctx.arc(mx, my, 11, 0, V_TAU); ctx.fill();
+  ctx.fillStyle = "rgba(3,6,18,.93)"; ctx.beginPath(); ctx.arc(mx + 5, my - 3, 9.5, 0, V_TAU); ctx.fill();
+  for(let i = 0; i < 22; i++){
+    const sx = ((i * 97.3) % 1) * 0 + ((i * 137.5) % W), sy2 = (i * 53.7) % Math.max(30, RIVER_Y1 - 6);
+    ctx.globalAlpha = .35 + .65 * Math.abs(Math.sin(time * (.6 + (i % 5) * .3) + i));
+    ctx.fillStyle = "#fff"; ctx.fillRect(sx, sy2, 1.6, 1.6);
+  }
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = "lighter";
+  // Fireflies
+  for(const f of N.flies){
+    f.a += (Math.random() - .5) * dt * 3; f.x += Math.cos(f.a) * f.sp * dt; f.y += Math.sin(f.a) * f.sp * dt;
+    if(f.x < 0) f.x += W; if(f.x > W) f.x -= W; if(f.y < RIVER_Y1 * .6) f.a = Math.PI / 2; if(f.y > H) f.a = -Math.PI / 2;
+    const a = Math.max(0, Math.sin(time * f.rate + f.ph));
+    if(a <= .02) continue;
+    const fg = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, 9);
+    fg.addColorStop(0, "rgba(230,255,140," + (.9 * a) + ")"); fg.addColorStop(1, "rgba(180,255,80,0)");
+    ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(f.x, f.y, 9, 0, V_TAU); ctx.fill();
+  }
+  // Will-o'-the-wisps drifting over the water
+  for(const w of N.wisps){
+    w.ph += dt * .4; w.x += Math.sin(w.ph) * dt * 22; w.y += Math.cos(w.ph * 1.3) * dt * 9;
+    const a = .45 + .35 * Math.sin(time * 2.3 + w.ph);
+    const wg = ctx.createRadialGradient(w.x, w.y, 0, w.x, w.y, 22);
+    wg.addColorStop(0, "rgba(160,220,255," + a + ")"); wg.addColorStop(.4, "rgba(80,160,255," + (a * .4) + ")"); wg.addColorStop(1, "rgba(60,120,255,0)");
+    ctx.fillStyle = wg; ctx.beginPath(); ctx.arc(w.x, w.y, 22, 0, V_TAU); ctx.fill();
+  }
+  ctx.globalCompositeOperation = "source-over";
+  // A ghostly frog drifts across now and then
+  if(N.ghost){
+    const gh = N.ghost; gh.t += dt; gh.x += gh.dir * dt * 55;
+    if(gh.x < -60 || gh.x > W + 60) N.ghost = null;
+    else {
+      const gy = gh.y + Math.sin(gh.t * 2) * 8, a = .32 + .1 * Math.sin(gh.t * 3);
+      ctx.save(); ctx.globalAlpha = a; ctx.translate(gh.x, gy); ctx.scale(gh.dir, 1);
+      ctx.fillStyle = "#dff3ff";
+      ctx.beginPath(); ctx.moveTo(-16, 0); ctx.quadraticCurveTo(-16, -22, 0, -22); ctx.quadraticCurveTo(16, -22, 16, 0);
+      for(let i = 0; i <= 4; i++) ctx.lineTo(16 - i * 8, 10 + (i % 2 ? -4 : 3) + Math.sin(gh.t * 6 + i) * 2);
+      ctx.closePath(); ctx.fill();
+      for(const ex of [-6, 6]){ ctx.beginPath(); ctx.arc(ex, -22, 5, 0, V_TAU); ctx.fill(); }
+      ctx.fillStyle = "rgba(10,20,40,.9)";
+      for(const ex of [-6, 6]){ ctx.beginPath(); ctx.arc(ex, -22, 2.2, 0, V_TAU); ctx.fill(); }
+      ctx.beginPath(); ctx.ellipse(0, -9, 4, 3, 0, 0, V_TAU); ctx.fill();
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+}
+
+/* ---------- Draw hooks used by the main loop ---------- */
+function drawModesBack(now, dt){
+  updateModes();
+  if(MODES.aquila.active) drawAquilaFlyer(now, dt);
+  if(MODES.colosseum.active) drawColosseumBack(now, dt);
+}
+function drawModesRail(now, dt){
+  if(MODES.aquila.active) drawAquilaBearer(now, dt);
+}
+function drawModesDark(now, dt){
+  if(MODES.nox.active) drawNoxDark(now, dt);
+}
+function drawModesFront(now, dt){
+  const T = MODES.testudo;
+  if(T.bits.length){
+    ctx.save();
+    for(let i = T.bits.length - 1; i >= 0; i--){
+      const b = T.bits[i]; b.t += dt;
+      if(b.t > 1.2){ T.bits.splice(i, 1); continue; }
+      b.vy += 300 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.rot += b.vr * dt;
+      ctx.globalAlpha = 1 - b.t / 1.2;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.rot); ctx.fillStyle = b.col; ctx.fillRect(-b.r, -b.r * .6, b.r * 2, b.r * 1.2); ctx.restore();
+    }
+    ctx.restore();
+  }
+  if(MODES.colosseum.active || MODES.colosseum.petals.length || MODES.colosseum.shout) drawColosseumFront(now, dt);
+}
+
+window.__modeSong = modeSong;
+
 function loop(now){
   updateFrogThought();
   const dt=Math.min(0.033,(now-last)/1000); last=now;
@@ -6582,6 +7428,7 @@ function loop(now){
   // unless enabled in initCritters().
   if (typeof updateParallax === 'function') updateParallax(dt);
   if (typeof updateAmbientEffects === 'function') updateAmbientEffects(dt);
+  syncModeMusic();
   if(vesuvius.active) updateVesuvius(dt);
   if(phase===PHASE_BRIDGES){
     const vShake = vesuviusShake();
@@ -6629,10 +7476,12 @@ function loop(now){
     updateSeasonFX(dt);
     drawSeasonDrifters(now);
     drawSeasonFrame();
+    drawModesBack(now, dt);
     if(vesuvius.active) drawVesuviusShip(now);
     drawBridge();
     drawBridgeSeason(now);
     if(vesuvius.active) drawVesuviusLava(now, true);
+    drawModesRail(now, dt);
     drawBugs(now);
     updateJump(dt);
     // Draw the frog first so ripples and lighting overlay the correct position.
@@ -6648,8 +7497,11 @@ function loop(now){
     if (typeof drawAmbientEffects === 'function') drawAmbientEffects();
     // Draw particle effects (splash, rings) above the lighting and ambient overlays.
     drawParticles(dt);
+    drawModesDark(now, dt);
     // "-ending ✓" pop-ups sit above the frog so they're never hidden.
     drawFloatTexts();
+    if(orator.active) drawOrator(now, dt);
+    drawModesFront(now, dt);
     // Apply a bloom pass to the scene to create a subtle glow around bright areas.
     if (typeof applyBloom === 'function') applyBloom();
     // Weather overlay (rain or snow) on top of the scene
@@ -7131,7 +7983,7 @@ window.updateUserStats = async function(runTime, unlockCount, easterCount) {
 /* === Easter Egg Registry (inline v16) ===
    Built-ins: "hard", "vesuvius"(toggle), "orator"(toggle), "speculum"(mirror toggle),
               "retro mode"(Janus pixel mode toggle + phosphor by default),
-              "phosphor"(green CRT toggle)
+              "phosphor"(green CRT toggle), "testudo", "colosseum", "aquila", "nox" (toggles)
    Aliases: "retro", "phosphorus"
 */
 (function () {
@@ -7204,7 +8056,9 @@ window.updateUserStats = async function(runTime, unlockCount, easterCount) {
   `;
   function ensureStyle(){ if(document.getElementById("egg-style")) return; const el=document.createElement("style"); el.id="egg-style"; el.textContent=STYLE_CSS; document.head.appendChild(el); }
 
-  function largestCanvas(){ const list = Array.from(document.querySelectorAll("canvas")); if (!list.length) return null; list.sort((a,b)=>(b.width*b.height)-(a.width*a.height)); return list[0]; }
+  // The game board.  (Picking "the largest canvas" could pick one of our own
+  // overlay canvases after a resize, which made Retro copy itself.)
+  function largestCanvas(){ const game = document.getElementById("canvas"); if (game && game.width) return game; const list = Array.from(document.querySelectorAll("canvas")).filter(c => !/^retro/.test(c.id)); if (!list.length) return null; list.sort((a,b)=>(b.width*b.height)-(a.width*a.height)); return list[0]; }
   function boardRect(){ const c = largestCanvas(); if (c) return c.getBoundingClientRect(); const all = Array.from(document.querySelectorAll("main, #wrap, #game, .container, body")); let best = document.body, bestArea = 0; for(const el of all){ const r = el.getBoundingClientRect(); const area = Math.abs(r.width*r.height); if (area>bestArea){ best=el; bestArea=area; } } return best.getBoundingClientRect(); }
 
   // ----- Frog locator (smart) -----
@@ -7268,6 +8122,7 @@ window.updateUserStats = async function(runTime, unlockCount, easterCount) {
   // ----- Retro (Janus) with palette + HiDPI -----
   let retroOn=false, retroCanvas=null, retroCtx=null, retroTmp=null, retroScan=null, retroGrid=null, retroRAF=null;
   let retroPixelSize = 7;
+  let retroGridKey = "";
   let retroHiDPI = true; // new: scale overlay to devicePixelRatio for crispness
   // NES-like 16-color palette (default)
   let retroPaletteDefault = [
@@ -7315,6 +8170,7 @@ window.updateUserStats = async function(runTime, unlockCount, easterCount) {
     retroCanvas.height = Math.max(1, Math.round(rect.height * dpr));
     retroGrid.width  = retroCanvas.width; retroGrid.height = retroCanvas.height;
     drawGrid();
+    retroGridKey = "";
   }
   function drawGrid(){
     if (!retroGrid) return;
@@ -7350,6 +8206,35 @@ window.updateUserStats = async function(runTime, unlockCount, easterCount) {
     }
     return imgData;
   }
+  // The bridge and its case labels use much finer pixels so the endings stay
+  // readable; the rest of the scene keeps the chunky look.
+  let retroFine = null;
+  function retroSharpBridge(src, rect, dpr, scaleX, scaleY){
+    if (typeof bridge === "undefined" || !bridge || typeof phase === "undefined" || phase !== PHASE_BRIDGES) { if (retroGridKey){ retroGridKey = ""; drawGrid(); } return; }
+    const bw = TILE_COLS * (bridge.tileW + bridge.spacing) - bridge.spacing;
+    const bh = TILE_ROWS * (bridge.tileSize + bridge.spacing) - bridge.spacing;
+    const rail = IS_SMALL ? 44 : 84;                     // the case labels sit left of the bridge
+    const rx = Math.max(0, Math.floor(bridge.x0 - 18 - rail)), ry = Math.max(0, Math.floor(bridge.y0 - 18));
+    const rw = Math.min(rect.width - rx, Math.ceil(bw + 36 + rail)), rh = Math.min(rect.height - ry, Math.ceil(bh + 36));
+    if (rw <= 0 || rh <= 0) return;
+    const f = 2;                                         // CSS pixels per retro pixel on the bridge
+    const dw = Math.max(1, Math.ceil(rw / f)), dh = Math.max(1, Math.ceil(rh / f));
+    if (!retroFine) retroFine = document.createElement("canvas");
+    if (retroFine.width !== dw || retroFine.height !== dh){ retroFine.width = dw; retroFine.height = dh; }
+    const fctx = retroFine.getContext("2d", {willReadFrequently: true});
+    fctx.imageSmoothingEnabled = true;
+    fctx.clearRect(0, 0, dw, dh);
+    fctx.drawImage(src, rx * scaleX, ry * scaleY, rw * scaleX, rh * scaleY, 0, 0, dw, dh);
+    fctx.putImageData(quantizeImageData(fctx.getImageData(0, 0, dw, dh)), 0, 0);
+    retroCtx.imageSmoothingEnabled = false;
+    retroCtx.drawImage(retroFine, 0, 0, dw, dh, Math.round(rx * dpr), Math.round(ry * dpr), Math.round(dw * f * dpr), Math.round(dh * f * dpr));
+    // Keep the big pixel grid off the bridge.
+    const key = [rx, ry, rw, rh, retroGrid.width].join(",");
+    if (key !== retroGridKey){
+      retroGridKey = key; drawGrid();
+      const g = retroGrid.getContext("2d"); g.clearRect(rx, ry, rw, rh);
+    }
+  }
   function retroStep(){
     if (!retroOn) { retroRAF=null; return; }
     const src = largestCanvas();
@@ -7376,6 +8261,7 @@ window.updateUserStats = async function(runTime, unlockCount, easterCount) {
       retroCtx.imageSmoothingEnabled = false;
       retroCtx.clearRect(0,0, retroCanvas.width, retroCanvas.height);
       retroCtx.drawImage(retroTmp, 0,0, downW, downH, 0,0, retroCanvas.width, retroCanvas.height);
+      retroSharpBridge(src, rect, dpr, scaleX, scaleY);
     }
     retroRAF = requestAnimationFrame(retroStep);
   }
@@ -7427,12 +8313,16 @@ window.updateUserStats = async function(runTime, unlockCount, easterCount) {
     phosphorVignette.style.display="none";
     phosphorOn = false;
   }
-  function togglePhosphor(){ if(phosphorOn) stopPhosphor(); else startPhosphor(); }
+  function togglePhosphor(){ if(phosphorOn){ stopPhosphor(); toast("🎨 Phosphor off: full-colour pixels"); } else { startPhosphor(); toast("🟢 Phosphor on: green-screen monitor"); } }
 
   // Register built-ins
   register("hard", activateHardMode);
   register("vesuvius", () => { if(typeof WIN.toggleVesuvius === "function") WIN.toggleVesuvius(); else togglePompeii(); });
-  register("orator", toggleCicero);
+  register("testudo", () => WIN.toggleTestudo());
+  register("colosseum", () => WIN.toggleColosseum());
+  register("aquila", () => WIN.toggleAquila());
+  register("nox", () => WIN.toggleNox());
+  register("orator", () => { if(typeof WIN.toggleOrator === "function") WIN.toggleOrator(); else toggleCicero(); });
   register("speculum", toggleMirror);
   register("retro mode", toggleRetro); // primary trigger
   register("retro", toggleRetro);      // alias
