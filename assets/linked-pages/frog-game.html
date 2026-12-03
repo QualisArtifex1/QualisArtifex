@@ -146,7 +146,22 @@
   #loginBox button{min-height:44px;font-size:14px}
   #loginBox #signUpBtn,#loginBox #guestBtn{color:var(--green-dark);background:#fff;border-color:#c9ddd7;box-shadow:none}
   #loginBox #googleSignInBtn{color:var(--ink);background:#fff;border-color:#c9ddd7;box-shadow:0 2px 6px rgba(18,51,47,.08)}
-  #teacherOverlay>div{padding:22px!important;max-width:min(760px,calc(100vw - 28px));max-height:86vh;overflow:auto}
+  #teacherOverlay>div{padding:22px!important;width:min(1120px,calc(100vw - 28px))!important;max-width:none;max-height:88vh;overflow:auto}
+  #teacherOverlay .dash-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  #teacherOverlay .dash-head h2{margin:0}
+  #teacherOverlay .dash-sub{margin:4px 0 0;color:var(--muted);font-size:13px}
+  #dashSearch{min-width:220px;padding:9px 12px;border:1px solid #c9ddd7;border-radius:10px;background:#f3faf7;font-size:14px;color:var(--ink)}
+  #teacherOverlay .dash-scroll{overflow-x:auto}
+  #dashboardTable td{vertical-align:top}
+  #dashboardTable .dash-email{font-weight:750;color:var(--ink);word-break:break-all;min-width:130px}
+  #dashboardTable .dash-num{white-space:nowrap}
+  #dashboardTable .dash-count{display:inline-block;margin:0 0 5px;padding:1px 8px;border-radius:999px;background:#eef3f1;color:#4b5d5a;font-size:11px;font-weight:800}
+  #dashboardTable .dash-chips{display:flex;flex-wrap:wrap;gap:4px;min-width:150px}
+  #dashboardTable .dash-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:12px;white-space:nowrap}
+  #dashboardTable .dash-chip.item{background:#fff6e0;color:#6b4c0f;border:1px solid #f0dca8}
+  #dashboardTable .dash-chip.code{background:#effaf4;color:#16603e;border:1px solid #bfe5cf;font-weight:750}
+  #dashboardTable .dash-none{color:#9aa8a4;font-style:italic}
+  #teacherOverlay .dash-note{margin:10px 0 0;color:var(--muted);font-size:12px}
   #dashboardTable{border:0!important;font-size:13px}
   #dashboardTable th,#dashboardTable td{padding:8px 10px;border:0;border-bottom:1px solid var(--line);text-align:left}
   #dashboardTable th{color:var(--muted);font-size:11px;letter-spacing:.8px;text-transform:uppercase}
@@ -5788,6 +5803,74 @@ runSelfTests();
 // Debug: display toast on load to verify script execution
 let last=performance.now();
 
+
+/***********************
+ * TEACHER DASHBOARD TABLE
+ *
+ * Builds the dashboard from the student records in Firestore: best time,
+ * runs, last played, the items each student has unlocked and the secret
+ * codes the meadow frogs have told them.  Everything is inserted as text
+ * (never as HTML) because the records come from students' accounts.
+ ***********************/
+let dashRecords = [];
+function renderTeacherDashboard(records){
+  if(records) dashRecords = records.slice().sort((a, b) => String(a.email || "").localeCompare(String(b.email || "")));
+  const table = document.getElementById("dashboardTable");
+  if(!table) return;
+  const q = (document.getElementById("dashSearch")?.value || "").trim().toLowerCase();
+  const rows = dashRecords.filter(r => !q || String(r.email || r.username || "").toLowerCase().includes(q));
+  const totalItems = Object.keys(ACHIEVEMENTS).length;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text !== undefined) e.textContent = text; return e; };
+  table.innerHTML = "";
+  const head = el("tr");
+  ["Student", "Best", "Runs", "Last played", "Unlocks", "Codes heard"].forEach(h => head.appendChild(el("th", "", h)));
+  table.appendChild(head);
+  for(const r of rows){
+    const p = r.progress || null;
+    const tr = el("tr");
+    tr.appendChild(el("td", "dash-email", r.email || r.username || "(no email)"));
+    const bests = [p && p.best, r.bestTime].filter(v => typeof v === "number" && v > 0);
+    tr.appendChild(el("td", "dash-num", bests.length ? Math.min(...bests).toFixed(1) + "s" : "—"));
+    const runs = Math.max((p && p.stats && p.stats.totalRuns) || 0, r.totalRuns || 0);
+    tr.appendChild(el("td", "dash-num", String(runs || "—")));
+    let last = "—";
+    try { const d = r.lastRun && (r.lastRun.toDate ? r.lastRun.toDate() : new Date(r.lastRun)); if(d && !isNaN(d)) last = d.toLocaleDateString(undefined, {month: "short", day: "numeric", year: "numeric"}); } catch(_) {}
+    tr.appendChild(el("td", "dash-num", last));
+    // Unlocked items.
+    const tdU = el("td");
+    if(!p){ tdU.appendChild(el("span", "dash-none", "Not synced yet")); }
+    else {
+      const keys = Object.keys(ACHIEVEMENTS).filter(k => p.unlocks && p.unlocks[k]);
+      tdU.appendChild(el("span", "dash-count", keys.length + " / " + totalItems));
+      const chips = el("div", "dash-chips");
+      for(const k of keys){
+        const item = ACHIEVEMENTS[k].unlock, info = ACCESSORY_INFO[item] || {};
+        const c = el("span", "dash-chip item", (info.icon ? info.icon + " " : "") + accessoryName(item));
+        c.title = ACHIEVEMENTS[k].name + (ACHIEVEMENTS[k].description && ACHIEVEMENTS[k].description !== "???" ? " — " + ACHIEVEMENTS[k].description : "");
+        chips.appendChild(c);
+      }
+      if(keys.length) tdU.appendChild(chips);
+    }
+    tr.appendChild(tdU);
+    // Secret codes heard from the meadow frogs.
+    const tdC = el("td");
+    if(!p){ tdC.appendChild(el("span", "dash-none", "Not synced yet")); }
+    else {
+      const codes = (p.gossip || []).filter(c => GOSSIP_CODES.includes(c));
+      tdC.appendChild(el("span", "dash-count", codes.length + " / " + GOSSIP_CODES.length));
+      const chips = el("div", "dash-chips");
+      codes.forEach(c => chips.appendChild(el("span", "dash-chip code", c)));
+      if(codes.length) tdC.appendChild(chips);
+    }
+    tr.appendChild(tdC);
+    table.appendChild(tr);
+  }
+  if(!rows.length){ const tr = el("tr"), td = el("td", "dash-none", q ? "No students match that search." : "No student records yet."); td.colSpan = 6; tr.appendChild(td); table.appendChild(tr); }
+  const sum = document.getElementById("dashSummary");
+  if(sum) sum.textContent = dashRecords.length + " student" + (dashRecords.length === 1 ? "" : "s") + (q ? " · showing " + rows.length : "");
+}
+document.addEventListener("input", (e) => { if(e.target && e.target.id === "dashSearch") renderTeacherDashboard(); });
+
 /***********************
  * MEADOW GOSSIP
  *
@@ -6064,10 +6147,14 @@ window.addEventListener("error", (e)=>{   console.error("Window error:", e.error
 <button id="logoutBtn" style="position:fixed; top:10px; right:110px; z-index:10001; display:none;">Logout</button>
 <div id="teacherOverlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); display:none; align-items:center; justify-content:center; z-index:10000;">
   <div style="background:#fff; padding:20px; border-radius:8px; width:80%; max-height:80%; overflow:auto;">
-    <h2>Teacher Dashboard</h2>
-    <table id="dashboardTable" border="1" style="width:100%; border-collapse:collapse;">
-      <tr><th>User</th><th>Best Time</th><th>Unlocks</th><th>Easter Eggs</th></tr>
-    </table>
+    <div class="dash-head">
+      <div><h2>Teacher Dashboard</h2><p class="dash-sub" id="dashSummary"></p></div>
+      <input id="dashSearch" type="search" placeholder="Search students" aria-label="Search students by email" autocomplete="off">
+    </div>
+    <div class="dash-scroll">
+      <table id="dashboardTable" style="width:100%; border-collapse:collapse;"></table>
+    </div>
+    <p class="dash-note">Unlocks and codes appear once a student signs in with the updated game. Hover over an item to see how it was earned.</p>
     <button id="closeDashboardBtn" style="margin-top:10px;">Close</button>
   </div>
 </div>
@@ -6316,16 +6403,14 @@ window.addEventListener("error", (e)=>{   console.error("Window error:", e.error
   document.getElementById("teacherDashBtn").addEventListener("click", function(){
     if (!isTeacher(auth.currentUser)) return;
     db.collection("users").get().then(function(snapshot){
-      const table = document.getElementById("dashboardTable");
-      table.innerHTML = "<tr><th>User</th><th>Best Time</th><th>Unlocks</th><th>Easter Eggs</th></tr>";
-      snapshot.forEach(function(doc){
-        const data = doc.data();
-        const tr = document.createElement("tr");
-        tr.innerHTML = "<td>"+ (data.email || data.username || "") +"</td><td>"+ (data.bestTime || "") +"</td><td>"+ (data.unlocks || "") +"</td><td>"+ (data.easterEggs || "") +"</td>";
-        table.appendChild(tr);
-      });
+      const records = [];
+      snapshot.forEach(function(doc){ records.push(Object.assign({id: doc.id}, doc.data())); });
+      renderTeacherDashboard(records);
       showDashboard();
-    }).catch(function(error){ console.error("Dashboard error", error); });
+    }).catch(function(error){
+      console.error("Dashboard error", error);
+      if (typeof showToast === "function") showToast("Couldn't load student records" + (error && error.code === "permission-denied" ? " (check the Firestore rules)" : "") + ".", 4000);
+    });
   });
   // Close dashboard button
   document.getElementById("closeDashboardBtn").addEventListener("click", hideDashboard);
