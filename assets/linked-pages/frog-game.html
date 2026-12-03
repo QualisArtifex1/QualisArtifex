@@ -98,16 +98,208 @@
     header h1{font-size:17px}.stat{padding:5px 8px}.pill{grid-template-columns:repeat(4,minmax(58px,1fr))}
     footer{align-items:flex-end}.legend{max-width:52%}.actions{flex-wrap:wrap;justify-content:flex-end;max-width:48%}
   }
-  @media (max-width:520px){
+  header,footer{max-width:1180px}
+  #canvas{max-width:1180px}
+
+  /* ---------- Phone menu (hidden on larger screens) ---------- */
+  #menuBtn,#menuScrim,.menu-head,.tag-touch,footer .home-link{display:none}
+  footer .home-link{color:var(--green-dark);font-size:13px;font-weight:800;text-decoration:none}
+
+  /* ---------- Bridge intro banner ---------- */
+  #bridgeBanner{
+    position:fixed;left:50%;top:50%;z-index:30;display:none;flex-direction:column;align-items:center;gap:2px;
+    min-width:min(80vw,300px);padding:18px 30px 20px;text-align:center;pointer-events:none;
+    color:var(--ink);background:rgba(250,255,252,.95);border:1px solid rgba(255,255,255,.9);border-radius:24px;
+    box-shadow:0 24px 70px rgba(10,45,40,.32);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    transform:translate(-50%,-50%)
+  }
+  #bridgeBanner.show{display:flex;animation:bannerInOut 1.7s ease both}
+  #bridgeBanner .bb-kicker{color:var(--green);font-size:12px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase}
+  #bridgeBanner .bb-title{font-size:clamp(28px,6vw,40px);font-weight:900;letter-spacing:-.8px;line-height:1.1}
+  #bridgeBanner .bb-sub{color:var(--muted);font-size:13px;font-weight:700}
+  @keyframes bannerInOut{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.82)}
+    14%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}
+    22%{transform:translate(-50%,-50%) scale(1)}
+    78%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+    100%{opacity:0;transform:translate(-50%,-50%) scale(.96)}
+  }
+
+  /* ---------- Overlays restyled to match the green theme ---------- */
+  #accOverlay,#practiceOverlay{background:rgba(10,38,34,.42)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  #accOverlay>div,#practiceOverlay>div{padding:24px 24px 22px!important;max-width:min(440px,calc(100vw - 28px))!important}
+  #accOverlay h2,#practiceOverlay h2,#loginBox h2,#teacherOverlay h2{color:var(--ink)!important;font-size:22px!important;font-weight:850;letter-spacing:-.5px}
+  #practiceOverlay h3{color:var(--muted)!important;font-size:11px!important;font-weight:850;letter-spacing:1.1px;text-transform:uppercase}
+  #practiceOverlay p{color:var(--muted)!important;line-height:1.5}
+  #accConfirmBtn,#practiceConfirmBtn{
+    min-width:150px;padding:12px 22px!important;border-radius:12px!important;
+    background:linear-gradient(180deg,#1b876f,#116452)!important;border:1px solid rgba(10,73,61,.18)!important;
+    box-shadow:0 6px 14px rgba(15,94,80,.2),inset 0 1px rgba(255,255,255,.25)!important;font-size:14px!important
+  }
+  .chip,#practiceOverlay label{
+    display:inline-flex!important;align-items:center;gap:7px;min-height:38px;margin:0!important;padding:7px 13px!important;
+    color:var(--ink)!important;background:#f3faf7!important;border:1px solid #c9ddd7!important;border-radius:999px!important;
+    box-shadow:none!important;font-size:13px!important;font-weight:750!important;cursor:pointer
+  }
+  #practiceOverlay label:has(input:checked){background:var(--mint)!important;border-color:var(--green)!important}
+  #practiceOverlay input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--green)}
+  .chip.is-selected{color:#fff!important;background:linear-gradient(180deg,#1b876f,#116452)!important;border-color:#116452!important}
+  #accHints{color:var(--muted)!important;line-height:1.55;background:#f3faf7;border-radius:12px;padding:10px 12px}
+  #accHints:empty{display:none}
+  #loginBox button{min-height:44px;font-size:14px}
+  #loginBox #signUpBtn,#loginBox #guestBtn{color:var(--green-dark);background:#fff;border-color:#c9ddd7;box-shadow:none}
+  #loginBox #googleSignInBtn{color:var(--ink);background:#fff;border-color:#c9ddd7;box-shadow:0 2px 6px rgba(18,51,47,.08)}
+  #teacherOverlay>div{padding:22px!important;max-width:min(760px,calc(100vw - 28px));max-height:86vh;overflow:auto}
+  #dashboardTable{border:0!important;font-size:13px}
+  #dashboardTable th,#dashboardTable td{padding:8px 10px;border:0;border-bottom:1px solid var(--line);text-align:left}
+  #dashboardTable th{color:var(--muted);font-size:11px;letter-spacing:.8px;text-transform:uppercase}
+  #winOverlay{gap:14px}
+
+
+  /* ---------- Lives heart ---------- */
+  .heart{display:inline-block;color:#e0484f}
+  .heart.broken{animation:heartBreak 1s ease}
+  @keyframes heartBreak{
+    0%{transform:scale(1)}15%{transform:scale(1.5) rotate(-12deg)}30%{transform:translateX(-3px) rotate(8deg)}
+    45%{transform:translateX(3px) rotate(-8deg)}60%{transform:translateX(-2px)}100%{transform:none}
+  }
+
+  /* ---------- Run progress: one lily pad per bridge ---------- */
+  #runTrack{display:flex;align-items:flex-start;gap:6px;margin:0;padding:0;list-style:none}
+  .run-pad{display:flex;flex-direction:column;align-items:center;gap:3px;width:30px}
+  .pad-dot{
+    position:relative;display:grid;place-items:center;width:26px;height:22px;border-radius:50%;
+    border:2px dashed rgba(22,124,102,.35);background:rgba(250,255,252,.5);font-size:12px;line-height:1
+  }
+  .pad-label{color:var(--muted);font-size:9px;font-weight:800;white-space:nowrap}
+  .run-pad.is-done .pad-dot{
+    border:0;color:#fff;font-weight:900;
+    background:conic-gradient(from 150deg,transparent 0 28deg,#3e9f5c 28deg 360deg);
+    box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)
+  }
+  .run-pad.is-done .pad-dot::after{content:"✓"}
+  .run-pad.is-current .pad-dot{
+    border:2px solid #e0a91f;background:conic-gradient(from 150deg,transparent 0 28deg,#8fd18f 28deg 360deg);
+    animation:padPulse 1.4s ease-in-out infinite
+  }
+  .run-pad.is-current .pad-dot::after{content:"🐸";font-size:13px}
+  .run-pad.is-current .pad-label{color:var(--ink)}
+  @keyframes padPulse{0%,100%{box-shadow:0 0 0 0 rgba(244,201,93,.7)}50%{box-shadow:0 0 0 5px rgba(244,201,93,0)}}
+  @media (max-width:800px){
+    header{flex-wrap:wrap}
+    #runTrack{order:3;width:100%;justify-content:center;gap:4px}
+    .run-pad{width:auto;flex:1;max-width:40px}
+    .pad-label{display:none}
+    .pad-dot{width:22px;height:18px;font-size:10px}
+    .run-pad.is-current .pad-dot::after{font-size:11px}
+  }
+
+  /* ---------- Footer: tips behind "How to play" ---------- */
+  footer{position:relative;z-index:30}
+  .footer-left{position:relative;display:flex;align-items:center;gap:14px;min-width:0}
+  footer .home-link{display:inline}
+  #helpBtn{color:var(--ink);background:rgba(250,255,252,.86);border-color:var(--line);box-shadow:0 4px 16px rgba(18,51,47,.07)}
+  .help-q{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:3px;border-radius:50%;color:#fff;background:var(--green);font-size:11px}
+  footer .legend{
+    position:absolute;left:0;bottom:calc(100% + 10px);display:none;flex-direction:column;align-items:stretch;
+    width:min(380px,90vw);max-width:none;padding:12px;background:rgba(250,255,252,.98);border:1px solid rgba(255,255,255,.9);
+    border-radius:16px;box-shadow:var(--shadow)
+  }
+  footer.help-open .legend{display:flex}
+  footer .legend .tag{display:block;font-size:12px;box-shadow:none;background:#f3faf7}
+  footer .legend .tag-touch{display:none}
+  .actions{align-items:center}
+  #clearUnlocksBtn{min-height:0;padding:8px 6px;color:var(--muted);background:none;border:0;box-shadow:none;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+  #clearUnlocksBtn:hover{color:#8f2f2f;transform:none;box-shadow:none}
+  @media (max-width:800px){ footer .legend{max-width:none} .actions{max-width:none} }
+
+  /* ---------- Start screen ---------- */
+  #loginOverlay{background:radial-gradient(circle at 50% 35%,rgba(46,140,110,.55),rgba(8,36,31,.82))!important}
+  #startPanel{
+    display:flex;flex-direction:column;align-items:center;gap:10px;width:min(400px,calc(100vw - 32px));padding:30px 26px 24px;
+    text-align:center;color:var(--ink);background:rgba(250,255,252,.97);border:1px solid rgba(255,255,255,.9);border-radius:28px;
+    box-shadow:0 30px 80px rgba(5,30,25,.4)
+  }
+  .start-scene{position:relative;width:120px;height:92px;margin-bottom:2px}
+  .start-pad{position:absolute;left:10px;right:10px;bottom:6px;height:34px;border-radius:50%;
+    background:conic-gradient(from 160deg,transparent 0 26deg,#4fae6a 26deg 360deg);box-shadow:inset 0 -4px 0 rgba(0,0,0,.14)}
+  .start-ripple{position:absolute;left:-4px;right:-4px;bottom:0;height:46px;border-radius:50%;border:2px solid rgba(63,168,181,.35);animation:startRipple 2.4s ease-out infinite}
+  .start-frog{position:absolute;left:50%;bottom:22px;font-size:54px;line-height:1;transform:translateX(-50%);animation:startHop 2.4s ease-in-out infinite;z-index:1}
+  @keyframes startHop{0%,60%,100%{transform:translateX(-50%) translateY(0) scale(1,1)}68%{transform:translateX(-50%) translateY(2px) scale(1.08,.9)}78%{transform:translateX(-50%) translateY(-22px) scale(.95,1.06)}88%{transform:translateX(-50%) translateY(0) scale(1.05,.94)}}
+  @keyframes startRipple{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.2);opacity:0}}
+  .start-kicker{margin:0;color:var(--green);font-size:12px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase}
+  #startPanel h2{margin:0;font-size:clamp(30px,8vw,38px);font-weight:900;letter-spacing:-1px;line-height:1.05}
+  .start-sub{margin:2px 0 8px;color:var(--muted);font-size:14px;line-height:1.5}
+  #playBtn{width:100%;min-height:58px;font-size:20px;font-weight:900;border-radius:16px;letter-spacing:.3px}
+  .start-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%}
+  .start-row button{min-height:46px;font-size:14px}
+  #startPracticeBtn{color:#173a34;background:linear-gradient(180deg,#f7d878,#edbf45);border-color:#dbab31}
+  #showSignInBtn{color:var(--green-dark);background:#fff;border-color:#c9ddd7;box-shadow:none}
+  .start-row:has(#showSignInBtn[style*="none"]){grid-template-columns:1fr}
+  .start-note{margin:4px 0 0;color:var(--muted);font-size:12px}
+  #backToStartBtn{align-self:flex-start;min-height:0;padding:6px 4px;color:var(--green-dark)!important;background:none!important;border:0!important;box-shadow:none!important;font-size:13px!important}
+  #loginBox #guestBtn{display:none}
+
+  @media (max-width:520px), (max-height:500px) and (orientation:landscape){
     #wrap{gap:0;padding:0}
-    header{position:absolute;top:6px;left:8px;right:8px;width:auto;z-index:5;justify-content:center;pointer-events:none}
-    .brand{display:none}.pill{width:min(94vw,420px);pointer-events:auto;background:rgba(250,255,252,.88);border-radius:15px;padding:4px}
-    .stat{padding:4px 5px}.stat-label{font-size:8px}.stat-value{font-size:12px}
-    #canvas{border:0;border-radius:0;box-shadow:none}footer{display:none}
-    #winOverlay{top:14%;width:min(88vw,360px);padding:14px 16px;justify-content:space-between}
+    header{position:relative;z-index:5;width:100%;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 8px 6px;justify-content:space-between}
+    .brand{display:none}
+    .pill{flex:1;min-width:0;grid-template-columns:repeat(4,minmax(0,1fr));background:rgba(250,255,252,.9);border-radius:14px;padding:3px}
+    .stat{padding:4px 3px}.stat-label{font-size:8px}.stat-value{font-size:13px}
+    #menuBtn{
+      display:grid;place-items:center;flex:none;width:46px;height:46px;min-height:0;padding:0;border-radius:14px;
+      color:var(--ink);background:rgba(250,255,252,.9);border:1px solid rgba(255,255,255,.78);
+      box-shadow:0 8px 30px rgba(18,51,47,.1),inset 0 0 0 1px var(--line);font-size:20px
+    }
+    #canvas{border:0;border-radius:0;box-shadow:none}
+
+    /* The footer becomes a bottom sheet opened by the menu button. */
+    footer{
+      position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-direction:column;align-items:stretch;gap:14px;
+      max-width:none;padding:16px 16px calc(18px + env(safe-area-inset-bottom));
+      background:rgba(250,255,252,.98);border-radius:22px 22px 0 0;box-shadow:0 -18px 50px rgba(10,45,40,.3);
+      transform:translateY(105%);transition:transform .25s ease;visibility:hidden
+    }
+    body.menu-open footer{transform:none;visibility:visible}
+    #menuScrim{position:fixed;inset:0;z-index:39;background:rgba(10,38,34,.4);opacity:0;pointer-events:none;transition:opacity .25s;display:block}
+    body.menu-open #menuScrim{opacity:1;pointer-events:auto}
+    .menu-head{display:flex;justify-content:space-between;align-items:center;font-size:17px}
+    #menuCloseBtn{width:38px;height:38px;min-height:0;padding:0;color:var(--ink);background:#f3faf7;border-color:#c9ddd7;box-shadow:none;font-size:15px}
+    .legend{max-width:none;flex-direction:column;align-items:stretch}
+    .tag{font-size:13px}
+    .tag-keys{display:none!important}footer .legend .tag-touch{display:block}
+    .actions{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .actions button{min-height:46px;font-size:14px}
+    #restartBtn{grid-column:1/-1}
+    footer .home-link{display:block;order:3;padding:2px 0 0;text-align:center}
+    .footer-left{display:contents}
+    #helpBtn{display:none}
+    footer .legend{position:static;display:flex;order:1;width:auto;padding:0;background:none;border:0;box-shadow:none}
+    footer .legend .tag{font-size:13px;background:rgba(250,255,252,.72)}
+    .menu-head{order:0}.actions{order:2}
+    #restartBtn{order:-1}
+    #clearUnlocksBtn{min-height:46px;padding:9px 14px;text-decoration:none;color:#4d6863;background:#f3faf7;border:1px solid var(--line);font-size:14px}
+    header{flex-wrap:wrap;row-gap:5px}
+    #runTrack{order:3;width:100%;justify-content:center;gap:4px}
+    .run-pad{width:auto;flex:1;max-width:36px}
+    .pad-label{display:none}
+    .pad-dot{width:20px;height:16px;font-size:9px}
+    .run-pad.is-current .pad-dot::after{font-size:10px}
+    #startPanel{padding:22px 18px 18px;gap:8px}
+    .start-scene{transform:scale(.85);margin:-6px 0 -8px}
+
+    #winOverlay{top:16%;width:min(88vw,360px);padding:14px 16px;justify-content:space-between}
     #winOverlay .time{font-size:14px}
   }
-  @media (prefers-reduced-motion:reduce){button{transition:none}}
+  @media (max-height:500px) and (orientation:landscape){
+    header{flex-wrap:nowrap}
+    #runTrack{order:0;width:auto;flex:none;gap:3px}
+    .run-pad{flex:none;width:20px}
+    .start-scene,.start-sub{display:none}
+    #startPanel{gap:7px;padding:16px 18px}
+    #playBtn{min-height:48px}
+  }
+  @media (prefers-reduced-motion:reduce){.start-frog,.start-ripple,.run-pad.is-current .pad-dot{animation:none}button{transition:none}#bridgeBanner.show{animation:none}footer{transition:none}}
 </style>
 </head>
 <body>
@@ -117,12 +309,14 @@
       <span class="brand-mark" aria-hidden="true">🐸</span>
       <h1>Latin Frogger<small>Declension Bridges</small></h1>
     </div>
+    <ol id="runTrack" aria-label="Bridges crossed"></ol>
     <div class="pill">
       <span class="stat"><span class="stat-label">Crossing</span><span class="stat-value"><span id="level">1</span> / 8</span></span>
-      <span class="stat"><span class="stat-label">Lives</span><span class="stat-value">♥ <span id="lives">3</span></span></span>
+      <span class="stat"><span class="stat-label">Lives</span><span class="stat-value"><span class="heart" id="heartIcon" aria-hidden="true">♥</span> <span id="lives">3</span></span></span>
       <span class="stat"><span class="stat-label">Time</span><span class="stat-value"><span id="time">0.0</span>s</span></span>
       <span class="stat"><span class="stat-label">Best</span><span class="stat-value"><span id="best">—</span></span></span>
     </div>
+    <button id="menuBtn" type="button" aria-expanded="false" aria-controls="gameMenu" aria-label="Open menu"><span aria-hidden="true">☰</span></button>
   </header>
   <canvas id="canvas"></canvas>
   <div id="winOverlay">
@@ -164,20 +358,28 @@
     </div>
   </div>
 
-  <footer>
-    <div class="legend">
-      <span class="tag">Left/Right choose a tile — <b>Enter</b> jumps</span>
-      <span class="tag">Order — Nom Gen Dat Acc Abl (Sg) → Nom Gen Dat Acc Abl (Pl)</span>
+  <div id="bridgeBanner" aria-live="polite"><span class="bb-kicker"></span><span class="bb-title"></span><span class="bb-sub"></span></div>
+  <div id="menuScrim"></div>
+  <footer id="gameMenu">
+    <div class="menu-head"><strong>Menu</strong><button type="button" id="menuCloseBtn" aria-label="Close menu">✕</button></div>
+    <div class="footer-left">
+    <a class="home-link" href="../../index.html">← Qualis Artifex home</a>
+    <button type="button" id="helpBtn" aria-expanded="false" aria-controls="howToPlay"><span class="help-q" aria-hidden="true">?</span> How to play</button>
+    <div class="legend" id="howToPlay">
+      <span class="tag tag-keys">Left/Right choose a tile — <b>Enter</b> jumps</span>
+      <span class="tag tag-touch">Tap a tile to jump — or swipe to move, tap to jump</span>
+      <span class="tag tag-order">Order — Nom Gen Dat Acc Abl (Sg) → Nom Gen Dat Acc Abl (Pl)</span>
       <span class="tag">Wrong tile = splash!</span>
     </div>
+    </div>
     <div class="actions">
-      <button id="restartBtn">Restart Run</button>
       <button id="clearUnlocksBtn">Reset Unlocks</button>
       <!-- Practice mode toggle button.  When enabled, the game presents
            a setup screen allowing players to choose which declensions
            (levels) and cases (rows) they wish to practice.  When
            disabled, the game runs normally. -->
       <button id="practiceBtn">Practice Mode</button>
+      <button id="restartBtn">Restart Run</button>
     </div>
   </footer>
 </div>
@@ -509,8 +711,9 @@ function updateDayNight(dt){
  * (Nom Gen Dat Acc Abl) is displayed.
  */
 function updateCaseOrderLegend(){
-  const tags = document.querySelectorAll('.legend .tag');
-  if(!tags || tags.length < 2) return;
+  const orderTag = document.querySelector('.legend .tag-order');
+  if(!orderTag) return;
+  const tags = [null, orderTag];
   if(hardModeActive){
     const caseNames = ['Nom','Gen','Dat','Acc','Abl'];
     const singular = caseOrder.slice(0, 5).map(i => caseNames[i % 5]);
@@ -521,8 +724,9 @@ function updateCaseOrderLegend(){
   }
 }
 // --- mobile sizing helpers ---
-const MOBILE_BREAKPOINT = 480;
+const MOBILE_BREAKPOINT = 520;
 let IS_SMALL = false; // updated in resize()
+let IS_PORTRAIT = false; // updated in resize()
 
 // Apply a random seasonal palette once at start.  Doing this near the top of the
 // script ensures that all subsequent rendering uses the themed colours.  We call
@@ -546,6 +750,28 @@ const ENDINGS_ROWS = [
 ];
 const BRIDGE_ORDER = [0,1,2,3,4,5,6,7];
 const DECLENSION_LABELS = ["1st","2nd","2nd n.","3rd","3rd n.","4th","4th n.","5th"];
+// Each declension's bridge has its own material: straw, mossy logs, birch,
+// stone, marble, terracotta, sandstone and ebony with bronze posts.
+const BRIDGE_STYLES = [
+  {bridge:"#c9a465", bridgeEdge:"#8a6a3a", plank:"#e2c88c", post:"#7a5a2e", rope:"#efd9a0"},
+  {bridge:"#6f8a4f", bridgeEdge:"#4f6b3a", plank:"#a9b77c", post:"#4a5a30", rope:"#c9d79a"},
+  {bridge:"#cfc2a6", bridgeEdge:"#8d7f68", plank:"#e8dcc4", post:"#6e6250", rope:"#f3ead6"},
+  {bridge:"#9c968b", bridgeEdge:"#6f6a63", plank:"#b9b3a7", post:"#5d5852", rope:"#d7d1c5"},
+  {bridge:"#cfcac2", bridgeEdge:"#9a948c", plank:"#e7e3dc", post:"#8c867e", rope:"#f4f1ec"},
+  {bridge:"#b0653f", bridgeEdge:"#7d3f26", plank:"#c97b54", post:"#6a3520", rope:"#e3a982"},
+  {bridge:"#c2a172", bridgeEdge:"#8e7046", plank:"#d8b98a", post:"#7a5e38", rope:"#ecd4a8"},
+  {bridge:"#4e3a2b", bridgeEdge:"#2f2219", plank:"#6b4f3a", post:"#b08d3c", rope:"#c9a45a"}
+];
+function bridgePalette(){
+  const base = {bridge:COLORS.bridge, bridgeEdge:COLORS.bridgeEdge, plank:COLORS.plank, post:COLORS.post, rope:COLORS.rope};
+  if(!bridge || psychedelicRunActive || COLORS.plank !== DEFAULT_COLORS.plank) return base;
+  const style = BRIDGE_STYLES[bridge.declIdx];
+  if(!style) return base;
+  const night = (dayTime <= 1 ? dayTime : 2 - dayTime) * 0.35;
+  const out = {};
+  for(const k in style) out[k] = lerpColor(style[k], "#1b2a33", night);
+  return out;
+}
 const TILE_COLS = 5;
 const TILE_ROWS = 10;
 const START_COL = Math.floor(TILE_COLS/2);
@@ -735,18 +961,18 @@ function resize(){
   const header = document.querySelector("header");
   const footer = document.querySelector("footer");
 
- const padX = 24;
-const maxW = 980;
+// Phones: narrow screens, or short screens held sideways.
+IS_SMALL = window.innerWidth <= MOBILE_BREAKPOINT || (isLandscape && window.innerHeight <= 500);
+const padX = IS_SMALL ? 0 : 24;
+const maxW = 1180;
 const wrapW = (wrapEl && wrapEl.clientWidth) ? wrapEl.clientWidth : window.innerWidth;
-const availW = Math.max(320, Math.min(maxW, wrapW - padX));
+const availW = Math.max(300, Math.min(maxW, wrapW - padX));
 
-// On small screens, ignore header/footer height so the canvas can go full-bleed
-// On small screens, ignore header/footer height so the canvas can go full-bleed
-IS_SMALL = window.innerWidth <= MOBILE_BREAKPOINT;  // update the global
-const chromeH = IS_SMALL ? 0 : (
-  (header ? header.offsetHeight : 0) +
-  (footer ? footer.offsetHeight : 0) + 16
-);
+// On phones only the compact stats bar sits above the canvas; the
+// buttons live in the menu sheet, so the canvas takes everything else.
+const chromeH = IS_SMALL
+  ? (header ? header.offsetHeight : 0)
+  : ((header ? header.offsetHeight : 0) + (footer ? footer.offsetHeight : 0) + 16);
 
 const availH = Math.max(220, Math.floor(window.innerHeight - chromeH));
 
@@ -754,7 +980,12 @@ const availH = Math.max(220, Math.floor(window.innerHeight - chromeH));
   // Compute canvas dimensions based on orientation.  In landscape we
   // constrain the width first; in portrait we constrain the height first.
   let cssW, cssH;
-  if (isLandscape) {
+  IS_PORTRAIT = !isLandscape;
+  if (!isLandscape || IS_SMALL) {
+    // Portrait (phones, tablets): fill the whole space below the stats bar.
+    cssW = availW;
+    cssH = availH;
+  } else if (isLandscape) {
     cssW = Math.min(availW, Math.floor(availH * ratio));
     cssH = Math.floor(cssW / ratio);
   } else {
@@ -777,12 +1008,18 @@ const availH = Math.max(220, Math.floor(window.innerHeight - chromeH));
   
   W = cssW;
   H = cssH;
-if (IS_SMALL) {
-  RIVER_Y1 = H * 0.04;
-  RIVER_Y2 = H * 0.96;   // more vertical room for the bridge
+if (IS_SMALL && !IS_PORTRAIT) {
+  // Phone held sideways: very little height, so keep the margins tight.
+  RIVER_Y1 = Math.max(66, H * 0.19);
+  RIVER_Y2 = H - Math.max(30, H * 0.08);
+} else if (IS_SMALL || IS_PORTRAIT) {
+  // Leave room above the bridge for the declension label and the frog's
+  // starting spot, and below it for the landing spot.
+  RIVER_Y1 = Math.max(106, H * 0.125);
+  RIVER_Y2 = H - Math.max(52, H * 0.065);
 } else {
-  RIVER_Y1 = H * 0.12;
-  RIVER_Y2 = H * 0.86;
+  RIVER_Y1 = H * 0.11;
+  RIVER_Y2 = H * 0.89;
 }
 
   console.log("[resize] W,H:", W, H, "river:", RIVER_Y1.toFixed(1), "→", RIVER_Y2.toFixed(1));
@@ -826,6 +1063,29 @@ const uiLives = document.getElementById("lives");
 const uiTime  = document.getElementById("time");
 const uiBest  = document.getElementById("best");
 document.getElementById("restartBtn").addEventListener("click", () => { phase=PHASE_BRIDGES; restartRun(); });
+// Phone menu: the footer slides up as a sheet.
+(function(){
+  const btn = document.getElementById("menuBtn");
+  const setOpen = (open) => {
+    document.body.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+  btn.addEventListener("click", () => setOpen(!document.body.classList.contains("menu-open")));
+  document.getElementById("menuCloseBtn").addEventListener("click", () => setOpen(false));
+  document.getElementById("menuScrim").addEventListener("click", () => setOpen(false));
+  document.querySelectorAll("footer .actions button").forEach(b => b.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (e) => { if(e.key === "Escape") setOpen(false); });
+  // Desktop: the tips sit behind a "How to play" button.
+  const footer = document.getElementById("gameMenu");
+  const helpBtn = document.getElementById("helpBtn");
+  const setHelp = (open) => {
+    footer.classList.toggle("help-open", open);
+    helpBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+  helpBtn.addEventListener("click", (e) => { e.stopPropagation(); setHelp(!footer.classList.contains("help-open")); });
+  document.addEventListener("click", (e) => { if(!e.target.closest("#howToPlay")) setHelp(false); });
+  document.addEventListener("keydown", (e) => { if(e.key === "Escape") setHelp(false); });
+})();
 // Clear all unlockables and stats when the reset button is clicked.  This
 // removes data from localStorage and resets in‑memory structures.  A
 // toast message confirms the action and a new run begins.
@@ -1194,11 +1454,22 @@ canvas.addEventListener("click", (e)=>{
   const x = (e.clientX - rect.left);
   const y = (e.clientY - rect.top);
   for(let c=0;c<TILE_COLS;c++){
-    const {x:xc,y:yc, half} = getTileCenter(targetRow,c,true);
-    if(Math.abs(x - xc) <= half && Math.abs(y - yc) <= half){ selectedCol=c; confirmSelection(); return; }
+    const {x:xc,y:yc, half, halfW} = getTileCenter(targetRow,c,true);
+    if(Math.abs(x - xc) <= halfW + bridge.spacing/2 && Math.abs(y - yc) <= half + bridge.spacing/2){ selectedCol=c; confirmSelection(); return; }
   }
 });
 
+// Which column of the current row is under a screen point (or null).
+function tileColumnAt(clientX, clientY){
+  if(!bridge) return null;
+  const rect = canvas.getBoundingClientRect();
+  const x = clientX - rect.left, y = clientY - rect.top;
+  for(let c=0;c<TILE_COLS;c++){
+    const {x:xc,y:yc,half,halfW} = getTileCenter(targetRow,c,true);
+    if(Math.abs(x-xc) <= halfW + bridge.spacing/2 && Math.abs(y-yc) <= half + bridge.spacing/2 + 6) return c;
+  }
+  return null;
+}
 // touch for selection & meadow nudges + jump
 let touchStart=null;
 canvas.addEventListener("touchstart", e=>{
@@ -1214,7 +1485,12 @@ canvas.addEventListener("touchend", e=>{
   const SWIPE = 24;
   if(phase===PHASE_BRIDGES){
     if(adx>ady && adx>SWIPE){ selectedCol = clamp(selectedCol + (dx>0?1:-1), 0, TILE_COLS-1); }
-    else if(adx<10 && ady<10 && dt<300){ confirmSelection(); }
+    else if(adx<12 && ady<12 && dt<450){
+      e.preventDefault(); // stop the follow-up click from firing a second jump
+      const tapped = tileColumnAt(t.clientX, t.clientY);
+      if(tapped !== null) selectedCol = tapped;
+      confirmSelection();
+    }
   } else if(phase===PHASE_MEADOW){
     if(adx<12 && ady<12){ bigRandomJump(meadow.players[0]); } else if(adx>ady){ meadow.input.dx = Math.sign(dx); meadow.input.dy=0; } else { meadow.input.dy = Math.sign(dy); meadow.input.dx=0; }
   }
@@ -1820,18 +2096,12 @@ function showAccessorySelectOverlay(options){
     const btn = document.createElement('button');
     btn.dataset.acc = acc;
     btn.textContent = acc === 'none' ? 'None' : acc.charAt(0).toUpperCase() + acc.slice(1);
-    btn.style.padding = '6px 10px';
-    btn.style.borderRadius = '8px';
-    btn.style.border = '2px solid #cfe9ff';
-    btn.style.cursor = 'pointer';
-    btn.style.background = (selected === acc) ? '#e0f0ff' : '#f5fbff';
-    btn.style.color = '#16324f';
-    btn.style.fontWeight = '600';
+    btn.type = 'button';
+    btn.className = 'chip' + (selected === acc ? ' is-selected' : '');
     btn.addEventListener('click', () => {
       selected = acc;
-      // Update highlighting
       Array.from(optsEl.children).forEach((child) => {
-        child.style.background = (child.dataset.acc === selected) ? '#e0f0ff' : '#f5fbff';
+        child.classList.toggle('is-selected', child.dataset.acc === selected);
       });
     });
     optsEl.appendChild(btn);
@@ -2789,14 +3059,22 @@ for (let r = 0; r < TILE_ROWS; r++) {
   IS_SMALL ? 3 : 6,                                  // slightly tighter on phones
   (IS_SMALL ? TILE_SPACING_BASE * 0.70 : TILE_SPACING_BASE) * (W / 980)
 );
+  // tileSize is the plank height; tileW its width.  On wide screens the planks
+  // are wider than tall so the bridge (and its text) fills more of the river.
   const tileSize = (riverH - (TILE_ROWS-1)*spacing) / TILE_ROWS;
-  const bw = TILE_COLS*(tileSize+spacing)-spacing;
-  const x0 = (W - bw)/2;
+  const sideways = IS_SMALL && !IS_PORTRAIT;
+  // Phones in portrait leave a strip on the left for the case-label rail.
+  const railW = (IS_SMALL && !sideways) ? 40 : 0;
+  const maxBW = sideways ? Math.min(W * 0.62, 560) : (IS_SMALL ? (W - 52 - railW) : Math.min(W * 0.58, 640));
+  const widthCap = (maxBW - (TILE_COLS-1)*spacing) / TILE_COLS;
+  const tileW = Math.max(24, Math.min(sideways ? tileSize * 3 : (IS_SMALL ? tileSize * 1.25 : tileSize * 1.7), widthCap));
+  const bw = TILE_COLS*(tileW+spacing)-spacing;
+  const x0 = (W - bw)/2 + railW/2;
   const y0 = RIVER_Y1 + 4;
-  return {grid, x0, y0, tileSize, spacing, seq, declension: DECLENSION_LABELS[BRIDGE_ORDER[levelIdx]]};
+  return {grid, x0, y0, tileSize, tileW, spacing, seq, declIdx: BRIDGE_ORDER[levelIdx], declension: DECLENSION_LABELS[BRIDGE_ORDER[levelIdx]]};
 }
 function sampleWrongEnding(exclude){ const pool=[]; for(const row of ENDINGS_ROWS) for(const e of row){ if(!exclude.has(e)) pool.push(e); } return pool[Math.floor(Math.random()*pool.length)]; }
-function getTileCenter(r,c,cssCoords=false){ const s = bridge.tileSize + bridge.spacing; const x = bridge.x0 + c*s + bridge.tileSize/2; const y = bridge.y0 + r*s + bridge.tileSize/2; if(cssCoords) return {x,y,half:bridge.tileSize/2}; return {x:x*DPR,y:y*DPR,half:bridge.tileSize/2*DPR}; }
+function getTileCenter(r,c,cssCoords=false){ const sx = bridge.tileW + bridge.spacing; const sy = bridge.tileSize + bridge.spacing; const x = bridge.x0 + c*sx + bridge.tileW/2; const y = bridge.y0 + r*sy + bridge.tileSize/2; if(cssCoords) return {x,y,half:bridge.tileSize/2,halfW:bridge.tileW/2}; return {x:x*DPR,y:y*DPR,half:bridge.tileSize/2*DPR,halfW:bridge.tileW/2*DPR}; }
 
 /***********************
  * FROG STATE & SELECTION FLOW (bridges)
@@ -2817,7 +3095,7 @@ const frog = {
 };
 
 function confirmSelection(){
-  if(!bridge || frog.jumping || (typeof gameOverFX !== "undefined" && gameOverFX.active)) return;
+  if(!bridge || frog.jumping || frog.sinkStart || (typeof gameOverFX !== "undefined" && gameOverFX.active)) return;
   const r = targetRow; const c = selectedCol;
   const {x,y} = getTileCenter(r,c,true);
   startJump(x,y, ()=>{
@@ -2825,6 +3103,7 @@ function confirmSelection(){
     frog.onBridge=true;
     if(tile.correct){
       tile.glow=1; addGlowBurst(x,y); chime();
+      addFloatText(x, y - bridge.tileSize/2, endingLabel(tile.ending));
       if(jakeModeActive){
         // In Jake mode we move upwards through rows.  Finishing when
         // we reach row 0.
@@ -2846,7 +3125,7 @@ function confirmSelection(){
         }
       }
     } else {
-      tile.crack=1; plop(); wrongStep(x,y);
+      tile.fallStart=performance.now(); plop(); wrongStep(x,y);
     }
   });
 }
@@ -2880,16 +3159,35 @@ function updateJump(dt) {
 
 function wrongStep(x,y){
   addSplash(x,y);
+  addBubbles(x,y);
   // Increment mistake counter for achievement tracking
   mistakes++;
+  // The plank drops away and the frog sinks before the life is lost.
+  frog.sinkStart = performance.now();
+  breakHeart();
   setTimeout(() => {
+    frog.sinkStart = 0;
     frog.lives--;
     if (frog.lives <= 0) {
       triggerGameOver();
     } else {
       resetToBridgeStart();
     }
-  }, 260);
+  }, 820);
+}
+function addBubbles(x,y){
+  for(let i=0;i<9;i++){
+    particles.push({x:x+(Math.random()*2-1)*14, y:y+Math.random()*6, vx:(Math.random()*2-1)*0.25, vy:-0.4-Math.random()*0.7, g:-0.012, life:0.7+Math.random()*0.6, t:-Math.random()*0.35, color:"rgba(240,252,255,.9)"});
+  }
+}
+let heartTimer = 0;
+function breakHeart(){
+  const el = document.getElementById("heartIcon");
+  if(!el) return;
+  el.textContent = "💔";
+  el.classList.remove("broken"); void el.offsetWidth; el.classList.add("broken");
+  clearTimeout(heartTimer);
+  heartTimer = setTimeout(() => { el.textContent = "♥"; el.classList.remove("broken"); }, 1100);
 }
 function resetToBridgeStart(){
   frog.onBridge = false;
@@ -2918,6 +3216,46 @@ function skipLevel(){
 /***********************
  * BRIDGE FLOW
  ***********************/
+// Header row of lily pads: one per bridge in this run, filled as they're crossed.
+function updateRunTrack(){
+  const el = document.getElementById("runTrack");
+  if(!el) return;
+  const idxs = practiceMode ? practiceLevelIndices : BRIDGE_ORDER.map((_, i) => i);
+  const key = idxs.join(",");
+  if(el.dataset.key !== key){
+    el.dataset.key = key;
+    el.innerHTML = idxs.map(i => {
+      const decl = DECLENSION_LABELS[BRIDGE_ORDER[i]] || "";
+      return `<li class="run-pad"><span class="pad-dot" aria-hidden="true"></span><span class="pad-label">${decl}</span></li>`;
+    }).join("");
+  }
+  const done = phase === PHASE_MEADOW ? idxs.length : level;
+  [...el.children].forEach((li, i) => {
+    li.className = "run-pad " + (i < done ? "is-done" : i === done ? "is-current" : "is-todo");
+    li.title = `${li.querySelector(".pad-label").textContent} Declension` + (i < done ? " — crossed" : i === done ? " — now" : "");
+  });
+}
+let lastBridgeBannerKey = "";
+let bridgeBannerTimer = 0;
+const DECLENSION_NAMES = {"1st":"1st Declension","2nd":"2nd Declension","2nd n.":"2nd Declension","3rd":"3rd Declension","3rd n.":"3rd Declension","4th":"4th Declension","4th n.":"4th Declension","5th":"5th Declension"};
+function showBridgeBanner(num, total, decl){
+  const el = document.getElementById("bridgeBanner");
+  if(!el) return;
+  const rect = canvas.getBoundingClientRect();
+  el.style.left = (rect.left + rect.width/2) + "px";
+  el.style.top = (rect.top + rect.height/2) + "px";
+  el.querySelector(".bb-kicker").textContent = practiceMode ? `Practice · Bridge ${num} of ${total}` : `Bridge ${num} of ${total}`;
+  el.querySelector(".bb-title").textContent = DECLENSION_NAMES[decl] || (decl + " Declension");
+  el.querySelector(".bb-sub").textContent = /n\.$/.test(decl) ? "Neuter nouns" : "Nom → Gen → Dat → Acc → Abl";
+  el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
+  clearTimeout(bridgeBannerTimer);
+  bridgeBannerTimer = setTimeout(() => el.classList.remove("show"), 1750);
+}
+window.replayBridgeBanner = function(){
+  if(phase !== PHASE_BRIDGES || !bridge) return;
+  const total = practiceMode ? practiceLevelIndices.length : TOTAL_BRIDGES;
+  showBridgeBanner(level + 1, total, bridge.declension);
+};
 function loadBridge(levelIdx, keepTimer=false){
   // Determine which declension index to build.  In practice mode the
   // level index refers to the position within the practice sequence,
@@ -2946,7 +3284,7 @@ function loadBridge(levelIdx, keepTimer=false){
   // Apply any unlocked accessory and skin to the frog for this run
   frog.accessory = nextAvatar.accessory || null;
   frog.skin = nextAvatar.skin || null;
-  startX = W/2;
+  startX = bridge.x0 + (TILE_COLS*(bridge.tileW+bridge.spacing)-bridge.spacing)/2;
   if(jakeModeActive){
     // In Jake mode start at the bottom of the bridge and move towards the top.
     startY = bridge.y0 + (bridge.tileSize + bridge.spacing) * (TILE_ROWS - 1) + bridge.tileSize/2 + 18;
@@ -2970,7 +3308,15 @@ function loadBridge(levelIdx, keepTimer=false){
     uiLevel.textContent = (levelIdx + 1);
   }
   uiLives.textContent=frog.lives;
+  updateRunTrack();
   if(!keepTimer) runStartTime = performance.now();
+  // Intro banner, once per bridge per run (not on resize or a lost life).
+  const bannerKey = runStartTime + ":" + progressLevel;
+  if(bannerKey !== lastBridgeBannerKey){
+    lastBridgeBannerKey = bannerKey;
+    const total = practiceMode ? practiceLevelIndices.length : TOTAL_BRIDGES;
+    showBridgeBanner(progressLevel + 1, total, bridge.declension);
+  }
   // Rainbow unlock banner (first time only when starting a run with rainbow avatar)
   if (((practiceMode ? progressLevel : levelIdx) === 0) && frog.rainbow && !rainbowShown) {
       triggerRainbowBanner();
@@ -3059,6 +3405,7 @@ const FROG_PATTERNS = ["none","spots","stripes","band"];
 
 function enterMeadow(){
   phase = PHASE_MEADOW;
+  updateRunTrack();
   lastRunElapsed = (performance.now()-runStartTime)/1000;
   // Update persistent scholar and endurance stats.  A mistake‑free run
   // increments the streak; otherwise the streak resets.  Every completed
@@ -3631,131 +3978,293 @@ function drawStorybookPond(time){
 function drawFlowers(time){ for(const f of flowers){ const sway=Math.sin(time*0.003+f.t)*2; ctx.save(); ctx.translate(f.x,f.y); ctx.rotate(sway*0.03); ctx.strokeStyle="#2f6"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,10+f.s*2); ctx.stroke(); ctx.fillStyle=f.c; ctx.beginPath(); ctx.arc(0,0,f.s,0,Math.PI*2); ctx.fill(); ctx.restore(); } }
 function drawBugs(time){ for(const b of bugs){ b.wob+=0.04; b.ang+=(Math.random()*0.5-0.25)*0.2; b.x+=Math.cos(b.ang)*b.spd; b.y+=Math.sin(b.ang)*b.spd + Math.sin(b.wob)*0.2; if(b.x<0) b.x=W; if(b.x>W) b.x=0; if(b.y<0) b.y=H; if(b.y>H) b.y=0; ctx.fillStyle=COLORS.bug; ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=0.3; ctx.beginPath(); ctx.arc(b.x,b.y,b.r+2,0,Math.PI*2); ctx.fillStyle = "#fffaad"; ctx.fill(); ctx.globalAlpha=1; } }
 
+// Floating "-ending ✓" labels that pop up from a tile after a correct jump.
+const floatTexts = [];
+function addFloatText(x, y, text){ floatTexts.push({x, y, text, t:0, life:1.15}); }
+function endingLabel(ending){
+  if(ending === "*") return "✓";
+  return ending.split("/").map(e => "-" + e).join(" / ") + "  ✓";
+}
+function drawFloatTexts(){
+  const now = performance.now();
+  if(!drawFloatTexts.last) drawFloatTexts.last = now;
+  const dt = Math.min(0.05, (now - drawFloatTexts.last) / 1000);
+  drawFloatTexts.last = now;
+  for(let i = floatTexts.length - 1; i >= 0; i--){
+    const f = floatTexts[i];
+    f.t += dt;
+    const p = f.t / f.life;
+    if(p >= 1){ floatTexts.splice(i, 1); continue; }
+    const pop = f.t < 0.18 ? 0.6 + (f.t / 0.18) * 0.5 : (f.t < 0.3 ? 1.1 - ((f.t - 0.18) / 0.12) * 0.1 : 1);
+    const alpha = p < 0.6 ? 1 : 1 - (p - 0.6) / 0.4;
+    const y = f.y - 34 - p * 42;
+    const size = Math.round(Math.max(18, Math.min(26, (bridge ? bridge.tileSize : 30) * 0.5)));
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(f.x, y);
+    ctx.scale(pop, pop);
+    ctx.font = `800 ${size}px system-ui, sans-serif`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const w = ctx.measureText(f.text).width + 22, h = size + 14;
+    ctx.shadowColor = "rgba(10,60,35,.35)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
+    ctx.fillStyle = "#1f8f5a";
+    roundRect(-w/2, -h/2, w, h, h/2, true, false);
+    ctx.shadowColor = "transparent";
+    ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = 1.5;
+    roundRect(-w/2 + 1.5, -h/2 + 1.5, w - 3, h - 3, h/2 - 1.5, false, true);
+    ctx.fillStyle = "#fff";
+    ctx.fillText(f.text, 0, 1);
+    ctx.restore();
+  }
+}
+
 function drawBridge(){
   if(!bridge) return;
+  const TW = bridge.tileW, TH = bridge.tileSize, SP = bridge.spacing;
   const pad=18;
-  const bw=TILE_COLS*(bridge.tileSize+bridge.spacing)-bridge.spacing;
-  const bh=TILE_ROWS*(bridge.tileSize+bridge.spacing)-bridge.spacing;
+  const bw=TILE_COLS*(TW+SP)-SP;
+  const bh=TILE_ROWS*(TH+SP)-SP;
   const bx=bridge.x0-pad, by=bridge.y0-pad;
+  const BC = bridgePalette();
+  const now = performance.now();
   ctx.save();ctx.fillStyle=COLORS.bridgeShadow;ctx.globalAlpha=.3;ctx.shadowColor="rgba(14,42,37,.34)";ctx.shadowBlur=20;roundRect(bx+7,by+10 + Math.sin(performance.now()*.002)*2,bw+pad*2,bh+pad*2,16,true,false);ctx.restore();
-  // Draw the bridge's outer edge with a vertical gradient to give it a raised appearance.
+  // Outer edge with a gentle vertical gradient for a raised look.
   {
     const edgeGrad = ctx.createLinearGradient(0, by, 0, by + bh + pad * 2);
-    // Lighter at the top and darker at the bottom for depth, but with a
-    // smaller contrast to prevent the top from appearing blown out.
-    // Keep the bridge edge colour consistent throughout to avoid a bright
-    // band at the top.  Only slightly darken the bottom edge.
-    edgeGrad.addColorStop(0, shadeColor(COLORS.bridgeEdge, 0));
-    edgeGrad.addColorStop(1, shadeColor(COLORS.bridgeEdge, -0.1));
+    edgeGrad.addColorStop(0, shadeColor(BC.bridgeEdge, 0));
+    edgeGrad.addColorStop(1, shadeColor(BC.bridgeEdge, -0.1));
     ctx.fillStyle = edgeGrad;
     roundRect(bx, by, bw + pad * 2, bh + pad * 2, 14, true, false);
   }
-  // Draw the bridge's interior with its own gradient to suggest thickness.
+  // Interior.
   {
     const innerGrad = ctx.createLinearGradient(0, by + 6, 0, by + 6 + (bh + pad * 2 - 12));
-    // Reduce the contrast of the inner gradient to soften the brightness at
-    // the top of the bridge.  A smaller positive/negative offset makes the
-    // plank surface less reflective.
-    // Minimise contrast in the inner gradient for a flatter look.  Do
-    // not lighten the top at all and only slightly darken the bottom.
-    innerGrad.addColorStop(0, shadeColor(COLORS.bridge, 0));
-    innerGrad.addColorStop(1, shadeColor(COLORS.bridge, -0.05));
+    innerGrad.addColorStop(0, shadeColor(BC.bridge, 0));
+    innerGrad.addColorStop(1, shadeColor(BC.bridge, -0.05));
     ctx.fillStyle = innerGrad;
     roundRect(bx + 6, by + 6, bw + pad * 2 - 12, bh + pad * 2 - 12, 10, true, false);
   }
-  // Draw posts with individual gradients to appear cylindrical.
+  // Posts.
   const postW = 10, postH = 18;
   for (let r = 0; r <= TILE_ROWS; r += 2) {
-    const y = bridge.y0 + r * (bridge.tileSize + bridge.spacing) - bridge.spacing / 2;
-    // Left post
-    {
+    const y = bridge.y0 + r * (TH + SP) - SP / 2;
+    for (const px of [bx - 6, bx + bw + pad * 2 - postW + 6]) {
       const g = ctx.createLinearGradient(0, y, 0, y + postH);
-      g.addColorStop(0, shadeColor(COLORS.post, 0.25));
-      g.addColorStop(1, shadeColor(COLORS.post, -0.25));
+      g.addColorStop(0, shadeColor(BC.post, 0.25));
+      g.addColorStop(1, shadeColor(BC.post, -0.25));
       ctx.fillStyle = g;
-      ctx.fillRect(bx - 6, y, postW, postH);
-    }
-    // Right post
-    {
-      const g = ctx.createLinearGradient(0, y, 0, y + postH);
-      g.addColorStop(0, shadeColor(COLORS.post, 0.25));
-      g.addColorStop(1, shadeColor(COLORS.post, -0.25));
-      ctx.fillStyle = g;
-      ctx.fillRect(bx + bw + pad * 2 - postW + 6, y, postW, postH);
+      ctx.fillRect(px, y, postW, postH);
     }
   }
-  ctx.strokeStyle=COLORS.rope; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(bx+4,by+6); ctx.quadraticCurveTo(bx+bw/2,by-16,bx+bw+pad*2-4,by+6); ctx.moveTo(bx+4,by+bh+pad*2-6); ctx.quadraticCurveTo(bx+bw/2,by+bh+pad*2+16,bx+bw+pad*2-4,by+bh+pad*2-6); ctx.stroke();
-  ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.font=`${Math.max(18, bridge.tileSize*0.46)}px ui-sans-serif`;
-  for(let r=0;r<TILE_ROWS;r++) for(let c=0;c<TILE_COLS;c++){
-    const tile=bridge.grid[r][c]; const x=bridge.x0 + c*(bridge.tileSize+bridge.spacing); const y=bridge.y0 + r*(bridge.tileSize+bridge.spacing);
-    // Fill the plank: use a vertical gradient on intact tiles to simulate
-    // wood grain, and a solid grey for collapsed (dead) tiles.
-    if(tile.dead){
-      ctx.fillStyle = "#999";
-      roundRect(x,y,bridge.tileSize,bridge.tileSize,6,true,false);
+  ctx.strokeStyle=BC.rope; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(bx+4,by+6); ctx.quadraticCurveTo(bx+bw/2+pad,by-16,bx+bw+pad*2-4,by+6); ctx.moveTo(bx+4,by+bh+pad*2-6); ctx.quadraticCurveTo(bx+bw/2+pad,by+bh+pad*2+16,bx+bw+pad*2-4,by+bh+pad*2-6); ctx.stroke();
+  ctx.textAlign="center"; ctx.textBaseline="middle";
 
-      // Draw side edges on the plank for a subtle 3D effect.  Darker shades on the right and bottom edges
-      // create the illusion of depth, while lighter shades on the top and left edges act as highlights.
-      try {
-        const edgeDark = shadeColor(COLORS.plank, -0.35);
-        const edgeLight = shadeColor(COLORS.plank, 0.35);
-        // Right edge (vertical strip)
-        ctx.fillStyle = edgeDark;
-        ctx.fillRect(x + bridge.tileSize - 2, y + 1, 2, bridge.tileSize - 2);
-        // Bottom edge (horizontal strip)
-        ctx.fillRect(x + 1, y + bridge.tileSize - 2, bridge.tileSize - 2, 2);
-        // Top highlight
-        ctx.fillStyle = edgeLight;
-        ctx.fillRect(x + 1, y, bridge.tileSize - 2, 1);
-        // Left highlight
-        ctx.fillRect(x, y + 1, 1, bridge.tileSize - 2);
-      } catch (_e) {
-        /* If shadeColor isn't available, skip edge drawing gracefully. */
-      }
-    } else {
-      const grad = ctx.createLinearGradient(x, y, x, y + bridge.tileSize);
-      // Lighten the top and darken the bottom for depth, but use a
-      // reduced contrast to avoid overly bright highlights.  Smaller
-      // positive/negative offsets produce a gentler transition.
-      // Reduce contrast on each plank.  Only gently lighten the top and
-      // gently darken the bottom so the planks do not appear overly bright.
-      grad.addColorStop(0, shadeColor(COLORS.plank, 0.05));
-      grad.addColorStop(1, shadeColor(COLORS.plank, -0.05));
-      ctx.fillStyle = grad;
-      roundRect(x,y,bridge.tileSize,bridge.tileSize,6,true,false);
-    }
-    ctx.save();ctx.strokeStyle="rgba(112,76,42,.24)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+7,y+bridge.tileSize*.72);ctx.bezierCurveTo(x+bridge.tileSize*.32,y+bridge.tileSize*.64,x+bridge.tileSize*.66,y+bridge.tileSize*.82,x+bridge.tileSize-7,y+bridge.tileSize*.69);ctx.stroke();ctx.restore();
-    ctx.fillStyle="rgba(62,48,31,.24)"; ctx.beginPath(); ctx.arc(x+6,y+6,1.35,0,Math.PI*2);ctx.arc(x+bridge.tileSize-6,y+6,1.35,0,Math.PI*2);ctx.fill();
-    const padIn = 6; const panelR = 9;ctx.save();ctx.fillStyle="rgba(70,48,28,.18)";roundRect(x+padIn,y+padIn+2,bridge.tileSize-padIn*2,bridge.tileSize-padIn*2,panelR,true,false);ctx.fillStyle=COLORS.tilePanel;ctx.shadowColor="rgba(44,63,55,.12)";ctx.shadowBlur=3;roundRect(x+padIn,y+padIn,bridge.tileSize-padIn*2,bridge.tileSize-padIn*2,panelR,true,false);ctx.strokeStyle="rgba(255,255,255,.72)";ctx.lineWidth=1;roundRect(x+padIn+1,y+padIn+1,bridge.tileSize-padIn*2-2,bridge.tileSize-padIn*2-2,panelR-1,false,true);ctx.restore();
-    if(tile.glow>0){ctx.save();ctx.globalAlpha=tile.glow*.72;ctx.fillStyle="rgba(116,231,158,.55)";ctx.shadowColor=COLORS.tileGlow;ctx.shadowBlur=22;roundRect(x+3,y+3,bridge.tileSize-6,bridge.tileSize-6,9,true,false);ctx.globalAlpha=tile.glow;ctx.strokeStyle="#eafff1";ctx.lineWidth=2;roundRect(x+5,y+5,bridge.tileSize-10,bridge.tileSize-10,8,false,true);ctx.restore();tile.glow=Math.max(0,tile.glow-.025);}
-    if(tile.crack>0){ const k=tile.crack; ctx.strokeStyle="#333"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x+bridge.tileSize*0.2,y+bridge.tileSize*0.2); ctx.lineTo(x+bridge.tileSize*0.8,y+bridge.tileSize*0.8); ctx.moveTo(x+bridge.tileSize*0.8,y+bridge.tileSize*0.2); ctx.lineTo(x+bridge.tileSize*0.2,y+bridge.tileSize*0.8); ctx.stroke(); tile.crack=Math.max(0,k-0.03); if(tile.crack===0) tile.dead=true; }
-    // text is large/high contrast for readability
-    // If practice mode is active and this row's case is disabled, overlay
-    // the tile with a semi‑transparent cover and skip drawing the text.
+  const drawTileText = (tile, x, y) => {
+    ctx.fillStyle=COLORS.tileText;
+    ctx.shadowColor = "rgba(0,0,0,0.35)";
+    ctx.shadowBlur = 4;
+    ctx.shadowOffsetY = 2;
+    fitText(tile.ending, x+TW/2, y+TH/2, TW*0.82);
+    ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  };
+
+  for(let r=0;r<TILE_ROWS;r++) for(let c=0;c<TILE_COLS;c++){
+    const tile=bridge.grid[r][c]; const x=bridge.x0 + c*(TW+SP); const y=bridge.y0 + r*(TH+SP);
     const disabledRow = practiceMode && !practiceCases[caseOrder[r]];
+    // A wrong plank breaks away and leaves a hole of open water.
+    if(tile.dead || tile.fallStart){
+      drawWaterHole(x, y, TW, TH, now);
+      const e = tile.fallStart ? (now - tile.fallStart) / 750 : 1;
+      if(e < 1){
+        drawFallingPlank(tile, x, y, TW, TH, e, c, BC, disabledRow);
+      } else {
+        tile.dead = true; tile.fallStart = 0;
+        if(!disabledRow){
+          ctx.save(); ctx.globalAlpha = .55; ctx.fillStyle = "#e8f7ff";
+          ctx.font = `700 ${Math.max(11, Math.floor(TH*0.36))}px system-ui, sans-serif`;
+          ctx.fillText(tile.ending, x+TW/2, y+TH/2);
+          ctx.restore();
+        }
+      }
+      continue;
+    }
+    {
+      const grad = ctx.createLinearGradient(x, y, x, y + TH);
+      grad.addColorStop(0, shadeColor(BC.plank, 0.05));
+      grad.addColorStop(1, shadeColor(BC.plank, -0.05));
+      ctx.fillStyle = grad;
+      roundRect(x,y,TW,TH,6,true,false);
+    }
+    ctx.save();ctx.strokeStyle="rgba(112,76,42,.24)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+7,y+TH*.72);ctx.bezierCurveTo(x+TW*.32,y+TH*.64,x+TW*.66,y+TH*.82,x+TW-7,y+TH*.69);ctx.stroke();ctx.restore();
+    ctx.fillStyle="rgba(62,48,31,.24)"; ctx.beginPath(); ctx.arc(x+6,y+6,1.35,0,Math.PI*2);ctx.arc(x+TW-6,y+6,1.35,0,Math.PI*2);ctx.fill();
+    const padIn = Math.max(4, Math.min(6, TH*0.12)); const panelR = 9;
+    ctx.save();ctx.fillStyle="rgba(70,48,28,.18)";roundRect(x+padIn,y+padIn+2,TW-padIn*2,TH-padIn*2,panelR,true,false);ctx.fillStyle=COLORS.tilePanel;ctx.shadowColor="rgba(44,63,55,.12)";ctx.shadowBlur=3;roundRect(x+padIn,y+padIn,TW-padIn*2,TH-padIn*2,panelR,true,false);ctx.strokeStyle="rgba(255,255,255,.72)";ctx.lineWidth=1;roundRect(x+padIn+1,y+padIn+1,TW-padIn*2-2,TH-padIn*2-2,panelR-1,false,true);ctx.restore();
+    // Correct jump: a bright green flash that fades out.
+    if(tile.glow>0){ctx.save();ctx.globalAlpha=Math.min(1,tile.glow*1.1);ctx.fillStyle="rgba(64,200,120,.8)";ctx.shadowColor="#5be39a";ctx.shadowBlur=26;roundRect(x+2,y+2,TW-4,TH-4,9,true,false);ctx.globalAlpha=tile.glow;ctx.strokeStyle="#eafff1";ctx.lineWidth=3;roundRect(x+4,y+4,TW-8,TH-8,8,false,true);ctx.restore();tile.glow=Math.max(0,tile.glow-.02);}
+    // Practice mode covers rows (cases) the student turned off.
     if(disabledRow){
       ctx.fillStyle = 'rgba(50,50,50,0.5)';
-      ctx.fillRect(x, y, bridge.tileSize, bridge.tileSize);
+      ctx.fillRect(x, y, TW, TH);
     } else {
-      ctx.fillStyle=COLORS.tileText;
-      // Add a subtle drop shadow to improve contrast of text on tiles.
-      ctx.shadowColor = "rgba(0,0,0,0.35)";
-      ctx.shadowBlur = 4;
-      ctx.shadowOffsetY = 2;
-      fitText(tile.ending, x+bridge.tileSize/2, y+bridge.tileSize/2, bridge.tileSize*0.8);
-      // Reset shadow so other drawings aren’t affected.
-      ctx.shadowColor = "transparent";
+      drawTileText(tile, x, y);
     }
   }
-  if(targetRow>=0 && targetRow<TILE_ROWS){const {x,y,half}=getTileCenter(targetRow,selectedCol,true);const bob=Math.sin(performance.now()*.006)*2;ctx.save();ctx.fillStyle="rgba(244,201,93,.16)";roundRect(x-half-3,y-half-3,(half*2)+6,(half*2)+6,10,true,false);ctx.strokeStyle=COLORS.accent;ctx.lineWidth=3;ctx.shadowColor=COLORS.accent;ctx.shadowBlur=12;roundRect(x-half-2,y-half-2,(half*2)+4,(half*2)+4,9,false,true);ctx.shadowBlur=5;ctx.fillStyle=COLORS.accent;ctx.beginPath();ctx.moveTo(x-6,y-half-9+bob);ctx.lineTo(x+6,y-half-9+bob);ctx.lineTo(x,y-half-3+bob);ctx.closePath();ctx.fill();ctx.restore();}
-  const title=bridge.declension+" Declension";ctx.font=`800 ${Math.max(16,bridge.tileSize*.38)}px ui-rounded, system-ui`;const titleW=ctx.measureText(title).width+28;const titleY=bridge.y0-34;const titleX=IS_SMALL?W/2:Math.max(titleW/2+14,bridge.x0-titleW/2-16);ctx.save();ctx.fillStyle="rgba(250,255,252,.9)";ctx.shadowColor="rgba(14,42,37,.2)";ctx.shadowBlur=12;roundRect(titleX-titleW/2,titleY-15,titleW,30,15,true,false);ctx.shadowColor="transparent";ctx.fillStyle=COLORS.tileText;ctx.fillText(title,titleX,titleY);ctx.restore();
+
+  // Current row and selected tile: an outlined row band, then a lifted,
+  // pulsing gold tile so it's obvious where the frog will jump.
+  if(targetRow>=0 && targetRow<TILE_ROWS && !frog.jumping && !frog.sinkStart){
+    const pulse = 0.5 + 0.5*Math.sin(now*.008);
+    const rowY = bridge.y0 + targetRow*(TH+SP);
+    ctx.save();
+    ctx.strokeStyle = "rgba(255,236,160,.7)"; ctx.lineWidth = 2; ctx.setLineDash([6,5]);
+    roundRect(bridge.x0-5, rowY-4, bw+10, TH+8, 10, false, true);
+    ctx.restore();
+
+    const {x,y,half,halfW}=getTileCenter(targetRow,selectedCol,true);
+    const lift = 3;
+    const tx = x-halfW, ty = y-half-lift;
+    ctx.save();
+    ctx.fillStyle="rgba(40,25,10,.35)"; ctx.shadowColor="rgba(0,0,0,.35)"; ctx.shadowBlur=12; ctx.shadowOffsetY=6;
+    roundRect(tx, ty, halfW*2, half*2, 8, true, false);
+    ctx.restore();
+    ctx.save();
+    const gold = ctx.createLinearGradient(0, ty, 0, ty + half*2);
+    gold.addColorStop(0, "#ffe27a"); gold.addColorStop(1, "#f6b62a");
+    ctx.fillStyle = gold;
+    ctx.shadowColor="#ffcf3a"; ctx.shadowBlur=12+10*pulse;
+    roundRect(tx, ty, halfW*2, half*2, 8, true, false);
+    ctx.shadowBlur=0;
+    ctx.strokeStyle="#b97800"; ctx.lineWidth=3;
+    roundRect(tx-1, ty-1, halfW*2+2, half*2+2, 9, false, true);
+    ctx.strokeStyle=`rgba(255,255,255,${0.6+0.35*pulse})`; ctx.lineWidth=2;
+    roundRect(tx+3, ty+3, halfW*2-6, half*2-6, 6, false, true);
+    ctx.restore();
+    const tile = bridge.grid[targetRow][selectedCol];
+    if(!(practiceMode && !practiceCases[caseOrder[targetRow]])){
+      ctx.save(); ctx.textAlign="center"; ctx.textBaseline="middle";
+      drawTileText(tile, tx, ty);
+      ctx.restore();
+    }
+  }
+
+  drawCaseRail(bx, TH, SP);
+
+  // Declension label.  Desktop: a card beside the bridge ("BRIDGE 2 OF 8 /
+  // 2nd / Declension").  Phones: one line centred above the frog.
+  const total = practiceMode ? practiceLevelIndices.length : TOTAL_BRIDGES;
+  ctx.save();
+  ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.font=`850 30px ui-rounded, system-ui, sans-serif`;
+  const bridgeCx = bridge.x0 + bw/2;
+  const rightEdge = bx + bw + pad*2;
+  const sideRoom = W - rightEdge - 20;
+  if(IS_SMALL || IS_PORTRAIT || sideRoom < Math.max(120, ctx.measureText(bridge.declension).width + 30)){
+    const title = `${bridge.declension} Declension · ${level+1} of ${total}`;
+    ctx.font=`800 15px ui-rounded, system-ui, sans-serif`;
+    const titleW=ctx.measureText(title).width+28, titleH=30;
+    const titleY=Math.max(titleH/2+4, bridge.y0 - TH/2 - 18 - 22 - titleH/2);
+    ctx.fillStyle="rgba(250,255,252,.94)";ctx.shadowColor="rgba(14,42,37,.25)";ctx.shadowBlur=10;
+    const tcx = Math.min(W - titleW/2 - 6, Math.max(titleW/2 + 6, bridgeCx));
+    roundRect(tcx-titleW/2,titleY-titleH/2,titleW,titleH,titleH/2,true,false);
+    ctx.shadowColor="transparent";ctx.fillStyle=COLORS.tileText;
+    ctx.fillText(title,tcx,titleY+1);
+  } else {
+    const big = Math.round(Math.max(22, Math.min(30, TH*.62)));
+    const lines = [
+      {text:`BRIDGE ${level+1} OF ${total}`, font:`800 11px system-ui, sans-serif`, color:"#5e7772", h:16},
+      {text:bridge.declension, font:`850 ${big}px ui-rounded, system-ui, sans-serif`, color:COLORS.tileText, h:big+6},
+      {text:"Declension", font:`750 13px system-ui, sans-serif`, color:COLORS.tileText, h:18},
+    ];
+    let cardW = 0;
+    for(const l of lines){ ctx.font=l.font; cardW=Math.max(cardW, ctx.measureText(l.text).width); }
+    cardW += 30;
+    const cardH = lines.reduce((s,l)=>s+l.h,0) + 18;
+    const room = sideRoom;
+    const cx = room >= cardW ? rightEdge + 20 + cardW/2 : Math.min(W - cardW/2 - 10, rightEdge - 10 - cardW/2);
+    const cy = room >= cardW ? bridge.y0 + cardH/2 : Math.max(cardH/2+6, by - cardH/2 - 10);
+    ctx.fillStyle="rgba(250,255,252,.94)";ctx.shadowColor="rgba(14,42,37,.25)";ctx.shadowBlur=14;
+    roundRect(cx-cardW/2, cy-cardH/2, cardW, cardH, 16, true, false);
+    ctx.shadowColor="transparent";
+    let ly = cy - cardH/2 + 9;
+    for(const l of lines){ ctx.font=l.font; ctx.fillStyle=l.color; ctx.fillText(l.text, cx, ly + l.h/2); ly += l.h; }
+  }
+  ctx.restore();
+}
+
+
+// Open water where a plank broke away.
+function drawWaterHole(x, y, w, h, now){
+  ctx.save();
+  const g = ctx.createLinearGradient(0, y, 0, y + h);
+  g.addColorStop(0, shadeColor(COLORS.river2, -0.25));
+  g.addColorStop(1, COLORS.river1);
+  ctx.fillStyle = g;
+  roundRect(x + 1, y + 1, w - 2, h - 2, 7, true, false);
+  ctx.strokeStyle = "rgba(220,245,255,.45)"; ctx.lineWidth = 1.5;
+  const wob = Math.sin(now * .004 + x) * 3;
+  ctx.beginPath(); ctx.ellipse(x + w/2 + wob, y + h/2, w*0.28, h*0.16, 0, 0, Math.PI*2); ctx.stroke();
+  ctx.restore();
+}
+// The broken plank cracks, tips and sinks out of view.
+function drawFallingPlank(tile, x, y, w, h, e, c, BC, disabledRow){
+  ctx.save();
+  ctx.translate(x + w/2, y + h/2 + e*e*h*0.7);
+  ctx.rotate((c % 2 ? 1 : -1) * e * 0.5);
+  const k = 1 - e*0.45; ctx.scale(k, k);
+  ctx.globalAlpha = 1 - e;
+  ctx.fillStyle = BC.plank; roundRect(-w/2, -h/2, w, h, 6, true, false);
+  ctx.fillStyle = "#ffd8ce"; roundRect(-w/2+5, -h/2+5, w-10, h-10, 8, true, false);
+  ctx.strokeStyle = "#5b2d1f"; ctx.lineWidth = 2.5; ctx.beginPath();
+  ctx.moveTo(-w*0.05, -h/2); ctx.lineTo(w*0.06, -h*0.1); ctx.lineTo(-w*0.08, h*0.12); ctx.lineTo(w*0.03, h/2);
+  ctx.stroke();
+  if(!disabledRow){ ctx.fillStyle = "#8a2a1c"; ctx.font = `750 ${Math.max(12, Math.floor(h*0.5))}px system-ui, sans-serif`; ctx.fillText(tile.ending, 0, 1); }
+  ctx.restore();
+}
+// Case labels (Nom Sg ... Abl Pl) down the left side of the bridge; the row
+// the frog jumps to next is lit gold.
+function drawCaseRail(bx, TH, SP){
+  const compact = bx < 70;
+  ctx.save();
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const nextRow = (frog.jumping || frog.sinkStart) ? -1 : targetRow;
+  for(let r = 0; r < TILE_ROWS; r++){
+    const label = CASE_LABELS[caseOrder[r]] || "";
+    const [cs, num] = label.replace(/\./g, "").split(" ");
+    const cy = bridge.y0 + r*(TH+SP) + TH/2;
+    const passed = jakeModeActive ? r > targetRow : r < targetRow;
+    const off = practiceMode && !practiceCases[caseOrder[r]];
+    const lit = r === nextRow;
+    let w, h, cx;
+    if(compact){
+      w = 36; h = Math.min(TH, 34); cx = Math.max(w/2 + 3, bx - 6 - w/2);
+    } else {
+      ctx.font = "800 12px system-ui, sans-serif";
+      w = ctx.measureText(cs + " " + num).width + 18; h = Math.min(TH, 26); cx = bx - 12 - w/2;
+    }
+    ctx.globalAlpha = off ? 0.4 : 1;
+    ctx.fillStyle = lit ? "#ffd75a" : (passed ? "rgba(214,245,226,.92)" : "rgba(250,255,252,.86)");
+    ctx.shadowColor = lit ? "rgba(255,200,40,.7)" : "rgba(14,42,37,.18)"; ctx.shadowBlur = lit ? 12 : 4;
+    roundRect(cx - w/2, cy - h/2, w, h, Math.min(10, h/2), true, false);
+    ctx.shadowBlur = 0; ctx.shadowColor = "transparent";
+    if(lit){ ctx.strokeStyle = "#b97800"; ctx.lineWidth = 2; roundRect(cx - w/2, cy - h/2, w, h, Math.min(10, h/2), false, true); }
+    ctx.fillStyle = lit ? "#3b2a00" : (passed ? "#1d6b4f" : "#2c4a44");
+    if(compact){
+      ctx.font = `850 ${h >= 26 ? 11 : 10}px system-ui, sans-serif`;
+      ctx.fillText(cs, cx, cy - (h >= 22 ? 5 : 0) );
+      if(h >= 22){ ctx.font = "700 9px system-ui, sans-serif"; ctx.fillText(num, cx, cy + 7); }
+    } else {
+      ctx.font = "800 12px system-ui, sans-serif";
+      ctx.fillText(cs + " " + num, cx, cy + 1);
+    }
+  }
+  ctx.restore();
 }
 
 function roundRect(x,y,w,h,r,fill,stroke){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); if(fill) ctx.fill(); if(stroke) ctx.stroke(); }
 function fitText(text, x, y, maxW){
   // Fit every ending inside its own card; long forms may shrink further.
   const base = bridge ? bridge.tileSize : 22;
-  const start = Math.floor(base * (IS_SMALL ? 0.54 : 0.48));
+  const start = Math.floor(base * (IS_SMALL ? (IS_PORTRAIT ? 0.54 : 0.72) : 0.6));
   const minSize = Math.max(13, Math.floor(base * 0.30));
 
   let size = start;
@@ -3789,7 +4298,11 @@ const baseY = Math.round(frogBase * 0.73);
   // accessory drawing helper to size decorations relative to the frog.
   frog.r = baseX;
 
-  ctx.save();ctx.translate(frog.x,frog.y-hop*baseY*1.2);ctx.scale(sx,sy);
+  // Sinking after a wrong tile: drop, shrink and fade into the water.
+  const sink = frog.sinkStart ? Math.min(1, (performance.now() - frog.sinkStart) / 650) : 0;
+  ctx.save();ctx.translate(frog.x,frog.y-hop*baseY*1.2 + sink*baseY*1.1);
+  if(sink>0){ ctx.globalAlpha = 1 - sink*0.92; const k = 1 - sink*0.45; ctx.scale(k,k); ctx.rotate(Math.sin(sink*9)*0.12); }
+  ctx.scale(sx,sy);
   // body fill prioritises special skins first, then rainbow, then plain colour
   // Choose body fill based on special skins, rainbow state, or plain colour.
   if (frog.skin === 'metalSkin') {
@@ -3888,8 +4401,9 @@ function runSelfTests(){
   for(let d=0; d<8; d++){ const seq = SEQS[d]; if(seq.length!==10){ ok=false; errs.push(`Declension ${d} sequence length ${seq.length} != 10`); } for(let r=0;r<10;r++){ if(typeof seq[r]!=="string"){ ok=false; errs.push(`Bad type at declension ${d}, row ${r}`);} } }
   const tmpBridge = makeBridge(0);
   for(let r=0;r<TILE_ROWS;r++){ const row = tmpBridge.grid[r]; const count = row.reduce((n,t)=>n+(t.correct?1:0),0); if(count!==1){ ok=false; errs.push(`Row ${r} has ${count} correct tiles (expected 1)`); } }
-  selectedCol=0; selectedCol=clamp(selectedCol-1,0,TILE_COLS-1); if(selectedCol!==0){ ok=false; errs.push("clamp/selection underflow"); }
-  selectedCol=TILE_COLS-1; selectedCol=clamp(selectedCol+1,0,TILE_COLS-1); if(selectedCol!==TILE_COLS-1){ ok=false; errs.push("clamp/selection overflow"); }
+  // Check clamping with local values so the player's selection isn't moved.
+  if(clamp(0-1,0,TILE_COLS-1)!==0){ ok=false; errs.push("clamp/selection underflow"); }
+  if(clamp(TILE_COLS-1+1,0,TILE_COLS-1)!==TILE_COLS-1){ ok=false; errs.push("clamp/selection overflow"); }
   if(!ok){ console.group("%cSelf-tests failed","color:#b00020;font-weight:bold"); errs.forEach(e=>console.error(e)); console.groupEnd(); showToast("Self-tests failed — see console for details"); }
   else { console.log("%cSelf-tests passed","color:#0a7a2a;font-weight:bold"); }
 }
@@ -3970,6 +4484,8 @@ function loop(now){
     if (typeof drawAmbientEffects === 'function') drawAmbientEffects();
     // Draw particle effects (splash, rings) above the lighting and ambient overlays.
     drawParticles(dt);
+    // "-ending ✓" pop-ups sit above the frog so they're never hidden.
+    drawFloatTexts();
     // Apply a bloom pass to the scene to create a subtle glow around bright areas.
     if (typeof applyBloom === 'function') applyBloom();
     // Weather overlay (rain or snow) on top of the scene
@@ -4036,8 +4552,21 @@ window.addEventListener("error", (e)=>{   console.error("Window error:", e.error
 </script>
 <!-- Login overlay, teacher dashboard, and logout button -->
 <div id="loginOverlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); display:flex; align-items:center; justify-content:center; z-index:10000;">
-  <div id="loginBox" style="background:#fff; padding:20px; border-radius:8px; display:flex; flex-direction:column; gap:10px; width:320px; text-align:center;">
-    <h2>Welcome to Latin Frogger</h2>
+  <div id="startPanel">
+    <div class="start-scene" aria-hidden="true"><span class="start-frog">🐸</span><span class="start-pad"></span><span class="start-ripple"></span></div>
+    <p class="start-kicker">Declension Bridges</p>
+    <h2>Latin Frogger</h2>
+    <p class="start-sub">Cross 8 bridges by hopping on the right case ending, one row at a time.</p>
+    <button type="button" id="playBtn">▶ Play</button>
+    <div class="start-row">
+      <button type="button" id="startPracticeBtn">Practice Mode</button>
+      <button type="button" id="showSignInBtn">Sign in</button>
+    </div>
+    <p class="start-note" id="startNote">Sign in to save your best time. You can play without an account.</p>
+  </div>
+  <div id="loginBox" style="background:#fff; padding:20px; border-radius:8px; display:none; flex-direction:column; gap:10px; width:320px; text-align:center;">
+    <button type="button" id="backToStartBtn">← Back</button>
+    <h2>Sign in</h2>
     <input id="loginEmail" type="email" placeholder="Email" style="padding:8px;">
     <input id="loginPassword" type="password" placeholder="Password" style="padding:8px;">
     <button id="signInBtn" style="padding:8px;">Sign In</button>
@@ -4083,8 +4612,45 @@ window.addEventListener("error", (e)=>{   console.error("Window error:", e.error
   const teacherEmail = "acornish@gmail.com";
   let isGuest = true;
   let currentUser = null;
-  function showLogin(){ document.getElementById("loginOverlay").style.display = "flex"; }
-  function hideLogin(){ document.getElementById("loginOverlay").style.display = "none"; }
+  function showStartPanel(){
+    document.getElementById("startPanel").style.display = "flex";
+    document.getElementById("loginBox").style.display = "none";
+  }
+  function showSignInPanel(){
+    document.getElementById("startPanel").style.display = "none";
+    document.getElementById("loginBox").style.display = "flex";
+    document.getElementById("loginEmail").focus();
+  }
+  function showLogin(){ showStartPanel(); document.getElementById("loginOverlay").style.display = "flex"; }
+  function setStartUser(user){
+    document.getElementById("showSignInBtn").style.display = user ? "none" : "";
+    document.getElementById("startNote").textContent = user
+      ? "Signed in as " + (user.email || user.displayName || "you") + ". Your best time will be saved."
+      : "Sign in to save your best time. You can play without an account.";
+  }
+  // Start screen buttons.
+  document.getElementById("playBtn").addEventListener("click", function(){
+    if (!currentUser) isGuest = true;
+    hideLogin();
+    // Restart so the timer starts now, unless the accessory picker is up
+    // (choosing an accessory starts the run).
+    const acc = document.getElementById("accOverlay");
+    if (!acc || acc.style.display === "none") document.getElementById("restartBtn").click();
+  });
+  document.getElementById("startPracticeBtn").addEventListener("click", function(){
+    if (!currentUser) isGuest = true;
+    hideLogin();
+    if (!practiceMode) document.getElementById("practiceBtn").click();
+  });
+  document.getElementById("showSignInBtn").addEventListener("click", showSignInPanel);
+  document.getElementById("backToStartBtn").addEventListener("click", showStartPanel);
+  function hideLogin(){
+    const el = document.getElementById("loginOverlay");
+    const wasOpen = el.style.display !== "none";
+    el.style.display = "none";
+    // The first bridge's intro banner played behind the sign-in screen; show it again.
+    if (wasOpen && typeof window.replayBridgeBanner === "function") window.replayBridgeBanner();
+  }
   function showDashboard(){ document.getElementById("teacherOverlay").style.display = "flex"; }
   function hideDashboard(){ document.getElementById("teacherOverlay").style.display = "none"; }
   // Prevent game keybindings from intercepting login input
@@ -4171,15 +4737,22 @@ window.addEventListener("error", (e)=>{   console.error("Window error:", e.error
     if (user) {
       currentUser = user;
       isGuest = false;
-      hideLogin();
+      setStartUser(user);
+      // Signing in from the sign-in panel goes straight to the game; a
+      // returning player still sees the start screen.
+      if (document.getElementById("loginBox").style.display !== "none") {
+        hideLogin();
+        document.getElementById("restartBtn").click();
+      }
       document.getElementById("logoutBtn").style.display = "block";
       if (user.email === teacherEmail) {
         document.getElementById("teacherDashBtn").style.display = "block";
       }
     } else {
       currentUser = null;
-      // Always show the login overlay if no user is signed in
-      showLogin();
+      setStartUser(null);
+      // Show the start screen if no user is signed in, unless they already chose to play.
+      if (!isGuest || document.getElementById("loginOverlay").style.display !== "none") showLogin();
       document.getElementById("logoutBtn").style.display = "none";
       document.getElementById("teacherDashBtn").style.display = "none";
     }
