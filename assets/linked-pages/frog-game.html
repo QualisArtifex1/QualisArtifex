@@ -80,18 +80,15 @@
   #clearUnlocksBtn{color:#4d6863;background:rgba(250,255,252,.74);border-color:var(--line);box-shadow:none}
   #practiceBtn{color:#173a34;background:linear-gradient(180deg,#f7d878,#edbf45);border-color:#dbab31}
   .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#fff3f1;color:#852d27;border:1px solid #efb7b2;padding:10px 16px;border-radius:12px;box-shadow:var(--shadow);font-size:13px;z-index:9999;display:none}
-  #winOverlay{position:absolute;top:14%;left:50%;transform:translateX(-50%);align-items:center;justify-content:center;gap:12px;background:rgba(250,255,252,.94);border:1px solid rgba(255,255,255,.86);border-radius:20px;padding:18px 20px;display:none;z-index:20;box-shadow:var(--shadow);backdrop-filter:blur(18px)}
-  #winOverlay .time{color:var(--ink);font-weight:850;font-size:17px;white-space:nowrap}
   #accOverlay>div,#practiceOverlay>div,#loginBox,#teacherOverlay>div{
     border:1px solid rgba(255,255,255,.86)!important;border-radius:24px!important;
     background:rgba(250,255,252,.96)!important;box-shadow:0 24px 70px rgba(10,45,40,.28)!important;
     backdrop-filter:blur(22px)
   }
   #loginOverlay,#teacherOverlay{background:rgba(10,38,34,.66)!important;backdrop-filter:blur(10px)}
-  #loginBox{padding:26px!important;width:min(360px,calc(100vw - 32px))!important;gap:11px!important}
+  #loginBox{padding:26px!important;width:min(360px,calc(100vw - 32px))!important;gap:11px!important;max-height:calc(100dvh - 24px);overflow-y:auto}
   #loginBox h2{margin:0 0 8px;font-size:24px;letter-spacing:-.6px}
   #loginBox input{width:100%;padding:12px 13px!important;color:var(--ink);background:#f3faf7;border:1px solid #c9ddd7;border-radius:11px}
-  #loginError{font-size:12px}
   @media (max-width:800px){
     #wrap{padding:0 10px;gap:8px}
     header{gap:10px;padding-top:9px}.brand-mark{width:36px;height:36px;border-radius:11px;font-size:20px}
@@ -107,7 +104,7 @@
 
   /* ---------- Bridge intro banner ---------- */
   #bridgeBanner{
-    position:fixed;left:50%;top:50%;z-index:30;display:none;flex-direction:column;align-items:center;gap:2px;
+    position:fixed;left:50%;top:50%;z-index:22;display:none;flex-direction:column;align-items:center;gap:2px;
     min-width:min(80vw,300px);padding:18px 30px 20px;text-align:center;pointer-events:none;
     color:var(--ink);background:rgba(250,255,252,.95);border:1px solid rgba(255,255,255,.9);border-radius:24px;
     box-shadow:0 24px 70px rgba(10,45,40,.32);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
@@ -153,7 +150,6 @@
   #dashboardTable{border:0!important;font-size:13px}
   #dashboardTable th,#dashboardTable td{padding:8px 10px;border:0;border-bottom:1px solid var(--line);text-align:left}
   #dashboardTable th{color:var(--muted);font-size:11px;letter-spacing:.8px;text-transform:uppercase}
-  #winOverlay{gap:14px}
 
 
   /* ---------- Lives heart ---------- */
@@ -237,8 +233,121 @@
   #showSignInBtn{color:var(--green-dark);background:#fff;border-color:#c9ddd7;box-shadow:none}
   .start-row:has(#showSignInBtn[style*="none"]){grid-template-columns:1fr}
   .start-note{margin:4px 0 0;color:var(--muted);font-size:12px}
+  #startCodesBtn{width:100%;min-height:44px;font-size:14px;color:var(--ink);background:#fffaf0;border-color:#efd9a8}
+  #startCodesCount{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:999px;background:#f5e6c4;color:#7a5a14;font-size:12px;font-weight:800}
+  .egg-known{margin:0 0 14px;text-align:center}
+  .egg-known .ek-label{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#7a5a14}
+  .egg-known .ek-list{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+  .egg-known .ek-code{min-height:38px;padding:6px 13px;border-radius:999px;border:2px solid #9fd6b9;background:#effaf4;color:#16603e;font-weight:800;font-size:15px;cursor:pointer}
+  .egg-known .ek-code:hover{background:#dff5e8}
+  .egg-known .ek-locked{min-height:38px;min-width:44px;padding:6px 12px;border-radius:999px;border:2px dashed #d6dfdb;color:#a3b1ac;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+  .egg-known .ek-tip{margin:8px 0 0;font-size:12.5px;color:#5d6e6a}
   #backToStartBtn{align-self:flex-start;min-height:0;padding:6px 4px;color:var(--green-dark)!important;background:none!important;border:0!important;box-shadow:none!important;font-size:13px!important}
   #loginBox #guestBtn{display:none}
+  #loginBox .login-sub{margin:-6px 0 4px;color:var(--muted);font-size:13px;line-height:1.45}
+  #loginBox #googleSignInBtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;font-size:15px;font-weight:800}
+  #loginBox .g-logo{width:20px;height:20px;flex:none}
+  #loginBox .login-note{margin:-4px 0 0;color:var(--muted);font-size:12px}
+  #loginBox .login-or{display:flex;align-items:center;gap:10px;margin:4px 0 0;color:var(--muted);font-size:12px}
+  #loginBox .login-or::before,#loginBox .login-or::after{content:"";flex:1;height:1px;background:#d6e5df}
+  #loginForm{display:flex;flex-direction:column;gap:6px;text-align:left;margin:0}
+  #loginBox .login-label{font-size:12px;font-weight:800;color:var(--ink);margin-top:4px}
+  #loginBox .pw-wrap{position:relative}
+  #loginBox .pw-wrap input{padding-right:64px!important}
+  #loginBox #pwToggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:32px;padding:4px 10px;font-size:12px;color:var(--green-dark);background:#fff;border:1px solid #c9ddd7;box-shadow:none;border-radius:8px}
+  #loginBox .login-hint{margin:2px 0 0;color:var(--muted);font-size:12px;line-height:1.4}
+  #loginBox #signInBtn{margin-top:8px;min-height:48px;font-size:15px}
+  #loginBox #signInBtn:disabled,#loginBox #googleSignInBtn:disabled{opacity:.6;cursor:wait}
+  #loginBox .login-link{min-height:0!important;padding:4px!important;background:none!important;border:0!important;box-shadow:none!important;color:var(--green-dark)!important;font-size:13px!important;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  #loginBox .login-switch{margin:2px 0 0;color:var(--muted);font-size:13px}
+  #loginError{font-size:13px!important;line-height:1.45;text-align:left;border-radius:10px}
+  #loginError:not(:empty){padding:9px 11px;background:#fdecec;color:#a12a2a!important;border:1px solid #f3c4c4}
+  #loginError.ok:not(:empty){background:#e9f7ef;color:#1d6b45!important;border-color:#b7e2c9}
+  #loginBox.signup-mode #forgotBtn{display:none}
+
+  /* ---------- Victory card ---------- */
+  /* Thought bubble from a meadow frog after a win (follows the frog). */
+  #frogThought{position:fixed;z-index:60;left:0;top:0;max-width:min(250px,70vw);padding:10px 14px;background:#fffdf6;color:#16324f;border:2px solid #cfe0d8;border-radius:22px;box-shadow:0 8px 22px rgba(10,40,30,.22);font-size:14px;line-height:1.35;text-align:center;pointer-events:none;opacity:0;transform:translate(-50%,-100%) scale(.85);transition:opacity .35s ease, transform .35s ease}
+  #frogThought.show{opacity:1;transform:translate(-50%,-100%) scale(1)}
+  #frogThought.below{transform:translate(-50%,0) scale(.85)}
+  #frogThought.below.show{transform:translate(-50%,0) scale(1)}
+  #frogThought b{color:#1f8f5a;font-size:15px}
+  #frogThought::before,#frogThought::after{content:"";position:absolute;left:50%;background:#fffdf6;border:2px solid #cfe0d8;border-radius:50%}
+  #frogThought::before{width:14px;height:14px;bottom:-12px;margin-left:calc(var(--tail,0px) - 7px)}
+  #frogThought::after{width:8px;height:8px;bottom:-24px;margin-left:calc(var(--tail,0px)*1.25 - 4px)}
+  #frogThought.below::before{bottom:auto;top:-12px}
+  #frogThought.below::after{bottom:auto;top:-24px}
+  .win-gossip{display:flex;align-items:center;gap:10px;text-align:left;margin:2px 0}
+  .win-gossip[hidden]{display:none}
+  .win-gossip canvas{flex:none}
+  .win-gossip .wg-bubble{position:relative;flex:1;background:#fffdf6;border:2px solid #cfe0d8;border-radius:18px;padding:8px 12px;font-size:13.5px;line-height:1.35;color:#16324f}
+  .win-gossip .wg-bubble b{color:#1f8f5a}
+  .win-gossip .wg-bubble::before{content:"";position:absolute;left:-11px;top:50%;margin-top:-6px;width:10px;height:10px;border-radius:50%;background:#fffdf6;border:2px solid #cfe0d8}
+  #frogThought.side::after{display:none}
+  #frogThought.side::before{top:50%;bottom:auto;margin:-7px 0 0;left:auto;right:-16px}
+  #frogThought.side.side-right::before{right:auto;left:-16px}
+  #winOverlay{
+    position:absolute;top:clamp(80px,13%,150px);left:50%;z-index:20;display:none;flex-direction:column;align-items:center;gap:9px;
+    width:min(420px,calc(100% - 24px));max-height:calc(100% - 100px);overflow:auto;padding:20px 22px 16px;text-align:center;
+    color:var(--ink);background:rgba(250,255,252,.97);border:1px solid rgba(255,255,255,.9);border-radius:28px;
+    box-shadow:0 30px 80px rgba(5,30,25,.35),0 0 0 6px rgba(244,201,93,.25);transform:translateX(-50%)
+  }
+  #winOverlay.show{display:flex;animation:winIn .6s cubic-bezier(.2,1.35,.4,1) both}
+  @keyframes winIn{from{opacity:0;transform:translate(-50%,30px) scale(.85)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+  .win-stars{display:flex;gap:6px;margin-top:-4px}
+  .win-stars span{font-size:42px;line-height:1;color:#dfe7e4;text-shadow:0 2px 0 rgba(0,0,0,.06)}
+  #winOverlay.show .win-stars span{animation:starPop .5s cubic-bezier(.2,1.6,.4,1) both}
+  #winOverlay.show .win-stars span:nth-child(1){animation-delay:.35s}
+  #winOverlay.show .win-stars span:nth-child(2){animation-delay:.55s;transform:translateY(-6px)}
+  #winOverlay.show .win-stars span:nth-child(3){animation-delay:.75s}
+  .win-stars span.on{color:#f4c430;text-shadow:0 3px 0 #c98b0f,0 0 18px rgba(244,196,48,.55)}
+  .win-stars span:nth-child(2){font-size:52px}
+  @media (min-width:1000px) and (min-height:620px){
+    /* Wide screens: results sit to the right so the frog on its podium stays in view. */
+    #winOverlay{left:auto;right:calc(max(18px, (100% - 1180px)/2) + 26px);transform:none;width:380px}
+    #winOverlay.show{animation-name:winInSide}
+  }
+  @keyframes winInSide{from{opacity:0;transform:translateX(40px) scale(.9)}to{opacity:1;transform:none}}
+  @keyframes starPop{from{opacity:0;transform:scale(.2) rotate(-40deg)}to{opacity:1}}
+  .win-kicker{margin:0;color:var(--green);font-size:12px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase}
+  #winOverlay h2{margin:0;font-size:clamp(24px,5vw,30px);font-weight:900;letter-spacing:-.8px;line-height:1.1}
+  .win-praise{margin:0;color:var(--muted);font-size:14px}
+  .win-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-top:4px}
+  .win-stats>div{display:flex;flex-direction:column;gap:2px;padding:10px 6px;background:#f1f8f5;border:1px solid #dbeae4;border-radius:14px}
+  .ws-label{margin:0;color:var(--muted);font-size:10px;font-weight:850;letter-spacing:1px;text-transform:uppercase}
+  .ws-value{font-size:20px;font-weight:900;letter-spacing:-.4px}
+  .win-badge{margin:0;padding:6px 14px;color:#7a4d00;background:linear-gradient(180deg,#fff1b8,#ffd966);border-radius:999px;font-size:13px;font-weight:850;animation:badgePulse 1.6s ease-in-out infinite}
+  .win-badge[hidden],.win-unlocks[hidden]{display:none}
+  @keyframes badgePulse{50%{transform:scale(1.06)}}
+  .win-unlocks{width:100%;padding:10px;background:linear-gradient(180deg,#fff8e1,#fff);border:1px dashed #e6c15a;border-radius:16px}
+  #winUnlockList{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}
+  .win-unlock{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:800;animation:starPop .6s .9s cubic-bezier(.2,1.6,.4,1) both}
+  .win-unlock canvas{background:radial-gradient(circle,#fff6c9,#ffe7a0 70%,transparent 71%);border-radius:50%}
+  #playAgainBtn{width:100%;min-height:52px;margin-top:4px;font-size:18px;font-weight:900;border-radius:16px}
+  .win-hint{margin:0;color:var(--muted);font-size:12px}
+
+  /* ---------- Accessory picker previews ---------- */
+  .chip.acc-chip{flex-direction:column;gap:2px!important;min-width:84px;padding:6px 10px 8px!important;border-radius:16px!important;font-size:12px!important}
+  .chip.acc-chip canvas{display:block}
+  .chip.acc-chip.is-selected canvas{background:radial-gradient(circle,rgba(255,255,255,.35),transparent 70%)}
+  #soundBtn,#musicBtn,#eggBtn{color:var(--ink);background:rgba(250,255,252,.86);border-color:var(--line);box-shadow:0 4px 16px rgba(18,51,47,.07)}
+  /* Easter eggs box: phones and tablets have no keyboard to type codes on,
+     so they get a button that opens a small box to type a code into. */
+  #eggBtn{display:none}
+  @media (hover:none),(pointer:coarse){#eggBtn{display:inline-flex;align-items:center;justify-content:center;gap:6px}}
+  #eggPanel{position:fixed;inset:0;z-index:2147483100;display:flex;align-items:center;justify-content:center;background:rgba(10,30,28,.5);padding:16px}
+  #eggPanel[hidden]{display:none}
+  #eggForm{background:#fffdf6;border-radius:20px;padding:22px 20px 18px;width:min(340px,100%);box-shadow:0 18px 50px rgba(0,0,0,.3);text-align:center;animation:eggPop .22s ease-out}
+  @keyframes eggPop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+  #eggForm .egg-icon{font-size:40px;line-height:1}
+  #eggForm h3{margin:6px 0 4px;font-size:21px;color:#16324f}
+  #eggForm p{margin:0 0 14px;color:#4b5d5a;font-size:14px}
+  #eggInput{width:100%;box-sizing:border-box;font-size:18px;padding:12px 14px;border:2px solid #cfe3da;border-radius:12px;text-align:center;outline:none;background:#fff;color:#16324f}
+  #eggInput:focus{border-color:#2f9e6e;box-shadow:0 0 0 3px rgba(47,158,110,.18)}
+  .egg-row{display:flex;gap:10px;margin-top:14px}
+  .egg-row button{flex:1;min-height:46px;border-radius:12px;font-weight:700;font-size:16px;border:none;cursor:pointer}
+  #eggCancel{background:#eef3f1;color:#16324f}
+  #eggTry{background:linear-gradient(#2fae78,#1f8f5a);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15)}
 
   @media (max-width:520px), (max-height:500px) and (orientation:landscape){
     #wrap{gap:0;padding:0}
@@ -274,6 +383,7 @@
     footer .home-link{display:block;order:3;padding:2px 0 0;text-align:center}
     .footer-left{display:contents}
     #helpBtn{display:none}
+    #soundBtn,#musicBtn,#eggBtn{order:2;min-height:46px;font-size:14px;background:#f3faf7}
     footer .legend{position:static;display:flex;order:1;width:auto;padding:0;background:none;border:0;box-shadow:none}
     footer .legend .tag{font-size:13px;background:rgba(250,255,252,.72)}
     .menu-head{order:0}.actions{order:2}
@@ -288,8 +398,9 @@
     #startPanel{padding:22px 18px 18px;gap:8px}
     .start-scene{transform:scale(.85);margin:-6px 0 -8px}
 
-    #winOverlay{top:16%;width:min(88vw,360px);padding:14px 16px;justify-content:space-between}
-    #winOverlay .time{font-size:14px}
+    #winOverlay{top:calc(62px + env(safe-area-inset-top));padding:16px 16px 14px;gap:7px}
+    .win-stars span{font-size:34px}.win-stars span:nth-child(2){font-size:42px}
+    #winOverlay h2{font-size:24px}
   }
   @media (max-height:500px) and (orientation:landscape){
     header{flex-wrap:nowrap}
@@ -298,6 +409,10 @@
     .start-scene,.start-sub{display:none}
     #startPanel{gap:7px;padding:16px 18px}
     #playBtn{min-height:48px}
+    #winOverlay{top:8px;max-height:calc(100% - 16px);gap:5px;padding:10px 14px}
+    .win-stars span,.win-stars span:nth-child(2){font-size:26px}.win-praise,.win-hint{display:none}
+    .win-stats>div{padding:5px}.ws-value{font-size:16px}
+    #playAgainBtn{min-height:42px}
   }
   @media (prefers-reduced-motion:reduce){.start-frog,.start-ripple,.run-pad.is-current .pad-dot{animation:none}button{transition:none}#bridgeBanner.show{animation:none}footer{transition:none}}
 </style>
@@ -319,9 +434,21 @@
     <button id="menuBtn" type="button" aria-expanded="false" aria-controls="gameMenu" aria-label="Open menu"><span aria-hidden="true">☰</span></button>
   </header>
   <canvas id="canvas"></canvas>
-  <div id="winOverlay">
-    <span class="time">Total Time: <span id="finalTime">0.0s</span></span>
-    <button id="playAgainBtn">Play Again</button>
+  <div id="winOverlay" role="dialog" aria-labelledby="winTitle">
+    <div class="win-stars" id="winStars" aria-hidden="true"><span>★</span><span>★</span><span>★</span></div>
+    <p class="win-kicker" id="winKicker">Run complete</p>
+    <h2 id="winTitle">All 8 bridges crossed!</h2>
+    <p class="win-praise" id="winPraise"></p>
+    <div class="win-stats">
+      <div><span class="ws-label">Time</span><span class="ws-value" id="finalTime">0.0s</span></div>
+      <div><span class="ws-label">Mistakes</span><span class="ws-value" id="winMistakes">0</span></div>
+      <div><span class="ws-label">Best</span><span class="ws-value" id="winBest">—</span></div>
+    </div>
+    <p class="win-badge" id="winBadge" hidden>🏆 New personal best!</p>
+    <div class="win-unlocks" id="winUnlocks" hidden><p class="ws-label">New unlock</p><div id="winUnlockList"></div></div>
+    <div class="win-gossip" id="winGossip" hidden></div>
+    <button id="playAgainBtn" type="button">Play Again</button>
+    <p class="win-hint">Tap the meadow or press Enter to make your frog leap.</p>
   </div>
   <!-- Accessory selection overlay.  This appears at the start of a new run
        when multiple accessories are available.  Players choose which
@@ -365,6 +492,9 @@
     <div class="footer-left">
     <a class="home-link" href="../../index.html">← Qualis Artifex home</a>
     <button type="button" id="helpBtn" aria-expanded="false" aria-controls="howToPlay"><span class="help-q" aria-hidden="true">?</span> How to play</button>
+    <button type="button" id="soundBtn" aria-pressed="true">🔊 Sound on</button>
+    <button type="button" id="musicBtn" aria-pressed="true">🎵 Music on</button>
+    <button type="button" id="eggBtn" aria-haspopup="dialog">🥚 Easter eggs</button>
     <div class="legend" id="howToPlay">
       <span class="tag tag-keys">Left/Right choose a tile — <b>Enter</b> jumps</span>
       <span class="tag tag-touch">Tap a tile to jump — or swipe to move, tap to jump</span>
@@ -384,6 +514,20 @@
   </footer>
 </div>
 <div class="toast" id="toast"></div>
+<div id="frogThought" role="status" aria-live="polite"></div>
+<div id="eggPanel" hidden role="dialog" aria-modal="true" aria-labelledby="eggTitle">
+  <form id="eggForm" autocomplete="off">
+    <div class="egg-icon" aria-hidden="true">🥚</div>
+    <h3 id="eggTitle">Easter eggs</h3>
+    <div class="egg-known" id="eggKnown"></div>
+    <p>Know a secret code? Type it here.</p>
+    <input id="eggInput" type="text" placeholder="Secret code" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Secret code">
+    <div class="egg-row">
+      <button type="button" id="eggCancel">Cancel</button>
+      <button type="submit" id="eggTry">Try it</button>
+    </div>
+  </form>
+</div>
 
 <script>
 
@@ -519,7 +663,7 @@ let cheatBuffer = "";
  */
 const SEASON_THEMES = {
   spring: {
-    sky: "#d8f3ec", grass1: "#6bc493", grass2: "#48a97e",
+    sky: "#e2f6ee", grass1: "#78cf95", grass2: "#4fb07f", lilyFlowers: .6,
     meadow1: "#80d2a2", meadow2: "#58b98a",
     river1: "#48b5bd", river2: "#2b8da5", pad: "#68b978",
     flowers: ["#ff8eb5", "#f5cc63", "#8bd7e8", "#dba0ef"]
@@ -531,16 +675,16 @@ const SEASON_THEMES = {
     flowers: ["#f7cc62", "#77d4e6", "#df94e7", "#ff7faa"]
   },
   autumn: {
-    sky: "#f4dfc3", grass1: "#bd9a5d", grass2: "#9c7c46",
-    meadow1: "#d2ad68", meadow2: "#b48c4d",
+    sky: "#f6d9b4", grass1: "#c99446", grass2: "#a46f32",
+    meadow1: "#d6a556", meadow2: "#b47f3d",
     river1: "#4aa6ae", river2: "#337f94", pad: "#78965b",
     flowers: ["#f2b45c", "#ec896e", "#d9849f", "#f1cf67"]
   },
   winter: {
-    sky: "#dcecf0", grass1: "#9bbcb7", grass2: "#769f99",
-    meadow1: "#aac8c5", meadow2: "#8aada9",
+    sky: "#e3eef4", grass1: "#eef5f8", grass2: "#cbdce4",
+    meadow1: "#e6f0f4", meadow2: "#c6d8e0", splash: "#ffffff",
     river1: "#639fb3", river2: "#477e9b", pad: "#6f9b91",
-    flowers: ["#d6e5e4", "#c1d9dc", "#a9cbd4", "#91b9cb"]
+    flowers: ["#ffffff", "#e3f1f7", "#c7e1ec", "#f4f9fb"]
   }
 };
 
@@ -596,9 +740,10 @@ function applySeasonTheme(){
   // Store the selected season globally so achievements can detect
   // which season was active during the run.
   window.currentSeason = themeName;
+  if(window.__musicStarted) playSeasonMusic(themeName);
   const theme = SEASON_THEMES[themeName];
   for(const key in theme){
-    if(key === 'flowers') continue;
+    if(key === 'flowers' || key === 'lilyFlowers') continue;
     COLORS[key] = theme[key];
   }
   // Update lily pad colour
@@ -631,6 +776,7 @@ function applyNeonTheme(){
     if(COLORS[key]) DAY_COLORS[key] = COLORS[key];
   }
   window.currentSeason = 'neon';
+  if(window.__musicStarted) playSeasonMusic('neon');
 }
 
 // Helper: adjust a hex colour by a percentage.  Positive values lighten,
@@ -689,7 +835,10 @@ function updateDayNight(dt){
   // Interpolate each relevant colour
   for(const key in DAY_COLORS){
     const dayCol = DAY_COLORS[key];
-    const nightCol = NIGHT_COLORS[key];
+    // Winter and autumn darken their own colours so snow turns moonlit blue
+    // rather than green.
+    const nightCol = (window.currentSeason === "winter" || window.currentSeason === "autumn") && !psychedelicRunActive
+      ? lerpColor(dayCol, "#1a3550", .6) : NIGHT_COLORS[key];
     COLORS[key] = lerpColor(dayCol, nightCol, phase);
   }
   // Star alpha increases once the world is more than 60% through twilight
@@ -1090,7 +1239,13 @@ document.getElementById("restartBtn").addEventListener("click", () => { phase=PH
 // removes data from localStorage and resets in‑memory structures.  A
 // toast message confirms the action and a new run begins.
 document.getElementById('clearUnlocksBtn').addEventListener('click', () => {
+  const signedIn = !!(window.FrogCloud && window.FrogCloud.signedIn());
+  const ok = window.confirm("Reset all unlocks?\n\nThis removes every accessory and skin you have earned" +
+    (signedIn ? ", on every device you use with this account" : "") + ". Your best time is kept.\n\nThis can't be undone.");
+  if(!ok) return;
   try{
+    // Remember when the reset happened so older backups don't bring items back.
+    { const m = readSyncMeta(); m.resetAt = Date.now(); writeSyncMeta(m); }
     unlocks = {};
     stats = { streak: 0, totalRuns: 0 };
     localStorage.removeItem('latinFrogUnlocks');
@@ -1294,7 +1449,7 @@ if (playthroughs >= 5) {
   nextAvatar.rainbow = true; // no persistence; lost on refresh
 }
 
-  winOverlay.style.display = "none";
+  winOverlay.classList.remove("show");
   // Prepare a new run.  Players will select an accessory if multiple
   // options are available.  Restarting the run happens after the
   // selection is confirmed.
@@ -1308,29 +1463,252 @@ function showToast(msg, ms=2500){ const el=document.getElementById("toast"); el.
  ***********************/
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
 const ac = new AudioCtx();
-function beep(freq, dur=0.12, type="sine", gain=0.08){
-  const o = ac.createOscillator(); const g = ac.createGain();
-  o.type = type; o.frequency.value = freq; g.gain.value = gain;
-  o.connect(g).connect(ac.destination);
-  const t = ac.currentTime;
-  g.gain.setValueAtTime(0, t);
-  g.gain.linearRampToValueAtTime(gain, t+0.01);
-  g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
-  o.start(); o.stop(t+dur);
+// iPhone/iPad: play like a game (through the silent switch) rather than as ambient sound.
+try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch(_) {}
+const master = ac.createGain();
+const masterComp = ac.createDynamicsCompressor();
+master.connect(masterComp).connect(ac.destination);
+let soundOn = true;
+try { soundOn = localStorage.getItem("latinFrogSound") !== "off"; } catch(_) {}
+master.gain.value = soundOn ? 1 : 0;
+// Browsers only allow sound after a tap or key press, and phones need that
+// unlock to happen on touchend/click (not touchstart), so try on all of them.
+let audioUnlocked = false;
+function unlockAudio(){
+  if(ac.state !== "running") ac.resume().catch(() => {});
+  if(audioUnlocked) return;
+  try {
+    const b = ac.createBuffer(1, 1, 22050), src = ac.createBufferSource();
+    src.buffer = b; src.connect(ac.destination); src.start(0);
+    audioUnlocked = true;
+    if(musicOn) playSeasonMusic(seasonName());
+  } catch(_) {}
 }
-function chime(){ // pleasant triad
-  beep(880,0.14,"sine",0.06); setTimeout(()=>beep(1174,0.12,"sine",0.05),60); setTimeout(()=>beep(1320,0.10,"sine",0.04),110);
+["pointerdown","pointerup","touchend","keydown","click"].forEach(ev => window.addEventListener(ev, unlockAudio, {capture: true, passive: true}));
+function tone(freq, dur, opts = {}){
+  if(!soundOn) return;
+  if(ac.state !== "running") ac.resume().catch(() => {});
+  const {type = "sine", gain = .2, at = 0, slideTo = null, attack = .01} = opts;
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type;
+  const t = ac.currentTime + at;
+  o.frequency.setValueAtTime(freq, t);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+  g.gain.setValueAtTime(.0001, t);
+  g.gain.linearRampToValueAtTime(gain, t + attack);
+  g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(master); o.start(t); o.stop(t + dur + .03);
 }
-function plop(){ // soft down-swoop
-  const o = ac.createOscillator(); const g = ac.createGain();
-  o.type="triangle"; g.gain.value=0.08; o.connect(g).connect(ac.destination);
+function noise(dur, opts = {}){
+  if(!soundOn) return;
+  const {gain = .15, at = 0, freq = 900} = opts;
+  const len = Math.floor(ac.sampleRate*dur), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+  for(let i = 0; i < len; i++) d[i] = (Math.random()*2 - 1) * (1 - i/len);
+  const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  src.buffer = buf; f.type = "bandpass"; f.frequency.value = freq; f.Q.value = .8;
+  const t = ac.currentTime + at;
+  g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  src.connect(f).connect(g).connect(master); src.start(t);
+}
+function beep(freq, dur=0.12, type="sine", gain=0.08){ tone(freq, dur, {type, gain: gain*2.5}); }
+function chime(){ // correct tile: bright rising triad
+  tone(784, .18, {gain: .2}); tone(988, .2, {gain: .17, at: .06}); tone(1319, .3, {gain: .16, at: .12}); tone(2637, .25, {type: "triangle", gain: .04, at: .12});
+}
+function plop(){ // wrong tile: plank cracks and splashes
+  noise(.12, {gain: .25, freq: 2200}); tone(330, .32, {type: "triangle", gain: .24, slideTo: 100, at: .04}); noise(.4, {gain: .2, at: .1, freq: 600});
+}
+function hopSound(){ tone(260, .13, {type: "triangle", gain: .14, slideTo: 640}); }
+function loseLifeSound(){ tone(392, .16, {type: "square", gain: .07}); tone(294, .3, {type: "square", gain: .07, at: .15}); }
+function bridgeDoneSound(){ [523, 659, 784, 1047].forEach((f, i) => tone(f, .24, {type: "triangle", gain: .18, at: i*.08})); }
+function victoryFanfare(){
+  [[523, 0, .16], [523, .16, .1], [523, .27, .1], [659, .38, .22], [523, .62, .16], [659, .8, .16], [784, .98, .6]].forEach(([f, at, d]) => {
+    tone(f, d, {type: "triangle", gain: .2, at}); tone(f*2, d, {type: "sine", gain: .05, at});
+  });
+  [262, 330, 392].forEach(f => tone(f, .9, {type: "sine", gain: .08, at: .98, attack: .05}));
+}
+function boing(){ tone(170, .38, {gain: .22, slideTo: 560}); }
+function sparkleSound(){ [1568, 1976, 2349, 3136].forEach((f, i) => tone(f, .3, {gain: .09, at: i*.08})); }
+function fireworkPop(){ noise(.5, {gain: .16, freq: 1600}); tone(90, .25, {gain: .12, slideTo: 50}); }
+function setSound(on){
+  soundOn = on;
+  master.gain.value = on ? 1 : 0;
+  try { localStorage.setItem("latinFrogSound", on ? "on" : "off"); } catch(_) {}
+  const btn = document.getElementById("soundBtn");
+  if(btn){ btn.textContent = on ? "🔊 Sound on" : "🔇 Sound off"; btn.setAttribute("aria-pressed", on ? "true" : "false"); }
+}
+
+/***********************
+ * 8-BIT MUSIC
+ *
+ * A small chiptune player: a pulse-wave lead, triangle bass, optional
+ * bell arpeggios and noise drums, scheduled slightly ahead of time with
+ * Web Audio.  Each season has its own 8-bar loop.  Songs are written in
+ * eighth notes: "E5:2" is E5 held for two eighths.
+ ***********************/
+const NOTE_INDEX = {C:0, D:2, E:4, F:5, G:7, A:9, B:11};
+function noteMidi(n){
+  const m = /^([A-G])([#b]?)(\d)$/.exec(n);
+  if(!m) return null;
+  return 12*(+m[3] + 1) + NOTE_INDEX[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0);
+}
+function chordTones(name){
+  const m = /^([A-G])([#b]?)(m?)$/.exec(name);
+  const root = NOTE_INDEX[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0);
+  return [root, root + (m[3] ? 3 : 4), root + 7];
+}
+const midiFreq = m => 440 * Math.pow(2, (m - 69)/12);
+
+const SONGS = {
+  spring: {
+    bpm: 116, lead: .25, drums: "full", bass: "walk",
+    chords: ["C","G","Am","F","C","G","F","C"],
+    melody: "E5 G5 C6 G5 E5:2 D5 E5 | D5:2 B4 D5 G5:2 F5 D5 | C5 E5 A5 G5 E5:2 C5 D5 | F5:3 E5 D5:2 C5 D5 | E5 G5 C6 D6 E6:2 D6 C6 | B5:2 G5 A5 B5 D6 B5 G5 | A5 G5 F5 A5 G5 F5 E5 D5 | C5:2 G4 B4 C5:4"
+  },
+  summer: {
+    bpm: 138, lead: .125, drums: "full", bass: "octave", arp: true,
+    chords: ["F","Dm","Bb","C","F","Dm","Bb","C"],
+    melody: "A5 C6 A5 F5 G5 A5:2 C6 | D6:2 C6 A5 F5 A5 G5:2 | F5 G5 Bb5 D6 C6:2 Bb5 A5 | G5:3 E5 C5 E5 G5 Bb5 | C6 A5 C6 F6 E6 C6 A5 C6 | D6:2 F6 D6 C6 A5:2 F5 | Bb5 A5 G5 F5 G5 A5 Bb5 D6 | C6:2 E6 G6 F6:4"
+  },
+  autumn: {
+    bpm: 100, lead: .5, drums: "soft", bass: "half",
+    chords: ["Am","F","C","G","Am","Dm","E","Am"],
+    melody: "A4:2 C5 E5 D5:2 C5 B4 | C5:3 A4 F4:2 A4 C5 | E5:2 G5 E5 D5 C5 D5 E5 | D5:4 B4:2 G4:2 | A4 B4 C5 E5 A5:2 G5 E5 | F5:2 E5 D5 A4:2 D5 F5 | E5:2 G#5 B5 E5:2 D5 B4 | C5 B4 A4:6"
+  },
+  winter: {
+    bpm: 84, lead: "triangle", drums: "bells", bass: "whole", bells: true,
+    chords: ["Em","C","G","D","Em","Am","B","Em"],
+    melody: "B5:2 G5 E5 F#5:2 G5 A5 | G5:4 E5:2 C5:2 | D5:2 G5 B5 A5:2 G5 F#5 | F#5:6 A5:2 | E6:2 D6 B5 G5:2 A5 B5 | C6:3 B5 A5:2 E5:2 | D#6:2 F#6 D#6 B5:2 A5 F#5 | E5:8"
+  }
+};
+SONGS.neon = {...SONGS.summer, bpm: 164};
+
+// Expand a song into 64 eighth-note steps of events.
+function buildSong(song){
+  const steps = Array.from({length: 64}, () => []);
+  let pos = 0;
+  for(const tok of song.melody.replace(/\|/g, " ").trim().split(/\s+/)){
+    const [n, d] = tok.split(":"); const len = +(d || 1);
+    const midi = noteMidi(n);
+    if(midi !== null) steps[pos].push({inst: "lead", midi, len});
+    pos += len;
+  }
+  song.chords.forEach((ch, bar) => {
+    const [r, third, fifth] = chordTones(ch);
+    const root = 36 + r + (r > 6 ? -12 : 0) + 12;   // around C3
+    const at = bar*8;
+    if(song.bass === "walk") [[0, root], [2, root + 7], [4, root + 12], [6, root + 7]].forEach(([o, m]) => steps[at + o].push({inst: "bass", midi: m, len: 2}));
+    else if(song.bass === "octave") for(let i = 0; i < 8; i++) steps[at + i].push({inst: "bass", midi: root + (i % 2 ? 12 : 0), len: 1});
+    else if(song.bass === "half") [[0, root], [4, root + 7]].forEach(([o, m]) => steps[at + o].push({inst: "bass", midi: m, len: 4}));
+    else steps[at].push({inst: "bass", midi: root, len: 8});
+    if(song.arp) for(let i = 0; i < 8; i++) steps[at + i].push({inst: "arp", midi: 72 + [r, third, fifth, r + 12][i % 4] - (r > 6 ? 12 : 0), len: 1});
+    if(song.bells) for(let i = 0; i < 8; i++) steps[at + i].push({inst: "bell", midi: 84 + [r, third, fifth, third + 12, fifth, third, r + 12, fifth][i] - (r > 4 ? 12 : 0), len: 1});
+    for(let i = 0; i < 8; i++){
+      if(song.drums === "full"){
+        if(i === 0 || i === 4) steps[at + i].push({inst: "kick"});
+        if(i === 2 || i === 6) steps[at + i].push({inst: "snare"});
+        steps[at + i].push({inst: "hat"});
+      } else if(song.drums === "soft"){
+        if(i === 0) steps[at + i].push({inst: "kick"});
+        if(i % 2 === 0) steps[at + i].push({inst: "hat"});
+      } else if(song.drums === "bells"){
+        if(i % 2 === 0) steps[at + i].push({inst: "jingle"});
+      }
+    }
+  });
+  return steps;
+}
+
+const musicBus = ac.createGain();
+musicBus.connect(master);
+let musicOn = true;
+try { musicOn = localStorage.getItem("latinFrogMusic") !== "off"; } catch(_) {}
+musicBus.gain.value = musicOn ? .5 : 0;
+const MUSIC = {name: null, song: null, steps: null, step: 0, nextTime: 0, timer: 0};
+let pulseWaves = {};
+function pulseWave(duty){
+  if(pulseWaves[duty]) return pulseWaves[duty];
+  const n = 32, real = new Float32Array(n), imag = new Float32Array(n);
+  for(let k = 1; k < n; k++){ real[k] = Math.sin(2*Math.PI*k*duty)/k; imag[k] = (1 - Math.cos(2*Math.PI*k*duty))/k; }
+  return (pulseWaves[duty] = ac.createPeriodicWave(real, imag));
+}
+let noiseBuf = null;
+function noiseBuffer(){
+  if(noiseBuf) return noiseBuf;
+  noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+  const d = noiseBuf.getChannelData(0); for(let i = 0; i < d.length; i++) d[i] = Math.random()*2 - 1;
+  return noiseBuf;
+}
+function musicVoice(ev, t, stepDur, song){
+  if(ev.inst === "kick"){
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + .12);
+    g.gain.setValueAtTime(.32, t); g.gain.exponentialRampToValueAtTime(.001, t + .14);
+    o.connect(g).connect(musicBus); o.start(t); o.stop(t + .15); return;
+  }
+  if(ev.inst === "snare" || ev.inst === "hat" || ev.inst === "jingle"){
+    const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    src.buffer = noiseBuffer();
+    const dur = ev.inst === "snare" ? .1 : ev.inst === "jingle" ? .09 : .035;
+    f.type = ev.inst === "snare" ? "bandpass" : "highpass"; f.frequency.value = ev.inst === "snare" ? 1800 : ev.inst === "jingle" ? 9000 : 7000;
+    const vol = ev.inst === "snare" ? .12 : ev.inst === "jingle" ? .045 : .05;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    src.connect(f).connect(g).connect(musicBus); src.start(t, Math.random()*.5, dur + .02); return;
+  }
+  const o = ac.createOscillator(), g = ac.createGain();
+  const dur = ev.len*stepDur;
+  let vol = .1, release = .04;
+  if(ev.inst === "lead"){
+    if(song.lead === "triangle"){ o.type = "triangle"; vol = .2; } else { o.setPeriodicWave(pulseWave(song.lead)); vol = .07; }
+  } else if(ev.inst === "bass"){ o.type = "triangle"; vol = .2; }
+  else if(ev.inst === "arp"){ o.setPeriodicWave(pulseWave(.125)); vol = .025; }
+  else if(ev.inst === "bell"){ o.type = "sine"; vol = .05; release = stepDur*1.5; }
+  o.frequency.setValueAtTime(midiFreq(ev.midi), t);
+  g.gain.setValueAtTime(.0001, t);
+  g.gain.linearRampToValueAtTime(vol, t + .008);
+  if(ev.inst === "bell") g.gain.exponentialRampToValueAtTime(.0001, t + release);
+  else { g.gain.setValueAtTime(vol*.75, t + Math.max(.02, dur - release)); g.gain.exponentialRampToValueAtTime(.0001, t + dur); }
+  o.connect(g).connect(musicBus); o.start(t); o.stop(t + Math.max(dur, release) + .02);
+}
+function musicTick(){
+  if(!MUSIC.steps || ac.state !== "running") return;
+  const stepDur = 60/MUSIC.song.bpm/2;
+  if(MUSIC.nextTime < ac.currentTime) MUSIC.nextTime = ac.currentTime + .05;
+  while(MUSIC.nextTime < ac.currentTime + .25){
+    for(const ev of MUSIC.steps[MUSIC.step]) musicVoice(ev, MUSIC.nextTime, stepDur, MUSIC.song);
+    MUSIC.nextTime += stepDur;
+    MUSIC.step = (MUSIC.step + 1) % 64;
+  }
+}
+// Start (or switch to) a season's song.  Safe to call repeatedly.
+function playSeasonMusic(name){
+  const key = SONGS[name] ? name : "spring";
+  if(MUSIC.name === key && MUSIC.timer) return;
+  MUSIC.name = key; MUSIC.song = SONGS[key]; MUSIC.steps = buildSong(SONGS[key]);
+  MUSIC.step = 0; MUSIC.nextTime = ac.currentTime + .1;
+  // Brief fade so songs change smoothly.
+  musicBus.gain.cancelScheduledValues(ac.currentTime);
+  musicBus.gain.setValueAtTime(0, ac.currentTime);
+  musicBus.gain.linearRampToValueAtTime(musicOn ? .5 : 0, ac.currentTime + .6);
+  if(!MUSIC.timer) MUSIC.timer = setInterval(musicTick, 40);
+  window.__musicStarted = true;
+}
+// Dip the music so a sound effect (like the victory fanfare) stands out.
+function duckMusic(seconds){
+  if(!musicOn) return;
   const t = ac.currentTime;
-  o.frequency.setValueAtTime(340,t);
-  o.frequency.exponentialRampToValueAtTime(120,t+0.22);
-  g.gain.setValueAtTime(0.0001,t);
-  g.gain.linearRampToValueAtTime(0.08,t+0.02);
-  g.gain.exponentialRampToValueAtTime(0.0001,t+0.25);
-  o.start(); o.stop(t+0.26);
+  musicBus.gain.cancelScheduledValues(t);
+  musicBus.gain.setValueAtTime(.12, t);
+  musicBus.gain.setValueAtTime(.12, t + seconds);
+  musicBus.gain.linearRampToValueAtTime(.5, t + seconds + .8);
+}
+function setMusic(on){
+  musicOn = on;
+  musicBus.gain.cancelScheduledValues(ac.currentTime);
+  musicBus.gain.setValueAtTime(on ? .5 : 0, ac.currentTime);
+  try { localStorage.setItem("latinFrogMusic", on ? "on" : "off"); } catch(_) {}
+  const btn = document.getElementById("musicBtn");
+  if(btn){ btn.textContent = on ? "🎵 Music on" : "🎵 Music off"; btn.setAttribute("aria-pressed", on ? "true" : "false"); }
+  if(on) playSeasonMusic(window.currentSeason);
 }
 
 /***********************
@@ -1340,7 +1718,7 @@ function clamp(v,min,max){ return Math.max(min, Math.min(max, v)); }
 
 // selection controls (bridges)
 window.addEventListener("keydown", (e)=>{
-  if(phase!==PHASE_BRIDGES) return;
+  if(phase!==PHASE_BRIDGES || window.__typingCode || fromEggBox(e)) return;
   const k=e.key;
   if(["ArrowLeft","a","A"].includes(k)){
     if(jakeModeActive){
@@ -1363,11 +1741,149 @@ window.addEventListener("keydown", (e)=>{
   if(k==="Enter" || k===" "){ e.preventDefault(); confirmSelection(); }
 });
 
+// Easter eggs box.  Phones and tablets have no keyboard to type secret
+// codes on, so the "Easter eggs" button opens a box to type one into.
+// The code is replayed as key presses, so every code that works by typing
+// on a computer also works here.
+function fromEggBox(e){ return !!(e && e.target && e.target.id === "eggInput"); }
+function openEggPanel(){
+  const panel = document.getElementById("eggPanel"), input = document.getElementById("eggInput");
+  if(!panel) return;
+  panel.hidden = false; input.value = "";
+  fillKnownCodes();
+  // Don't pop up the phone keyboard over the list of codes.
+  if(!matchMedia("(hover:none),(pointer:coarse)").matches) setTimeout(() => input.focus(), 50);
+}
+// Codes this player has heard from the meadow frogs, as buttons to try.
+function fillKnownCodes(){
+  const box = document.getElementById("eggKnown");
+  if(!box) return;
+  const heard = readGossipSeen().filter(c => GOSSIP_CODES.includes(c));
+  const locked = GOSSIP_CODES.length - heard.length;
+  box.innerHTML = `<p class="ek-label">Codes you've heard · ${heard.length} of ${GOSSIP_CODES.length}</p><div class="ek-list"></div>`;
+  const list = box.querySelector(".ek-list");
+  for(const code of heard){
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "ek-code"; b.textContent = code;
+    b.setAttribute("aria-label", "Try the code " + code);
+    b.addEventListener("click", () => tryKnownCode(code));
+    list.appendChild(b);
+  }
+  for(let i = 0; i < locked; i++){ const sp = document.createElement("span"); sp.className = "ek-locked"; sp.textContent = "?"; sp.setAttribute("aria-hidden", "true"); list.appendChild(sp); }
+  const tip = document.createElement("p"); tip.className = "ek-tip";
+  tip.textContent = heard.length ? (locked ? "Tap a code to try it. Win more runs to hear the rest from the frogs in the meadow." : "Tap a code to try it. You've heard every code!")
+                                 : "You haven't heard any codes yet. Win a run and listen to the frogs in the meadow.";
+  box.appendChild(tip);
+}
+function tryKnownCode(code){
+  closeEggPanel();
+  // From the start screen, start playing first so the code has a game to change.
+  const start = document.getElementById("loginOverlay");
+  const onStart = start && start.style.display !== "none";
+  if(onStart) document.getElementById("playBtn").click();
+  setTimeout(() => enterSecretCode(code), onStart ? 450 : 120);
+}
+function refreshCodesCount(){
+  const el = document.getElementById("startCodesCount");
+  if(el) el.textContent = readGossipSeen().filter(c => GOSSIP_CODES.includes(c)).length + "/" + GOSSIP_CODES.length;
+}
+function closeEggPanel(){ const panel = document.getElementById("eggPanel"); if(panel) panel.hidden = true; }
+function enterSecretCode(text){
+  text = String(text || "").trim().toLowerCase();
+  if(!text) return;
+  const toastBefore = showToast._t;
+  window.__typingCode = true;
+  try {
+    for(const ch of text){
+      document.body.dispatchEvent(new KeyboardEvent("keydown", {key: ch, bubbles: true}));
+      document.body.dispatchEvent(new KeyboardEvent("keyup", {key: ch, bubbles: true}));
+    }
+  } finally { window.__typingCode = false; }
+  // Every code shows a message; if none did, the code wasn't recognised.
+  setTimeout(() => { if(showToast._t === toastBefore) showToast("🥚 Code not recognised"); }, 300);
+}
+document.addEventListener("click", (e) => {
+  if(e.target && e.target.closest && e.target.closest("#startCodesBtn")) openEggPanel();
+});
+document.addEventListener("DOMContentLoaded", refreshCodesCount);
+(function(){
+  const btn = document.getElementById("eggBtn"), panel = document.getElementById("eggPanel");
+  if(!btn || !panel) return;
+  btn.addEventListener("click", () => {
+    if(document.body.classList.contains("menu-open")) document.getElementById("menuCloseBtn")?.click();
+    openEggPanel();
+  });
+  document.getElementById("eggCancel").addEventListener("click", closeEggPanel);
+  panel.addEventListener("click", (e) => { if(e.target === panel) closeEggPanel(); });
+  panel.addEventListener("keydown", (e) => { if(e.key === "Escape") closeEggPanel(); });
+  document.getElementById("eggForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const code = document.getElementById("eggInput").value;
+    document.getElementById("eggInput").blur();
+    closeEggPanel();
+    if(document.body.classList.contains("menu-open")) document.getElementById("menuCloseBtn")?.click();
+    setTimeout(() => enterSecretCode(code), 120);
+  });
+})();
+
+// Creator unlock: unlocks every accessory and skin for testing.  Only a
+// SHA-256 hash of the code is stored, so the code can't be read from the
+// page source.  PC: type the code anywhere.  Phone/tablet: type it in the
+// Easter eggs box (or tap the start-screen frog or the "Best" box 5 times
+// quickly to open that box).
+const CREATOR_CODE_LENGTH = 7;
+const CREATOR_CODE_HASH = "6170cd003d5385c1bd2adccf8ff369c971ada87e7dc863091729bd4decddfdd8";
+async function isCreatorCode(text){
+  try {
+    if(!text || !crypto.subtle) return false;
+    const data = new TextEncoder().encode(text.trim().toLowerCase());
+    const hash = await crypto.subtle.digest("SHA-256", data);
+    return [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, "0")).join("") === CREATOR_CODE_HASH;
+  } catch(_) { return false; }
+}
+function creatorUnlockAll(){
+  for(const key in ACHIEVEMENTS) unlocks[key] = true;
+  saveUnlocks();
+  nextAvatar.rainbow = true;
+  showToast("Creator mode: everything unlocked", 3000);
+  try { sparkleSound(); } catch(_) {}
+  // Open the accessory picker so the new items can be tried straight away.
+  if(phase === PHASE_BRIDGES && !frog.jumping) prepareNewRun();
+}
+let creatorKeys = "";
+window.addEventListener("keydown", (e) => {
+  if(!e.key || e.key.length !== 1 || fromEggBox(e)) return;
+  creatorKeys = (creatorKeys + e.key.toLowerCase()).slice(-CREATOR_CODE_LENGTH);
+  if(creatorKeys.length === CREATOR_CODE_LENGTH){
+    const attempt = creatorKeys;
+    isCreatorCode(attempt).then(ok => { if(ok && creatorKeys === attempt){ creatorKeys = ""; creatorUnlockAll(); } });
+  }
+});
+(function(){
+  let taps = [];
+  async function secretTap(){
+    const now = Date.now();
+    taps = taps.filter(t => now - t < 3000);
+    taps.push(now);
+    if(taps.length < 5) return;
+    taps = [];
+    openEggPanel();
+  }
+  // Listen on the whole page: the start screen is added after this script runs.
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    if(!t || !t.closest) return;
+    const stat = t.closest(".stat");
+    if(t.closest("#startPanel .start-scene") || (stat && stat.querySelector("#best"))) secretTap();
+  });
+})();
+
 // Global cheat code listener.  Captures typed letters and checks
 // for secret codes.  "cornish" toggles neon mode for the next run;
 // "skip" advances to the next bridge level when on a bridge.  The
 // buffer resets after a code is detected.
 window.addEventListener('keydown', (e) => {
+  if(fromEggBox(e)) return;
   // Ignore modifier keys or non‑character input
   if(e.key && e.key.length === 1 && /[a-zA-Z]/.test(e.key)){
     cheatBuffer += e.key.toLowerCase();
@@ -1514,12 +2030,641 @@ const sparkles=[]; // little drifting pollen
 // drifting clouds across the sky
 crittersReady = true;
 
+/***********************
+ * SEASONAL SCENERY
+ *
+ * Each run picks a season (see applySeasonTheme).  On top of the colour
+ * palette, every season gets its own scenery:
+ *   winter - the river freezes solid, logs are stuck in snowy ice,
+ *            snow drifts on the banks and snow keeps falling
+ *   autumn - falling leaves, leaves floating on the water, leaf piles
+ *   spring - drifting blossom petals and lilies in flower
+ *   summer - warm sun rays, dragonflies over the water, fireflies at night
+ * Drifting particles are drawn behind the bridge so they never cover an
+ * answer.
+ ***********************/
+const SEASON_ICONS = {spring: "🌸 Spring", summer: "☀️ Summer", autumn: "🍂 Autumn", winter: "❄️ Winter"};
+const seasonFX = {drifters: [], floaters: [], piles: [], dragonflies: [], cracks: [], seed: 1};
+function seasonName(){ return psychedelicRunActive ? "neon" : (window.currentSeason || "spring"); }
+function isWinter(){ return seasonName() === "winter"; }
+function seededRand(){ seasonFX.seed = (seasonFX.seed*16807) % 2147483647; return (seasonFX.seed - 1)/2147483646; }
+
+function initSeasonFX(){
+  const s = seasonName();
+  seasonFX.drifters = []; seasonFX.floaters = []; seasonFX.piles = []; seasonFX.dragonflies = []; seasonFX.cracks = [];
+  seasonFX.seed = 1 + Math.floor(Math.random()*100000);
+  const count = s === "winter" ? 70 : s === "autumn" ? 34 : s === "spring" ? 36 : s === "summer" ? 18 : 0;
+  for(let i = 0; i < count; i++) seasonFX.drifters.push(newDrifter(s, true));
+  if(s === "autumn"){
+    for(let i = 0; i < 16; i++) seasonFX.floaters.push({x: Math.random()*W, y: RIVER_Y1 + 16 + Math.random()*(RIVER_Y2 - RIVER_Y1 - 32), rot: Math.random()*6.28, s: 7 + Math.random()*4, c: ["#e0782f","#c94a24","#e8b33c","#a8572a"][i % 4], v: 6 + Math.random()*10, ph: Math.random()*6});
+  }
+  if(s === "autumn" || s === "winter"){
+    for(let i = 0; i < 9; i++){
+      const top = i % 2 === 0;
+      seasonFX.piles.push({x: Math.random()*W, y: top ? RIVER_Y1 - 6 - Math.random()*Math.max(10, RIVER_Y1*.35) : RIVER_Y2 + 14 + Math.random()*Math.max(10, (H - RIVER_Y2)*.6), w: 26 + Math.random()*40, h: 7 + Math.random()*7});
+    }
+  }
+  if(s === "summer"){
+    for(let i = 0; i < 3; i++) seasonFX.dragonflies.push({x: Math.random()*W, y: RIVER_Y1 + 20 + Math.random()*(RIVER_Y2 - RIVER_Y1 - 40), tx: Math.random()*W, ty: RIVER_Y1 + 20 + Math.random()*(RIVER_Y2 - RIVER_Y1 - 40), wait: Math.random()*2, c: ["#2fb3c7","#6a5acd","#2e9d5b"][i]});
+  }
+  if(s === "winter"){
+    // Fixed crack lines in the ice so it doesn't flicker.
+    for(let i = 0; i < 9; i++){
+      const pts = []; let x = seededRand()*W, y = RIVER_Y1 + seededRand()*(RIVER_Y2 - RIVER_Y1);
+      const ang = seededRand()*Math.PI;
+      for(let k = 0; k < 5; k++){ pts.push([x, y]); x += Math.cos(ang + (seededRand() - .5)*1.2)*(18 + seededRand()*26); y += Math.sin(ang + (seededRand() - .5)*1.2)*(10 + seededRand()*14); }
+      seasonFX.cracks.push(pts);
+    }
+  }
+  initSeasonDecor(s);
+  initWater();
+}
+function newDrifter(s, anywhere){
+  const y = anywhere ? Math.random()*H : -12;
+  if(s === "winter") return {kind: "snow", x: Math.random()*W, y, vy: 18 + Math.random()*30, vx: (Math.random() - .5)*14, r: 1 + Math.random()*2.4, ph: Math.random()*6};
+  if(s === "autumn") return {kind: "leaf", x: Math.random()*W, y, vy: 22 + Math.random()*20, vx: 10 + Math.random()*18, r: 6 + Math.random()*4, rot: Math.random()*6.28, vr: (Math.random() - .5)*3, ph: Math.random()*6, c: ["#e0782f","#c94a24","#e8b33c","#b5651d","#d9902f"][Math.floor(Math.random()*5)]};
+  if(s === "spring") return {kind: "petal", x: Math.random()*W, y, vy: 14 + Math.random()*14, vx: 12 + Math.random()*14, r: 3.5 + Math.random()*2.5, rot: Math.random()*6.28, vr: (Math.random() - .5)*3, ph: Math.random()*6, c: ["#ffc6dd","#ffb0cf","#fff0f6"][Math.floor(Math.random()*3)]};
+  return {kind: "mote", x: Math.random()*W, y: anywhere ? Math.random()*H : H + 10, vy: -4 - Math.random()*6, vx: (Math.random() - .5)*6, r: 1 + Math.random()*1.6, ph: Math.random()*6};
+}
+function updateSeasonFX(dt){
+  const s = seasonName();
+  for(let i = 0; i < seasonFX.drifters.length; i++){
+    const d = seasonFX.drifters[i];
+    d.ph += dt;
+    d.x += (d.vx + Math.sin(d.ph*1.3)*(d.kind === "snow" ? 8 : 16))*dt;
+    d.y += d.vy*dt;
+    if(d.rot !== undefined) d.rot += d.vr*dt;
+    if(d.y > H + 14 || d.y < -20 || d.x > W + 20 || d.x < -20) seasonFX.drifters[i] = newDrifter(s, false);
+  }
+  for(const f of seasonFX.floaters){ f.ph += dt; f.x += f.v*dt; f.rot += dt*.2; if(f.x > W + 10) f.x = -10; }
+  for(const d of seasonFX.dragonflies){
+    if(d.wait > 0){ d.wait -= dt; continue; }
+    const dx = d.tx - d.x, dy = d.ty - d.y, dist = Math.hypot(dx, dy);
+    if(dist < 4){ d.wait = .6 + Math.random()*1.6; d.tx = Math.random()*W; d.ty = RIVER_Y1 + 20 + Math.random()*(RIVER_Y2 - RIVER_Y1 - 40); continue; }
+    const sp = 160*dt; d.x += dx/dist*Math.min(sp, dist); d.y += dy/dist*Math.min(sp, dist); d.ang = Math.atan2(dy, dx);
+  }
+}
+
+// Winter: the whole river is a sheet of ice.
+function drawFrozenRiver(time){
+  const night = (dayTime <= 1 ? dayTime : 2 - dayTime);
+  const top = lerpColor("#eef8fc", "#7d9fb5", night*.7), bottom = lerpColor("#b9dcea", "#4f7790", night*.7);
+  const g = ctx.createLinearGradient(0, RIVER_Y1, 0, RIVER_Y2); g.addColorStop(0, top); g.addColorStop(1, bottom);
+  ctx.fillStyle = g; ctx.fillRect(0, RIVER_Y1, W, RIVER_Y2 - RIVER_Y1);
+  ctx.save();
+  // Darker blue patches where the ice is clearer, and frost streaks.
+  ctx.globalAlpha = .18; ctx.fillStyle = "#6fa7c4";
+  for(let i = 0; i < 6; i++){ const x = (i*197 + 60) % W, y = RIVER_Y1 + ((i*131) % Math.max(1, RIVER_Y2 - RIVER_Y1)); ctx.beginPath(); ctx.ellipse(x, y, 70, 18, .1, 0, Math.PI*2); ctx.fill(); }
+  ctx.globalAlpha = .55; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.2;
+  for(let y = RIVER_Y1 + 18; y < RIVER_Y2 - 8; y += 34){ for(let x = (y*7) % 120 - 40; x < W; x += 150){ ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 46, y - 6); ctx.stroke(); } }
+  ctx.globalAlpha = .5; ctx.strokeStyle = "#7fa9be"; ctx.lineWidth = 1;
+  for(const pts of seasonFX.cracks){ ctx.beginPath(); pts.forEach(([x, y], k) => k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); }
+  // Moving glint across the ice.
+  const gx = ((time*.04) % (W + 400)) - 200;
+  const glint = ctx.createLinearGradient(gx - 80, 0, gx + 80, 0);
+  glint.addColorStop(0, "rgba(255,255,255,0)"); glint.addColorStop(.5, "rgba(255,255,255,.35)"); glint.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.globalAlpha = 1; ctx.fillStyle = glint; ctx.fillRect(gx - 80, RIVER_Y1, 160, RIVER_Y2 - RIVER_Y1);
+  ctx.restore();
+  // Snowy banks along both edges of the ice.
+  ctx.save(); ctx.fillStyle = "#f8fcff";
+  for(const [y0, dir] of [[RIVER_Y1, 1], [RIVER_Y2, -1]]){
+    ctx.beginPath(); ctx.moveTo(0, y0 - dir*10);
+    for(let x = 0; x <= W + 30; x += 30) ctx.quadraticCurveTo(x + 15, y0 + dir*(6 + Math.sin(x*.05)*4), x + 30, y0 + dir*1);
+    ctx.lineTo(W, y0 - dir*10); ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+}
+// Logs frozen into the ice get a cap of snow.
+function drawLogSnow(){
+  for(const log of logs){
+    ctx.save(); ctx.translate(log.x, log.y); ctx.rotate(log.rot);
+    ctx.fillStyle = "#fbfdff"; ctx.strokeStyle = "rgba(150,185,205,.6)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(2, -log.h*.35);
+    for(let x = 0; x <= log.w; x += 10) ctx.quadraticCurveTo(x + 5, -log.h*.95 - Math.sin(x)*1.5, x + 10, -log.h*.4);
+    ctx.lineTo(log.w, -log.h*.3); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+}
+// Ground details: snow drifts or leaf piles on the banks, floating leaves.
+function drawSeasonGround(time){
+  const s = seasonName();
+  for(const p of seasonFX.piles){
+    ctx.save(); ctx.translate(p.x, p.y);
+    if(s === "winter"){
+      ctx.fillStyle = "rgba(160,190,205,.35)"; ctx.beginPath(); ctx.ellipse(2, 3, p.w*.55, p.h*.6, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = "#f7fbfe"; ctx.beginPath(); ctx.ellipse(0, 0, p.w*.5, p.h*.55, 0, Math.PI, 0); ctx.fill();
+    } else {
+      const cols = ["#d9782f","#c24a22","#e6b03a","#a8572a"];
+      for(let k = 0; k < 9; k++){ ctx.fillStyle = cols[k % 4]; ctx.beginPath(); ctx.ellipse((k - 4)*p.w*.1, -Math.abs(Math.sin(k))*p.h*.5, 5, 3, k, 0, Math.PI*2); ctx.fill(); }
+    }
+    ctx.restore();
+  }
+  for(const f of seasonFX.floaters){
+    ctx.save(); ctx.translate(f.x, f.y + Math.sin(f.ph*2)*1.2); ctx.rotate(f.rot);
+    drawLeafShape(f.s, f.c); ctx.restore();
+  }
+  if(s === "summer"){
+    // Warm sun glow and rays in the top corner.
+    const night = (dayTime <= 1 ? dayTime : 2 - dayTime);
+    if(night < .6){
+      ctx.save(); ctx.globalAlpha = (1 - night/.6)*.5;
+      const sx = W*.88, sy = -10;
+      const g = ctx.createRadialGradient(sx, sy, 4, sx, sy, Math.max(W, H)*.5);
+      g.addColorStop(0, "rgba(255,240,170,.9)"); g.addColorStop(.25, "rgba(255,220,130,.35)"); g.addColorStop(1, "rgba(255,220,130,0)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.translate(sx, sy); ctx.rotate(time*.00004);
+      ctx.fillStyle = "rgba(255,246,200,.16)";
+      for(let i = 0; i < 9; i++){ ctx.rotate(Math.PI*2/9); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.max(W, H)*.8, -30); ctx.lineTo(Math.max(W, H)*.8, 30); ctx.closePath(); ctx.fill(); }
+      ctx.restore();
+    }
+  }
+}
+function drawLeafShape(r, c){
+  ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(-r, 0); ctx.quadraticCurveTo(0, -r*.8, r, 0); ctx.quadraticCurveTo(0, r*.8, -r, 0); ctx.fill();
+  ctx.strokeStyle = "rgba(90,40,10,.45)"; ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(-r*1.2, 0); ctx.lineTo(r*.8, 0); ctx.stroke();
+}
+// Falling snow, leaves and petals; summer motes and dragonflies.
+function drawSeasonDrifters(time){
+  const s = seasonName();
+  const night = (dayTime <= 1 ? dayTime : 2 - dayTime);
+  ctx.save();
+  for(const d of seasonFX.drifters){
+    if(d.kind === "snow"){ ctx.globalAlpha = .95; ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "rgba(120,160,190,.3)"; ctx.lineWidth = .6; ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI*2); ctx.fill(); if(d.r > 2.2) ctx.stroke(); }
+    else if(d.kind === "leaf"){ ctx.globalAlpha = .95; ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.rot); ctx.scale(1, .55 + .45*Math.abs(Math.sin(d.ph*2))); drawLeafShape(d.r, d.c); ctx.restore(); }
+    else if(d.kind === "petal"){ ctx.globalAlpha = .9; ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.rot); ctx.fillStyle = d.c; ctx.beginPath(); ctx.ellipse(0, 0, d.r, d.r*.6*Math.abs(Math.cos(d.ph*2)) + .6, 0, 0, Math.PI*2); ctx.fill(); ctx.restore(); }
+    else {
+      // Summer: drifting golden motes by day, glowing fireflies at night.
+      const glow = night > .45 ? .5 + .5*Math.sin(d.ph*3) : .35;
+      ctx.globalAlpha = glow; ctx.fillStyle = night > .45 ? "#f8ff8a" : "#fff3c4";
+      if(night > .45){ ctx.shadowColor = "#f8ff8a"; ctx.shadowBlur = 10; }
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r*(night > .45 ? 1.4 : 1), 0, Math.PI*2); ctx.fill(); ctx.shadowBlur = 0;
+    }
+  }
+  ctx.globalAlpha = 1;
+  for(const d of seasonFX.dragonflies){
+    ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(d.ang || 0);
+    ctx.fillStyle = d.c; ctx.fillRect(-9, -1.3, 14, 2.6);
+    ctx.beginPath(); ctx.arc(6, 0, 2.4, 0, Math.PI*2); ctx.fill();
+    const flap = Math.sin(time*.06)*.35;
+    ctx.fillStyle = "rgba(230,250,255,.65)";
+    for(const sgn of [-1, 1]){ ctx.beginPath(); ctx.ellipse(1, sgn*5, 7, 2.2, sgn*(.3 + flap), 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.ellipse(-3, sgn*4.5, 6, 2, sgn*(-.3 - flap), 0, Math.PI*2); ctx.fill(); }
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+// Trees on the far bank, frost or a coloured glow around the screen edge,
+// and decorations on the bridge frame make the season obvious at a glance.
+function initSeasonDecor(s){
+  seasonFX.trees = []; seasonFX.frost = []; seasonFX.bridgeLeaves = [];
+  if(s === "neon") return;
+  // Size and position are worked out when drawing, from the bridge layout.
+  const spots = [[-1, 0, 1], [-1, 1, -1], [1, 0, -1], [1, 1, 1]];
+  for(const [side, rank, flip] of spots){
+    const kind = s === "winter" ? (rank === 0 ? "pine" : "bare") : "leafy";
+    const blobs = [];
+    for(let k = 0; k < 8; k++){
+      const a = k/8*Math.PI*2 + Math.random()*.4, d = .12 + Math.random()*.14;
+      blobs.push({x: Math.cos(a)*d*1.35, y: -.7 + Math.sin(a)*d, r: .15 + Math.random()*.08, c: Math.random()});
+    }
+    blobs.push({x: 0, y: -.72, r: .22, c: Math.random()});
+    const segs = [];
+    (function branch(bx, by, ang, len, w, depth){
+      const nx = bx + Math.cos(ang)*len, ny = by + Math.sin(ang)*len;
+      segs.push([bx, by, nx, ny, w]);
+      if(depth > 0){
+        branch(nx, ny, ang - .42 - Math.random()*.25, len*.72, w*.62, depth - 1);
+        branch(nx, ny, ang + .38 + Math.random()*.25, len*.7, w*.62, depth - 1);
+      }
+    })(0, 0, -Math.PI/2, .36, .08, 4);
+    seasonFX.trees.push({side, rank, flip, kind, blobs, segs, ph: Math.random()*6});
+  }
+  if(s === "winter"){
+    // Frost ferns growing in from each corner.
+    const R = Math.max(W, H)*.3;
+    for(const [cx, cy, ax, ay] of [[0, 0, 1, 1], [W, 0, -1, 1], [0, H, 1, -1], [W, H, -1, -1]]){
+      const base = Math.atan2(ay, ax);
+      for(let i = 0; i < 6; i++){
+        const ang = base + (i - 2.5)*.3 + (Math.random() - .5)*.2;
+        const len = R*(.22 + Math.random()*.3), steps = 6;
+        let x = cx, y = cy;
+        for(let k = 0; k < steps; k++){
+          const nx = x + Math.cos(ang)*len/steps, ny = y + Math.sin(ang)*len/steps;
+          seasonFX.frost.push([x, y, nx, ny]);
+          const sl = len/steps*.9*(1 - k/steps);
+          for(const sg of [-1, 1]) seasonFX.frost.push([nx, ny, nx + Math.cos(ang + sg*.75)*sl, ny + Math.sin(ang + sg*.75)*sl]);
+          x = nx; y = ny;
+        }
+      }
+    }
+  }
+  if(s === "autumn"){
+    const edges = ["top", "top", "top", "bottom", "bottom", "left", "right"];
+    for(let i = 0; i < 20; i++){
+      seasonFX.bridgeLeaves.push({edge: edges[i % edges.length], u: Math.random(), off: 3 + Math.random()*8, rot: Math.random()*6.28, r: 5 + Math.random()*2.5,
+        c: ["#e0782f", "#c94a24", "#e8b33c", "#b5651d"][i % 4]});
+    }
+  }
+}
+
+function drawSeasonTrees(time){
+  const s = seasonName();
+  if(s === "neon" || !seasonFX.trees) return;
+  const night = (dayTime <= 1 ? dayTime : 2 - dayTime);
+  const dim = c => lerpColor(c, "#132a38", night*.55);
+  const PAL = {
+    summer: {base: ["#2f7d4a", "#3a8a50", "#2a7044"], light: "#6fbf6a"},
+    spring: {base: ["#f4a6c4", "#f7b8d0", "#eea0bd"], light: "#ffe1ec"},
+    autumn: {base: ["#e07a2f", "#c4442a", "#e8b33c", "#d9902f"], light: "#f7cf72"}
+  };
+  // Wide screens: big trees stand in the open corners beside the bridge.
+  // Narrow screens: small trees on the far bank, in the top corners.
+  let freeL = W*.1, freeR = W*.1;
+  if(bridge){
+    const bw = TILE_COLS*(bridge.tileW + bridge.spacing) - bridge.spacing;
+    freeL = bridge.x0 - 18 - 70; freeR = W - (bridge.x0 + bw + 18) - 10;
+  }
+  const bigMode = Math.min(freeL, freeR) > 120;
+  for(const tr of seasonFX.trees){
+    let S, tx, ty;
+    if(bigMode){
+      const f = tr.side < 0 ? freeL : freeR, S0 = Math.min(H*.5, f*1.25);
+      S = S0*(tr.rank ? .6 : 1);
+      tx = tr.side < 0 ? f*(tr.rank ? .72 : .3) : W - f*(tr.rank ? .72 : .3);
+      ty = RIVER_Y2 + (H - RIVER_Y2)*.55 - (tr.rank ? S0*.05 : 0);
+    } else {
+      const S0 = Math.max(50, Math.min(150, RIVER_Y1*.9));
+      S = S0*(tr.rank ? .7 : 1);
+      tx = tr.side < 0 ? W*.015 + S0*(tr.rank ? .62 : .1) : W*.985 - S0*(tr.rank ? .62 : .1);
+      ty = RIVER_Y1 + 3;
+    }
+    ctx.save();
+    ctx.translate(tx, ty);
+    // Soft shadow at the foot of the tree.
+    ctx.fillStyle = "rgba(20,40,30,.18)"; ctx.beginPath(); ctx.ellipse(0, 0, S*.22, S*.05, 0, 0, Math.PI*2); ctx.fill();
+    ctx.scale(tr.flip, 1);
+    ctx.rotate(Math.sin(time*.0011 + tr.ph)*.015);
+    const bark = dim("#6b4a2e");
+    if(tr.kind === "pine"){
+      ctx.fillStyle = bark; ctx.fillRect(-S*.035, -S*.16, S*.07, S*.16);
+      for(let i = 0; i < 4; i++){
+        const top = -.42 - i*.19, bottom = -.12 - i*.18, hw = .3 - i*.06;
+        ctx.fillStyle = dim(i % 2 ? "#2f5d4f" : "#28534a");
+        ctx.beginPath(); ctx.moveTo(-hw*S, bottom*S); ctx.lineTo(0, top*S); ctx.lineTo(hw*S, bottom*S); ctx.closePath(); ctx.fill();
+        // Snow resting on each tier.
+        ctx.fillStyle = dim("#ffffff");
+        ctx.beginPath(); ctx.moveTo(-hw*S, bottom*S);
+        const n = 4;
+        for(let k = 0; k < n; k++){
+          const xa = -hw + (2*hw)*k/n, xb = -hw + (2*hw)*(k + 1)/n;
+          ctx.quadraticCurveTo((xa + xb)/2*S, (bottom - .07)*S, xb*S, bottom*S);
+        }
+        ctx.lineTo(hw*.55*S, (bottom - .06)*S); ctx.lineTo(-hw*.55*S, (bottom - .06)*S); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(-hw*.35*S, (top + .1)*S); ctx.lineTo(0, top*S); ctx.lineTo(hw*.35*S, (top + .1)*S); ctx.closePath(); ctx.fill();
+      }
+    } else if(tr.kind === "bare"){
+      ctx.lineCap = "round";
+      ctx.strokeStyle = bark;
+      for(const [x1, y1, x2, y2, w] of tr.segs){ ctx.lineWidth = Math.max(1, w*S); ctx.beginPath(); ctx.moveTo(x1*S, y1*S); ctx.lineTo(x2*S, y2*S); ctx.stroke(); }
+      ctx.strokeStyle = dim("#ffffff");
+      for(const [x1, y1, x2, y2, w] of tr.segs){ ctx.lineWidth = Math.max(.8, w*S*.5); ctx.beginPath(); ctx.moveTo(x1*S, y1*S - w*S*.45); ctx.lineTo(x2*S, y2*S - w*S*.45); ctx.stroke(); }
+    } else {
+      const P = PAL[s] || PAL.summer;
+      ctx.fillStyle = bark;
+      ctx.beginPath(); ctx.moveTo(-S*.06, 0); ctx.lineTo(-S*.035, -S*.6); ctx.lineTo(S*.035, -S*.6); ctx.lineTo(S*.06, 0); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = bark; ctx.lineWidth = S*.03; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(0, -S*.38); ctx.lineTo(-S*.2, -S*.6); ctx.moveTo(0, -S*.46); ctx.lineTo(S*.2, -S*.66); ctx.stroke();
+      // Darker underside first, then the leaf clumps, then soft light on top.
+      for(const b of tr.blobs){ ctx.fillStyle = dim(shadeColor(P.base[0], -.28)); ctx.beginPath(); ctx.arc(b.x*S, (b.y + b.r*.18)*S, b.r*S, 0, Math.PI*2); ctx.fill(); }
+      for(const b of tr.blobs){ ctx.fillStyle = dim(P.base[Math.floor(b.c*P.base.length)]); ctx.beginPath(); ctx.arc(b.x*S, (b.y - b.r*.05)*S, b.r*S*.94, 0, Math.PI*2); ctx.fill(); }
+      for(const b of tr.blobs){
+        const hl = ctx.createRadialGradient((b.x - b.r*.35)*S, (b.y - b.r*.45)*S, 0, (b.x - b.r*.35)*S, (b.y - b.r*.45)*S, b.r*S*.75);
+        hl.addColorStop(0, dim(P.light)); hl.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.globalAlpha = .55; ctx.fillStyle = hl; ctx.beginPath(); ctx.arc(b.x*S, (b.y - b.r*.05)*S, b.r*S*.94, 0, Math.PI*2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if(s === "spring"){
+        ctx.fillStyle = dim("#ffffff");
+        for(const b of tr.blobs){ for(let k = 0; k < 3; k++){ const a = b.c*20 + k*2.1; ctx.beginPath(); ctx.arc((b.x + Math.cos(a)*b.r*.6)*S, (b.y + Math.sin(a)*b.r*.6)*S, Math.max(1, S*.012), 0, Math.PI*2); ctx.fill(); } }
+      }
+    }
+    ctx.restore();
+  }
+}
+
+// Frost in the corners for winter; a warm or soft coloured glow otherwise.
+function drawSeasonFrame(){
+  const s = seasonName();
+  if(s === "neon") return;
+  ctx.save();
+  if(s === "winter"){
+    const R = Math.max(W, H)*.3;
+    for(const [cx, cy] of [[0, 0], [W, 0], [0, H], [W, H]]){
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
+      g.addColorStop(0, "rgba(255,255,255,.8)"); g.addColorStop(.4, "rgba(232,245,255,.32)"); g.addColorStop(1, "rgba(232,245,255,0)");
+      ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, R*2, R*2);
+    }
+    ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 1.2; ctx.lineCap = "round";
+    ctx.beginPath();
+    for(const [x1, y1, x2, y2] of seasonFX.frost){ ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); }
+    ctx.stroke();
+  } else {
+    const col = s === "autumn" ? "196,92,24" : s === "spring" ? "255,160,200" : "255,200,80";
+    const a = s === "autumn" ? .26 : s === "spring" ? .24 : .16;
+    const g = ctx.createRadialGradient(W/2, H/2, Math.min(W, H)*.3, W/2, H/2, Math.hypot(W, H)*.6);
+    g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(1, `rgba(${col},${a})`);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  ctx.restore();
+}
+
+function drawBlossom(px, py, r, c){
+  ctx.fillStyle = c;
+  for(let k = 0; k < 5; k++){ const a = k*Math.PI*2/5; ctx.beginPath(); ctx.arc(px + Math.cos(a)*r*.6, py + Math.sin(a)*r*.6, r*.5, 0, Math.PI*2); ctx.fill(); }
+  ctx.fillStyle = "#f5c542"; ctx.beginPath(); ctx.arc(px, py, r*.32, 0, Math.PI*2); ctx.fill();
+}
+function drawRestingButterfly(px, py, flap, c){
+  ctx.save(); ctx.translate(px, py);
+  for(const sg of [-1, 1]){
+    ctx.save(); ctx.scale(sg*flap, 1); ctx.fillStyle = c;
+    ctx.beginPath(); ctx.ellipse(4.5, -3, 5, 4, -.4, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(3.6, 3, 3.4, 2.8, .4, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.beginPath(); ctx.arc(5.5, -3.5, 1.2, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+  ctx.fillStyle = "#3a2a1a"; ctx.fillRect(-.9, -5, 1.8, 10);
+  ctx.restore();
+}
+
+// Seasonal touches on the bridge frame only, so no answer tile is covered.
+function drawBridgeSeason(time){
+  if(!bridge) return;
+  const s = seasonName();
+  if(s === "neon") return;
+  const TW = bridge.tileW, TH = bridge.tileSize, SP = bridge.spacing, pad = 18;
+  const bw = TILE_COLS*(TW + SP) - SP, bh = TILE_ROWS*(TH + SP) - SP;
+  const x = bridge.x0 - pad, y = bridge.y0 - pad, w = bw + pad*2, hh = bh + pad*2;
+  const posts = [];
+  for(let r = 0; r <= TILE_ROWS; r += 2){ const py = bridge.y0 + r*(TH + SP) - SP/2; posts.push([x - 6, py], [x + w - 4, py]); }
+  ctx.save();
+  if(s === "winter"){
+    // Snow piled along the top and bottom rails.
+    ctx.fillStyle = "#fbfdff"; ctx.strokeStyle = "rgba(140,175,200,.55)"; ctx.lineWidth = 1;
+    for(const [ry, big] of [[y, 1], [y + hh - 9, .6]]){
+      ctx.beginPath(); ctx.moveTo(x - 3, ry + 8);
+      for(let xx = x - 3, i = 0; xx < x + w + 3; xx += 16, i++){
+        const bump = (5 + (i*7) % 5)*big;
+        ctx.quadraticCurveTo(xx + 8, ry - bump, Math.min(xx + 16, x + w + 3), ry + 1);
+      }
+      ctx.lineTo(x + w + 3, ry + 8); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    // Icicles hanging under the bridge.
+    const yb = y + hh;
+    for(let i = 0, xx = x + 8; xx < x + w - 6; xx += 11, i++){
+      const len = 6 + (i*37) % 13;
+      const gI = ctx.createLinearGradient(0, yb, 0, yb + len);
+      gI.addColorStop(0, "rgba(255,255,255,.95)"); gI.addColorStop(1, "rgba(180,220,245,.55)");
+      ctx.fillStyle = gI; ctx.beginPath(); ctx.moveTo(xx - 3, yb - 1); ctx.lineTo(xx + 3, yb - 1); ctx.lineTo(xx + .5, yb + len); ctx.closePath(); ctx.fill();
+    }
+    // A drip of light running down one icicle at a time.
+    const k = Math.floor(time/900) % Math.max(1, Math.floor((w - 14)/11));
+    const gx = x + 8 + k*11 + .5, gp = (time % 900)/900;
+    ctx.fillStyle = `rgba(255,255,255,${.9*(1 - gp)})`; ctx.beginPath(); ctx.arc(gx, yb + 4 + gp*10, 1.3, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#fbfdff";
+    for(const [px, py] of posts){ ctx.beginPath(); ctx.ellipse(px + 5, py + 1, 8, 5, 0, Math.PI, 0); ctx.fill(); }
+  } else if(s === "autumn"){
+    for(const lf of seasonFX.bridgeLeaves || []){
+      const px = lf.edge === "left" ? x + lf.off : lf.edge === "right" ? x + w - lf.off : x + 6 + lf.u*(w - 12);
+      const py = lf.edge === "top" ? y + lf.off : lf.edge === "bottom" ? y + hh - lf.off : y + 10 + lf.u*(hh - 20);
+      ctx.save(); ctx.translate(px, py); ctx.rotate(lf.rot); drawLeafShape(lf.r, lf.c); ctx.restore();
+    }
+  } else if(s === "spring"){
+    // Flowering vines along the top and bottom rails.
+    for(const ry of [y + 6, y + hh - 6]){
+      ctx.strokeStyle = "#4f9a4f"; ctx.lineWidth = 2; ctx.lineCap = "round";
+      ctx.beginPath();
+      for(let xx = x + 4; xx <= x + w - 4; xx += 6){ const yy = ry + Math.sin(xx*.08)*3; xx === x + 4 ? ctx.moveTo(xx, yy) : ctx.lineTo(xx, yy); }
+      ctx.stroke();
+      ctx.fillStyle = "#62b05a";
+      for(let xx = x + 12, i = 0; xx < x + w - 8; xx += 14, i++){
+        const yy = ry + Math.sin(xx*.08)*3, sg = i % 2 ? 1 : -1;
+        ctx.beginPath(); ctx.ellipse(xx, yy + sg*3.5, 4, 2, sg*.6, 0, Math.PI*2); ctx.fill();
+      }
+      for(let xx = x + 20, i = 0; xx < x + w - 12; xx += 38, i++){
+        drawBlossom(xx, ry + Math.sin(xx*.08)*3, 5.5, ["#ff9cc2", "#ffffff", "#ffc1dc"][i % 3]);
+      }
+    }
+    for(const [px, py] of posts) drawBlossom(px + 5, py + 2, 4.5, "#ffb3d1");
+  } else if(s === "summer"){
+    const spots = [posts[0], posts[posts.length - 1], posts[Math.min(posts.length - 1, 5)]];
+    ["#ff9f1c", "#3fa7f5", "#f25f9b"].forEach((c, i) => {
+      const p = spots[i]; if(!p) return;
+      const flap = .3 + .7*Math.abs(Math.sin(time*.004 + i*1.7));
+      drawRestingButterfly(p[0] + 5, p[1] - 4, flap, c);
+    });
+  }
+  ctx.restore();
+}
+
+/***********************
+ * WATER
+ *
+ * The river is painted in layers: a shallow-deep-shallow colour gradient,
+ * the riverbed (stones and swaying weeds) seen through the shallows,
+ * light ripples in the shallows, the far bank's reflection, drifting cloud
+ * reflections, current streaks, little whitecaps, sun glitter and foam
+ * along both banks.  Each season has its own water colours, and every run
+ * also picks a "mood" (glassy, breezy, flowing or choppy) so the river
+ * looks a little different every time.
+ ***********************/
+const WATER_PALETTES = {
+  spring: {shallow: "#8ad9c4", mid: "#3aa8ae", deep: "#1b7892", bed: ["#8a8f6a", "#a39e7c", "#6f7a5c"], weed: "#3f8f55", foam: "#f2fffb", glint: .7, ripple: .16},
+  summer: {shallow: "#86e3e2", mid: "#21a5ca", deep: "#0a5f95", bed: ["#d1c08e", "#b8a676", "#e2d3a3"], weed: "#2f8a5a", foam: "#ffffff", glint: 1, ripple: .22},
+  autumn: {shallow: "#a3b896", mid: "#557f74", deep: "#2c4f57", bed: ["#7a6448", "#8f7656", "#5f5240"], weed: "#7d7a3a", foam: "#f3ead8", glint: .35, ripple: .07}
+};
+const WATER_MOODS = {
+  glassy:  {streaks: 10, speed: 7,  chop: 0,  reflect: .22, amp: .8},
+  breezy:  {streaks: 26, speed: 16, chop: 12, reflect: .13, amp: 1.5},
+  flowing: {streaks: 44, speed: 40, chop: 5,  reflect: .08, amp: 1.2},
+  choppy:  {streaks: 30, speed: 24, chop: 40, reflect: .05, amp: 2.4}
+};
+const WATER = {mood: "breezy", dir: 1, shallow: 30, stones: [], weeds: [], streaks: [], glints: [], caps: [], clouds: []};
+function initWater(){
+  const s = seasonName();
+  const pick = a => a[Math.floor(Math.random()*a.length)];
+  WATER.mood = s === "summer" ? pick(["glassy", "glassy", "breezy", "choppy"])
+             : s === "autumn" ? pick(["breezy", "flowing", "choppy"])
+             : s === "spring" ? pick(["flowing", "flowing", "breezy", "glassy"])
+             : pick(["breezy", "flowing"]);
+  WATER.dir = Math.random() < .5 ? 1 : -1;
+  const M = WATER_MOODS[WATER.mood], h = RIVER_Y2 - RIVER_Y1;
+  const pal = WATER_PALETTES[s] || WATER_PALETTES.summer;
+  const shallow = WATER.shallow = Math.max(18, Math.min(48, h*.14));
+  WATER.stones = []; WATER.weeds = []; WATER.streaks = []; WATER.glints = []; WATER.caps = []; WATER.clouds = [];
+  for(let i = 0; i < Math.round(W/16); i++){
+    const top = Math.random() < .5;
+    WATER.stones.push({x: Math.random()*W, y: top ? RIVER_Y1 + 4 + Math.random()*shallow : RIVER_Y2 - 4 - Math.random()*shallow,
+      rx: 3 + Math.random()*9, ry: 2 + Math.random()*4, c: pick(pal.bed), a: .25 + Math.random()*.3, rot: Math.random()*3});
+  }
+  for(let i = 0; i < Math.round(W/55); i++){
+    WATER.weeds.push({x: Math.random()*W, top: Math.random() < .5, len: shallow*(.7 + Math.random()*.9), ph: Math.random()*6, n: 2 + Math.floor(Math.random()*3)});
+  }
+  for(let i = 0; i < M.streaks; i++){
+    WATER.streaks.push({x: Math.random()*W, y: RIVER_Y1 + 10 + Math.random()*(h - 20), len: 18 + Math.random()*54, a: .1 + Math.random()*.2, sp: .6 + Math.random()*.8, ph: Math.random()*6});
+  }
+  for(let i = 0; i < Math.round(W*h/7000); i++){
+    WATER.glints.push({x: Math.random()*W, y: RIVER_Y1 + 8 + Math.random()*(h - 16), ph: Math.random()*6.28, rate: 1.5 + Math.random()*2.5, s: 1.5 + Math.random()*2.5});
+  }
+  for(let i = 0; i < M.chop; i++){
+    WATER.caps.push({x: Math.random()*W, y: RIVER_Y1 + 14 + Math.random()*(h - 28), ph: Math.random()*6.28, w: 6 + Math.random()*10});
+  }
+  for(let i = 0; i < 4; i++){
+    WATER.clouds.push({x: Math.random()*W, y: RIVER_Y1 + h*(.15 + Math.random()*.7), rx: 70 + Math.random()*100, ry: 10 + Math.random()*14});
+  }
+}
+const wrapX = (x, span) => ((x % span) + span) % span;
+
+function drawRiver(time){
+  const s = seasonName();
+  const pal = WATER_PALETTES[s];
+  const y1 = RIVER_Y1, y2 = RIVER_Y2, h = y2 - y1, t = time/1000;
+  if(!pal){
+    // Neon mode keeps its own bright palette.
+    const grad = ctx.createLinearGradient(0, y1, 0, y2); grad.addColorStop(0, COLORS.river1); grad.addColorStop(1, COLORS.river2);
+    ctx.fillStyle = grad; ctx.fillRect(0, y1, W, h);
+    return;
+  }
+  const M = WATER_MOODS[WATER.mood] || WATER_MOODS.breezy;
+  const night = (dayTime <= 1 ? dayTime : 2 - dayTime);
+  const day = 1 - night;
+  const raining = currentWeather === "rain";
+  const dark = c => lerpColor(c, "#0d2c42", night*.72);
+
+  // 1. Depth: light shallows at both banks, deep water in the middle.
+  const g = ctx.createLinearGradient(0, y1, 0, y2);
+  g.addColorStop(0, dark(pal.shallow)); g.addColorStop(.16, dark(pal.mid)); g.addColorStop(.55, dark(pal.deep));
+  g.addColorStop(.86, dark(pal.mid)); g.addColorStop(1, dark(pal.shallow));
+  ctx.fillStyle = g; ctx.fillRect(0, y1, W, h);
+
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, y1, W, h); ctx.clip();
+  ctx.lineCap = "round";
+
+  // 2. Riverbed seen through the shallows (wobbles a little, like refraction).
+  for(const st of WATER.stones){
+    ctx.globalAlpha = st.a*(1 - night*.6);
+    ctx.fillStyle = st.c;
+    ctx.beginPath(); ctx.ellipse(st.x + Math.sin(t*1.3 + st.y*.1)*1.2, st.y, st.rx, st.ry, st.rot, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.strokeStyle = pal.weed;
+  for(const w of WATER.weeds){
+    ctx.globalAlpha = .4*(1 - night*.5);
+    const base = w.top ? y1 : y2, dy = w.top ? 1 : -1;
+    for(let k = 0; k < w.n; k++){
+      const x0 = w.x + k*4;
+      const sw = Math.sin(t*1.1 + w.ph + k)*5*M.amp + WATER.dir*M.speed*.18;
+      ctx.lineWidth = 2.4 - k*.4;
+      ctx.beginPath(); ctx.moveTo(x0, base);
+      ctx.quadraticCurveTo(x0 + sw*.5, base + dy*w.len*.5, x0 + sw, base + dy*w.len*(.75 + k*.12)); ctx.stroke();
+    }
+  }
+
+  // 3. Light ripples dancing over the shallows (daytime).
+  if(night < .7){
+    ctx.globalAlpha = pal.ripple*(1 - night/.7)*(raining ? .4 : 1);
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.1;
+    for(const [yb, dy] of [[y1, 1], [y2, -1]]){
+      for(let k = 0; k < 4; k++){
+        const yy = yb + dy*(5 + k*WATER.shallow*.24);
+        ctx.beginPath();
+        for(let x = 0; x <= W + 12; x += 12){
+          const yv = yy + Math.sin(x*.06 + t*1.6 + k*1.9)*3 + Math.sin(x*.023 - t*1.1 + k)*3;
+          x ? ctx.lineTo(x, yv) : ctx.moveTo(x, yv);
+        }
+        ctx.stroke();
+      }
+    }
+  }
+
+  // 4. Reflection of the far bank, broken up by the ripples.
+  ctx.globalAlpha = .3 + M.reflect;
+  ctx.fillStyle = COLORS.grass2;
+  const rh = Math.min(26, h*.08);
+  ctx.beginPath(); ctx.moveTo(0, y1);
+  for(let x = 0; x <= W + 8; x += 8) ctx.lineTo(x, y1 + rh + Math.sin(x*.05 + t*2)*M.amp*1.6 + Math.sin(x*.13 - t*3)*M.amp);
+  ctx.lineTo(W, y1); ctx.closePath(); ctx.fill();
+
+  // 5. Clouds reflected in the water (clearest when the water is glassy).
+  if(night < .8){
+    for(const c of WATER.clouds){
+      const cx = wrapX(c.x + t*6, W + c.rx*2) - c.rx;
+      ctx.save();
+      ctx.globalAlpha = M.reflect*(1 - night/.8)*(raining ? .4 : 1);
+      ctx.translate(cx, c.y); ctx.scale(1, c.ry/c.rx);
+      const rg = ctx.createRadialGradient(0, 0, 2, 0, 0, c.rx);
+      rg.addColorStop(0, "rgba(255,255,255,.95)"); rg.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = rg; ctx.fillRect(-c.rx, -c.rx, c.rx*2, c.rx*2);
+      ctx.restore();
+    }
+  }
+
+  // 6. Current streaks drifting downstream.
+  ctx.strokeStyle = "#e9fffb"; ctx.lineWidth = 1.4;
+  for(const st of WATER.streaks){
+    const x = wrapX(st.x + WATER.dir*t*M.speed*st.sp, W + st.len*2) - st.len;
+    const y = st.y + Math.sin(t*1.2 + st.ph)*M.amp;
+    ctx.globalAlpha = st.a*(.5 + .5*Math.sin(t*.9 + st.ph))*(1 - night*.5);
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + st.len*.5, y - 2.5*M.amp, x + st.len, y); ctx.stroke();
+  }
+
+  // 7. Little whitecaps when it's breezy or choppy.
+  ctx.strokeStyle = pal.foam; ctx.lineWidth = 1.6;
+  for(const c of WATER.caps){
+    const v = Math.sin(t*2.2 + c.ph);
+    if(v < .2) continue;
+    const x = wrapX(c.x + WATER.dir*t*M.speed*.6, W);
+    ctx.globalAlpha = (v - .2)*.75*(1 - night*.5);
+    ctx.beginPath(); ctx.moveTo(x - c.w/2, c.y + 1); ctx.quadraticCurveTo(x, c.y - 3, x + c.w/2, c.y + 1); ctx.stroke();
+  }
+
+  // 8. Sun glitter by day; faint star twinkles by night.
+  const glitter = night < .5 ? pal.glint*(1 - night/.5)*(raining ? .2 : 1) : (night - .5)*.8;
+  if(glitter > .02){
+    ctx.fillStyle = night < .5 ? "#ffffff" : "#e8f0ff";
+    for(const gl of WATER.glints){
+      const v = Math.pow(Math.max(0, Math.sin(t*gl.rate + gl.ph)), 10);
+      if(v < .05) continue;
+      const gx = wrapX(gl.x + WATER.dir*t*M.speed*.3, W);
+      const r = gl.s*v + .5;
+      ctx.globalAlpha = v*glitter;
+      ctx.beginPath(); ctx.moveTo(gx - r*2.4, gl.y); ctx.lineTo(gx, gl.y - r*.6); ctx.lineTo(gx + r*2.4, gl.y); ctx.lineTo(gx, gl.y + r*.6); ctx.closePath(); ctx.fill();
+      ctx.fillRect(gx - .5, gl.y - r*1.4, 1, r*2.8);
+    }
+  }
+
+  // 9. Rain dulls the water.
+  if(raining){ ctx.globalAlpha = .16; ctx.fillStyle = "#5d6f7a"; ctx.fillRect(0, y1, W, h); }
+
+  // 10. Foam lapping along both banks.
+  ctx.globalAlpha = .6*(1 - night*.4); ctx.strokeStyle = pal.foam; ctx.lineWidth = 1.8;
+  for(const [yb, dy] of [[y1, 1], [y2, -1]]){
+    ctx.beginPath();
+    for(let x = 0; x <= W + 10; x += 10){
+      const yv = yb + dy*(3 + Math.sin(x*.07 + t*2.2)*1.5 + Math.sin(x*.02 - t)*1.5);
+      x ? ctx.lineTo(x, yv) : ctx.moveTo(x, yv);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+  ctx.fillStyle = "rgba(12,69,72,.13)"; ctx.fillRect(0, y1 - 2, W, 2); ctx.fillRect(0, y2, W, 2);
+}
+
 function initCritters(){
   bugs.length=0; flowers.length=0; lilyPads.length=0; fishes.length=0; bees.length=0; sparkles.length=0;
   // Clear ripple animations whenever the world resets.
   ripples.length = 0;
   for(let i=0;i<BUG_COUNT;i++) bugs.push({x:Math.random()*W,y:Math.random()*H,spd:0.3+Math.random()*0.6,ang:Math.random()*6.28,wob:Math.random()*6.28,r:2+Math.random()*2});
-  for(let i=0;i<LILY_COUNT;i++){const y=RIVER_Y1+24+Math.random()*(RIVER_Y2-RIVER_Y1-48);lilyPads.push({x:Math.random()*W,y,r:10+Math.random()*7,phase:Math.random()*6.28,drift:.15+Math.random()*.25,rot:(Math.random()-.5)*.5,flower:Math.random()<.22});}
+  for(let i=0;i<LILY_COUNT;i++){const y=RIVER_Y1+24+Math.random()*(RIVER_Y2-RIVER_Y1-48);lilyPads.push({x:Math.random()*W,y,r:10+Math.random()*7,phase:Math.random()*6.28,drift:.15+Math.random()*.25,rot:(Math.random()-.5)*.5,flower:Math.random()<(window.currentSeason==="spring"?.6:window.currentSeason==="summer"?.4:.22)});}
   for(let i=0;i<24;i++) flowers.push({x:Math.random()*W,y:Math.random()*(RIVER_Y1-24),c:[COLORS.flower1,COLORS.flower2,COLORS.flower3,COLORS.flower4][i%4],s:3+Math.random()*4,t:Math.random()*6.28});
   for(let i=0;i<24;i++) flowers.push({x:Math.random()*W,y:RIVER_Y2+20+Math.random()*(H-(RIVER_Y2+20)),c:[COLORS.flower1,COLORS.flower2,COLORS.flower3,COLORS.flower4][i%4],s:3+Math.random()*4,t:Math.random()*6.28});
   for(let i=0;i<BEE_COUNT;i++) bees.push({x:Math.random()*W,y:Math.random()*H,a:Math.random()*6.28,sp:0.8+Math.random()*1.2});
@@ -1543,6 +2688,7 @@ function initCritters(){
   // and are optional so the game can still run if omitted.
   if (typeof initParallax === 'function') initParallax();
   if (typeof initAmbientEffects === 'function') initAmbientEffects();
+  initSeasonFX();
 }
 
 // fish spawner
@@ -1655,7 +2801,8 @@ function drawLilyPads(){
 function initWeather(){
   // Choose a random weather pattern.  Rain and snow occur less often
   // than clear conditions.
-  const options = ['none','none','rain','snow'];
+  const season = window.currentSeason;
+  const options = season === 'winter' ? ['snow'] : season === 'summer' ? ['none'] : season === 'autumn' ? ['none','none','rain'] : ['none','rain'];
   currentWeather = options[Math.floor(Math.random() * options.length)];
   // Reset particle arrays and timers.
   raindrops.length = 0;
@@ -1663,8 +2810,8 @@ function initWeather(){
   rainSpawnTimer = 0;
   snowSpawnTimer = 0;
   if(currentWeather === 'rain' || currentWeather === 'snow'){
-    // Weather lasts between 20 and 40 seconds
-    weatherDuration = 20 + Math.random() * 20;
+    // Weather lasts between 20 and 40 seconds (winter snow never stops)
+    weatherDuration = currentWeather === 'snow' && season === 'winter' ? 1e9 : 20 + Math.random() * 20;
     weatherTimer = weatherDuration;
   } else {
     weatherDuration = 0;
@@ -1681,16 +2828,17 @@ function updateWeather(dt){
       const x = Math.random() * W;
       const y = Math.random() * RIVER_Y1 * 0.9; // spawn within the sky region
       const speed = 240 + Math.random() * 160;
-      raindrops.push({x, y, speed});
+      // Each drop lands somewhere on the river and leaves a ring.
+      raindrops.push({x, y, speed, ty: RIVER_Y1 + 6 + Math.random() * (RIVER_Y2 - RIVER_Y1 - 12)});
     }
     // Update raindrop positions
     for(let i=raindrops.length-1;i>=0;i--){
       const d = raindrops[i];
       d.y += d.speed * dt;
       // When a drop hits the river surface, it creates a splash and is removed
-      if(d.y > RIVER_Y2){
+      if(d.y > (d.ty || RIVER_Y2)){
         // Small ripple effect
-        addRing(d.x, RIVER_Y2, 6);
+        addRing(d.x, d.ty || RIVER_Y2, 3 + Math.random() * 4);
         raindrops.splice(i, 1);
       }
     }
@@ -1737,7 +2885,7 @@ function drawWeather(){
       ctx.beginPath();
       // draw small slanted line for raindrop
       ctx.moveTo(d.x, d.y);
-      ctx.lineTo(d.x + 0, d.y + 6);
+      ctx.lineTo(d.x - 1.5, d.y + 10);
       ctx.stroke();
     }
   } else if(currentWeather === 'snow'){
@@ -1850,6 +2998,81 @@ function saveUnlocks(){
   } catch(err){
     console.error('Error saving unlocks', err);
   }
+  progressChanged();
+}
+
+
+/***********************
+ * PROGRESS BACKUP
+ *
+ * Progress (unlocks, run stats, best time and which secret codes the
+ * meadow frogs have mentioned) is kept in this browser's localStorage.
+ * When a student is signed in it is also saved to their account, so it
+ * survives cleared browsers and follows them to other devices.  The
+ * Firebase script below does the reading and writing (window.FrogCloud);
+ * this part packages and merges the data.
+ *
+ * "latinFrogSync" records when local progress last changed, when it was
+ * last reset, and which account it belongs to (none = played as a guest).
+ ***********************/
+function readSyncMeta(){ try { return JSON.parse(localStorage.getItem("latinFrogSync") || "{}"); } catch(_) { return {}; } }
+function writeSyncMeta(m){ try { localStorage.setItem("latinFrogSync", JSON.stringify(m)); } catch(_) {} }
+function readGossipSeen(){ try { return JSON.parse(localStorage.getItem("latinFrogGossip") || "[]"); } catch(_) { return []; } }
+function localProgress(){
+  const m = readSyncMeta();
+  return {unlocks: {...(unlocks || {})}, stats: {streak: 0, totalRuns: 0, ...(stats || {})}, best: best || null,
+          gossip: readGossipSeen(), updatedAt: m.updatedAt || 0, resetAt: m.resetAt || 0, owner: m.owner || null};
+}
+// Call after any progress change: stamps the time and queues a backup.
+function progressChanged(){
+  const m = readSyncMeta(); m.updatedAt = Date.now(); writeSyncMeta(m);
+  if(window.FrogCloud) window.FrogCloud.queuePush();
+}
+// Combine two copies of progress without losing anything: an item unlocked
+// on either copy stays unlocked, the run count and best time keep the
+// better value, and codes heard on either copy count as heard.  A copy
+// last changed before the other copy's "Reset Unlocks" loses its unlocks
+// and stats (but keeps its best time and heard codes).
+function mergeProgress(a, b){
+  a = a || {}; b = b || {};
+  const strip = p => ({...p, unlocks: {}, stats: {streak: 0, totalRuns: 0}});
+  const A = (b.resetAt && (a.updatedAt || 0) < b.resetAt) ? strip(a) : a;
+  const B = (a.resetAt && (b.updatedAt || 0) < a.resetAt) ? strip(b) : b;
+  const out = {unlocks: {}};
+  for(const k of new Set([...Object.keys(A.unlocks || {}), ...Object.keys(B.unlocks || {})])){
+    if((A.unlocks || {})[k] || (B.unlocks || {})[k]) out.unlocks[k] = true;
+  }
+  const newer = (A.updatedAt || 0) >= (B.updatedAt || 0) ? A : B;
+  out.stats = {totalRuns: Math.max((A.stats || {}).totalRuns || 0, (B.stats || {}).totalRuns || 0), streak: (newer.stats || {}).streak || 0};
+  const bests = [A.best, B.best].filter(v => typeof v === "number" && v > 0);
+  out.best = bests.length ? Math.min(...bests) : null;
+  out.gossip = [...new Set([...(A.gossip || []), ...(B.gossip || [])])];
+  out.updatedAt = Math.max(a.updatedAt || 0, b.updatedAt || 0);
+  out.resetAt = Math.max(a.resetAt || 0, b.resetAt || 0);
+  return out;
+}
+// Replace this browser's progress (used after merging with the account).
+function applyProgress(p, owner){
+  unlocks = {...(p.unlocks || {})};
+  stats = {streak: 0, totalRuns: 0, ...(p.stats || {})};
+  best = typeof p.best === "number" && p.best > 0 ? p.best : null;
+  try {
+    localStorage.setItem("latinFrogUnlocks", JSON.stringify(unlocks));
+    localStorage.setItem("latinFrogStats", JSON.stringify(stats));
+    if(best) localStorage.setItem("latinFrogBest", String(best)); else localStorage.removeItem("latinFrogBest");
+    localStorage.setItem("latinFrogGossip", JSON.stringify(p.gossip || []));
+  } catch(_) {}
+  writeSyncMeta({updatedAt: p.updatedAt || 0, resetAt: p.resetAt || 0, owner: owner || null});
+  refreshCodesCount();
+  // Re-pick the default outfit from what this player has unlocked.
+  nextAvatar.accessory = null; nextAvatar.skin = null;
+  loadUnlocks();
+}
+// After signing out, this browser goes back to an empty guest profile; the
+// student's progress is safe in their account.
+function clearLocalProgress(){
+  applyProgress({unlocks: {}, stats: {streak: 0, totalRuns: 0}, best: null, gossip: []}, null);
+  nextAvatar.rainbow = false;
 }
 
 // Load player statistics from localStorage.  If no stats are found,
@@ -1875,6 +3098,7 @@ function saveStats(){
   } catch(err){
     console.error('Error saving stats', err);
   }
+  progressChanged();
 }
 
 function evaluateAchievements(){
@@ -1982,9 +3206,8 @@ function evaluateAchievements(){
         meadow.players[0].skin = null;
       }
     }
-    for(const acc of newlyUnlocked){
-      queueUnlockBanner(acc);
-    }
+    // New items are shown on the results card.
+    if(meadow) meadow.newUnlocks = newlyUnlocked.slice();
   }
 }
 
@@ -2095,9 +3318,12 @@ function showAccessorySelectOverlay(options){
   options.forEach((acc) => {
     const btn = document.createElement('button');
     btn.dataset.acc = acc;
-    btn.textContent = acc === 'none' ? 'None' : acc.charAt(0).toUpperCase() + acc.slice(1);
+    btn.appendChild(frogPreviewCanvas(acc, 52));
+    const accLabel = document.createElement('span');
+    accLabel.textContent = accessoryName(acc);
+    btn.appendChild(accLabel);
     btn.type = 'button';
-    btn.className = 'chip' + (selected === acc ? ' is-selected' : '');
+    btn.className = 'chip acc-chip' + (selected === acc ? ' is-selected' : '');
     btn.addEventListener('click', () => {
       selected = acc;
       Array.from(optsEl.children).forEach((child) => {
@@ -2225,310 +3451,475 @@ function startRun(){
   restartRun();
 }
 
-// Draw an accessory on a frog entity.  Accessories are simple
-// decorations positioned relative to the frog's coordinates.  Add
-// additional accessories by extending this function.  Accessories are
-// supported for both the bridge frog and meadow frogs.
-function drawAccessory(f){
-  if(!f.accessory) return;
-  ctx.save();
-  ctx.translate(f.x, f.y);
-  // Determine drawing parameters based on accessory type
-  switch(f.accessory){
-    case 'crown': {
-      // Draw a crown above the frog's head.  Use the frog's radius to
-      // scale the accessory so it remains visible on different screen
-      // sizes and device pixel ratios.  The crown sits above the
-      // frog's eyes at a distance proportional to its size.
-      const size = f.r || 18;
-      const width = size * 1.4;
-      const height = size * 0.5;
-      const baseY = -size * 1.4;
-      ctx.fillStyle = '#ffd700';
-      ctx.strokeStyle = '#cfa500';
-      ctx.lineWidth = Math.max(1, size * 0.07);
-      // Crown base
-      ctx.beginPath();
-      ctx.rect(-width/2, baseY, width, height);
-      ctx.fill();
-      ctx.stroke();
-      // Three spikes
-      for(let i=-1;i<=1;i++){
-        const spikeX = i * width/3;
-        ctx.beginPath();
-        ctx.moveTo(spikeX - width*0.15, baseY);
-        ctx.lineTo(spikeX, baseY - height*1.0);
-        ctx.lineTo(spikeX + width*0.15, baseY);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      }
-      break;
-    }
-    case 'bandana': {
-      // Draw a bandana across the frog's forehead.  Scale based on the
-      // frog's radius so it fits snugly around the head.
-      const size = f.r || 18;
-      const bandWidth = size * 1.6;
-      const bandHeight = size * 0.25;
-      const yOff = -size * 0.9;
-      ctx.fillStyle = '#c0392b';
-      ctx.strokeStyle = '#8e2b20';
-      ctx.lineWidth = Math.max(1, size * 0.05);
-      ctx.beginPath();
-      ctx.rect(-bandWidth/2, yOff, bandWidth, bandHeight);
-      ctx.fill();
-      ctx.stroke();
-      // Small knot on right side
-      ctx.beginPath();
-      ctx.rect(bandWidth/2 - bandHeight, yOff + bandHeight * 0.5 - bandHeight * 0.3, bandHeight * 1.2, bandHeight * 0.6);
-      ctx.fill();
-      ctx.stroke();
-      break;
-    }
-  }
-  ctx.restore();
+/***********************
+ * FROG PAINTER
+ *
+ * One illustrated frog used everywhere (bridge, meadow, accessory
+ * previews).  paintFrog(c, o) draws in local coordinates with the body
+ * centred on (0,0) and o.R as the body's half-width.  The caller sets
+ * position, squash/stretch and the shadow.
+ ***********************/
+const ACCESSORY_INFO = {
+  none:{name:"None", icon:"🐸"},
+  crown:{name:"Golden Crown", icon:"👑"},
+  bandana:{name:"Bandana", icon:"🎀"},
+  flowerCrown:{name:"Flower Crown", icon:"🌸"},
+  sunglasses:{name:"Sunglasses", icon:"🕶️"},
+  acornCap:{name:"Acorn Cap", icon:"🌰"},
+  scarf:{name:"Winter Scarf", icon:"🧣"},
+  laurelWreath:{name:"Laurel Wreath", icon:"🌿"},
+  backpack:{name:"Backpack", icon:"🎒"},
+  mythicalSkin:{name:"Mythical Skin", icon:"✨"},
+  upsideDown:{name:"Upside-Down Frog", icon:"🙃"},
+  metalSkin:{name:"Metal Skin", icon:"🤖"},
+  brickSkin:{name:"Brick Skin", icon:"🧱"}
+};
+const SKIN_ITEMS = ["mythicalSkin","upsideDown","metalSkin","brickSkin"];
+function accessoryName(k){ return (ACCESSORY_INFO[k] || {}).name || k; }
+
+// Natural blinking: each frog keeps its own blink timer.
+function frogBlink(f, now){
+  if(!f.nextBlink) f.nextBlink = now + 1200 + Math.random()*2800;
+  if(now >= f.nextBlink + 160){ f.nextBlink = now + 1800 + Math.random()*3600; return 0; }
+  if(now >= f.nextBlink) return Math.sin((now - f.nextBlink) / 160 * Math.PI);
+  return 0;
 }
 
-// Draw a cosmetic accessory on a frog while the drawing context is
-// already translated to the frog's center and scaled appropriately.
-// This helper assumes the coordinate system is local to the frog
-// (0,0 at the frog's center) and uses the frog's `r` property to
-// determine relative sizes.  Accessories are ignored if none is set.
-function drawAccessoryOnFrog(f){
-  if(!f.accessory) return;
-  const size = f.r || 18;
-  switch(f.accessory){
-    case 'crown': {
-      const width = size * 1.4;
-      const height = size * 0.5;
-      const baseY = -size * 1.4;
-      ctx.fillStyle = '#ffd700';
-      ctx.strokeStyle = '#cfa500';
-      ctx.lineWidth = Math.max(1, size * 0.07);
-      // Base rectangle
-      ctx.beginPath();
-      ctx.rect(-width/2, baseY, width, height);
-      ctx.fill();
-      ctx.stroke();
-      // Spikes
-      for(let i=-1;i<=1;i++){
-        const spikeX = i * width / 3;
-        ctx.beginPath();
-        ctx.moveTo(spikeX - width*0.15, baseY);
-        ctx.lineTo(spikeX, baseY - height);
-        ctx.lineTo(spikeX + width*0.15, baseY);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      }
-      break;
-    }
-    case 'bandana': {
-      const bandWidth = size * 1.6;
-      const bandHeight = size * 0.25;
-      const yOff = -size * 0.9;
-      ctx.fillStyle = '#c0392b';
-      ctx.strokeStyle = '#8e2b20';
-      ctx.lineWidth = Math.max(1, size * 0.05);
-      ctx.beginPath();
-      ctx.rect(-bandWidth/2, yOff, bandWidth, bandHeight);
-      ctx.fill();
-      ctx.stroke();
-      // Knot on right side
-      ctx.beginPath();
-      ctx.rect(bandWidth/2 - bandHeight, yOff + bandHeight * 0.2, bandHeight * 1.2, bandHeight * 0.6);
-      ctx.fill();
-      ctx.stroke();
-      break;
-    }
-    case 'flowerCrown': {
-      // Draw a simple ring of flowers across the top of the frog's head.
-      const radius = size * 0.6;
-      const yOff = -size * 1.1;
-      const colors = ['#ff77aa', '#ffd24f', '#88ddff', '#ff9de1'];
-      const petals = 5;
-      for (let i = 0; i < 6; i++) {
-        const angle = (i / 6) * Math.PI * 2;
-        const cx = Math.cos(angle) * radius * 0.6;
-        const cy = yOff + Math.sin(angle) * radius * 0.3;
-        const col = colors[i % colors.length];
-        ctx.fillStyle = col;
-        ctx.beginPath();
-        ctx.arc(cx, cy, size * 0.18, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      break;
-    }
-    case 'sunglasses': {
-      // Draw sunglasses across the eyes
-      const lensW = size * 0.6;
-      const lensH = size * 0.25;
-      const yOff = -size * 0.85;
-      // left lens
-      ctx.fillStyle = '#111';
-      ctx.strokeStyle = '#333';
-      ctx.lineWidth = Math.max(1, size * 0.05);
-      ctx.beginPath();
-      ctx.rect(-lensW - size * 0.1, yOff, lensW, lensH);
-      ctx.fill();
-      ctx.stroke();
-      // right lens
-      ctx.beginPath();
-      ctx.rect(size * 0.1, yOff, lensW, lensH);
-      ctx.fill();
-      ctx.stroke();
-      // bridge
-      ctx.beginPath();
-      ctx.moveTo(-size * 0.1, yOff + lensH * 0.5);
-      ctx.lineTo(size * 0.1, yOff + lensH * 0.5);
-      ctx.stroke();
-      break;
-    }
-    case 'acornCap': {
-      // Draw a small acorn cap on top of the frog's head.
-      const capW = size * 1.2;
-      const capH = size * 0.5;
-      const yOff = -size * 1.3;
-      // cap body
-      ctx.fillStyle = '#8b5a2b';
-      ctx.strokeStyle = '#6d451f';
-      ctx.lineWidth = Math.max(1, size * 0.05);
-      ctx.beginPath();
-      ctx.ellipse(0, yOff, capW * 0.5, capH * 0.5, 0, Math.PI, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      // stem
-      ctx.beginPath();
-      ctx.moveTo(0, yOff - capH * 0.5);
-      ctx.lineTo(0, yOff - capH);
-      ctx.stroke();
-      break;
-    }
-    case 'scarf': {
-      // Draw a scarf around the frog's neck.
-      const width = size * 1.6;
-      const height = size * 0.3;
-      const yOff = size * 0.4;
-      ctx.fillStyle = '#c0392b';
-      ctx.strokeStyle = '#8e2b20';
-      ctx.lineWidth = Math.max(1, size * 0.05);
-      ctx.beginPath();
-      ctx.rect(-width / 2, yOff, width, height);
-      ctx.fill();
-      ctx.stroke();
-      // tail hanging down
-      ctx.beginPath();
-      ctx.rect(-width * 0.4, yOff + height, height * 0.6, height * 1.2);
-      ctx.fill();
-      ctx.stroke();
-      break;
-    }
-    case 'laurelWreath': {
-      // Draw a laurel wreath of green leaves around the top of the head.
-      const radius = size * 0.7;
-      const yOff = -size * 1.1;
-      const leaves = 8;
-      for(let i=0;i<leaves;i++){
-        const angle = (i / leaves) * Math.PI * 2;
-        const lx = Math.cos(angle) * radius * 0.6;
-        const ly = yOff + Math.sin(angle) * radius * 0.35;
-        ctx.fillStyle = '#5cb85c';
-        ctx.beginPath();
-        ctx.ellipse(lx, ly, size * 0.18, size * 0.08, angle, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      break;
-    }
-    case 'backpack': {
-      // Draw a backpack on the frog's back.  Since we can't render
-      // behind the body, place it slightly above the back and draw
-      // straps across the body.
-      const packW = size * 0.8;
-      const packH = size * 0.9;
-      const yOff = size * 0.2;
-      ctx.fillStyle = '#795548';
-      ctx.strokeStyle = '#5d4037';
-      ctx.lineWidth = Math.max(1, size * 0.05);
-      // Pack body
-      ctx.beginPath();
-      ctx.rect(-packW/2, yOff, packW, packH);
-      ctx.fill();
-      ctx.stroke();
-      // Flap
-      ctx.beginPath();
-      ctx.rect(-packW/2, yOff, packW, packH * 0.25);
-      ctx.fillStyle = '#6d4c41';
-      ctx.fill();
-      ctx.stroke();
-      // Straps across front
-      ctx.fillStyle = '#5d4037';
-      ctx.beginPath();
-      ctx.rect(-size * 0.1, yOff - size * 0.4, size * 0.2, size * 0.8);
-      ctx.fill();
-      break;
-    }
+function pathRoundRect(c, x, y, w, h, r){
+  r = Math.min(r, w/2, h/2);
+  c.beginPath(); c.moveTo(x+r, y); c.arcTo(x+w, y, x+w, y+h, r); c.arcTo(x+w, y+h, x, y+h, r);
+  c.arcTo(x, y+h, x, y, r); c.arcTo(x, y, x+w, y, r); c.closePath();
+}
+
+function frogFill(c, o){
+  const R = o.R;
+  let g;
+  if(o.skin === "metalSkin"){
+    g = c.createLinearGradient(-R, -R, R, R);
+    g.addColorStop(0, "#f1f4f6"); g.addColorStop(.45, "#b5bcc1"); g.addColorStop(1, "#727b81");
+  } else if(o.skin === "brickSkin"){
+    g = c.createLinearGradient(0, -R, 0, R);
+    g.addColorStop(0, "#d4663d"); g.addColorStop(.6, "#a8402a"); g.addColorStop(1, "#7a2618");
+  } else if(o.skin === "mythicalSkin"){
+    g = c.createRadialGradient(-R*.3, -R*.45, R*.05, 0, 0, R*1.3);
+    g.addColorStop(0, "#e2d2ff"); g.addColorStop(.4, "#9160ff"); g.addColorStop(.78, "#2bb6d9"); g.addColorStop(1, "#f2c14e");
+  } else if(o.rainbow){
+    g = c.createLinearGradient(-R, 0, R, 0);
+    ["#ff5f6d","#ffc371","#fff176","#7cf6a3","#64b5f6","#ba68c8"].forEach((col, i) => g.addColorStop(i/5, col));
+  } else {
+    const base = /^#[0-9a-f]{6}$/i.test(o.color || "") ? o.color : "#3aa34a";
+    g = c.createRadialGradient(-R*.3, -R*.5, R*.1, 0, R*.1, R*1.25);
+    g.addColorStop(0, shadeColor(base, .26)); g.addColorStop(.55, base); g.addColorStop(1, shadeColor(base, -.2));
+  }
+  return g;
+}
+function frogInk(o){
+  if(o.skin === "metalSkin") return "rgba(48,56,62,.78)";
+  if(o.skin === "brickSkin") return "rgba(78,18,8,.78)";
+  if(o.skin === "mythicalSkin") return "rgba(58,28,110,.75)";
+  return "rgba(19,66,43,.75)";
+}
+function frogBodyPath(c, R){
+  c.beginPath();
+  c.moveTo(0, -.8*R);
+  c.bezierCurveTo(.64*R, -.82*R, R, -.38*R, R, .16*R);
+  c.bezierCurveTo(R, .7*R, .56*R, .9*R, 0, .9*R);
+  c.bezierCurveTo(-.56*R, .9*R, -R, .7*R, -R, .16*R);
+  c.bezierCurveTo(-R, -.38*R, -.64*R, -.82*R, 0, -.8*R);
+  c.closePath();
+}
+// Webbed foot or hand: three toes fanning out from (0,0), pointing along `dir`.
+function frogToes(c, R, dir, spread, len, fill, ink){
+  c.lineCap = "round";
+  for(let k = -1; k <= 1; k++){
+    const a = dir + k*spread;
+    const tx = Math.cos(a)*len, ty = Math.sin(a)*len;
+    c.strokeStyle = ink; c.lineWidth = R*.13 + 2;
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(tx, ty); c.stroke();
+    c.strokeStyle = fill; c.lineWidth = R*.13;
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(tx, ty); c.stroke();
+    c.fillStyle = fill; c.beginPath(); c.arc(tx, ty, R*.075, 0, Math.PI*2); c.fill();
+    c.strokeStyle = ink; c.lineWidth = Math.max(.8, R*.04); c.stroke();
   }
 }
 
-// Draw two side frog-like heads (left/right). Draw using the current fillStyle set by caller.
-// 'base' is a size reference (e.g., baseX for bridge frog; f.r for meadow frogs).
-function drawCerberusHeads(base){
-  const size = Math.max(12, base * 0.33);
-  const y = -base * 0.40;
-  const xOff = base * 0.95;
+function paintFrog(c, o){
+  const R = o.R, fill = frogFill(c, o), ink = frogInk(o), t = o.t || 0;
+  const e = o.legExt || 0, arm = o.armExt || 0;
+  c.save();
+  c.lineJoin = "round"; c.lineCap = "round";
+  drawFrogAccessory(c, o, "under");
 
+  // Back legs: folded haunches at rest, stretched out behind in a jump.
+  for(const s of [-1, 1]){
+    c.save();
+    c.translate(s*R*(.78 - .22*e), R*(.48 + .3*e));
+    c.rotate(s*(.6 - .5*e));
+    c.fillStyle = fill; c.beginPath(); c.ellipse(0, 0, R*.44, R*(.3 + .1*e), 0, 0, Math.PI*2); c.fill();
+    c.strokeStyle = ink; c.lineWidth = Math.max(1, R*.07); c.stroke();
+    c.restore();
+    c.save();
+    c.translate(s*R*(1.0 - .4*e), R*(.86 + .55*e));
+    frogToes(c, R, Math.PI/2 - s*(.75 - .5*e), .48, R*(.26 + .06*e), fill, ink);
+    c.restore();
+  }
+
+  // Body with belly, pattern, skin texture and highlight.
+  frogBodyPath(c, R);
+  c.fillStyle = fill; c.fill();
+  c.save();
+  frogBodyPath(c, R); c.clip();
+  c.fillStyle = o.skin === "metalSkin" ? "rgba(255,255,255,.28)" : "rgba(255,248,214,.42)";
+  c.beginPath(); c.ellipse(0, R*.46, R*.6, R*.4, 0, 0, Math.PI*2); c.fill();
+  c.fillStyle = "rgba(10,40,25,.24)";
+  if(o.pattern === "spots"){
+    for(const [x, y, r] of [[-.5,-.12,.13],[.42,-.2,.1],[-.15,.12,.09],[.6,.3,.12],[-.7,.38,.09],[.18,-.5,.08],[-.32,-.52,.07]]){
+      c.beginPath(); c.arc(x*R, y*R, r*R, 0, Math.PI*2); c.fill();
+    }
+  } else if(o.pattern === "stripes"){
+    for(let x = -R; x <= R; x += R*.34){ c.beginPath(); c.ellipse(x, 0, R*.06, R, 0, 0, Math.PI*2); c.fill(); }
+  } else if(o.pattern === "band"){
+    c.fillRect(-R, -R*.02, R*2, R*.18);
+  }
+  if(o.skin === "brickSkin"){
+    c.strokeStyle = "rgba(255,214,186,.4)"; c.lineWidth = Math.max(1, R*.05);
+    for(let row = 0, y = -R; y < R; y += R*.28, row++){
+      c.beginPath(); c.moveTo(-R, y); c.lineTo(R, y); c.stroke();
+      for(let x = -R + (row % 2 ? R*.22 : 0); x < R; x += R*.44){ c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + R*.28); c.stroke(); }
+    }
+  } else if(o.skin === "metalSkin"){
+    c.fillStyle = "rgba(255,255,255,.35)";
+    c.beginPath(); c.moveTo(-R*.9, R*.2); c.lineTo(-R*.4, -R*.8); c.lineTo(-R*.2, -R*.8); c.lineTo(-R*.7, R*.2); c.closePath(); c.fill();
+    c.fillStyle = "rgba(40,48,54,.5)";
+    for(const [x, y] of [[-.78,.1],[.78,.1],[-.55,.62],[.55,.62],[0,.8]]){ c.beginPath(); c.arc(x*R, y*R, R*.045, 0, Math.PI*2); c.fill(); }
+  }
+  c.fillStyle = "rgba(255,255,255,.24)";
+  c.beginPath(); c.ellipse(-R*.36, -R*.36, R*.3, R*.17, -.5, 0, Math.PI*2); c.fill();
+  c.restore();
+  frogBodyPath(c, R);
+  c.strokeStyle = ink; c.lineWidth = Math.max(1.2, R*.075); c.stroke();
+
+  drawFrogAccessory(c, o, "back");
+
+  // Front arms: tucked under the chin, reaching outward mid-jump.
+  for(const s of [-1, 1]){
+    const sx = s*R*.46, sy = R*.38, hx = s*R*(.56 + .42*arm), hy = R*(.82 - .42*arm);
+    c.strokeStyle = ink; c.lineWidth = R*.2 + 2; c.beginPath(); c.moveTo(sx, sy); c.lineTo(hx, hy); c.stroke();
+    c.strokeStyle = fill; c.lineWidth = R*.2; c.beginPath(); c.moveTo(sx, sy); c.lineTo(hx, hy); c.stroke();
+    c.save(); c.translate(hx, hy); frogToes(c, R, Math.PI/2 - s*(.3 + .6*arm), .5, R*.15, fill, ink); c.restore();
+  }
+
+  // Face: cheeks, nostrils and mouth.
+  c.fillStyle = "rgba(255,128,128,.42)";
+  c.beginPath(); c.ellipse(-R*.6, -R*.1, R*.14, R*.08, 0, 0, Math.PI*2); c.ellipse(R*.6, -R*.1, R*.14, R*.08, 0, 0, Math.PI*2); c.fill();
+  c.fillStyle = ink;
+  c.beginPath(); c.arc(-R*.1, -R*.42, R*.035, 0, Math.PI*2); c.arc(R*.1, -R*.42, R*.035, 0, Math.PI*2); c.fill();
+  const mouth = o.mouth || "smile";
+  c.strokeStyle = ink; c.lineWidth = Math.max(1.1, R*.07);
+  if(mouth === "open"){
+    c.beginPath(); c.moveTo(-R*.36, -R*.24); c.quadraticCurveTo(0, -R*.17, R*.36, -R*.24); c.quadraticCurveTo(0, R*.16, -R*.36, -R*.24); c.closePath();
+    c.fillStyle = "#7a2230"; c.fill();
+    c.save(); c.clip(); c.fillStyle = "#ff7f8f"; c.beginPath(); c.ellipse(0, R*.02, R*.17, R*.09, 0, 0, Math.PI*2); c.fill(); c.restore();
+    c.stroke();
+  } else if(mouth === "o"){
+    c.fillStyle = "#7a2230"; c.beginPath(); c.ellipse(0, -R*.14, R*.1, R*.12, 0, 0, Math.PI*2); c.fill(); c.stroke();
+  } else {
+    c.beginPath(); c.moveTo(-R*.38, -R*.25); c.quadraticCurveTo(0, -R*.02, R*.38, -R*.25); c.stroke();
+  }
+
+  // Eyes: bulging lids, glossy pupils that follow `lookX/lookY`, and blinks.
+  for(const s of [-1, 1]){
+    const ex = s*R*.44, ey = -R*.64;
+    c.fillStyle = fill; c.beginPath(); c.arc(ex, ey, R*.33, 0, Math.PI*2); c.fill();
+    c.strokeStyle = ink; c.lineWidth = Math.max(1, R*.07); c.stroke();
+    c.save();
+    c.beginPath(); c.arc(ex, ey - R*.02, R*.235, 0, Math.PI*2); c.fillStyle = "#fffdf5"; c.fill(); c.clip();
+    const px = ex + (o.lookX || 0)*R*.08, py = ey - R*.02 + (o.lookY || 0)*R*.07;
+    c.fillStyle = "#1b2b28"; c.beginPath(); c.ellipse(px, py, R*.13, R*.15, 0, 0, Math.PI*2); c.fill();
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(px - R*.045, py - R*.06, R*.048, 0, Math.PI*2); c.fill();
+    const b = o.blink || 0;
+    if(b > 0){
+      const lidY = ey - R*.28 + R*.52*b;
+      c.fillStyle = fill; c.fillRect(ex - R*.3, ey - R*.3, R*.6, lidY - (ey - R*.3));
+      c.strokeStyle = ink; c.lineWidth = Math.max(1, R*.06);
+      c.beginPath(); c.moveTo(ex - R*.25, lidY); c.quadraticCurveTo(ex, lidY + R*.05, ex + R*.25, lidY); c.stroke();
+    }
+    c.restore();
+  }
+
+  drawFrogAccessory(c, o, "front");
+
+  if(o.skin === "mythicalSkin"){
+    for(let i = 0; i < 4; i++){
+      const a = t*1.4 + i*Math.PI/2, tw = .5 + .5*Math.sin(t*5 + i);
+      const x = Math.cos(a)*R*1.25, y = Math.sin(a)*R*.95 - R*.1, s = R*(.06 + .06*tw);
+      c.fillStyle = `rgba(255,244,190,${.5 + .5*tw})`;
+      c.beginPath(); c.moveTo(x, y - s*2); c.lineTo(x + s*.5, y - s*.5); c.lineTo(x + s*2, y); c.lineTo(x + s*.5, y + s*.5);
+      c.lineTo(x, y + s*2); c.lineTo(x - s*.5, y + s*.5); c.lineTo(x - s*2, y); c.lineTo(x - s*.5, y - s*.5); c.closePath(); c.fill();
+    }
+  }
+  c.restore();
+}
+
+/***********************
+ * ACCESSORIES
+ * Drawn in three layers so each item sits naturally on the frog:
+ * "under" (behind everything), "back" (on the body, behind the eyes)
+ * and "front" (over the eyes and head).
+ ***********************/
+function drawFrogAccessory(c, o, layer){
+  const a = o.accessory; if(!a) return;
+  const R = o.R, t = o.t || 0, lw = Math.max(1, R*.06);
+  c.save(); c.lineJoin = "round"; c.lineCap = "round";
+
+  if(layer === "under" && a === "backpack"){
+    // Pack and bedroll peeking up behind the head.
+    c.lineWidth = lw;
+    const pg = c.createLinearGradient(0, -R*1.12, 0, -R*.2); pg.addColorStop(0, "#b8784a"); pg.addColorStop(1, "#8a5330");
+    c.fillStyle = pg; c.strokeStyle = "#5a3318"; pathRoundRect(c, -R*.54, -R*1.12, R*1.08, R*.92, R*.2); c.fill(); c.stroke();
+    c.fillStyle = "#8a5230"; pathRoundRect(c, -R*.46, -R*1.08, R*.92, R*.32, R*.12); c.fill(); c.stroke();
+    c.fillStyle = "#f2c64e"; c.strokeStyle = "#9a7413"; pathRoundRect(c, -R*.08, -R*.86, R*.16, R*.12, R*.03); c.fill(); c.stroke();
+    const bg = c.createLinearGradient(0, -R*1.4, 0, -R*1.1); bg.addColorStop(0, "#79b8e6"); bg.addColorStop(1, "#3b78a8");
+    c.fillStyle = bg; c.strokeStyle = "#244e70"; pathRoundRect(c, -R*.62, -R*1.4, R*1.24, R*.3, R*.15); c.fill(); c.stroke();
+    c.strokeStyle = "#5a3318"; c.lineWidth = R*.08;
+    c.beginPath(); c.moveTo(-R*.3, -R*1.42); c.lineTo(-R*.3, -R*1.08); c.moveTo(R*.3, -R*1.42); c.lineTo(R*.3, -R*1.08); c.stroke();
+  }
+
+  if(layer === "back"){
+    if(a === "backpack"){
+      for(const s of [-1, 1]){
+        c.strokeStyle = "#5a3318"; c.lineWidth = R*.16;
+        c.beginPath(); c.moveTo(s*R*.8, -R*.44); c.quadraticCurveTo(s*R*.88, R*.15, s*R*.64, R*.66); c.stroke();
+        c.strokeStyle = "#8a5230"; c.lineWidth = R*.1;
+        c.beginPath(); c.moveTo(s*R*.8, -R*.44); c.quadraticCurveTo(s*R*.88, R*.15, s*R*.64, R*.66); c.stroke();
+        c.fillStyle = "#f2c64e"; c.fillRect(s*R*.84 - R*.06, R*.08, R*.12, R*.09);
+      }
+    }
+    if(a === "bandana"){
+      // Headband across the brow, knotted on the right with fluttering tails.
+      const g = c.createLinearGradient(0, -R*.8, 0, -R*.1); g.addColorStop(0, "#ee5444"); g.addColorStop(1, "#b52a20");
+      const flap = Math.sin(t*7)*R*.05;
+      c.fillStyle = g; c.strokeStyle = "#7a1810"; c.lineWidth = lw;
+      for(const [dy, len] of [[-.02, .44], [.16, .38]]){
+        c.beginPath(); c.moveTo(R*.9, -R*.2 + dy*R);
+        c.quadraticCurveTo(R*(1.1 + len*.4), -R*.2 + dy*R + flap, R*(.94 + len), -R*.1 + dy*R*2 + flap*1.6);
+        c.lineTo(R*(.9 + len*.85), R*.02 + dy*R*2 + flap);
+        c.quadraticCurveTo(R*1.05, -R*.06 + dy*R, R*.88, -R*.1 + dy*R); c.closePath(); c.fill(); c.stroke();
+      }
+      c.beginPath(); c.moveTo(-R*.99, -R*.28); c.quadraticCurveTo(0, -R*.98, R*.99, -R*.28);
+      c.lineTo(R*.98, -R*.07); c.quadraticCurveTo(0, -R*.76, -R*.98, -R*.07); c.closePath();
+      c.fill(); c.save(); c.clip();
+      c.fillStyle = "rgba(255,255,255,.85)";
+      for(let x = -R; x <= R; x += R*.22) for(let y = -R*.7; y < 0; y += R*.12){ c.beginPath(); c.arc(x + ((y/R*8|0) % 2 ? R*.11 : 0), y, R*.03, 0, Math.PI*2); c.fill(); }
+      c.restore(); c.stroke();
+      c.fillStyle = g; c.beginPath(); c.ellipse(R*.92, -R*.17, R*.12, R*.1, 0, 0, Math.PI*2); c.fill(); c.stroke();
+    }
+    if(a === "scarf"){
+      // Striped knit scarf with a swaying tail.
+      const sway = Math.sin(t*2.4)*.07;
+      c.save(); c.translate(R*.5, R*.22); c.rotate(.12 + sway);
+      pathRoundRect(c, -R*.14, 0, R*.28, R*.66, R*.07); c.fillStyle = "#d23c3c"; c.fill();
+      c.save(); c.clip(); c.fillStyle = "#f6efe2"; for(let y = R*.1; y < R*.66; y += R*.2) c.fillRect(-R*.2, y, R*.4, R*.08); c.restore();
+      c.strokeStyle = "#7e1c1c"; c.lineWidth = lw; c.stroke();
+      c.strokeStyle = "#d23c3c"; c.lineWidth = R*.04;
+      for(let x = -R*.1; x <= R*.1; x += R*.065){ c.beginPath(); c.moveTo(x, R*.66); c.lineTo(x, R*.76); c.stroke(); }
+      c.restore();
+      c.beginPath(); c.moveTo(-R*.98, -R*.06); c.quadraticCurveTo(0, R*.26, R*.98, -R*.06);
+      c.lineTo(R*.95, R*.17); c.quadraticCurveTo(0, R*.5, -R*.95, R*.17); c.closePath();
+      c.fillStyle = "#d23c3c"; c.fill();
+      c.save(); c.clip(); c.fillStyle = "#f6efe2";
+      for(let x = -R; x < R; x += R*.32){ c.beginPath(); c.moveTo(x, -R*.2); c.lineTo(x + R*.12, -R*.2); c.lineTo(x + R*.16, R*.6); c.lineTo(x + R*.04, R*.6); c.closePath(); c.fill(); }
+      c.restore();
+      c.strokeStyle = "#7e1c1c"; c.lineWidth = lw; c.stroke();
+    }
+  }
+
+  if(layer === "front"){
+    if(a === "crown"){
+      // Five-point gold crown with jewels, resting on top of the head.
+      c.translate(0, -R*.84); c.rotate(-.06);
+      const w = R*1.0, h = R*.5;
+      const tips = [[-.5, 1], [-.25, .78], [0, 1.18], [.25, .78], [.5, 1]];
+      c.beginPath(); c.moveTo(-w/2, 0);
+      tips.forEach(([x, k], i) => {
+        c.lineTo(x*w, -h*k);
+        if(i < tips.length - 1) c.lineTo((x + .125)*w, -h*.42);
+      });
+      c.lineTo(w/2, 0); c.closePath();
+      const g = c.createLinearGradient(0, -h*1.2, 0, 0); g.addColorStop(0, "#fff3b0"); g.addColorStop(.45, "#f6c533"); g.addColorStop(1, "#c98b0f");
+      c.fillStyle = g; c.fill(); c.strokeStyle = "#8a5d05"; c.lineWidth = lw; c.stroke();
+      pathRoundRect(c, -w/2 - R*.03, -h*.3, w + R*.06, h*.32, R*.05);
+      c.fillStyle = "#e3a81e"; c.fill(); c.stroke();
+      c.fillStyle = "#e63946"; c.beginPath(); c.ellipse(0, -h*.14, R*.08, R*.065, 0, 0, Math.PI*2); c.fill();
+      c.fillStyle = "#3a86ff"; for(const x of [-.28, .28]){ c.beginPath(); c.arc(x*w, -h*.14, R*.05, 0, Math.PI*2); c.fill(); }
+      c.fillStyle = "#fff8d8"; tips.forEach(([x, k]) => { c.beginPath(); c.arc(x*w, -h*k, R*.055, 0, Math.PI*2); c.fill(); c.strokeStyle = "#8a5d05"; c.lineWidth = Math.max(.8, R*.03); c.stroke(); });
+      c.strokeStyle = "rgba(255,255,255,.7)"; c.lineWidth = Math.max(1, R*.04);
+      c.beginPath(); c.moveTo(-w*.4, -h*.5); c.lineTo(-w*.4, -h*.85); c.stroke();
+    }
+    if(a === "flowerCrown"){
+      const cy = -R*.62, rx = R*.8, ry = R*.44;
+      for(let i = 0; i <= 8; i++){
+        const th = Math.PI + .22 + i/8*(Math.PI - .44), x = Math.cos(th)*rx, y = cy + Math.sin(th)*ry;
+        c.fillStyle = i % 2 ? "#4f9a3e" : "#6cbf52";
+        c.beginPath(); c.ellipse(x, y, R*.15, R*.065, th + Math.PI/2 + (i % 2 ? .5 : -.5), 0, Math.PI*2); c.fill();
+      }
+      const cols = ["#ff77aa", "#ffffff", "#ffd24f", "#b48cff", "#ff9e5e"];
+      for(let i = 0; i <= 6; i++){
+        const th = Math.PI + .3 + i/6*(Math.PI - .6), x = Math.cos(th)*rx, y = cy + Math.sin(th)*ry;
+        const pr = R*(i === 3 ? .1 : .085);
+        c.fillStyle = cols[i % cols.length];
+        for(let p = 0; p < 5; p++){ const pa = p/5*Math.PI*2 + i; c.beginPath(); c.arc(x + Math.cos(pa)*pr, y + Math.sin(pa)*pr, pr*.85, 0, Math.PI*2); c.fill(); }
+        c.strokeStyle = "rgba(120,40,70,.35)"; c.lineWidth = Math.max(.6, R*.02); c.stroke();
+        c.fillStyle = "#f7b733"; c.beginPath(); c.arc(x, y, pr*.6, 0, Math.PI*2); c.fill();
+      }
+    }
+    if(a === "sunglasses"){
+      for(const s of [-1, 1]){
+        const ex = s*R*.44, ey = -R*.62;
+        pathRoundRect(c, ex - R*.31, ey - R*.19, R*.62, R*.4, R*.16);
+        const g = c.createLinearGradient(0, ey - R*.2, 0, ey + R*.2); g.addColorStop(0, "#3a3f52"); g.addColorStop(1, "#0b0d12");
+        c.fillStyle = g; c.fill(); c.strokeStyle = "#0a0a0a"; c.lineWidth = Math.max(1.2, R*.07); c.stroke();
+        c.save(); c.clip(); c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = R*.07;
+        c.beginPath(); c.moveTo(ex - R*.2, ey + R*.12); c.lineTo(ex, ey - R*.22); c.stroke(); c.restore();
+        c.strokeStyle = "#0a0a0a"; c.lineWidth = Math.max(1.2, R*.07);
+        c.beginPath(); c.moveTo(ex + s*R*.31, ey - R*.08); c.lineTo(s*R*1.0, ey + R*.04); c.stroke();
+      }
+      c.beginPath(); c.moveTo(-R*.13, -R*.68); c.quadraticCurveTo(0, -R*.78, R*.13, -R*.68); c.stroke();
+    }
+    if(a === "acornCap"){
+      c.translate(R*.06, -R*.8); c.rotate(.14);
+      c.beginPath(); c.ellipse(0, 0, R*.5, R*.38, 0, Math.PI, 0); c.closePath();
+      const g = c.createLinearGradient(0, -R*.38, 0, 0); g.addColorStop(0, "#b98450"); g.addColorStop(1, "#7a4f28");
+      c.fillStyle = g; c.fill();
+      c.save(); c.clip(); c.strokeStyle = "rgba(60,35,15,.5)"; c.lineWidth = Math.max(.8, R*.035);
+      for(let row = 0, y = -R*.36; y < 0; y += R*.1, row++) for(let x = -R*.56 + (row % 2 ? R*.07 : 0); x < R*.56; x += R*.14){ c.beginPath(); c.arc(x, y, R*.07, 0, Math.PI); c.stroke(); }
+      c.restore();
+      c.strokeStyle = "#4a2e14"; c.lineWidth = lw; c.beginPath(); c.ellipse(0, 0, R*.5, R*.38, 0, Math.PI, 0); c.stroke();
+      c.fillStyle = "#8f5f32"; c.beginPath(); c.ellipse(0, 0, R*.56, R*.11, 0, 0, Math.PI*2); c.fill(); c.stroke();
+      c.strokeStyle = "#5a3a1c"; c.lineWidth = R*.1;
+      c.beginPath(); c.moveTo(0, -R*.36); c.quadraticCurveTo(R*.02, -R*.5, R*.14, -R*.54); c.stroke();
+    }
+    if(a === "laurelWreath"){
+      // Two leafy branches curving up from the sides to meet on top.
+      const cy = -R*.48, rx = R*.94, ry = R*.56;
+      const pt = (s, th) => [-s*Math.cos(th)*rx, cy + Math.sin(th)*ry];
+      for(const s of [-1, 1]){
+        c.strokeStyle = "#4d7a2a"; c.lineWidth = Math.max(1, R*.045);
+        c.beginPath();
+        for(let i = 0; i <= 12; i++){ const [x, y] = pt(s, Math.PI - .12 + i/12*(Math.PI/2 + .04)); i ? c.lineTo(x, y) : c.moveTo(x, y); }
+        c.stroke();
+        for(let i = 0; i <= 6; i++){
+          const th = Math.PI - .12 + i/6*(Math.PI/2 - .06);
+          const [x, y] = pt(s, th);
+          const tang = Math.atan2(Math.cos(th)*ry, s*Math.sin(th)*rx);
+          for(const side of [-1, 1]){
+            c.save(); c.translate(x, y); c.rotate(tang + side*.6);
+            const lg = c.createLinearGradient(0, 0, R*.28, 0); lg.addColorStop(0, "#4f8f32"); lg.addColorStop(1, "#a3d466");
+            c.fillStyle = lg; c.beginPath(); c.ellipse(R*.13, 0, R*.15, R*.065, 0, 0, Math.PI*2); c.fill();
+            c.strokeStyle = "rgba(40,80,25,.55)"; c.lineWidth = Math.max(.6, R*.02); c.beginPath(); c.moveTo(0, 0); c.lineTo(R*.25, 0); c.stroke();
+            c.restore();
+          }
+        }
+      }
+      c.fillStyle = "#e8c547"; c.strokeStyle = "#9a7a14"; c.lineWidth = Math.max(.6, R*.025);
+      for(const x of [-.1, .1]){ c.beginPath(); c.arc(x*R, cy - ry + R*.02, R*.06, 0, Math.PI*2); c.fill(); c.stroke(); }
+    }
+  }
+  c.restore();
+}
+
+// Small portrait of a frog wearing an item, for menus and the win card.
+function frogPreviewCanvas(item, size){
+  const cv = document.createElement("canvas");
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = size*dpr; cv.height = size*dpr; cv.style.width = size + "px"; cv.style.height = size + "px";
+  const c = cv.getContext("2d");
+  c.scale(dpr, dpr); c.translate(size/2, size*.6);
+  const isSkin = SKIN_ITEMS.includes(item);
+  const R = size*.27;
+  if(item === "upsideDown") c.scale(1, -1);
+  paintFrog(c, {R, color: (typeof nextAvatar !== "undefined" && nextAvatar.color) || "#3aa34a", skin: isSkin ? item : null,
+    accessory: (!isSkin && item !== "none") ? item : null, mouth: "smile", t: 0});
+  return cv;
+}
+
+// Cerberus mode: two extra heads on necks, peeking out past the frog's
+// shoulders.  Drawn before the body so the body overlaps the necks.  The
+// heads use the frog's own skin, wear spiked collars, blink on their own,
+// and have personalities: the left one is grumpy, the right one sticks its
+// tongue out.
+function drawCerberusHeads(base, o){
+  const c = ctx, R = base;
+  o = o || {};
+  const t = o.t || performance.now()/1000;
+  const hr = R*.5;
+  const ink = frogInk(o);
+  c.save();
+  c.lineJoin = "round"; c.lineCap = "round";
   for(const dir of [-1, 1]){
-    const cx = dir * xOff;
+    const bob = Math.sin(t*2.3 + (dir > 0 ? 1.7 : 0))*R*.04;
+    const hx = dir*R*1.02, hy = -R*.58 + bob;
+    // Neck from the shoulder to the head.
+    const fillN = frogFill(c, {...o, R});
+    c.strokeStyle = ink; c.lineWidth = R*.42 + 2.5;
+    c.beginPath(); c.moveTo(dir*R*.5, -R*.05); c.quadraticCurveTo(dir*R*.95, -R*.15, hx, hy + hr*.3); c.stroke();
+    c.strokeStyle = fillN; c.lineWidth = R*.42;
+    c.beginPath(); c.moveTo(dir*R*.5, -R*.05); c.quadraticCurveTo(dir*R*.95, -R*.15, hx, hy + hr*.3); c.stroke();
 
-    ctx.save();
-    ctx.translate(cx, y);
-    ctx.rotate(dir * Math.PI * 0.06);
-
-    const w = size * 1.25;
-    const h = size * 0.90;
-
-    ctx.beginPath();
-    ctx.ellipse(0, 0, w, h, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.strokeStyle = 'rgba(0,0,0,0.35)';
-    ctx.lineWidth = Math.max(1, base * 0.05);
-    ctx.stroke();
-
-    const eyeY = -h * 0.25;
-    const eyeX = w * 0.38;
-    const eyeR = Math.max(1.5, size * 0.18);
-    ctx.fillStyle = '#fff';
-    ctx.beginPath();
-    ctx.arc(-eyeX, eyeY, eyeR, 0, Math.PI * 2);
-    ctx.arc( eyeX, eyeY, eyeR, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = '#000';
-    const pupilR = Math.max(1, eyeR * 0.45);
-    ctx.beginPath();
-    ctx.arc(-eyeX, eyeY, pupilR, 0, Math.PI * 2);
-    ctx.arc( eyeX, eyeY, pupilR, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    const nostY = h * 0.05;
-    const nostX = w * 0.20;
-    const nostR = Math.max(0.8, size * 0.06);
-    ctx.beginPath();
-    ctx.arc(-nostX, nostY, nostR, 0, Math.PI * 2);
-    ctx.arc( nostX, nostY, nostR, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.strokeStyle = '#111';
-    ctx.lineWidth = Math.max(1, base * 0.04);
-    ctx.beginPath();
-    ctx.arc(0, h * 0.22, w * 0.60, 0, Math.PI);
-    ctx.stroke();
-
-    ctx.restore();
+    c.save();
+    c.translate(hx, hy);
+    c.rotate(dir*.28);
+    const ho = {...o, R: hr};
+    const fill = frogFill(c, ho);
+    // Spiked collar where the head meets the neck.
+    c.save();
+    c.translate(0, hr*.72);
+    c.fillStyle = "#3b2a3f"; c.strokeStyle = "rgba(0,0,0,.45)"; c.lineWidth = 1;
+    c.beginPath(); c.ellipse(0, 0, hr*.78, hr*.2, 0, 0, Math.PI*2); c.fill(); c.stroke();
+    c.fillStyle = "#e4e8ec";
+    for(let k = -2; k <= 2; k++){
+      const sx = k*hr*.3;
+      c.beginPath(); c.moveTo(sx - hr*.08, hr*.1); c.lineTo(sx, hr*.38); c.lineTo(sx + hr*.08, hr*.1); c.closePath(); c.fill();
+    }
+    c.restore();
+    // Head.
+    c.beginPath(); c.ellipse(0, 0, hr*1.05, hr*.8, 0, 0, Math.PI*2);
+    c.fillStyle = fill; c.fill();
+    c.strokeStyle = ink; c.lineWidth = Math.max(1, R*.06); c.stroke();
+    c.fillStyle = "rgba(255,255,255,.22)"; c.beginPath(); c.ellipse(-hr*.35, -hr*.35, hr*.35, hr*.17, -.5, 0, Math.PI*2); c.fill();
+    // Cheek and mouth.
+    c.fillStyle = "rgba(255,128,128,.4)"; c.beginPath(); c.ellipse(dir*hr*.62, hr*.12, hr*.16, hr*.09, 0, 0, Math.PI*2); c.fill();
+    c.strokeStyle = ink; c.lineWidth = Math.max(1, R*.055);
+    if(dir < 0){
+      c.beginPath(); c.moveTo(-hr*.42, hr*.36); c.quadraticCurveTo(0, hr*.16, hr*.42, hr*.36); c.stroke();
+    } else {
+      c.beginPath(); c.moveTo(-hr*.45, hr*.2); c.quadraticCurveTo(0, hr*.46, hr*.45, hr*.2); c.stroke();
+      const wag = Math.sin(t*6)*hr*.06;
+      c.fillStyle = "#ff7f8f"; c.beginPath(); c.ellipse(hr*.12 + wag, hr*.48, hr*.14, hr*.2, .2, 0, Math.PI*2); c.fill();
+      c.strokeStyle = "#c2475a"; c.lineWidth = 1; c.stroke();
+    }
+    // Eyes, blinking at their own times.
+    const blink = Math.max(0, Math.sin(t*1.1 + (dir > 0 ? 2.6 : 0)) - .96)*25;
+    for(const s of [-1, 1]){
+      const ex = s*hr*.45, ey = -hr*.58, er = hr*.32;
+      c.fillStyle = fill; c.beginPath(); c.arc(ex, ey, er, 0, Math.PI*2); c.fill();
+      c.strokeStyle = ink; c.lineWidth = Math.max(1, R*.055); c.stroke();
+      c.save();
+      c.beginPath(); c.arc(ex, ey, er*.7, 0, Math.PI*2); c.fillStyle = "#fffdf5"; c.fill(); c.clip();
+      const px = ex + dir*er*.25, py = ey + er*.05;
+      c.fillStyle = "#1b2b28"; c.beginPath(); c.ellipse(px, py, er*.38, er*.44, 0, 0, Math.PI*2); c.fill();
+      c.fillStyle = "#fff"; c.beginPath(); c.arc(px - er*.13, py - er*.17, er*.13, 0, Math.PI*2); c.fill();
+      if(blink > 0){ c.fillStyle = fill; c.fillRect(ex - er, ey - er, er*2, er*1.6*Math.min(1, blink)); }
+      c.restore();
+    }
+    if(dir < 0){
+      // Grumpy eyebrows.
+      c.strokeStyle = ink; c.lineWidth = Math.max(1.2, R*.07);
+      c.beginPath(); c.moveTo(-hr*.72, -hr*1.02); c.lineTo(-hr*.25, -hr*.84); c.moveTo(hr*.72, -hr*1.02); c.lineTo(hr*.25, -hr*.84); c.stroke();
+    }
+    c.restore();
   }
+  c.restore();
 }
 
 
@@ -3102,7 +4493,7 @@ function confirmSelection(){
     const tile = bridge.grid[r][c];
     frog.onBridge=true;
     if(tile.correct){
-      tile.glow=1; addGlowBurst(x,y); chime();
+      tile.glow=1; addGlowBurst(x,y); chime(); frog.happyUntil = performance.now() + 550;
       addFloatText(x, y - bridge.tileSize/2, endingLabel(tile.ending));
       if(jakeModeActive){
         // In Jake mode we move upwards through rows.  Finishing when
@@ -3130,7 +4521,7 @@ function confirmSelection(){
   });
 }
 
-function startJump(x,y,cb){ frog.jumping=true; frog.jT=0; frog.jFrom={x:frog.x,y:frog.y}; frog.jTo={x,y}; frog.onJumpDone=cb; }
+function startJump(x,y,cb){ hopSound(); frog.jumping=true; frog.jT=0; frog.jFrom={x:frog.x,y:frog.y}; frog.jTo={x,y}; frog.onJumpDone=cb; }
 // Update the frog's jump animation.  Moves the frog along a quadratic bezier
 // curve and, upon landing, spawns ripple and ring effects to visualise the
 // impact.  When the jump completes it invokes the jump completion callback.
@@ -3147,6 +4538,7 @@ function updateJump(dt) {
   // When the jump completes (t >= 1), reset jumping state and trigger events.
   if (t >= 1) {
     frog.jumping = false;
+    frog.landAt = performance.now();
     // Call any callback registered for the end of the jump.
     if (typeof frog.onJumpDone === 'function') {
       frog.onJumpDone();
@@ -3168,6 +4560,7 @@ function wrongStep(x,y){
   setTimeout(() => {
     frog.sinkStart = 0;
     frog.lives--;
+    loseLifeSound();
     if (frog.lives <= 0) {
       triggerGameOver();
     } else {
@@ -3244,7 +4637,8 @@ function showBridgeBanner(num, total, decl){
   const rect = canvas.getBoundingClientRect();
   el.style.left = (rect.left + rect.width/2) + "px";
   el.style.top = (rect.top + rect.height/2) + "px";
-  el.querySelector(".bb-kicker").textContent = practiceMode ? `Practice · Bridge ${num} of ${total}` : `Bridge ${num} of ${total}`;
+  const seasonLabel = (typeof SEASON_ICONS !== "undefined" && !psychedelicRunActive && SEASON_ICONS[window.currentSeason]) ? SEASON_ICONS[window.currentSeason] + " · " : "";
+  el.querySelector(".bb-kicker").textContent = seasonLabel + (practiceMode ? `Practice · Bridge ${num} of ${total}` : `Bridge ${num} of ${total}`);
   el.querySelector(".bb-title").textContent = DECLENSION_NAMES[decl] || (decl + " Declension");
   el.querySelector(".bb-sub").textContent = /n\.$/.test(decl) ? "Neuter nouns" : "Nom → Gen → Dat → Acc → Abl";
   el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
@@ -3337,6 +4731,7 @@ function loadBridge(levelIdx, keepTimer=false){
 function finishBridge(success){
   if(success){
     level++;
+    if(level < (practiceMode ? practiceLevelIndices.length : TOTAL_BRIDGES)) bridgeDoneSound();
     // Determine the total number of bridges for this run.  In
     // practice mode this corresponds to the number of enabled
     // declensions; otherwise it is the fixed TOTAL_BRIDGES.
@@ -3404,8 +4799,12 @@ const FROG_COLORS = ["#3aa34a","#60c060","#7dbb3f","#4db6ac","#9575cd","#ff8a65"
 const FROG_PATTERNS = ["none","spots","stripes","band"];
 
 function enterMeadow(){
+  const prevBest = best;
   phase = PHASE_MEADOW;
   updateRunTrack();
+  victoryFanfare();
+  duckMusic(2.2);
+  const bb = document.getElementById("bridgeBanner"); if(bb) bb.classList.remove("show");
   lastRunElapsed = (performance.now()-runStartTime)/1000;
   // Update persistent scholar and endurance stats.  A mistake‑free run
   // increments the streak; otherwise the streak resets.  Every completed
@@ -3431,9 +4830,12 @@ function enterMeadow(){
     if(!best || lastRunElapsed < best){
       best = lastRunElapsed;
       localStorage.setItem("latinFrogBest", String(best));
+      progressChanged();
     }
   }
   meadow = { players:[], t:0, bannerT:0, input:{left:false,right:false,up:false,down:false,dx:0,dy:0}, butterflies:[] };
+  meadow.newBest = !practiceMode && !skipCheatUsed && (!prevBest || lastRunElapsed < prevBest);
+  startMeadowCelebration();
   const player=makeFrog(W*.5,H*.72,{color:nextAvatar.color,pattern:nextAvatar.pattern,accessory:nextAvatar.accessory,skin:nextAvatar.skin});
   player.r=27;player.vx=0;meadow.players.push(player);
   const aiCount = 4;
@@ -3443,8 +4845,11 @@ function enterMeadow(){
     const f=makeFrog(W*guestSpots[i][0],H*guestSpots[i][1],{color:guestColors[i],pattern:i===1?"spots":"none",ai:true});
     f.r=22;f.vx=0;f.vy=0;meadow.players.push(f);
   }
+  { const wg = document.getElementById("winGossip"); if(wg){ wg.hidden = true; wg.innerHTML = ""; } }
+  // A front guest frog shares a code it has heard about (full runs only).
+  if(!practiceMode){ const code = pickGossipCode(); if(code) meadow.gossip = {code, speaker: Math.random() < .5 ? 1 : 4}; }
   for(let i=0;i<10;i++) meadow.butterflies.push({x:Math.random()*W,y:H*.2+Math.random()*H*.55,a:Math.random()*6.28,sp:.65+Math.random()*.75});
-  winOverlay.style.display = "none";
+  winOverlay.classList.remove("show");
   // Evaluate achievements for this run.  In practice mode we do not
   // unlock new items so that cosmetic rewards remain exclusive to
   // full runs.  Otherwise, award achievements normally.
@@ -3476,12 +4881,12 @@ function enterMeadow(){
 // keyboard for meadow: Enter = big jump
 const held = new Set();
 window.addEventListener("keydown", (e)=>{
-  if(phase!==PHASE_MEADOW) return; const k=e.key.length===1? e.key.toLowerCase(): e.key; held.add(k);
+  if(phase!==PHASE_MEADOW || window.__typingCode || fromEggBox(e)) return; const k=e.key.length===1? e.key.toLowerCase(): e.key; held.add(k);
   if(k==="Enter"||k===" "){ bigRandomJump(meadow.players[0]); e.preventDefault(); }
 });
 window.addEventListener("keyup", (e)=>{ if(phase!==PHASE_MEADOW) return; const k=e.key.length===1? e.key.toLowerCase(): e.key; held.delete(k); });
 
-function bigRandomJump(f){ if(!f) return; const a = Math.random()*Math.PI*2; const sp = 360 + Math.random()*180; f.vx = Math.cos(a)*sp; f.vy = Math.sin(a)*sp; f.hopDur = 0.6 + Math.random()*0.2; f.hopLeft = f.hopDur; f.hopH = 36 + Math.random()*28; addRing(f.x,f.y,18); addGlowBurst(f.x,f.y,"#ffffff"); }
+function bigRandomJump(f){ if(!f) return; boing(); const a = Math.random()*Math.PI*2; const sp = 360 + Math.random()*180; f.vx = Math.cos(a)*sp; f.vy = Math.sin(a)*sp; f.hopDur = 0.6 + Math.random()*0.2; f.hopLeft = f.hopDur; f.hopH = 36 + Math.random()*28; addRing(f.x,f.y,18); addGlowBurst(f.x,f.y,"#ffffff"); }
 
 function updateMeadow(dt){
   meadow.t += dt;
@@ -3496,11 +4901,17 @@ function updateMeadow(dt){
     p.x = clamp(p.x, 20, W-20); p.y = clamp(p.y, 20, H-20);
     p.hop += (Math.abs(p.vx)+Math.abs(p.vy))*0.02*dt + 3.2*dt;
     if(p.hopLeft>0) p.hopLeft -= dt;
+    // Happy little victory hops while standing still.
+    if(p.hopLeft <= 0 && Math.hypot(p.vx, p.vy) < 20 && meadow.t > (meadow.nextCheer || 1)){
+      p.hopDur = .5; p.hopLeft = .5; p.hopH = p.r*.9; meadow.nextCheer = meadow.t + 1.3 + Math.random();
+    }
   }
   // AI frogs: frequent bouncy impulses
   for(let i=1;i<meadow.players.length;i++){
     const f = meadow.players[i];
-    if(f.hopLeft<=0 && Math.random()<0.018){f.hopDur=.5+Math.random()*.18;f.hopLeft=f.hopDur;f.hopH=18+Math.random()*16;const a=Math.random()*Math.PI*2;const sp=65+Math.random()*75;f.vx+=Math.cos(a)*sp;f.vy+=Math.sin(a)*sp;addRing(f.x,f.y,10);}
+    // The frog sharing a secret hops on the spot so its thought bubble stays put.
+    const still = meadow.gossip && meadow.gossip.speaker === i;
+    if(f.hopLeft<=0 && Math.random()<0.018){f.hopDur=.5+Math.random()*.18;f.hopLeft=f.hopDur;f.hopH=18+Math.random()*16;const a=Math.random()*Math.PI*2;const sp=still?0:65+Math.random()*75;f.vx+=Math.cos(a)*sp;f.vy+=Math.sin(a)*sp;addRing(f.x,f.y,10);}
     f.vx *= 0.90; f.vy *= 0.90; f.x += f.vx*dt; f.y += f.vy*dt; f.x=clamp(f.x,20,W-20); f.y=clamp(f.y,20,H-20);
     f.hop += (Math.abs(f.vx)+Math.abs(f.vy))*0.02*dt + 2.8*dt; if(f.hopLeft>0) f.hopLeft-=dt;
   }
@@ -3517,7 +4928,7 @@ function updateMeadow(dt){
   // pollen sparkles
   for(const s of sparkles){ s.t+=dt; s.y += Math.sin(s.t*2)*0.3; s.x += Math.cos(s.t*1.7)*0.2; if(s.x<0) s.x=W; if(s.x>W) s.x=0; if(s.y<0) s.y=H; if(s.y>H) s.y=0; }
   meadow.bannerT=Math.min(1,meadow.bannerT+dt*1.8);
-  if(meadow.t>5.5){finalTimeEl.textContent=lastRunElapsed.toFixed(1)+"s";winOverlay.style.display="inline-flex";}
+  if(meadow.t > 1.5 && !meadow.cardShown){ meadow.cardShown = true; showWinCard(); }
 }
 
 function drawMeadowBackground(time){
@@ -3548,135 +4959,145 @@ function drawButterflies(){
 }
 
 function drawFrogEntity(f){
-  const hopPhase = (f.hopDur>0) ? (1 - Math.max(0,f.hopLeft)/f.hopDur) : 0; // 0..1
-  const hopLift = Math.sin(hopPhase*Math.PI) * (f.hopH||0);
-  const hop = (Math.sin(f.hop*6)+1)*0.5; // idle bounce
-  let sx = 1 + hop*0.18;
-  let sy = 1 - hop*0.18;
-  // Flip vertically for upsideDown skin
-  if(f.skin === 'upsideDown'){
-    sy = -sy;
+  const now = performance.now(), t = now/1000, R = f.r || 20;
+  const p = (f.hopDur > 0 && f.hopLeft > 0) ? 1 - f.hopLeft/f.hopDur : 0;
+  const arc = Math.sin(p*Math.PI);
+  const speed = Math.hypot(f.vx || 0, f.vy || 0);
+  // Little bounding hops while the frog is moving.
+  const walk = (p === 0 && speed > 25) ? Math.abs(Math.sin(f.hop*1.1)) : 0;
+  const lift = arc*(f.hopH || 0) + walk*R*.35;
+  if(f.wasHopping && p === 0) f.landAt = now;
+  f.wasHopping = p > 0;
+  const air = Math.max(arc, walk);
+  let sx = 1, sy = 1;
+  if(air > 0){ sx = 1 - .07*air; sy = 1 + .12*air; }
+  else {
+    const land = f.landAt ? (now - f.landAt)/220 : 1;
+    if(land < 1){ const k = Math.sin(land*Math.PI); sx = 1 + .18*k; sy = 1 - .2*k; }
+    else { const br = Math.sin(t*3 + f.x*.01); sx = 1 - .015*br; sy = 1 + .03*br; }
   }
-  const characterScale=(f.r||18)/18;
-  ctx.save();ctx.translate(f.x,f.y-hopLift);ctx.scale(sx*characterScale,sy*characterScale);
-  ctx.globalAlpha=0.25; ctx.fillStyle="#000"; 
-  // Cerberus side heads for meadow player frog (draw behind main body by painting first)
-  if (cerberusModeActive && !f.ai) {
-    ctx.save();
-    ctx.fillStyle = f.color || '#3aa34a';
-    drawCerberusHeads(f.r || 20);
-    ctx.restore();
-  }
-ctx.beginPath(); ctx.ellipse(0,12,18,6,0,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
-  ctx.strokeStyle="#2b7c35"; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(-14,8); ctx.lineTo(-20,16); ctx.moveTo(14,8); ctx.lineTo(20,16); ctx.stroke();
-  // Determine body fill: special skins > rainbow > plain colour
-  if (f.skin === 'metalSkin') {
-    // Metal skin: cool grey gradient across the body.  Use the frog's radius
-    // to determine gradient length so that AI frogs of various sizes are
-    // consistently shaded.
-    const r = f.r || 20;
-    const mg = ctx.createLinearGradient(-r, -r * 0.8, r, r * 0.8);
-    mg.addColorStop(0, '#d1d6da');
-    mg.addColorStop(0.5, '#aeb4b9');
-    mg.addColorStop(1, '#8b9296');
-    ctx.fillStyle = mg;
-  } else if (f.skin === 'brickSkin') {
-    // Brick skin: warm gradient reminiscent of bricks.
-    const r = f.r || 20;
-    const bg = ctx.createLinearGradient(-r, -r * 0.8, r, r * 0.8);
-    bg.addColorStop(0, '#8b4513');
-    bg.addColorStop(0.5, '#b22222');
-    bg.addColorStop(1, '#5a0d0d');
-    ctx.fillStyle = bg;
-  } else if (f.skin === 'mythicalSkin') {
-    const rg = ctx.createRadialGradient(0, 0, 0, 0, 0, 20);
-    rg.addColorStop(0, '#7b2cbf');
-    rg.addColorStop(0.5, '#0cc0df');
-    rg.addColorStop(1, '#f5c542');
-    ctx.fillStyle = rg;
-  } else if (f.rainbow) {
-    const g = ctx.createLinearGradient(-20, 0, 20, 0);
-    g.addColorStop(0, '#ff5f6d');
-    g.addColorStop(0.2, '#ffc371');
-    g.addColorStop(0.4, '#fff176');
-    g.addColorStop(0.6, '#7cf6a3');
-    g.addColorStop(0.8, '#64b5f6');
-    g.addColorStop(1, '#ba68c8');
-    ctx.fillStyle = g;
-  } else {
-    // Default frog skin: apply a radial gradient so the frog body has a
-    // subtle highlight towards the head.  We derive a lighter tint from the
-    // base colour using the shadeColor helper and blend it towards the
-    // centre of the frog.  This improves depth while preserving the
-    // chosen palette.  If shadeColor isn't defined in this scope, the
-    // gradient will gracefully fall back to the base colour.
-    try {
-      const baseCol = f.color;
-      const lightCol = shadeColor(baseCol, 0.3);
-      const grad = ctx.createRadialGradient(0, -4, 4, 0, 0, 20);
-      grad.addColorStop(0, lightCol);
-      grad.addColorStop(1, baseCol);
-      ctx.fillStyle = grad;
-    } catch(_){
-      ctx.fillStyle = f.color;
-    }
-  }
-  const meadowFrogPaint=ctx.fillStyle;
-  ctx.beginPath();
-  ctx.ellipse(0,0,20,14,0,0,Math.PI*2);
-  ctx.fill();
-  // Add a subtle specular highlight and shadow on the frog body to enhance
-  // the 3D appearance.  A soft white ellipse near the head simulates
-  // reflected light, while a darker ellipse towards the bottom hints at
-  // volume.  These overlays use reduced opacity so as not to overpower
-  // the underlying skin or patterns.
+  // Guests watch the player; the player looks where it's heading.
+  let lookX = 0, lookY = .3;
+  const player = meadow.players[0];
+  if(f.ai && player){ const dx = player.x - f.x, dy = player.y - f.y, d = Math.hypot(dx, dy) || 1; lookX = dx/d; lookY = dy/d; }
+  else if(speed > 10){ lookX = f.vx/speed; lookY = f.vy/speed; }
+  const tilt = Math.max(-.3, Math.min(.3, (f.vx || 0)/700)) * Math.max(air, .25);
+  const mouth = (!f.ai || arc > .2) ? "open" : "smile";
+  ctx.save(); ctx.globalAlpha = .22*(1 - air*.5); ctx.fillStyle = "#173a34";
+  ctx.beginPath(); ctx.ellipse(f.x, f.y + R*.95, R*(1.05 - air*.3), R*.24, 0, 0, Math.PI*2); ctx.fill(); ctx.restore();
   ctx.save();
-  try {
-    ctx.globalAlpha = 0.15;
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath();
-    ctx.ellipse(0, -6, 12, 5, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.globalAlpha = 0.08;
-    ctx.fillStyle = '#000000';
-    ctx.beginPath();
-    ctx.ellipse(0, 5, 18, 6, 0, 0, Math.PI * 2);
-    ctx.fill();
-  } catch(_e) {
-    /* If fill operations fail, skip highlight gracefully. */
-  }
-  ctx.restore();
-  ctx.globalAlpha=.22;ctx.fillStyle="#173a2f";
-  if(f.pattern==="spots"){ for(let i=-1;i<=1;i++) for(let j=-1;j<=1;j++){ ctx.beginPath(); ctx.arc(i*7 + (j%2?3:0), j*5, 3, 0, Math.PI*2); ctx.fill(); } }
-  else if(f.pattern==="stripes"){ for(let i=-16;i<=16;i+=6){ ctx.fillRect(i,-14,3,28); } }
-  else if(f.pattern==="band"){ ctx.beginPath(); ctx.ellipse(0,0,20,14,0,0,Math.PI*2); ctx.clip(); ctx.globalAlpha=0.35; ctx.fillRect(-22,-4,44,8); }
-  ctx.globalAlpha=1;
-  ctx.fillStyle=meadowFrogPaint;ctx.beginPath();ctx.arc(-8,-10,6,0,Math.PI*2);ctx.arc(8,-10,6,0,Math.PI*2);ctx.fill();ctx.fillStyle="#fffdf4";ctx.beginPath();ctx.arc(-8,-10.5,3.8,0,Math.PI*2);ctx.arc(8,-10.5,3.8,0,Math.PI*2);ctx.fill();ctx.fillStyle="#17362f";ctx.beginPath();ctx.arc(-7.5,-10.5,1.7,0,Math.PI*2);ctx.arc(8.5,-10.5,1.7,0,Math.PI*2);ctx.fill();ctx.fillStyle="rgba(242,139,139,.34)";ctx.beginPath();ctx.ellipse(-10,2,3.5,2,0,0,Math.PI*2);ctx.ellipse(10,2,3.5,2,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle="rgba(22,67,45,.72)";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-4,3);ctx.quadraticCurveTo(0,7,4,3);ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(-12,6-hop*4); ctx.lineTo(-18,10-hop*2); ctx.moveTo(12,6-hop*4); ctx.lineTo(18,10-hop*2); ctx.stroke();
-  // Draw accessory within the frog's local coordinate system
-  drawAccessoryOnFrog(f);
-  // After filling and patterning the frog, draw a subtle outline around
-  // its body.  This helps separate the frog from the background and
-  // improves readability when multiple frogs overlap.  We draw the
-  // outline in a temporary save/restore block so stroke settings do not
-  // interfere with subsequent drawing operations.
-  ctx.save();
-  ctx.lineWidth=1.6;
-  ctx.strokeStyle='rgba(20,67,47,.6)';
-  ctx.beginPath();
-  ctx.ellipse(0, 0, 20, 14, 0, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.restore();
+  ctx.translate(f.x, f.y - lift);
+  ctx.rotate(tilt);
+  ctx.translate(0, R*.9); ctx.scale(sx, sy); ctx.translate(0, -R*.9);
+  if(f.skin === "upsideDown") ctx.scale(1, -1);
+  if(cerberusModeActive && !f.ai) drawCerberusHeads(R, {color: f.color, skin: f.skin, rainbow: f.rainbow, t});
+  paintFrog(ctx, {R, color: f.color, skin: f.skin, rainbow: f.rainbow, pattern: f.pattern, accessory: f.accessory,
+    legExt: Math.min(1, air*1.5), armExt: arc, blink: frogBlink(f, now), lookX, lookY, mouth, t});
   ctx.restore();
 }
 
 function drawMeadowOverlay(){
-  if(meadow.bannerT<=0)return;
-  const exitFade=meadow.t>4.2?Math.max(0,1-(meadow.t-4.2)/1.1):1;
-  const a=meadow.bannerT*exitFade;if(a<=0)return;
-  const cardW=Math.min(IS_SMALL?W*.9:W*.72,520),cardH=86,x=(W-cardW)/2,y=IS_SMALL?64:H*.065;
-  ctx.save();ctx.globalAlpha=a;ctx.fillStyle="rgba(250,255,247,.93)";ctx.shadowColor="rgba(20,62,51,.22)";ctx.shadowBlur=24;roundRect(x,y,cardW,cardH,24,true,false);ctx.shadowColor="transparent";ctx.strokeStyle="rgba(255,255,255,.78)";ctx.lineWidth=1.5;roundRect(x+1,y+1,cardW-2,cardH-2,23,false,true);
-  const victoryTitleSize=IS_SMALL?Math.max(17,Math.min(20,W*.052)):Math.max(21,Math.min(31,W*.037));ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#173d34";ctx.font=`850 ${victoryTitleSize}px system-ui, sans-serif`;ctx.fillText("All Eight Bridges Crossed",W/2,y+31);ctx.fillStyle="#58746c";ctx.font=`700 ${Math.max(10,Math.min(14,W*.018))}px system-ui, sans-serif`;ctx.fillText(`Declension run complete  •  ${lastRunElapsed.toFixed(1)} seconds`,W/2,y+61);ctx.restore();
+  // A gold "Victory!" ribbon swoops in, then hands over to the results card.
+  const t = meadow.t;
+  if(t > 1.9) return;
+  const inK = Math.min(1, t/.45), out = t > 1.4 ? Math.max(0, 1 - (t - 1.4)/.5) : 1;
+  const ease = 1 - Math.pow(1 - inK, 3);
+  const sc = .6 + .4*ease + Math.sin(inK*Math.PI)*.08;
+  const cx = W/2, cy = H*.3;
+  const w = Math.min(W*.86, 560), h = Math.max(54, Math.min(84, W*.1));
+  ctx.save(); ctx.globalAlpha = out; ctx.translate(cx, cy); ctx.scale(sc, sc); ctx.rotate((1 - ease)*-.08);
+  // ribbon tails
+  ctx.fillStyle = "#b8860b";
+  for(const s of [-1, 1]){
+    ctx.beginPath(); ctx.moveTo(s*w*.42, -h*.2); ctx.lineTo(s*(w*.5 + h*.5), -h*.2); ctx.lineTo(s*(w*.5 + h*.25), h*.22);
+    ctx.lineTo(s*(w*.5 + h*.5), h*.62); ctx.lineTo(s*w*.42, h*.62); ctx.closePath(); ctx.fill();
+  }
+  const g = ctx.createLinearGradient(0, -h/2, 0, h/2); g.addColorStop(0, "#ffe680"); g.addColorStop(.5, "#f4c430"); g.addColorStop(1, "#d99a0f");
+  ctx.fillStyle = g; ctx.shadowColor = "rgba(90,60,0,.35)"; ctx.shadowBlur = 20; ctx.shadowOffsetY = 6;
+  roundRect(-w/2, -h/2, w, h, 14, true, false);
+  ctx.shadowColor = "transparent";
+  ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.lineWidth = 2; roundRect(-w/2 + 5, -h/2 + 5, w - 10, h - 10, 10, false, true);
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = `900 ${Math.round(h*.56)}px ui-rounded, system-ui, sans-serif`;
+  ctx.fillStyle = "#7a4d00"; ctx.fillText("VICTORY!", 0, 3);
+  ctx.fillStyle = "#fffdf0"; ctx.fillText("VICTORY!", 0, 0);
+  ctx.restore();
+}
+
+// Confetti and fireworks for the victory meadow.
+function startMeadowCelebration(){
+  meadow.confetti = [];
+  meadow.sparks = [];
+  meadow.nextFirework = .5;
+  const cols = ["#ff5f6d","#ffc371","#fff176","#7cf6a3","#64b5f6","#ba68c8","#ffffff"];
+  // Two confetti cannons fire from the bottom corners.
+  for(let i = 0; i < 180; i++){
+    const side = i % 2 ? 1 : -1, a = -Math.PI/2 + side*(-.2 - Math.random()*.45);
+    const sp = H*(1.1 + Math.random()*.9);
+    meadow.confetti.push({x: side < 0 ? 0 : W, y: H, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp,
+      rot: Math.random()*6.28, vr: (Math.random()*2 - 1)*6, w: 5 + Math.random()*5, h: 3 + Math.random()*4, color: cols[i % cols.length], sway: Math.random()*6.28});
+  }
+}
+function addFirework(){
+  const x = W*(.15 + Math.random()*.7), y = H*(.1 + Math.random()*.25);
+  const cols = [["#ffd54f","#fff3c4"],["#ff7aa2","#ffd1df"],["#7cf6a3","#e0ffe9"],["#64b5f6","#d6ecff"],["#c792ea","#efe0ff"]];
+  const [c1, c2] = cols[Math.floor(Math.random()*cols.length)];
+  const n = 42;
+  for(let i = 0; i < n; i++){
+    const a = i/n*Math.PI*2, sp = 90 + Math.random()*60;
+    meadow.sparks.push({x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, t: 0, life: 1 + Math.random()*.4, color: i % 3 ? c1 : c2});
+  }
+  fireworkPop();
+}
+function updateDrawMeadowFX(dt){
+  if(!meadow.confetti) return;
+  if(meadow.t < 9 && meadow.t > meadow.nextFirework){ addFirework(); meadow.nextFirework = meadow.t + .7 + Math.random()*.8; }
+  ctx.save();
+  for(const s of meadow.sparks){
+    s.t += dt; s.vx *= .985; s.vy = s.vy*.985 + 60*dt; s.x += s.vx*dt; s.y += s.vy*dt;
+    const a = Math.max(0, 1 - s.t/s.life);
+    ctx.globalAlpha = a; ctx.strokeStyle = s.color; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx*.05, s.y - s.vy*.05); ctx.stroke();
+  }
+  meadow.sparks = meadow.sparks.filter(s => s.t < s.life);
+  for(const c of meadow.confetti){
+    // Fast launch, then drag and gravity settle each piece into a gentle flutter.
+    c.vx *= Math.pow(.25, dt); c.vy = c.vy*Math.pow(.25, dt) + 260*dt; if(c.vy > 70) c.vy = 70;
+    c.sway += dt*3; c.x += (c.vx + Math.sin(c.sway)*30)*dt; c.y += c.vy*dt; c.rot += c.vr*dt;
+    if(c.y > H + 10){ if(meadow.t < 6){ c.y = -10; c.x = Math.random()*W; c.vx = 0; c.vy = 40; } else continue; }
+    ctx.globalAlpha = 1; ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.rot); ctx.scale(1, Math.abs(Math.cos(c.sway))*.8 + .2);
+    ctx.fillStyle = c.color; ctx.fillRect(-c.w/2, -c.h/2, c.w, c.h); ctx.restore();
+  }
+  ctx.restore();
+}
+
+// Results card shown over the meadow.
+function showWinCard(){
+  const total = practiceMode ? practiceLevelIndices.length : TOTAL_BRIDGES;
+  const stars = mistakes === 0 ? 3 : (mistakes <= 3 ? 2 : 1);
+  document.getElementById("winKicker").textContent = practiceMode ? "Practice complete" : "Run complete";
+  document.getElementById("winTitle").textContent = (practiceMode ? `${total} bridge${total === 1 ? "" : "s"}` : "All 8 bridges") + " crossed!";
+  document.getElementById("winPraise").textContent = ["", "You made it — keep practising those endings.", "Great run — only a few slips.", "Perfect — not a single wrong step!"][stars];
+  finalTimeEl.textContent = lastRunElapsed.toFixed(1) + "s";
+  document.getElementById("winMistakes").textContent = String(mistakes);
+  document.getElementById("winBest").textContent = best ? best.toFixed(1) + "s" : "—";
+  document.getElementById("winBadge").hidden = !meadow.newBest;
+  [...document.querySelectorAll("#winStars span")].forEach((el, i) => el.classList.toggle("on", i < stars));
+  const unlocksEl = document.getElementById("winUnlocks"), list = document.getElementById("winUnlockList");
+  unlocksEl.querySelector(".ws-label").textContent = (meadow.newUnlocks || []).length > 1 ? "New unlocks" : "New unlock";
+  list.innerHTML = "";
+  const items = meadow.newUnlocks || [];
+  unlocksEl.hidden = items.length === 0;
+  items.forEach(item => {
+    const chip = document.createElement("div"); chip.className = "win-unlock";
+    chip.appendChild(frogPreviewCanvas(item, 56));
+    const label = document.createElement("span"); label.textContent = accessoryName(item); chip.appendChild(label);
+    list.appendChild(chip);
+  });
+  // Phones: sit just inside the top of the game area, below the header.
+  winOverlay.style.top = IS_SMALL ? (canvas.offsetTop + 8) + "px" : "";
+  winOverlay.classList.remove("show"); void winOverlay.offsetWidth; winOverlay.classList.add("show");
+  if(items.length) setTimeout(sparkleSound, 700);
 }
 
 /***********************
@@ -3709,8 +5130,14 @@ function drawRainbowBanner(){
   ctx.save(); ctx.globalAlpha=a; ctx.fillStyle="rgba(0,0,0,0.35)"; ctx.fillRect(0,0,W,H);
   ctx.fillStyle="rgba(255,255,255,0.96)"; const bw=W*0.8, bh=100; ctx.fillRect((W-bw)/2, H*0.2, bw, bh);
   const g=ctx.createLinearGradient(W*0.1,0,W*0.9,0); g.addColorStop(0,"#ff5f6d"); g.addColorStop(0.2,"#ffc371"); g.addColorStop(0.4,"#fff176"); g.addColorStop(0.6,"#7cf6a3"); g.addColorStop(0.8,"#64b5f6"); g.addColorStop(1,"#ba68c8");
-  ctx.fillStyle=g; ctx.font="900 36px ui-sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
-  ctx.fillText("YOU UNLOCKED RAINBOW FROG!", W/2, H*0.2 + bh/2);
+  ctx.textAlign="center"; ctx.textBaseline="middle";
+  // Shrink the text (and split it over two lines on narrow screens) so it fits the box.
+  const lines = bw < 520 ? ["YOU UNLOCKED", "RAINBOW FROG!"] : ["YOU UNLOCKED RAINBOW FROG!"];
+  let size = 36; ctx.font = "900 36px ui-sans-serif";
+  const widest = Math.max(...lines.map(l => ctx.measureText(l).width));
+  if(widest > bw*.9) size = Math.floor(36*bw*.9/widest);
+  ctx.font = `900 ${size}px ui-sans-serif`; ctx.fillStyle = g;
+  lines.forEach((l, i) => ctx.fillText(l, W/2, H*0.2 + bh/2 + (i - (lines.length - 1)/2)*size*1.1));
   ctx.restore();
   drawConfetti();
   if(rainbowBanner.t>rainbowBanner.dur){ rainbowBanner.show=false; }
@@ -3930,26 +5357,13 @@ function drawPsychedelicOverlay(time){
 /***********************
  * DRAW — BRIDGES SCENE
  ***********************/
-function drawRiver(time){
-  const grad = ctx.createLinearGradient(0,RIVER_Y1,0,RIVER_Y2); grad.addColorStop(0,COLORS.river1); grad.addColorStop(.55,COLORS.river2); grad.addColorStop(1,shadeColor(COLORS.river2,-.12));
-  ctx.fillStyle=grad; ctx.fillRect(0,RIVER_Y1,W,RIVER_Y2-RIVER_Y1);
-  ctx.fillStyle="rgba(12,69,72,.13)"; ctx.fillRect(0,RIVER_Y1-2,W,2); ctx.fillRect(0,RIVER_Y2,W,2);
-  ctx.save();
-  ctx.globalAlpha=.2;ctx.strokeStyle="#dffdf8";ctx.lineWidth=1.5;ctx.lineCap="round";
-  for(let y=RIVER_Y1+14;y<RIVER_Y2-10;y+=24){
-    const off=Math.sin(time*.0012+y*.018)*12;
-    for(let x=-36+off;x<W;x+=92){ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+22,y-3,x+46,y);ctx.stroke();}
-  }
-  const sheen=ctx.createLinearGradient(0,RIVER_Y1,W,RIVER_Y2);sheen.addColorStop(0,"rgba(255,255,255,.13)");sheen.addColorStop(.5,"rgba(255,255,255,0)");sheen.addColorStop(1,"rgba(255,255,255,.08)");ctx.fillStyle=sheen;ctx.fillRect(0,RIVER_Y1,W,RIVER_Y2-RIVER_Y1);
-  ctx.restore();
-}
-
 // Layered banks and foreground reeds give the pond a calm, illustrated
 // diorama feel without competing with the answer grid.
 function drawStorybookPond(time){
   const sway=Math.sin(time*.0014);
   ctx.save();
-  // Soft shoreline shelves.
+  // Soft shoreline shelves (winter has snowy banks instead).
+  if(!isWinter()){
   const topBank=ctx.createLinearGradient(0,RIVER_Y1-16,0,RIVER_Y1+18);
   topBank.addColorStop(0,"rgba(25,91,67,.28)");topBank.addColorStop(.55,"rgba(127,190,124,.7)");topBank.addColorStop(1,"rgba(28,103,83,.18)");
   ctx.fillStyle=topBank;ctx.beginPath();ctx.moveTo(0,RIVER_Y1-9);
@@ -3960,14 +5374,17 @@ function drawStorybookPond(time){
   ctx.fillStyle=bottomBank;ctx.beginPath();ctx.moveTo(0,RIVER_Y2+8);
   for(let x=0;x<=W;x+=40)ctx.lineTo(x,RIVER_Y2+Math.sin(x*.021+1.4)*4);
   ctx.lineTo(W,RIVER_Y2+24);ctx.lineTo(0,RIVER_Y2+24);ctx.closePath();ctx.fill();
+  }
+  const season=seasonName();
+  const reedCols=season==="winter"?["#8fb0ab","#a9c6c1"]:season==="autumn"?["#9a7a3a","#b89448"]:["#347e5c","#4c9a68"];
   // Reeds are clustered at the corners, keeping the board area quiet.
   const clusters=[18,58,W-62,W-20];
   for(const cx of clusters){
     for(let i=-2;i<=2;i++){
       const x=cx+i*7;const h=20+((i+3)*7%18);const dir=cx<W/2?1:-1;
-      ctx.strokeStyle=i%2?"#347e5c":"#4c9a68";ctx.lineWidth=2.2;ctx.lineCap="round";
+      ctx.strokeStyle=i%2?reedCols[0]:reedCols[1];ctx.lineWidth=2.2;ctx.lineCap="round";
       ctx.beginPath();ctx.moveTo(x,RIVER_Y2+18);ctx.quadraticCurveTo(x+dir*(5+sway*2),RIVER_Y2-h*.45,x+dir*(8+sway*3),RIVER_Y2-h);ctx.stroke();
-      if(i%2===0){ctx.fillStyle="#8c6841";ctx.beginPath();ctx.ellipse(x+dir*(8+sway*3),RIVER_Y2-h-3,2.5,7,.12*dir,0,Math.PI*2);ctx.fill();}
+      if(i%2===0){ctx.fillStyle="#8c6841";ctx.beginPath();ctx.ellipse(x+dir*(8+sway*3),RIVER_Y2-h-3,2.5,7,.12*dir,0,Math.PI*2);ctx.fill();if(season==="winter"){ctx.fillStyle="#ffffff";ctx.beginPath();ctx.ellipse(x+dir*(8+sway*3),RIVER_Y2-h-8,2.8,2.4,0,0,Math.PI*2);ctx.fill();}}
     }
   }
   // Gentle edge vignette makes the bridge read like the stage.
@@ -4195,6 +5612,22 @@ function drawBridge(){
 // Open water where a plank broke away.
 function drawWaterHole(x, y, w, h, now){
   ctx.save();
+  if(isWinter()){
+    // Broken ice: dark water ringed by jagged white shards.
+    ctx.fillStyle = "#24506a"; roundRect(x + 1, y + 1, w - 2, h - 2, 4, true, false);
+    // White ice frame with a jagged opening cut out of it.
+    ctx.fillStyle = "#f4fbff"; ctx.beginPath();
+    ctx.rect(x + 1, y + 1, w - 2, h - 2);
+    const n = 10, ins = Math.max(3, h*.14);
+    ctx.moveTo(x + ins, y + h/2);
+    for(let i = 0; i <= n; i++) ctx.lineTo(x + ins + i/n*(w - ins*2), y + ins + (i % 2 ? ins*.9 : 0));
+    ctx.lineTo(x + w - ins*.6, y + h/2);
+    for(let i = n; i >= 0; i--) ctx.lineTo(x + ins + i/n*(w - ins*2), y + h - ins - (i % 2 ? ins*.9 : 0));
+    ctx.closePath(); ctx.globalAlpha = .95; ctx.fill("evenodd");
+    ctx.globalAlpha = 1; ctx.strokeStyle = "rgba(200,235,250,.5)"; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.ellipse(x + w/2 + Math.sin(now*.004 + x)*3, y + h/2, w*.24, h*.14, 0, 0, Math.PI*2); ctx.stroke();
+    ctx.restore(); return;
+  }
   const g = ctx.createLinearGradient(0, y, 0, y + h);
   g.addColorStop(0, shadeColor(COLORS.river2, -0.25));
   g.addColorStop(1, COLORS.river1);
@@ -4280,115 +5713,47 @@ function fitText(text, x, y, maxW){
 }
 
 function drawFrog(){
-  const hop = frog.jumping ? Math.sin(Math.min(1,frog.jT)*Math.PI) : 0;
-  let sx = 1 + hop*0.12;
-  let sy = 1 - hop*0.22;
-  // Flip the frog vertically for the upsideDown skin
-  if(frog.skin === 'upsideDown'){
-    sy = -sy;
-  }
-
-// Size ties to tile size; smaller on phones
-const tile = bridge ? bridge.tileSize : 22;
-const frogBase = IS_SMALL ? Math.min(20, tile * 0.50) : 22; // was fixed 22
-const baseX = frogBase;
-const baseY = Math.round(frogBase * 0.73);
-
-  // Store frog radius for accessory scaling.  This allows the
-  // accessory drawing helper to size decorations relative to the frog.
-  frog.r = baseX;
-
-  // Sinking after a wrong tile: drop, shrink and fade into the water.
-  const sink = frog.sinkStart ? Math.min(1, (performance.now() - frog.sinkStart) / 650) : 0;
-  ctx.save();ctx.translate(frog.x,frog.y-hop*baseY*1.2 + sink*baseY*1.1);
-  if(sink>0){ ctx.globalAlpha = 1 - sink*0.92; const k = 1 - sink*0.45; ctx.scale(k,k); ctx.rotate(Math.sin(sink*9)*0.12); }
-  ctx.scale(sx,sy);
-  // body fill prioritises special skins first, then rainbow, then plain colour
-  // Choose body fill based on special skins, rainbow state, or plain colour.
-  if (frog.skin === 'metalSkin') {
-    // Metal skin: use a cool grey gradient to suggest brushed steel.
-    const mg = ctx.createLinearGradient(-baseX, -baseY, baseX, baseY);
-    mg.addColorStop(0, '#d1d6da');
-    mg.addColorStop(0.5, '#aeb4b9');
-    mg.addColorStop(1, '#8b9296');
-    ctx.fillStyle = mg;
-  } else if (frog.skin === 'brickSkin') {
-    // Brick skin: warm brick tones fading to dark red.
-    const bg = ctx.createLinearGradient(-baseX, -baseY, baseX, baseY);
-    bg.addColorStop(0, '#8b4513');
-    bg.addColorStop(0.5, '#b22222');
-    bg.addColorStop(1, '#5a0d0d');
-    ctx.fillStyle = bg;
-  } else if (frog.skin === 'mythicalSkin') {
-    // Mythical skin: radiant gradient blending purples and teals.  Use
-    // a radial gradient centered on the frog to create a glow effect.
-    const rg = ctx.createRadialGradient(0, 0, 0, 0, 0, baseX);
-    rg.addColorStop(0, '#7b2cbf');  // deep purple
-    rg.addColorStop(0.5, '#0cc0df'); // vivid teal
-    rg.addColorStop(1, '#f5c542');  // golden
-    ctx.fillStyle = rg;
-  } else if (frog.rainbow) {
-    const g = ctx.createLinearGradient(-baseX, 0, baseX, 0);
-    g.addColorStop(0, "#ff5f6d");
-    g.addColorStop(0.2, "#ffc371");
-    g.addColorStop(0.4, "#fff176");
-    g.addColorStop(0.6, "#7cf6a3");
-    g.addColorStop(0.8, "#64b5f6");
-    g.addColorStop(1, "#ba68c8");
-    ctx.fillStyle = g;
+  const now = performance.now(), t = now/1000;
+  const tile = bridge ? bridge.tileSize : 22;
+  const R = IS_SMALL ? Math.min(20, tile * 0.50) : 22;
+  frog.r = R;
+  const p = frog.jumping ? Math.min(1, frog.jT) : 0;
+  const arc = frog.jumping ? Math.sin(p*Math.PI) : 0;
+  let sx = 1, sy = 1, legExt = 0, armExt = 0, tilt = 0;
+  if(frog.jumping){
+    if(p < .14){ const k = 1 - p/.14; sx = 1 + .16*k; sy = 1 - .2*k; }   // crouch on take-off
+    else { sx = 1 - .08*arc; sy = 1 + .14*arc; }                         // stretch in the air
+    legExt = Math.min(1, arc*1.6); armExt = arc;
+    tilt = Math.max(-.35, Math.min(.35, (frog.jTo.x - frog.jFrom.x)/120)) * arc;
   } else {
-    const baseCol=/^#[0-9a-f]{6}$/i.test(frog.color||"")?frog.color:"#3aa34a";
-    const bodyGrad=ctx.createRadialGradient(-baseX*.3,-baseY*.55,2,0,0,baseX*1.15);
-    bodyGrad.addColorStop(0,shadeColor(baseCol,.22));bodyGrad.addColorStop(.58,baseCol);bodyGrad.addColorStop(1,shadeColor(baseCol,-.18));ctx.fillStyle=bodyGrad;
+    const land = frog.landAt ? (now - frog.landAt)/220 : 1;
+    if(land < 1){ const k = Math.sin(land*Math.PI); sx = 1 + .18*k; sy = 1 - .2*k; }
+    else { const br = Math.sin(t*3.1); sx = 1 - .015*br; sy = 1 + .03*br; }   // breathing
   }
-  const frogPaint=ctx.fillStyle;
-  // A soft contact shadow and broad, readable limbs establish the character
-  // as a small illustrated creature rather than a floating oval.
-  ctx.save();ctx.scale(1/sx,1/sy);ctx.globalAlpha=.2;ctx.fillStyle="#173a34";ctx.beginPath();ctx.ellipse(0,baseY+9+hop*9,baseX*1.05,5-hop*2,0,0,Math.PI*2);ctx.fill();ctx.restore();
-  ctx.fillStyle=frogPaint;
-  ctx.beginPath();ctx.ellipse(-baseX*.78,baseY*.38,baseX*.48,baseY*.38,-.32,0,Math.PI*2);ctx.ellipse(baseX*.78,baseY*.38,baseX*.48,baseY*.38,.32,0,Math.PI*2);ctx.fill();
-  ctx.strokeStyle="rgba(24,75,48,.72)";ctx.lineWidth=3.2;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(-baseX*.48,baseY*.2);ctx.quadraticCurveTo(-baseX*.72,baseY*.82,-baseX*.95,baseY*.82);ctx.moveTo(baseX*.48,baseY*.2);ctx.quadraticCurveTo(baseX*.72,baseY*.82,baseX*.95,baseY*.82);ctx.stroke();
-  
-  // Cerberus side heads for bridge frog (draw behind main body by painting first)
-  if (cerberusModeActive) {
-    ctx.save();
-    ctx.fillStyle = frog.color || '#3aa34a';
-    drawCerberusHeads(baseX);
-    ctx.restore();
+  // Eyes follow the tile the player has selected.
+  let lookX = 0;
+  const lookY = jakeModeActive ? -.6 : .6;
+  if(bridge && !frog.jumping && targetRow >= 0 && targetRow < TILE_ROWS){
+    const tc = getTileCenter(targetRow, selectedCol, true);
+    lookX = Math.max(-1, Math.min(1, (tc.x - frog.x)/70));
   }
-  ctx.beginPath();
-  ctx.ellipse(0, 0, baseX, baseY, 0, 0, Math.PI * 2);
-  ctx.fill();
-  // Outline the frog body for definition.  A subtle stroke helps
-  // separate the frog from the background without altering its
-  // dimensions.  Use a semi‑transparent dark colour so the outline
-  // reads on both light and dark backgrounds.
-  ctx.lineWidth = 1.8;
-  ctx.strokeStyle = 'rgba(19, 66, 43, 0.65)';
-  ctx.stroke();
-  // Pear-shaped highlight adds the soft painted volume used throughout the pond.
-  ctx.save();ctx.globalAlpha=.18;ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(-baseX*.28,-baseY*.38,baseX*.48,baseY*.32,-.2,0,Math.PI*2);ctx.fill();ctx.restore();
-  // simple pattern on bridge frog
-  ctx.globalAlpha=0.35; ctx.fillStyle="#000";
-  if(frog.pattern==="spots"){ for(let i=-1;i<=1;i++) for(let j=-1;j<=1;j++){ ctx.beginPath(); ctx.arc(i*8 + (j%2?4:0), j*6, 3, 0, Math.PI*2); ctx.fill(); } }
-  else if(frog.pattern==="stripes"){ for(let i=-18;i<=18;i+=7){ ctx.fillRect(i,-14,3,28); } }
-  else if(frog.pattern==="band"){ ctx.fillRect(-24,-4,48,8); }
-  ctx.globalAlpha=1;
-  // Raised eye sockets, warm cheeks and a tiny smile make reactions legible.
-  ctx.fillStyle=frogPaint;ctx.beginPath();ctx.arc(-baseX*.43,-baseY*.72,baseX*.34,0,Math.PI*2);ctx.arc(baseX*.43,-baseY*.72,baseX*.34,0,Math.PI*2);ctx.fill();
-  ctx.strokeStyle='rgba(19,66,43,.58)';ctx.lineWidth=1.4;ctx.stroke();
-  ctx.fillStyle="#fffdf4";ctx.beginPath();ctx.arc(-baseX*.43,-baseY*.76,baseX*.22,0,Math.PI*2);ctx.arc(baseX*.43,-baseY*.76,baseX*.22,0,Math.PI*2);ctx.fill();
-  const lookX=frog.jumping?1.2:0;ctx.fillStyle="#16352e";ctx.beginPath();ctx.arc(-baseX*.43+lookX,-baseY*.75,baseX*.105,0,Math.PI*2);ctx.arc(baseX*.43+lookX,-baseY*.75,baseX*.105,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle="rgba(244,140,135,.38)";ctx.beginPath();ctx.ellipse(-baseX*.55,baseY*.08,baseX*.16,baseY*.1,0,0,Math.PI*2);ctx.ellipse(baseX*.55,baseY*.08,baseX*.16,baseY*.1,0,0,Math.PI*2);ctx.fill();
-  ctx.strokeStyle="rgba(18,65,43,.74)";ctx.lineWidth=1.6;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(-baseX*.22,baseY*.12);ctx.quadraticCurveTo(0,baseY*.33,baseX*.22,baseY*.12);ctx.stroke();
-  ctx.strokeStyle="rgba(24,75,48,.76)";ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(-baseX*.88,baseY*.82);ctx.lineTo(-baseX*1.08,baseY*.9);ctx.moveTo(-baseX*.88,baseY*.82);ctx.lineTo(-baseX*.98,baseY*1.02);ctx.moveTo(baseX*.88,baseY*.82);ctx.lineTo(baseX*1.08,baseY*.9);ctx.moveTo(baseX*.88,baseY*.82);ctx.lineTo(baseX*.98,baseY*1.02);ctx.stroke();
-  // Draw accessory on the frog while still in its local coordinate
-  // system so it scales and positions correctly.  This call must
-  // occur before restoring the context.
-  drawAccessoryOnFrog(frog);
+  const sink = frog.sinkStart ? Math.min(1, (now - frog.sinkStart) / 650) : 0;
+  const mouth = sink > 0 ? "o" : (frog.happyUntil > now ? "open" : "smile");
+  const lift = arc * R * 1.5;
+  // Contact shadow stays on the ground and shrinks as the frog rises.
+  ctx.save(); ctx.globalAlpha = .22 * (1 - sink) * (1 - arc*.5); ctx.fillStyle = "#173a34";
+  ctx.beginPath(); ctx.ellipse(frog.x, frog.y + R*.95, R*(1.05 - arc*.3), R*.24*(1 - arc*.4), 0, 0, Math.PI*2); ctx.fill(); ctx.restore();
+  ctx.save();
+  ctx.translate(frog.x, frog.y - lift + sink*R*.8);
+  if(sink > 0){ ctx.globalAlpha = 1 - sink*.92; const k = 1 - sink*.45; ctx.scale(k, k); ctx.rotate(Math.sin(sink*9)*.12); }
+  ctx.rotate(tilt);
+  // Squash and stretch from the feet so the frog stays planted.
+  ctx.translate(0, R*.9); ctx.scale(sx, sy); ctx.translate(0, -R*.9);
+  if(frog.skin === "upsideDown") ctx.scale(1, -1);
+  if(cerberusModeActive) drawCerberusHeads(R, {color: frog.color, skin: frog.skin, rainbow: frog.rainbow, t});
+  paintFrog(ctx, {R, color: frog.color, skin: frog.skin, rainbow: frog.rainbow, pattern: frog.pattern, accessory: frog.accessory,
+    legExt, armExt, blink: sink ? 0 : frogBlink(frog, now), lookX, lookY, mouth, t});
   ctx.restore();
-  // Accessories for the main frog are drawn above; nothing further
-  // needed here.
 }
 
 /***********************
@@ -4422,7 +5787,98 @@ prepareNewRun();
 runSelfTests();
 // Debug: display toast on load to verify script execution
 let last=performance.now();
+
+/***********************
+ * MEADOW GOSSIP
+ *
+ * After a full run, one of the guest frogs "thinks" out loud about an
+ * Easter-egg code it has heard of.  Each player hears a different code
+ * every win until they've heard them all (saved with their progress).  Only the fun Easter eggs are listed here.
+ ***********************/
+const GOSSIP_CODES = ["cerberus", "jake", "cornish", "vesuvius", "speculum", "orator", "retro", "phosphor", "hard", "skip"];
+function pickGossipCode(){
+  let seen = [];
+  seen = readGossipSeen();
+  const fresh = GOSSIP_CODES.filter(c => !seen.includes(c));
+  if(!fresh.length) return null;
+  const code = fresh[Math.floor(Math.random()*fresh.length)];
+  seen.push(code);
+  try { localStorage.setItem("latinFrogGossip", JSON.stringify(seen)); } catch(_) {}
+  progressChanged();
+  refreshCodesCount();
+  return code;
+}
+function updateFrogThought(){
+  const el = document.getElementById("frogThought");
+  if(!el) return;
+  const g = phase === PHASE_MEADOW && meadow && meadow.gossip;
+  const speaker = g && meadow.players[g.speaker];
+  if(!speaker || meadow.t < 2.4){ if(el.classList.contains("show")) el.classList.remove("show"); return; }
+  const rect0 = canvas.getBoundingClientRect(), card0 = document.getElementById("winOverlay");
+  // Decide once: float over the meadow, or (when the results card fills the
+  // meadow and no frog can be seen) show the frog's thought inside the card.
+  if(!g.mode){
+    const cr0 = card0 && card0.classList.contains("show") ? card0.getBoundingClientRect() : null;
+    if(!cr0) return;
+    const spaceBelow = Math.min(rect0.bottom, window.innerHeight) - cr0.bottom;
+    g.mode = spaceBelow < speaker.r*(rect0.width/W)*2.8 + 70 ? "card" : "float";
+    if(g.mode === "card"){
+      const box = document.getElementById("winGossip");
+      const cv = document.createElement("canvas"), sz = 46, dpr = window.devicePixelRatio || 1;
+      cv.width = sz*dpr; cv.height = sz*dpr; cv.style.width = cv.style.height = sz + "px";
+      const c2 = cv.getContext("2d"); c2.scale(dpr, dpr); c2.translate(sz/2, sz*.58);
+      paintFrog(c2, {R: sz*.36, color: speaker.color, pattern: speaker.pattern, mouth: "smile", lookX: .4, lookY: -.3, t: 0});
+      box.innerHTML = "";
+      box.appendChild(cv);
+      const b = document.createElement("div"); b.className = "wg-bubble";
+      b.innerHTML = `Someone told me that <b>“${g.code}”</b> is a code? I don’t know what that means.`;
+      box.appendChild(b);
+      box.hidden = false;
+    }
+  }
+  if(g.mode === "card"){ if(el.classList.contains("show")) el.classList.remove("show"); return; }
+  if(el.dataset.code !== g.code){
+    el.dataset.code = g.code;
+    el.innerHTML = `Someone told me that <b>“${g.code}”</b> is a code? I don’t know what that means.`;
+  }
+  const rect = canvas.getBoundingClientRect(), k = rect.width / W;
+  const card = document.getElementById("winOverlay");
+  const cr = card && card.classList.contains("show") ? card.getBoundingClientRect() : null;
+  // If the results card hides the speaking frog, it hops down to just below the card.
+  if(cr){
+    const sx = rect.left + speaker.x*k, sy = rect.top + speaker.y*k;
+    if(sx > cr.left - 10 && sx < cr.right + 10 && sy - speaker.r*k < cr.bottom){
+      const target = Math.min(H - speaker.r - 6, (cr.bottom - rect.top)/k + speaker.r*1.7);
+      speaker.y += (target - speaker.y)*.08;
+    }
+  }
+  const x = rect.left + speaker.x*k, headY = rect.top + (speaker.y - speaker.r*1.4)*k, feetY = rect.top + (speaker.y + speaker.r*1.3)*k;
+  const bw = el.offsetWidth || 220, bh = el.offsetHeight || 70;
+  let left = Math.max(bw/2 + 8, Math.min(window.innerWidth - bw/2 - 8, x));
+  const hits = (top) => cr && left + bw/2 > cr.left && left - bw/2 < cr.right && top + bh > cr.top && top < cr.bottom;
+  // Prefer above the frog's head; drop below it if the results card is in the way.
+  let below = hits(headY - bh - 24) || headY - bh - 24 < 4;
+  let top = below ? feetY + 24 : headY - 24;
+  if(below && cr && hits(top)) top = cr.bottom + 28;
+  let side = 0;
+  if(below && top + bh > window.innerHeight - 8){
+    // No room underneath: sit beside the frog, on whichever side has more space.
+    side = x < window.innerWidth/2 ? 1 : -1;
+    const midY = rect.top + speaker.y*k;
+    top = Math.max(8, Math.min(window.innerHeight - bh - 8, midY - bh/2));
+    left = Math.max(bw/2 + 8, Math.min(window.innerWidth - bw/2 - 8, x + side*(bw/2 + speaker.r*k + 18)));
+    below = true;
+  }
+  el.classList.toggle("below", below);
+  el.classList.toggle("side", !!side);
+  el.classList.toggle("side-right", side > 0);
+  el.style.left = left + "px"; el.style.top = top + "px";
+  // Point the little thought dots at the frog even when the bubble is nudged sideways.
+  el.style.setProperty("--tail", Math.max(-bw/2 + 22, Math.min(bw/2 - 22, x - left)) + "px");
+  if(!el.classList.contains("show")) el.classList.add("show");
+}
 function loop(now){
+  updateFrogThought();
   const dt=Math.min(0.033,(now-last)/1000); last=now;
     if (!bridge && phase === PHASE_BRIDGES) {
     console.log("[loop] bridge is null while in BRIDGES phase");
@@ -4458,17 +5914,28 @@ function loop(now){
     drawBirds();
     // Foreground elements
     drawFlowers(now);
-    drawRiver(now);
+    const frozen = isWinter();
+    if(frozen) drawFrozenRiver(now); else drawRiver(now);
     drawStorybookPond(now);
-    // Decorative logs drifting across the river
-    updateLogs(dt);
+    drawSeasonGround(now);
+    // Decorative logs drift across the river (frozen in place in winter)
+    if(!frozen) updateLogs(dt);
     drawLogs();
-    updateLilyPads(dt);
-    drawLilyPads();
-    maybeSpawnFish(dt);
-    updateFishes(dt);
-    drawFishes();
+    if(frozen) drawLogSnow();
+    if(!frozen){
+      updateLilyPads(dt);
+      drawLilyPads();
+      maybeSpawnFish(dt);
+      updateFishes(dt);
+      drawFishes();
+    }
+    drawSeasonTrees(now);
+    // Falling snow, leaves or petals (behind the bridge so answers stay clear)
+    updateSeasonFX(dt);
+    drawSeasonDrifters(now);
+    drawSeasonFrame();
     drawBridge();
+    drawBridgeSeason(now);
     drawBugs(now);
     updateJump(dt);
     // Draw the frog first so ripples and lighting overlay the correct position.
@@ -4524,7 +5991,8 @@ function loop(now){
     drawParticles(dt);
     // Weather overlay also visible in meadow
     drawWeather();
-    // Draw overlay UI (win message)
+    // Confetti, fireworks and the "Victory!" ribbon
+    updateDrawMeadowFX(dt);
     drawMeadowOverlay();
     // Achievement unlock banner
     drawUnlockBanner();
@@ -4545,7 +6013,10 @@ function loop(now){
 }
 requestAnimationFrame(loop);
 
-addEventListener("pointerdown", ()=>{ if(ac.state==="suspended") ac.resume(); }, {once:true});
+document.getElementById("soundBtn").addEventListener("click", () => { setSound(!soundOn); if(soundOn){ unlockAudio(); chime(); } });
+setSound(soundOn);
+document.getElementById("musicBtn").addEventListener("click", () => { unlockAudio(); setMusic(!musicOn); });
+setMusic(musicOn);
 document.addEventListener("visibilitychange", ()=>{ if(document.hidden && ac.state==="running"){ ac.suspend(); } else if(!document.hidden && ac.state==="suspended"){ ac.resume(); }});
 window.addEventListener("error", (e)=>{   console.error("Window error:", e.error || e.message || e);   showToast("Error: " + (e.message || "Unknown")); }); window.addEventListener("unhandledrejection", (e)=>{   console.error("Unhandled promise rejection:", e.reason);   const msg = e.reason && (e.reason.message || String(e.reason));   showToast("Error: " + (msg || "Promise rejection")); });
 
@@ -4562,18 +6033,31 @@ window.addEventListener("error", (e)=>{   console.error("Window error:", e.error
       <button type="button" id="startPracticeBtn">Practice Mode</button>
       <button type="button" id="showSignInBtn">Sign in</button>
     </div>
+    <button type="button" id="startCodesBtn">🥚 My secret codes <span id="startCodesCount"></span></button>
     <p class="start-note" id="startNote">Sign in to save your best time. You can play without an account.</p>
   </div>
   <div id="loginBox" style="background:#fff; padding:20px; border-radius:8px; display:none; flex-direction:column; gap:10px; width:320px; text-align:center;">
     <button type="button" id="backToStartBtn">← Back</button>
-    <h2>Sign in</h2>
-    <input id="loginEmail" type="email" placeholder="Email" style="padding:8px;">
-    <input id="loginPassword" type="password" placeholder="Password" style="padding:8px;">
-    <button id="signInBtn" style="padding:8px;">Sign In</button>
-    <button id="signUpBtn" style="padding:8px;">Sign Up</button>
-    <button id="googleSignInBtn" style="padding:8px;">Sign in with Google</button>
+    <h2 id="loginTitle">Sign in</h2>
+    <p class="login-sub">Save your best time, unlocks and secret codes to your account.</p>
+    <button type="button" id="googleSignInBtn"><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Sign in with Google</button>
+    <p class="login-note">Have a school Google account? Use this button.</p>
+    <div class="login-or"><span>or use an email and password</span></div>
+    <form id="loginForm" novalidate>
+      <label class="login-label" for="loginEmail">Email</label>
+      <input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" autocapitalize="none" spellcheck="false" style="padding:8px;">
+      <label class="login-label" for="loginPassword">Password</label>
+      <div class="pw-wrap">
+        <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" style="padding:8px;">
+        <button type="button" id="pwToggle" aria-pressed="false">Show</button>
+      </div>
+      <p class="login-hint" id="pwHint" hidden>At least 6 characters. Make up a new password just for this game — not your school password.</p>
+      <button type="submit" id="signInBtn" style="padding:8px;">Sign in</button>
+    </form>
+    <button type="button" id="forgotBtn" class="login-link">Forgot your password?</button>
+    <div id="loginError" role="alert" aria-live="polite" style="color:red;"></div>
+    <p class="login-switch"><span id="switchText">New here?</span> <button type="button" id="signUpBtn" class="login-link">Create an account</button></p>
     <button id="guestBtn" style="padding:8px;">Play as Guest</button>
-    <div id="loginError" style="color:red;"></div>
   </div>
 </div>
 <button id="teacherDashBtn" style="position:fixed; top:10px; right:10px; z-index:10001; display:none;">Dashboard</button>
@@ -4612,11 +6096,66 @@ window.addEventListener("error", (e)=>{   console.error("Window error:", e.error
   const teacherEmail = "acornish@gmail.com";
   let isGuest = true;
   let currentUser = null;
+  // Progress backup to the student's account (see PROGRESS BACKUP in the
+  // game script).  Progress lives in users/{uid}.progress.
+  window.FrogCloud = (function(){
+    let uid = null, ready = false, timer = null, syncing = null;
+    const ref = () => db.collection("users").doc(uid);
+    async function push(){
+      if(!uid || !ready) return;
+      const p = localProgress();
+      try {
+        // mergeFields replaces the whole progress field (a plain merge would
+        // keep items removed by Reset Unlocks) and leaves other fields alone.
+        await ref().set({progress: {unlocks: p.unlocks, stats: p.stats, best: p.best, gossip: p.gossip, updatedAt: p.updatedAt, resetAt: p.resetAt}}, {mergeFields: ["progress"]});
+      } catch(e){ console.error("Progress backup failed", e); }
+    }
+    // Merge this browser's progress with the account's copy.
+    async function sync(user){
+      uid = user.uid; ready = false;
+      let cloud = null;
+      try {
+        const doc = await ref().get();
+        cloud = (doc.exists && doc.data().progress) || null;
+      } catch(e){
+        // Offline or blocked: keep playing locally and try again on the next save,
+        // without overwriting the account's copy.
+        console.error("Could not load saved progress", e);
+        return;
+      }
+      if(!user || uid !== user.uid) return;
+      const local = localProgress();
+      // Guest progress on this browser is added to the account that signs in;
+      // another student's leftover progress is not.
+      const mine = !local.owner || local.owner === uid;
+      const merged = cloud ? (mine ? mergeProgress(local, cloud) : mergeProgress({}, cloud)) : (mine ? mergeProgress(local, {}) : mergeProgress({}, {}));
+      applyProgress(merged, uid);
+      ready = true;
+      await push();
+    }
+    return {
+      signedIn: () => !!uid,
+      onSignIn(user){ syncing = sync(user); return syncing; },
+      queuePush(){
+        if(!uid) return;
+        clearTimeout(timer);
+        timer = setTimeout(() => { if(ready) push(); else if(auth.currentUser) sync(auth.currentUser); }, 1200);
+      },
+      // Save immediately, then clear this browser so the next player starts fresh.
+      async beforeSignOut(){
+        clearTimeout(timer);
+        if(syncing) { try { await syncing; } catch(_) {} }
+        await push();
+      },
+      afterSignOut(){ uid = null; ready = false; clearLocalProgress(); }
+    };
+  })();
   function showStartPanel(){
     document.getElementById("startPanel").style.display = "flex";
     document.getElementById("loginBox").style.display = "none";
   }
   function showSignInPanel(){
+    if (typeof setLoginMode === "function") setLoginMode("signin");
     document.getElementById("startPanel").style.display = "none";
     document.getElementById("loginBox").style.display = "flex";
     document.getElementById("loginEmail").focus();
@@ -4661,29 +6200,103 @@ window.addEventListener("error", (e)=>{   console.error("Window error:", e.error
       e.stopImmediatePropagation();
     });
   });
-  // Sign in with email/password
-  document.getElementById("signInBtn").addEventListener("click", function(){
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value;
-    auth.signInWithEmailAndPassword(email, password).catch(function(error){
-      document.getElementById("loginError").innerText = error.message;
+  // Email sign-in panel.  One form with two modes: "signin" (default) and
+  // "signup" (create an account).  Firebase's error codes are turned into
+  // plain-English messages that tell students what to do next.
+  let loginMode = "signin", loginBusy = false;
+  const loginEl = id => document.getElementById(id);
+  function friendlyAuthError(error){
+    const code = (error && error.code) || "", msg = (error && error.message) || "";
+    const google = " If you usually sign in with Google (like a school account), use the Sign in with Google button instead.";
+    if (/INVALID_LOGIN_CREDENTIALS/.test(msg) || ["auth/wrong-password", "auth/user-not-found", "auth/invalid-credential", "auth/invalid-login-credentials"].includes(code))
+      return "That email and password don't match an account." + google + " New here? Tap Create an account.";
+    switch (code) {
+      case "auth/invalid-email": return "That email doesn't look right. Check it for typos.";
+      case "auth/missing-email": return "Type your email first.";
+      case "auth/missing-password": return "Type your password.";
+      case "auth/email-already-in-use": return "There's already an account with this email. Tap Sign in below instead." + google;
+      case "auth/weak-password": return "Passwords need at least 6 characters.";
+      case "auth/too-many-requests": return "Too many tries. Wait a few minutes and try again, or reset your password.";
+      case "auth/network-request-failed": return "Can't reach the internet. Check your connection and try again.";
+      case "auth/operation-not-allowed": return "Email sign-in isn't turned on yet. Use Sign in with Google, or ask your teacher.";
+      case "auth/user-disabled": return "This account has been turned off. Ask your teacher for help.";
+      case "auth/account-exists-with-different-credential": return "This email already has an account with a password. Sign in with your email and password instead.";
+      case "auth/unauthorized-domain": return "Google sign-in isn't allowed on this web address yet. Ask your teacher.";
+      default: return "Something went wrong" + (code ? " (" + code.replace("auth/", "") + ")" : "") + ". Please try again.";
+    }
+  }
+  function showLoginMessage(text, ok){
+    const el = loginEl("loginError");
+    el.innerText = text || "";
+    el.classList.toggle("ok", !!ok);
+  }
+  function setLoginMode(mode){
+    loginMode = mode;
+    const up = mode === "signup";
+    loginEl("loginBox").classList.toggle("signup-mode", up);
+    loginEl("loginTitle").textContent = up ? "Create an account" : "Sign in";
+    loginEl("signInBtn").textContent = up ? "Create account" : "Sign in";
+    loginEl("switchText").textContent = up ? "Already have an account?" : "New here?";
+    loginEl("signUpBtn").textContent = up ? "Sign in" : "Create an account";
+    loginEl("pwHint").hidden = !up;
+    loginEl("loginPassword").setAttribute("autocomplete", up ? "new-password" : "current-password");
+    showLoginMessage("");
+  }
+  function setLoginBusy(busy){
+    loginBusy = busy;
+    loginEl("signInBtn").disabled = busy;
+    loginEl("googleSignInBtn").disabled = busy;
+    if (busy) loginEl("signInBtn").textContent = loginMode === "signup" ? "Creating account…" : "Signing in…";
+    else loginEl("signInBtn").textContent = loginMode === "signup" ? "Create account" : "Sign in";
+  }
+  // Sign in or create an account (the button, or Enter in either box).
+  loginEl("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (loginBusy) return;
+    const email = loginEl("loginEmail").value.trim();
+    const password = loginEl("loginPassword").value;
+    if (!email) { showLoginMessage("Type your email first."); loginEl("loginEmail").focus(); return; }
+    if (!password) { showLoginMessage("Type your password."); loginEl("loginPassword").focus(); return; }
+    if (loginMode === "signup" && password.length < 6) { showLoginMessage("Passwords need at least 6 characters."); loginEl("loginPassword").focus(); return; }
+    showLoginMessage("");
+    setLoginBusy(true);
+    const attempt = loginMode === "signup" ? auth.createUserWithEmailAndPassword(email, password) : auth.signInWithEmailAndPassword(email, password);
+    attempt.then(function(){ loginEl("loginPassword").value = ""; })
+      .catch(function(error){ showLoginMessage(friendlyAuthError(error)); })
+      .then(function(){ setLoginBusy(false); });
+  });
+  // "Create an account" / "Sign in" switch.
+  loginEl("signUpBtn").addEventListener("click", function(){ setLoginMode(loginMode === "signup" ? "signin" : "signup"); loginEl("loginEmail").focus(); });
+  // Show or hide the password.
+  loginEl("pwToggle").addEventListener("click", function(){
+    const pw = loginEl("loginPassword"), show = pw.type === "password";
+    pw.type = show ? "text" : "password";
+    this.textContent = show ? "Hide" : "Show";
+    this.setAttribute("aria-pressed", show ? "true" : "false");
+  });
+  // Email a password reset link.
+  loginEl("forgotBtn").addEventListener("click", function(){
+    const email = loginEl("loginEmail").value.trim();
+    if (!email) { showLoginMessage("Type your email above, then tap Forgot your password? again."); loginEl("loginEmail").focus(); return; }
+    auth.sendPasswordResetEmail(email).then(function(){
+      showLoginMessage("If there's an account for " + email + ", a reset link is on its way. Check your inbox and spam folder.", true);
+    }).catch(function(error){
+      if (error && error.code === "auth/user-not-found") showLoginMessage("If there's an account for " + email + ", a reset link is on its way. Check your inbox and spam folder.", true);
+      else showLoginMessage(friendlyAuthError(error));
     });
   });
-  // Sign up with email/password
-  document.getElementById("signUpBtn").addEventListener("click", function(){
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value;
-    auth.createUserWithEmailAndPassword(email, password).catch(function(error){
-      document.getElementById("loginError").innerText = error.message;
-    });
+  // Clear an old message as soon as the student starts fixing things.
+  ["loginEmail", "loginPassword"].forEach(function(id){
+    loginEl(id).addEventListener("input", function(){ if (!loginEl("loginError").classList.contains("ok")) showLoginMessage(""); });
   });
   // Google sign in: try popup, fallback to redirect
   document.getElementById("googleSignInBtn").addEventListener("click", function(){
+    showLoginMessage("");
     auth.signInWithPopup(provider).catch(function(err){
       if (err.code === "auth/popup-blocked" || err.code === "auth/cancelled-popup-request" || err.code === "auth/popup-closed-by-user") {
         auth.signInWithRedirect(provider);
       } else {
-        document.getElementById("loginError").innerText = err.message;
+        showLoginMessage(friendlyAuthError(err));
       }
     });
   });
@@ -4709,8 +6322,10 @@ window.addEventListener("error", (e)=>{   console.error("Window error:", e.error
   // Close dashboard button
   document.getElementById("closeDashboardBtn").addEventListener("click", hideDashboard);
   // Logout button
-  document.getElementById("logoutBtn").addEventListener("click", function(){
+  document.getElementById("logoutBtn").addEventListener("click", async function(){
+    try { await window.FrogCloud.beforeSignOut(); } catch(_) {}
     auth.signOut().then(function(){
+      window.FrogCloud.afterSignOut();
       currentUser = null;
       isGuest = false;
       document.getElementById("teacherDashBtn").style.display = "none";
@@ -4729,13 +6344,14 @@ window.addEventListener("error", (e)=>{   console.error("Window error:", e.error
     }
   }).catch(function(error){
     if (error && error.message) {
-      document.getElementById("loginError").innerText = error.message;
+      showLoginMessage(friendlyAuthError(error));
     }
   });
   // Auth state listener
   auth.onAuthStateChanged(function(user){
     if (user) {
       currentUser = user;
+      window.FrogCloud.onSignIn(user);
       isGuest = false;
       setStartUser(user);
       // Signing in from the sign-in panel goes straight to the game; a
