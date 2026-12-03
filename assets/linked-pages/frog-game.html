@@ -371,6 +371,7 @@
   .egg-row{display:flex;gap:10px;margin-top:14px}
   .egg-row button{flex:1;min-height:46px;border-radius:12px;font-weight:700;font-size:16px;border:none;cursor:pointer}
   #eggCancel{background:#eef3f1;color:#16324f}
+  #eggClear{width:100%;min-height:42px;margin-top:12px;border-radius:12px;font-weight:700;font-size:15px;border:2px solid #efd9a8;background:#fff6e3;color:#7a4b12;cursor:pointer}
   #eggTry{background:linear-gradient(#2fae78,#1f8f5a);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15)}
 
   @media (max-width:520px), (max-height:500px) and (orientation:landscape){
@@ -550,6 +551,7 @@
     <div class="egg-known" id="eggKnown"></div>
     <p>Know a secret code? Type it here.</p>
     <input id="eggInput" type="text" placeholder="Secret code" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Secret code">
+    <button type="button" id="eggClear">🧹 Turn off all modes</button>
     <div class="egg-row">
       <button type="button" id="eggCancel">Cancel</button>
       <button type="submit" id="eggTry">Try it</button>
@@ -1928,6 +1930,31 @@ function refreshCodesCount(){
   const el = document.getElementById("startCodesCount");
   if(el) el.textContent = readGossipSeen().filter(c => GOSSIP_CODES.includes(c)).length + "/" + GOSSIP_CODES.length;
 }
+// Turn off every Easter-egg mode that is on and go back to a normal game.
+function clearAllModes(){
+  let n = 0;
+  if(typeof vesuvius !== "undefined" && vesuvius.active){ stopVesuvius(); n++; }
+  if(typeof orator !== "undefined" && orator.active){ orator.active = false; orator.speech = null; n++; }
+  if(typeof MODES !== "undefined"){
+    for(const k in MODES) if(MODES[k].active){ MODES[k].active = false; n++; }
+    stopMurmur();
+  }
+  if(cerberusModeActive){ cerberusModeActive = false; n++; }
+  if(psychedelicRunActive){
+    psychedelicRunActive = false; applySeasonTheme();
+    if(typeof initCritters === "function") initCritters();
+    n++;
+  }
+  const restart = jakeModeActive || hardModeActive;
+  if(jakeModeActive){ jakeModeActive = false; n++; }
+  if(hardModeActive){ hardModeActive = false; n++; }
+  caseOrder = DEFAULT_CASE_ORDER.slice();
+  if(typeof updateCaseOrderLegend === "function") updateCaseOrderLegend();
+  if(window.EasterEggs && typeof window.EasterEggs.clearScreenModes === "function") n += window.EasterEggs.clearScreenModes();
+  if(window.__musicStarted) playSeasonMusic(seasonName());
+  if(restart) startRun();
+  showToast(n ? "🧹 All modes off" : "🧹 No modes were on", 2600);
+}
 function closeEggPanel(){ const panel = document.getElementById("eggPanel"); if(panel) panel.hidden = true; }
 function enterSecretCode(text){
   text = String(text || "").trim().toLowerCase();
@@ -1955,6 +1982,7 @@ document.addEventListener("DOMContentLoaded", refreshCodesCount);
     openEggPanel();
   });
   document.getElementById("eggCancel").addEventListener("click", closeEggPanel);
+  document.getElementById("eggClear").addEventListener("click", () => { closeEggPanel(); clearAllModes(); });
   panel.addEventListener("click", (e) => { if(e.target === panel) closeEggPanel(); });
   panel.addEventListener("keydown", (e) => { if(e.key === "Escape") closeEggPanel(); });
   document.getElementById("eggForm").addEventListener("submit", (e) => {
@@ -8330,7 +8358,16 @@ window.updateUserStats = async function(runTime, unlockCount, easterCount) {
   register("phosphorus", togglePhosphor);
 
   // Public API
+  // Used by the "Turn off all modes" button; returns how many were on.
+  function clearScreenModes(){
+    let n = 0;
+    if (phosphorOn) { stopPhosphor(); n++; }
+    if (retroOn) { stopRetro(); n++; }
+    if (mirrorOn) { stopMirror(); n++; }
+    return n;
+  }
   window.EasterEggs = {
+    clearScreenModes,
     register, unregister, setEnabled,
     startPompeii, stopPompeii, togglePompeii,
     activateCicero, deactivateCicero, toggleCicero,
