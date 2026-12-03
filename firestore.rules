@@ -1,0 +1,25 @@
+rules_version = '2';
+
+// Security rules for the Latin Frogger Firebase project (latin-frogger).
+// Paste these into the Firebase console: Firestore Database -> Rules -> Publish.
+//
+// - Each student can read and write only their own record (users/{their id}),
+//   which holds their best time, run count and saved progress.
+// - Only the teacher's Google account (verified email) can read every record,
+//   which the in-game Dashboard needs.
+// - Everything else is blocked.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isTeacher() {
+      return request.auth != null
+        && request.auth.token.email == 'acornish@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read: if isTeacher();
+    }
+  }
+}

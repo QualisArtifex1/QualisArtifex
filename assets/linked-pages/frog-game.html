@@ -6094,6 +6094,13 @@ window.addEventListener("error", (e)=>{   console.error("Window error:", e.error
   const provider = new firebase.auth.GoogleAuthProvider();
   // Teacher email constant for dashboard access
   const teacherEmail = "acornish@gmail.com";
+  // The dashboard only appears for the teacher's address when Firebase has
+  // verified it (Google sign-ins are verified; a typed-in sign-up is not),
+  // so nobody can unlock it by creating an account with that email.
+  // Firestore rules must also limit who can read every record.
+  function isTeacher(user){
+    return !!(user && user.emailVerified && (user.email || "").toLowerCase() === teacherEmail);
+  }
   let isGuest = true;
   let currentUser = null;
   // Progress backup to the student's account (see PROGRESS BACKUP in the
@@ -6307,6 +6314,7 @@ window.addEventListener("error", (e)=>{   console.error("Window error:", e.error
   });
   // Teacher dashboard button loads data from Firestore
   document.getElementById("teacherDashBtn").addEventListener("click", function(){
+    if (!isTeacher(auth.currentUser)) return;
     db.collection("users").get().then(function(snapshot){
       const table = document.getElementById("dashboardTable");
       table.innerHTML = "<tr><th>User</th><th>Best Time</th><th>Unlocks</th><th>Easter Eggs</th></tr>";
@@ -6361,7 +6369,7 @@ window.addEventListener("error", (e)=>{   console.error("Window error:", e.error
         document.getElementById("restartBtn").click();
       }
       document.getElementById("logoutBtn").style.display = "block";
-      if (user.email === teacherEmail) {
+      if (isTeacher(user)) {
         document.getElementById("teacherDashBtn").style.display = "block";
       }
     } else {
