@@ -1,0 +1,120 @@
+/*
+ * Landing page polish, loaded after the compiled stylesheet.
+ * - One serif family throughout (Cinzel for the title, Cormorant Garamond for
+ *   headings, EB Garamond for body text and buttons).
+ * - Phone layout: arrows sit beside the position dots instead of over the card.
+ * - Stops the page shifting up when a card opens (the dark band at the bottom).
+ */
+
+:root {
+  --display-font: "Cinzel", Georgia, "Times New Roman", serif;
+  --heading-font: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --ui-font: "EB Garamond", Georgia, "Times New Roman", serif;
+  font-family: var(--ui-font);
+}
+
+/* ---- Bottom band fix ---------------------------------------------------- */
+/* overflow:hidden still lets the browser scroll .app when a focused button sits
+   past its edge; clip never scrolls. dvh follows the real visible height on phones. */
+.app {
+  overflow: clip;
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* ---- Title -------------------------------------------------------------- */
+.intro h1 {
+  font-family: var(--display-font);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  background: linear-gradient(180deg, #fff3cf 0%, #e7c27a 48%, #b8853c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: none;
+  /* A single soft drop shadow; text-shadow can't sit under clipped gradient text. */
+  filter: drop-shadow(0 0.12em 0.16em rgba(20, 12, 4, 0.55));
+}
+
+.intro h1::before { top: -0.55rem; }
+.intro h1::after { bottom: -0.5rem; }
+
+/* ---- Headings ----------------------------------------------------------- */
+.card-copy strong,
+.detail h2,
+.chapter-menu h3 {
+  font-family: var(--heading-font);
+  font-weight: 600;
+}
+
+.card-copy strong { line-height: 0.98; }
+.detail h2 { line-height: 0.92; }
+
+/* ---- Body text ---------------------------------------------------------- */
+.detail-text {
+  font-family: var(--ui-font);
+  font-weight: 500;
+  font-size: clamp(1.12rem, 1.75vw, 1.3rem);
+  line-height: 1.6;
+}
+
+/* ---- Buttons and menu links: serif small caps --------------------------- */
+.primary-action,
+.back-button,
+.chapter-menu a,
+.chapter-menu-kicker {
+  font-family: var(--ui-font);
+  font-weight: 600;
+  text-transform: lowercase;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.08em;
+}
+
+.primary-action,
+.back-button {
+  font-size: 1.12rem;
+}
+
+.chapter-menu a {
+  font-size: 1.02rem;
+}
+
+.chapter-menu-kicker {
+  font-size: 0.92rem;
+  letter-spacing: 0.12em;
+}
+
+/* ---- Tablet and phone layout -------------------------------------------- */
+@media (max-width: 900px) {
+  /* Arrows sit on the same line as the position dots, clear of the card. */
+  .nav-arrow {
+    top: auto;
+    bottom: 10px;
+    width: 3.4rem;
+    height: 3.4rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .intro { top: 4.5vh; }
+
+  /* Pull the card up toward the title and leave room for the controls below it. */
+  .carousel-shell { place-items: start center; padding-top: clamp(84px, 17vh, 160px); }
+  .carousel { margin-top: 0; }
+
+  .nav-arrow {
+    bottom: 12px;
+    width: 2.9rem;
+    height: 2.9rem;
+  }
+  .nav-arrow svg { width: 1.5rem; height: 1.5rem; }
+  .nav-arrow.left { left: 12px; }
+  .nav-arrow.right { right: 12px; }
+
+  .progress-rail {
+    bottom: 34px;
+    gap: 0.4rem;
+  }
+  .progress-rail button { width: 0.9rem; }
+  .progress-rail button.active { width: 1.6rem; }
+}
