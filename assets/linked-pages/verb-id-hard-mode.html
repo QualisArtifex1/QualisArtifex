@@ -644,8 +644,6 @@
     #answerChoices.matrix-columns .option-button { width: 100%; margin: 0 0 8px; text-align: center; }
     #answerChoices.matrix-columns .option-button:last-child { margin-bottom: 0; }
 
-    #matrixOptions { grid-column: 1 / -1; }
-    #matrixOptions p { margin: 0 0 10px; color: var(--ink-soft); }
     #answerChoices.matrix-columns.reduced-matrix { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
     .matrix-parses { margin: 6px 0 0; font-size: .85rem; line-height: 1.35; }
 
@@ -1053,7 +1051,7 @@
       <section class="setup-content" aria-labelledby="setupHeading">
         <div class="section-heading">
           <h2 id="setupHeading">Design your session</h2>
-          <p>Every category starts selected. Narrow the set to rehearse exactly what you need.</p>
+          <p id="matrixFilterGuide">Matrix Select asks only about categories with selected options. Clear a category to skip it.</p>
         </div>
 
         <!-- Filter Options -->
@@ -1127,18 +1125,6 @@
               <div class="radio-group mode-option">
                 <label><input type="radio" name="practiceMode" value="synopsis" id="synopsisModeToggle"><span><strong class="mode-title">Synopsis</strong><small class="mode-copy">Complete all principal forms</small></span></label>
               </div>
-            </div>
-          </fieldset>
-
-          <fieldset id="matrixOptions">
-            <legend>Categories to identify</legend>
-            <p>Choose what to answer in Matrix Select. The filters above set which forms can appear.</p>
-            <div class="choice-row">
-              <div class="checkbox-group"><label><input type="checkbox" name="matrixCategory" value="person" checked><span>Person</span></label></div>
-              <div class="checkbox-group"><label><input type="checkbox" name="matrixCategory" value="number" checked><span>Number</span></label></div>
-              <div class="checkbox-group"><label><input type="checkbox" name="matrixCategory" value="tense" checked><span>Tense</span></label></div>
-              <div class="checkbox-group"><label><input type="checkbox" name="matrixCategory" value="voice" checked><span>Voice</span></label></div>
-              <div class="checkbox-group"><label><input type="checkbox" name="matrixCategory" value="mood" checked><span>Mood</span></label></div>
             </div>
           </fieldset>
 
@@ -2078,6 +2064,12 @@
     /***********************
      * SESSION INITIALIZATION & QUESTION GENERATION
      ***********************/
+    function getFormFilters() {
+      return Object.fromEntries(CATEGORY_ORDER.map(category =>
+        [category, getCheckedValues("filter" + formatOptionLabel(category))]
+      ));
+    }
+
     function initializeSession() {
       practiceMode = getSelectedRadioValue("practiceMode") || "identify";
       totalRounds = getSelectedRoundCount();
@@ -2097,10 +2089,8 @@
         return;
       }
 
-      matrixCategories = getCheckedValues("matrixCategory");
-      const filters = Object.fromEntries(CATEGORY_ORDER.map(category =>
-        [category, getCheckedValues("filter" + formatOptionLabel(category))]
-      ));
+      const filters = getFormFilters();
+      matrixCategories = CATEGORY_ORDER.filter(category => filters[category].length);
       matrixOptions = filters;
       questionPool = verbLibrary.map(verb => {
         const allForms = getFiniteForms(verb);
@@ -2935,20 +2925,20 @@
      ***********************/
     document.getElementById("startPracticeBtn").addEventListener("click", function() {
       practiceMode = getSelectedRadioValue("practiceMode") || "identify";
-      const categories = practiceMode === "identify" ? getCheckedValues("matrixCategory") : CATEGORY_ORDER;
-      const requiredGroups = practiceMode === "synopsis"
-        ? ["synopsisConjugation"]
-        : categories.map(category => "filter" + formatOptionLabel(category));
-      const missingGroup = requiredGroups.find(name => !getCheckedValues(name).length);
-      const moods = getCheckedValues("filterMood");
-      const tenses = getCheckedValues("filterTense");
+      const filters = getFormFilters();
+      const selectedGroups = CATEGORY_ORDER.filter(category => filters[category].length);
+      const { mood, tense } = filters;
       let setupError = "";
-      if (!categories.length) {
-        setupError = "Choose at least one category to identify.";
-      } else if (missingGroup) {
-        setupError = "Select at least one filter option in each category you’re practicing.";
-      } else if (practiceMode !== "synopsis" && moods.length === 1 && moods[0] === "subjunctive" &&
-                 tenses.length && tenses.every(tense => tense === "future" || tense === "futureperfect")) {
+      if (practiceMode === "synopsis") {
+        if (!getCheckedValues("synopsisConjugation").length) {
+          setupError = "Choose at least one conjugation.";
+        }
+      } else if (practiceMode === "produce" && selectedGroups.length < CATEGORY_ORDER.length) {
+        setupError = "Choose at least one option in each category for Produce.";
+      } else if (!selectedGroups.length) {
+        setupError = "Choose at least one option in any category to begin.";
+      } else if (mood.length === 1 && mood[0] === "subjunctive" &&
+                 tense.length && tense.every(value => value === "future" || value === "futureperfect")) {
         setupError = "Choose a tense that has subjunctive forms, or add Indicative to the mood filter.";
       }
       if (setupError) {
@@ -2981,7 +2971,7 @@
         const synopsisSelected = this.value === "synopsis";
         document.querySelectorAll(".standard-filter").forEach(fieldset => fieldset.classList.toggle("hidden", synopsisSelected));
         document.getElementById("synopsisOptions").classList.toggle("hidden", !synopsisSelected);
-        document.getElementById("matrixOptions").classList.toggle("hidden", this.value !== "identify");
+        document.getElementById("matrixFilterGuide").classList.toggle("hidden", this.value !== "identify");
         const preferredRounds = document.querySelector('input[name="roundCount"][value="' + (synopsisSelected ? "1" : "5") + '"]');
         if (preferredRounds) preferredRounds.checked = true;
         document.getElementById("setupMessage").textContent = synopsisSelected
