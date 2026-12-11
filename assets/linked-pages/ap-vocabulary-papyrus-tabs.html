@@ -393,6 +393,8 @@
   }
   main.flashcard-mode .table-wrap { display:none; }
   main.flashcard-mode .flashcard-wrap { display:block; }
+  main.missed-review #viewBadge,
+  main.missed-review #copyList { display:none; }
   .flashcard-stage {
     width:min(100%, 620px);
     min-height:330px;
@@ -484,6 +486,31 @@
     gap:10px;
     flex-wrap:wrap;
   }
+  .flashcard-review {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .flashcard-review-status {
+    color:var(--ink-soft);
+    font-size:.9rem;
+  }
+  .flashcard-empty {
+    margin:18px 0;
+    padding:24px;
+    border:1px solid rgba(78,41,16,.22);
+    border-radius:18px;
+    color:var(--ink-soft);
+    text-align:center;
+  }
+  .flashcard-wrap .mode-btn:disabled {
+    opacity:.55;
+    cursor:default;
+    transform:none;
+    box-shadow:none;
+  }
   .flashcard-progress {
     font-weight:700;
     color:var(--ink-soft);
@@ -553,6 +580,11 @@
         </div>
       </section>
       <div id="flashcardWrap" class="flashcard-wrap">
+        <div class="flashcard-review">
+          <button id="reviewMissed" class="mode-btn" type="button" disabled>Review Missed (0)</button>
+          <span id="missedSaveStatus" class="flashcard-review-status" role="status"></span>
+        </div>
+        <p id="flashcardEmpty" class="flashcard-empty" role="status" hidden></p>
         <div id="flashcardStage" class="flashcard-stage" role="button" tabindex="0" aria-label="Flip flashcard">
           <div class="flashcard-inner">
             <div class="flashcard-face front">
@@ -572,8 +604,9 @@
             <button id="prevCard" class="mode-btn" type="button">Previous</button>
             <button id="flipCard" class="mode-btn" type="button">Flip</button>
             <button id="nextCard" class="mode-btn" type="button">Next</button>
+            <button id="markMissed" class="mode-btn" type="button">Mark Missed</button>
           </div>
-          <div id="flashcardProgress" class="flashcard-progress"></div>
+          <div id="flashcardProgress" class="flashcard-progress" aria-live="polite"></div>
         </div>
       </div>
       <div class="table-wrap">
@@ -618,6 +651,19 @@ const flashcardProgressEl = document.getElementById('flashcardProgress');
 const prevCardEl = document.getElementById('prevCard');
 const flipCardEl = document.getElementById('flipCard');
 const nextCardEl = document.getElementById('nextCard');
+const reviewMissedEl = document.getElementById('reviewMissed');
+const markMissedEl = document.getElementById('markMissed');
+const flashcardEmptyEl = document.getElementById('flashcardEmpty');
+const missedSaveStatusEl = document.getElementById('missedSaveStatus');
+const missedStorageKey = 'qualisartifex.ap-vocabulary.missed.v1';
+const vocabularyCards = new Map();
+for (const sheet of [...REQUIRED_SHEETS, ...NON_REQUIRED_SHEETS]) {
+  for (const row of sheet.rows) vocabularyCards.set(cardKey(row), row);
+}
+let canSaveMissed = true;
+let missedCards = readMissedCards();
+let reviewingMissed = false;
+let listSearch = '';
 let copyTimer;
 let sortMode = 'original';
 let flashcardMode = false;
@@ -647,6 +693,7 @@ function buildTabs() {
 }
 
 function selectSheet(i) {
+  leaveMissedReview();
   active = i;
   searchEl.value = '';
   resetFlashcard();
@@ -655,17 +702,38 @@ function selectSheet(i) {
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
-function getDisplayRows() {
-  const sheet = SHEETS[active];
+// An identical term and definition share a mark across Reading and Lesson views.
+function cardKey([latin, definition]) {
+  return JSON.stringify([latin, definition]);
+}
+
+function readMissedCards() {
+  try {
+    const value = JSON.parse(localStorage.getItem(missedStorageKey));
+    return new Set(Array.isArray(value) ? value.filter(key => vocabularyCards.has(key)) : []);
+  } catch (error) {
+    if (!(error instanceof SyntaxError)) canSaveMissed = false;
+    return new Set();
+  }
+}
+
+function getDisplayRows(sourceRows = SHEETS[active].rows) {
   const q = searchEl.value.trim().toLowerCase();
-  let rows = q
-    ? sheet.rows.filter(r => String(r[0]).toLowerCase().includes(q) || String(r[1]).toLowerCase().includes(q))
-    : sheet.rows.slice();
+  const rows = q
+    ? sourceRows.filter(([latin, definition]) =>
+        String(latin).toLowerCase().includes(q) || String(definition).toLowerCase().includes(q))
+    : sourceRows.slice();
 
   if (sortMode === 'alpha') {
-    rows = rows.slice().sort((a, b) => String(a[0]).localeCompare(String(b[0]), undefined, {sensitivity:'base'}));
+    rows.sort((a, b) => String(a[0]).localeCompare(String(b[0]), undefined, {sensitivity:'base'}));
   }
   return rows;
+}
+
+function getFlashcardRows() {
+  return reviewingMissed
+    ? getDisplayRows([...missedCards].map(key => vocabularyCards.get(key)))
+    : getDisplayRows();
 }
 
 function resetFlashcard() {
@@ -673,21 +741,70 @@ function resetFlashcard() {
   cardFace = 'latin';
 }
 
+function leaveMissedReview() {
+  if (!reviewingMissed) return;
+  reviewingMissed = false;
+  mainEl.classList.remove('missed-review');
+  searchEl.value = listSearch;
+}
+
 function renderFlashcard() {
-  const rows = getDisplayRows();
+  if (!flashcardMode) return;
+  const rows = getFlashcardRows();
+  cardIndex = Math.max(0, Math.min(cardIndex, rows.length - 1));
+  const row = rows[cardIndex];
+  const marked = row && missedCards.has(cardKey(row));
+
+  reviewMissedEl.textContent = reviewingMissed ? 'Back to Flashcards' : `Review Missed (${missedCards.size})`;
+  reviewMissedEl.disabled = !reviewingMissed && !missedCards.size;
+  markMissedEl.textContent = reviewingMissed ? 'Got It · Remove from Missed'
+    : marked ? '✓ Marked Missed · Undo' : 'Mark Missed';
+  markMissedEl.classList.toggle('active', Boolean(marked) && !reviewingMissed);
+  markMissedEl.disabled = !row;
+  missedSaveStatusEl.textContent = canSaveMissed ? '' : 'Missed cards are saved for this visit only.';
+  mainEl.classList.toggle('missed-review', reviewingMissed);
+  if (reviewingMissed) {
+    titleEl.textContent = 'Missed Cards';
+    countEl.textContent = `${rows.length} of ${missedCards.size} missed cards`;
+  }
+
+  flashcardStageEl.hidden = !row;
+  flashcardEmptyEl.hidden = Boolean(row);
+  prevCardEl.disabled = rows.length < 2;
+  nextCardEl.disabled = rows.length < 2;
+  flipCardEl.disabled = !row;
   flashcardStageEl.classList.toggle('is-flipped', cardFace === 'definition');
-  if (!rows.length) {
-    flashcardLatinTextEl.textContent = 'No matching vocabulary found.';
-    flashcardDefinitionTextEl.textContent = 'Try changing the search or selecting another list.';
-    flashcardProgressEl.textContent = '0 of 0';
+  flashcardProgressEl.textContent = row ? `${cardIndex + 1} of ${rows.length}` : '0 of 0';
+  if (!row) {
+    flashcardEmptyEl.textContent = reviewingMissed && !missedCards.size
+      ? 'You’ve cleared your missed cards.'
+      : 'No cards match your search.';
     return;
   }
-  if (cardIndex >= rows.length) cardIndex = rows.length - 1;
-  if (cardIndex < 0) cardIndex = 0;
-  const [latin, definition] = rows[cardIndex];
-  flashcardLatinTextEl.textContent = latin;
-  flashcardDefinitionTextEl.textContent = definition;
-  flashcardProgressEl.textContent = `${cardIndex + 1} of ${rows.length}`;
+  [flashcardLatinTextEl.textContent, flashcardDefinitionTextEl.textContent] = row;
+}
+
+function toggleMissedCard() {
+  const row = getFlashcardRows()[cardIndex];
+  if (!row) return;
+  const key = cardKey(row);
+  const removing = reviewingMissed || missedCards.has(key);
+  if (canSaveMissed) missedCards = readMissedCards();
+  if (removing) {
+    missedCards.delete(key);
+    if (reviewingMissed) cardFace = 'latin';
+  } else {
+    missedCards.add(key);
+  }
+  if (canSaveMissed) {
+    try {
+      localStorage.setItem(missedStorageKey, JSON.stringify([...missedCards]));
+    } catch {
+      canSaveMissed = false;
+    }
+  }
+  renderFlashcard();
+  if (markMissedEl.disabled) reviewMissedEl.focus();
 }
 
 function renderRows() {
@@ -820,6 +937,7 @@ function updateFooter() {
 }
 
 function switchMode(useNonRequired) {
+  leaveMissedReview();
   const currentSheet = SHEETS[active];
   activeMode = useNonRequired ? 'non' : 'required';
   SHEETS = getSheetsForCurrentView();
@@ -834,6 +952,7 @@ function switchMode(useNonRequired) {
 
 function switchView(view) {
   if (view === activeView) return;
+  leaveMissedReview();
   const currentSheet = SHEETS[active];
   activeView = view;
   SHEETS = getSheetsForCurrentView();
@@ -855,11 +974,37 @@ lessonViewEl.addEventListener('click', () => switchView('lesson'));
 readingViewEl.addEventListener('click', () => switchView('reading'));
 flashcardToggleEl.addEventListener('click', () => {
   flashcardMode = !flashcardMode;
+  leaveMissedReview();
   mainEl.classList.toggle('flashcard-mode', flashcardMode);
   flashcardToggleEl.classList.toggle('active', flashcardMode);
   flashcardToggleEl.textContent = flashcardMode ? 'List Mode' : 'Flashcard Mode';
   resetFlashcard();
   renderRows();
+});
+reviewMissedEl.addEventListener('click', () => {
+  if (reviewingMissed) {
+    leaveMissedReview();
+  } else {
+    listSearch = searchEl.value;
+    searchEl.value = '';
+    reviewingMissed = true;
+  }
+  resetFlashcard();
+  renderRows();
+  if (reviewMissedEl.disabled) flashcardToggleEl.focus();
+});
+markMissedEl.addEventListener('click', toggleMissedCard);
+window.addEventListener('storage', event => {
+  if (!canSaveMissed || event.storageArea !== localStorage ||
+      (event.key !== missedStorageKey && event.key !== null)) return;
+  const current = getFlashcardRows()[cardIndex];
+  missedCards = readMissedCards();
+  if (reviewingMissed && current) {
+    const index = getFlashcardRows().findIndex(row => cardKey(row) === cardKey(current));
+    if (index >= 0) cardIndex = index;
+    else cardFace = 'latin';
+  }
+  renderFlashcard();
 });
 flashcardStageEl.addEventListener('click', () => { cardFace = cardFace === 'latin' ? 'definition' : 'latin'; renderFlashcard(); });
 flashcardStageEl.addEventListener('keydown', (event) => {
@@ -871,14 +1016,14 @@ flashcardStageEl.addEventListener('keydown', (event) => {
 });
 flipCardEl.addEventListener('click', () => { cardFace = cardFace === 'latin' ? 'definition' : 'latin'; renderFlashcard(); });
 prevCardEl.addEventListener('click', () => {
-  const rows = getDisplayRows();
+  const rows = getFlashcardRows();
   if (!rows.length) return;
   cardIndex = (cardIndex - 1 + rows.length) % rows.length;
   cardFace = 'latin';
   renderFlashcard();
 });
 nextCardEl.addEventListener('click', () => {
-  const rows = getDisplayRows();
+  const rows = getFlashcardRows();
   if (!rows.length) return;
   cardIndex = (cardIndex + 1) % rows.length;
   cardFace = 'latin';
