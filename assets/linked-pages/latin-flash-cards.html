@@ -717,6 +717,73 @@
     }
     .btn[hidden]{display:none!important;}
 
+    .practice-modes{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:8px;
+      min-width:0;
+      margin:0;
+      padding:0;
+      border:0;
+    }
+    .practice-modes legend{
+      margin:0 auto 10px;
+      font-weight:800;
+    }
+    .practice-mode{position:relative;}
+    .practice-mode input{position:absolute; opacity:0;}
+    .practice-mode span{cursor:pointer;}
+    .practice-mode input:checked + span{
+      background:#ffdf9d;
+      border-color:var(--accent);
+      box-shadow:inset 0 0 0 1px var(--accent);
+    }
+    .practice-mode input:focus-visible + span{
+      outline:3px solid var(--accent);
+      outline-offset:3px;
+    }
+    body:not(.studying) .toolbar-status{visibility:hidden;}
+    .quiz-wrap{width:min(100%, 720px); margin:0 auto;}
+    .quiz-wrap h2, .quiz-wrap p{margin:0;}
+    .quiz-wrap .study-topline{flex-direction:row; align-items:center;}
+    .quiz-board{
+      display:grid;
+      gap:14px;
+      margin:16px 0;
+      padding:clamp(12px, 3vw, 24px);
+      border:1px solid rgba(117,73,25,.18);
+      border-radius:18px;
+      background:rgba(255,255,255,.42);
+    }
+    .quiz-prompt{
+      font:700 clamp(1.3rem, 4vw, 2rem)/1.25 Georgia, serif;
+      overflow-wrap:anywhere;
+    }
+    .quiz-options, .match-column{display:grid; gap:8px; align-content:start;}
+    .match-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;}
+    .quiz-option{width:100%; text-align:start; overflow-wrap:anywhere;}
+    .quiz-option[aria-pressed="true"]{outline:2px solid var(--accent); background:#ffe1a0;}
+    .quiz-option.correct{background:#dbe9cc; border-color:var(--green); color:#29401e;}
+    .quiz-option.incorrect{background:#f3d5ca; border-color:var(--red); color:#602b23;}
+    .quiz-option.correct:disabled, .quiz-option.incorrect:disabled{opacity:1;}
+    .quiz-option[aria-disabled="true"]{cursor:default;}
+    #quiz-form{display:grid; gap:10px; justify-items:start;}
+    #quiz-form[hidden]{display:none;}
+    #quiz-answer{
+      width:100%;
+      padding:.75rem;
+      color:var(--ink);
+      background:#fffbef;
+      border:1px solid var(--edge);
+      border-radius:10px;
+      font:inherit;
+    }
+    #quiz-feedback{min-height:1.4em; font-weight:700;}
+    #quiz-feedback.correct{color:#29401e;}
+    #quiz-feedback.incorrect{color:#602b23;}
+    .quiz-actions{display:flex; gap:8px; flex-wrap:wrap;}
+
     .finish-overlay{
       position:fixed;
       inset:0;
@@ -830,7 +897,7 @@
         <div class="seal" aria-hidden="true">SPQR</div>
         <div class="brand-title">
           <h1>Latin Flashcards</h1>
-          <p>Choose chapters, pick a direction, then drill the deck.</p>
+          <p>Choose chapters and a way to practice.</p>
         </div>
       </div>
       <div class="toolbar-status" aria-hidden="true">
@@ -847,7 +914,7 @@
             <div>
               <p class="eyebrow">Qualis Artifex Study Deck</p>
               <h2 id="menu-title">Build your practice set.</h2>
-              <p class="lede">Select one or more chapters. The app will shuffle those cards into a clean study session while preserving your previous/next history.</p>
+              <p class="lede">Select one or more chapters to review with flashcards or test yourself.</p>
             </div>
 
             <div class="mini-stats" aria-label="Deck summary">
@@ -881,24 +948,30 @@
       <section id="direction-container" class="screen panel" aria-labelledby="direction-title">
         <div class="direction-wrap">
           <div class="direction-head">
-            <p class="eyebrow">Practice direction</p>
-            <h2 id="direction-title">Which side first?</h2>
-            <p class="lede" style="margin-left:auto; margin-right:auto;">Same cards, different mental muscle. Start with Latin for recognition or English for recall.</p>
+            <h2 id="direction-title" tabindex="-1">Set up your practice</h2>
           </div>
 
-          <div class="direction-options">
+          <fieldset class="practice-modes">
+            <legend>Practice mode</legend>
+            <label class="practice-mode"><input type="radio" name="practice-mode" value="flashcards" checked /><span class="btn secondary">Flashcards</span></label>
+            <label class="practice-mode"><input type="radio" name="practice-mode" value="matching" /><span class="btn secondary">Matching</span></label>
+            <label class="practice-mode"><input type="radio" name="practice-mode" value="choice" /><span class="btn secondary">Multiple Choice</span></label>
+            <label class="practice-mode"><input type="radio" name="practice-mode" value="blank" /><span class="btn secondary">Fill in the Blank</span></label>
+          </fieldset>
+
+          <div class="direction-options" role="group" aria-label="Choose a direction to start">
             <label class="direction-choice">
               <input type="radio" name="direction" value="latToEn" />
               <span class="direction-face">
                 <span class="direction-icon">L→E</span>
-                <span><b>Latin → English</b><span>See the Latin dictionary entry first, then reveal the meaning.</span></span>
+                <span><b>Latin → English</b><span>Start with the Latin entry.</span></span>
               </span>
             </label>
             <label class="direction-choice">
               <input type="radio" name="direction" value="enToLat" />
               <span class="direction-face">
                 <span class="direction-icon">E→L</span>
-                <span><b>English → Latin</b><span>See the English meaning first, then recall the Latin.</span></span>
+                <span><b>English → Latin</b><span>Start with the English meaning.</span></span>
               </span>
             </label>
           </div>
@@ -964,6 +1037,33 @@
           </div>
         </div>
       </section>
+
+      <section id="quiz-container" class="screen panel" aria-labelledby="quiz-title">
+        <div class="quiz-wrap">
+          <div class="study-topline">
+            <span class="pill" id="quiz-position"></span>
+            <span class="pill" id="quiz-direction"></span>
+          </div>
+          <h2 id="quiz-title"></h2>
+          <div class="quiz-board">
+            <p id="quiz-instruction"></p>
+            <p id="quiz-prompt" class="quiz-prompt" tabindex="-1"></p>
+            <div id="quiz-options"></div>
+            <form id="quiz-form" hidden>
+              <label class="sr-only" for="quiz-answer">Your answer</label>
+              <input id="quiz-answer" type="text" required autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="quiz-instruction" />
+              <button class="btn" type="submit">Check answer</button>
+            </form>
+            <p id="quiz-feedback" role="status"></p>
+          </div>
+          <div class="quiz-actions">
+            <button class="btn" id="quiz-next" type="button" disabled>Next →</button>
+            <button class="btn" id="quiz-restart" type="button" hidden>Try again</button>
+            <button class="btn secondary" id="quiz-settings" type="button">Practice setup</button>
+            <button class="btn secondary" id="quiz-home" type="button">Back to chapters</button>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -1011,7 +1111,8 @@ const roman = ['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII',
 const screens = {
   menu: document.getElementById('menu'),
   direction: document.getElementById('direction-container'),
-  study: document.getElementById('study-container')
+  study: document.getElementById('study-container'),
+  quiz: document.getElementById('quiz-container')
 };
 
 const chapterSelection = document.getElementById('chapter-selection');
@@ -1069,7 +1170,12 @@ function init(){
 function showScreen(name){
   Object.values(screens).forEach(screen => screen.classList.remove('active'));
   screens[name].classList.add('active');
+  document.body.classList.toggle('studying', name === 'study');
   if(name === 'menu') setTimeout(() => startBtn.focus(), 0);
+  if(name === 'direction'){
+    screens.direction.querySelectorAll('input[name="direction"]').forEach(radio => radio.checked = false);
+    document.getElementById('direction-title').focus();
+  }
 }
 
 function renderChapterGrid(){
@@ -1149,6 +1255,11 @@ document.getElementById('direction-container').addEventListener('change', e => {
   if(e.target.name !== 'direction') return;
   direction = e.target.value;
   directionLabel.textContent = direction === 'latToEn' ? 'Latin → English' : 'English → Latin';
+  const mode = screens.direction.querySelector('input[name="practice-mode"]:checked').value;
+  if(mode !== 'flashcards'){
+    startQuiz(mode);
+    return;
+  }
   showScreen('study');
   drawNext();
 });
@@ -1169,7 +1280,6 @@ function goHome(){
   reviewIds.clear();
   reviewMode = false;
   instantResetToFront();
-  document.querySelectorAll('input[name="direction"]').forEach(radio => radio.checked = false);
   showScreen('menu');
   updateMenuStats();
 }
@@ -1390,6 +1500,297 @@ function toast(message){
   window.clearTimeout(toast._timer);
   toast._timer = window.setTimeout(() => t.classList.remove('show'), 1500);
 }
+
+const quizTitle = document.getElementById('quiz-title');
+const quizPosition = document.getElementById('quiz-position');
+const quizDirection = document.getElementById('quiz-direction');
+const quizInstruction = document.getElementById('quiz-instruction');
+const quizPrompt = document.getElementById('quiz-prompt');
+const quizOptions = document.getElementById('quiz-options');
+const quizForm = document.getElementById('quiz-form');
+const quizAnswer = document.getElementById('quiz-answer');
+const quizSubmit = quizForm.querySelector('button');
+const quizFeedback = document.getElementById('quiz-feedback');
+const quizNext = document.getElementById('quiz-next');
+const quizRestart = document.getElementById('quiz-restart');
+const quizLabels = {matching: 'Matching', choice: 'Multiple Choice', blank: 'Fill in the Blank'};
+const languageLabels = {latin: 'Latin', english: 'English'};
+let quiz;
+
+function shuffle(items){
+  const shuffled = items.slice();
+  for(let i = shuffled.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+function normalizeAnswer(text){
+  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
+
+function answerVariants(text, language){
+  const bare = text.replace(/\([^)]*\)/g, '').split('+')[0].trim();
+  const variants = [text, bare];
+  if(language === 'latin'){
+    const headword = bare.split(',')[0];
+    variants.push(...headword.split('/'));
+    // Some headwords show an optional ending, such as Velut(i).
+    const expanded = text.replace(/(\p{L})\((\p{L}+)\)/gu, '$1$2');
+    if(expanded !== text) variants.push(expanded);
+  }else{
+    const meanings = bare.split(/[,/;]/);
+    const infinitive = /^to\s/i.test(bare);
+    for(const meaning of meanings){
+      const gloss = meaning.trim();
+      variants.push(gloss);
+      if(infinitive){
+        variants.push(/^to\s/i.test(gloss) ? gloss.slice(3) : 'to ' + gloss);
+      }
+    }
+  }
+  return new Set(variants.map(normalizeAnswer).filter(Boolean));
+}
+
+function sharesVocabulary(first, second){
+  return Object.keys(languageLabels).some(language =>
+    [...first.variants[language]].some(value => second.variants[language].has(value))
+  );
+}
+
+function matchingRounds(cards){
+  const remaining = cards.slice();
+  const rounds = [];
+  while(remaining.length){
+    const round = [remaining.shift()];
+    for(let i = 0; i < remaining.length && round.length < 5;){
+      const card = remaining[i];
+      if(round.some(other => sharesVocabulary(card, other))){
+        i++;
+      }else{
+        round.push(...remaining.splice(i, 1));
+      }
+    }
+    rounds.push(round);
+  }
+  return rounds;
+}
+
+function startQuiz(mode){
+  const uniqueCards = new Map();
+  for(const card of initialPool){
+    const key = JSON.stringify([normalizeAnswer(card.latin), normalizeAnswer(card.english)]);
+    if(!uniqueCards.has(key)) uniqueCards.set(key, {
+      ...card,
+      variants: {
+        latin: answerVariants(card.latin, 'latin'),
+        english: answerVariants(card.english, 'english')
+      }
+    });
+  }
+  const cards = shuffle([...uniqueCards.values()]);
+  const promptSide = direction === 'latToEn' ? 'latin' : 'english';
+  const answerSide = direction === 'latToEn' ? 'english' : 'latin';
+  const answersByPrompt = new Map();
+  if(mode === 'blank'){
+    for(const card of cards){
+      const prompt = normalizeAnswer(card[promptSide]);
+      if(!answersByPrompt.has(prompt)) answersByPrompt.set(prompt, new Set());
+      for(const answer of card.variants[answerSide]) answersByPrompt.get(prompt).add(answer);
+    }
+  }
+  quiz = {
+    mode, cards, promptSide, answerSide, answersByPrompt,
+    rounds: mode === 'matching' ? matchingRounds(cards) : cards,
+    index: 0, correct: 0
+  };
+  quizTitle.textContent = quizLabels[mode];
+  quizDirection.textContent = directionLabel.textContent;
+  showScreen('quiz');
+  renderQuizRound();
+}
+
+function setQuizFeedback(message, result = ''){
+  quizFeedback.textContent = message;
+  quizFeedback.className = result;
+}
+
+function renderQuizRound(){
+  const matching = quiz.mode === 'matching';
+  quizPosition.textContent = (matching ? 'Round ' : 'Question ') +
+    (quiz.index + 1) + ' of ' + quiz.rounds.length;
+  quizNext.hidden = false;
+  quizNext.disabled = true;
+  quizNext.textContent = quiz.index === quiz.rounds.length - 1 ? 'See results' : 'Next →';
+  quizRestart.hidden = true;
+  setQuizFeedback('');
+  quizOptions.replaceChildren();
+  quizForm.hidden = quiz.mode !== 'blank';
+  quizForm.reset();
+  quizAnswer.readOnly = false;
+  quizSubmit.disabled = false;
+  if(matching){
+    renderMatchingRound(quiz.rounds[quiz.index]);
+  }else{
+    const card = quiz.rounds[quiz.index];
+    quizPrompt.textContent = card[quiz.promptSide];
+    if(quiz.mode === 'choice'){
+      quizInstruction.textContent = 'Choose the ' + languageLabels[quiz.answerSide] + ' answer.';
+      renderChoices(card);
+    }else{
+      quizInstruction.textContent = quiz.answerSide === 'english'
+        ? 'Type one English meaning. Capitalization and punctuation are ignored.'
+        : 'Type the Latin headword or the full entry. Macrons are optional.';
+    }
+  }
+  quizPrompt.focus();
+}
+
+function quizOption(label){
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'btn secondary quiz-option';
+  button.textContent = label;
+  return button;
+}
+
+function renderChoices(card){
+  const options = [card];
+  for(const candidate of shuffle(quiz.cards)){
+    if(options.length === 4) break;
+    if(!options.some(option => sharesVocabulary(option, candidate))) options.push(candidate);
+  }
+  const group = document.createElement('div');
+  group.className = 'quiz-options';
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-label', 'Answer choices');
+  for(const option of shuffle(options)){
+    const button = quizOption(option[quiz.answerSide]);
+    button.addEventListener('click', () => {
+      if(!quizNext.disabled) return;
+      button.classList.toggle('incorrect', option !== card);
+      for(const choice of group.querySelectorAll('button')){
+        choice.classList.toggle('correct', choice.textContent === card[quiz.answerSide]);
+        choice.setAttribute('aria-disabled', 'true');
+        choice.tabIndex = -1;
+      }
+      gradeQuizAnswer(option === card, card);
+    });
+    group.append(button);
+  }
+  quizOptions.append(group);
+}
+
+function gradeQuizAnswer(correct, card){
+  if(correct) quiz.correct++;
+  setQuizFeedback(correct ? 'Correct!' : 'Incorrect. Expected answer: ' + card[quiz.answerSide],
+    correct ? 'correct' : 'incorrect');
+  quizNext.disabled = false;
+}
+
+quizForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const answer = normalizeAnswer(quizAnswer.value);
+  if(!answer || !quizNext.disabled) return;
+  const card = quiz.rounds[quiz.index];
+  quizAnswer.readOnly = true;
+  quizSubmit.disabled = true;
+  gradeQuizAnswer(quiz.answersByPrompt.get(normalizeAnswer(card[quiz.promptSide])).has(answer), card);
+  quizNext.focus();
+});
+
+function renderMatchingRound(cards){
+  quizInstruction.textContent = 'Select a ' + languageLabels[quiz.promptSide] +
+    ' prompt, then its ' + languageLabels[quiz.answerSide] + ' match.';
+  quizPrompt.textContent = 'Match ' + cards.length + (cards.length === 1 ? ' pair' : ' pairs');
+  const grid = document.createElement('div');
+  grid.className = 'match-grid';
+  const prompts = new Map();
+  const missed = new Set();
+  let selected = null;
+  let matched = 0;
+
+  for(const side of [quiz.promptSide, quiz.answerSide]){
+    const column = document.createElement('div');
+    column.className = 'match-column';
+    column.setAttribute('role', 'group');
+    column.setAttribute('aria-label', languageLabels[side]);
+    const label = document.createElement('strong');
+    label.textContent = languageLabels[side];
+    column.append(label);
+    for(const card of shuffle(cards)){
+      const button = quizOption(card[side]);
+      if(side === quiz.promptSide){
+        prompts.set(card, button);
+        button.setAttribute('aria-pressed', 'false');
+        button.addEventListener('click', () => {
+          if(button.disabled) return;
+          if(selected) prompts.get(selected).setAttribute('aria-pressed', 'false');
+          selected = card;
+          button.setAttribute('aria-pressed', 'true');
+          setQuizFeedback('Selected ' + card[side] + '.');
+        });
+      }else{
+        button.addEventListener('click', () => {
+          if(!selected){
+            setQuizFeedback('Select a prompt first.');
+            return;
+          }
+          if(selected !== card){
+            missed.add(selected);
+            setQuizFeedback('Try a different match for ' + selected[quiz.promptSide] + '.', 'incorrect');
+            return;
+          }
+          const promptButton = prompts.get(card);
+          promptButton.setAttribute('aria-pressed', 'false');
+          for(const match of [promptButton, button]){
+            match.disabled = true;
+            match.classList.add('correct');
+            match.textContent = '✓ ' + match.textContent;
+          }
+          selected = null;
+          matched++;
+          if(!missed.has(card)) quiz.correct++;
+          if(matched === cards.length){
+            setQuizFeedback('All pairs matched.', 'correct');
+            quizNext.disabled = false;
+            quizNext.focus();
+          }else{
+            setQuizFeedback(matched + ' of ' + cards.length + ' pairs matched.', 'correct');
+            [...prompts.values()].find(prompt => !prompt.disabled).focus();
+          }
+        });
+      }
+      column.append(button);
+    }
+    grid.append(column);
+  }
+  quizOptions.append(grid);
+}
+
+quizNext.addEventListener('click', () => {
+  quiz.index++;
+  if(quiz.index < quiz.rounds.length){
+    renderQuizRound();
+    return;
+  }
+  quizPosition.textContent = 'Session complete';
+  quizInstruction.textContent = quiz.mode === 'matching' ? 'Pairs matched on the first try' : 'Correct answers';
+  quizPrompt.textContent = quiz.correct + ' of ' + quiz.cards.length;
+  quizOptions.replaceChildren();
+  quizForm.hidden = true;
+  setQuizFeedback('');
+  quizNext.disabled = true;
+  quizNext.hidden = true;
+  quizRestart.hidden = false;
+  quizPrompt.focus();
+});
+
+quizRestart.addEventListener('click', () => startQuiz(quiz.mode));
+document.getElementById('quiz-settings').addEventListener('click', () => showScreen('direction'));
+document.getElementById('quiz-home').addEventListener('click', goHome);
 
 (function dust(){
   const canvas = document.getElementById('dust');
