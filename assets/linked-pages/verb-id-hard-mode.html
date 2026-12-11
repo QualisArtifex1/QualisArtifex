@@ -750,7 +750,6 @@
     .synopsis-table tbody th { width: 110px; color: #5f462b; background: #f6ead3; font: 700 11px/1.3 'Cinzel', serif; letter-spacing: .05em; text-transform: uppercase; vertical-align: middle; }
     .synopsis-table .synopsis-field { display: block; }
     .synopsis-table .synopsis-field input { min-width: 130px; }
-    .synopsis-unavailable { display: block; padding: 10px 0; color: var(--ink-soft); }
     .synopsis-table .feedback-icon { top: 12px; }
     .synopsis-table .correct-answer-feedback { margin-top: 6px; }
     .synopsis-table-wide, .synopsis-table-five { min-width: 820px; }
@@ -1234,7 +1233,6 @@
           <div>
             <h1>Verb Synopsis</h1>
             <p><strong>Principal Parts:</strong> <span id="synopsisPrincipalParts"></span></p>
-            <p id="synopsisImpersonal" class="hidden">This verb uses the impersonal passive. Dashes mark forms omitted from scoring.</p>
           </div>
           <p id="synopsisPrompt">Complete the forms for the <strong>3rd Person Singular</strong>.</p>
         </header>
@@ -1909,16 +1907,8 @@
 
     function conjugate(verb, mood, tense, voice, person, number) {
       const parts = verb.principalParts;
-      const index = personsAndNumbers.indexOf(person + number);
-      const passiveAuxiliaries = genericEndings[mood].passive[tense];
-      if (voice === "passive") {
-        if (verb.impersonalPassive && person + number !== "3s") return "";
-        if (verb.impersonalPassive && passiveAuxiliaries) {
-          return removeDiacritics(parts[3]) + " " + passiveAuxiliaries[index];
-        }
-        if (parts[0] === "facio" && facioPassive[mood][tense]) {
-          return facioPassive[mood][tense][index];
-        }
+      if (voice === "passive" && parts[0] === "facio" && facioPassive[mood][tense]) {
+        return facioPassive[mood][tense][personsAndNumbers.indexOf(person + number)];
       }
       const conjugation = autoDetectConjugation(parts[0], parts[1]);
       return conjugators[conjugation](...parts, mood, tense, voice, person, number);
@@ -1931,7 +1921,7 @@
           for (const voice of ["active", "passive"]) {
             for (const [person, number] of personsAndNumbers) {
               const form = conjugate(verb, mood, tense, voice, person, number);
-              if (form) forms.push({ mood, tense, voice, person, number, form });
+              forms.push({ mood, tense, voice, person, number, form });
             }
           }
         }
@@ -1939,13 +1929,12 @@
       return forms;
     }
 
-    function finiteAnswers(verb, { form, mood, tense, voice, person, number }) {
+    function finiteAnswers({ form, mood, tense, voice, person, number }) {
       if (voice === "passive") {
         if (genericEndings[mood].passive[tense]) {
           const [participle, auxiliary] = form.split(" ");
-          const participles = verb.impersonalPassive ? [participle]
-            : participleForms(participle, number);
-          return participles.flatMap(part => [part + " " + auxiliary, auxiliary + " " + part]);
+          return participleForms(participle, number)
+            .flatMap(part => [part + " " + auxiliary, auxiliary + " " + part]);
         }
         if (person + number === "2s" && form.endsWith("ris")) {
           return [form, form.slice(0, -3) + "re"];
@@ -1986,11 +1975,10 @@
     }
 
     function getInfinitive(verb, formType) {
-      const [pp1, pp2, pp3, pp4] = verb.principalParts;
+      const [pp1, pp2, pp3] = verb.principalParts;
       const conjugation = autoDetectConjugation(pp1, pp2);
       const infinitive = removeDiacritics(pp2);
       const perfectStem = removeDiacritics(pp3).slice(0, -1);
-      const fourthPart = removeDiacritics(pp4);
       switch (formType) {
         case "presentActive": return infinitive;
         case "presentPassive":
@@ -1999,8 +1987,7 @@
             ? infinitive.slice(0, -3) + "i"
             : infinitive.slice(0, -1) + "i";
         case "perfectActive": return perfectStem + "isse";
-        case "perfectPassive":
-          return (verb.impersonalPassive ? fourthPart : getParticiple(verb, "ppp")) + " esse";
+        case "perfectPassive": return getParticiple(verb, "ppp") + " esse";
         case "futureActive": return getParticiple(verb, "fap") + " esse";
         default: return "";
       }
@@ -2011,7 +1998,7 @@
       const conjugation = autoDetectConjugation(pp1, pp2);
       const infinitive = removeDiacritics(pp2);
       const fourthPart = removeDiacritics(pp4);
-      if (formType === "ppp") return verb.impersonalPassive ? "" : fourthPart.replace(/um$/, "us");
+      if (formType === "ppp") return fourthPart.replace(/um$/, "us");
       if (formType === "fap") return verb.futureParticiple || fourthPart.slice(0, -2) + "urus";
       if (formType === "pap") {
         if (conjugation === "1") return infinitive.slice(0, -3) + "ans";
@@ -2043,7 +2030,6 @@
     let practiceMode = "identify";
     let currentSynopsisAnswers = {};
     let currentSynopsisAlternatives = {};
-    let synopsisPossibleScore = 0;
     let synopsisUsesBank = false;
     let selectedSynopsisTile = null;
     let draggedSynopsisTile = null;
@@ -2098,7 +2084,6 @@
       currentRound = 0;
       sessionCorrectCount = 0;
       sessionRecords = [];
-      synopsisPossibleScore = 0;
       answerRevealed = false;
 
       if (practiceMode === "synopsis") {
@@ -2151,7 +2136,7 @@
       if (!hardMode) {
         const displayedForm = normalizeLatinForm(currentAnswer.form);
         currentParses = [currentAnswer, ...allForms.filter(row =>
-          finiteAnswers(currentVerb, row).includes(displayedForm) &&
+          finiteAnswers(row).includes(displayedForm) &&
           CATEGORY_ORDER.some(category => row[category] !== currentAnswer[category])
         )];
       }
@@ -2236,7 +2221,7 @@
       currentSynopsisAlternatives = {};
       const finite = (id, mood, tense, voice) => {
         const form = conjugate(currentVerb, mood, tense, voice, synopsisPerson, synopsisNumber);
-        if (form) currentSynopsisAlternatives[id] = finiteAnswers(currentVerb, {
+        currentSynopsisAlternatives[id] = finiteAnswers({
           form, mood, tense, voice, person: synopsisPerson, number: synopsisNumber
         });
         return form;
@@ -2244,7 +2229,6 @@
       const personText = { "1": "1st", "2": "2nd", "3": "3rd" }[synopsisPerson];
       const numberText = synopsisNumber === "s" ? "Singular" : "Plural";
       document.getElementById("synopsisPrincipalParts").textContent = randomVerb.join(", ");
-      document.getElementById("synopsisImpersonal").classList.toggle("hidden", !currentVerb.impersonalPassive);
       document.getElementById("synopsisPrompt").innerHTML = "Complete the forms for the <strong>" + personText + " Person " + numberText + "</strong>.";
 
       currentSynopsisAnswers = {
@@ -2280,10 +2264,9 @@
         "syn-part-fap": getParticiple(currentVerb, "fap")
       };
 
-      const availableAnswers = Object.entries(currentSynopsisAnswers).filter(([, form]) => form);
-      for (const [id, form] of availableAnswers) {
+      const answers = Object.entries(currentSynopsisAnswers);
+      for (const [id, form] of answers) {
         if (id === "syn-inf-fut-act" || id === "syn-inf-perf-pass") {
-          if (id === "syn-inf-perf-pass" && currentVerb.impersonalPassive) continue;
           const participle = form.split(" ")[0];
           currentSynopsisAlternatives[id] = participleForms(participle, "s", true).map(part => part + " esse");
           if (id === "syn-inf-fut-act" && currentVerb.alternateFutureParticiple) {
@@ -2299,32 +2282,20 @@
       }
       if (randomVerb[0] === "scio") currentSynopsisAlternatives["syn-imp-plur"] = ["scitote", "scite"];
 
-      const totalInputs = availableAnswers.length;
-      synopsisPossibleScore += totalInputs;
       document.querySelectorAll("#synopsisView input[type='text']").forEach(input => {
-        const available = Boolean(currentSynopsisAnswers[input.id]);
         input.value = "";
-        input.disabled = !available;
-        input.classList.toggle("hidden", synopsisUsesBank || !available);
+        input.disabled = false;
+        input.classList.toggle("hidden", synopsisUsesBank);
         input.classList.remove("correct", "incorrect");
         const field = input.closest(".synopsis-field");
-        field.querySelectorAll(".correct-answer-feedback, .feedback-icon, .synopsis-slot, .synopsis-unavailable").forEach(element => element.remove());
-        if (!available) {
-          const dash = document.createElement("span");
-          dash.className = "synopsis-unavailable";
-          dash.textContent = "—";
-          dash.title = "No personal passive form";
-          dash.setAttribute("aria-label", dash.title);
-          field.appendChild(dash);
-        } else if (synopsisUsesBank) {
-          addSynopsisSlot(input);
-        }
+        field.querySelectorAll(".correct-answer-feedback, .feedback-icon, .synopsis-slot").forEach(element => element.remove());
+        if (synopsisUsesBank) addSynopsisSlot(input);
       });
       document.getElementById("synopsisScoreDisplay").textContent = "Round " + currentRound + " of " + totalRounds;
       document.getElementById("synopsisRoundFeedback").textContent = synopsisUsesBank
         ? "Empty boxes will be marked incorrect."
         : "Macrons are optional. Use singular participles, including in forms with esse.";
-      document.getElementById("checkSynopsisBtn").textContent = "Check all " + totalInputs + " answers";
+      document.getElementById("checkSynopsisBtn").textContent = "Check all " + answers.length + " answers";
 
       synopsisBank.classList.toggle("hidden", !synopsisUsesBank);
       selectedSynopsisTile = null;
@@ -2339,7 +2310,7 @@
     }
 
     function fillSynopsisBank() {
-      const forms = Object.values(currentSynopsisAnswers).filter(Boolean);
+      const forms = Object.values(currentSynopsisAnswers);
       for (let index = forms.length - 1; index > 0; index--) {
         const swap = Math.floor(Math.random() * (index + 1));
         [forms[index], forms[swap]] = [forms[swap], forms[index]];
@@ -2468,7 +2439,7 @@
       clearSynopsisTileSelection();
       synopsisBank.classList.add("hidden");
       let correctCount = 0;
-      const answers = Object.entries(currentSynopsisAnswers).filter(([, form]) => form);
+      const answers = Object.entries(currentSynopsisAnswers);
       const totalInputs = answers.length;
       answers.forEach(([id, form]) => {
         const input = document.getElementById(id);
@@ -2668,7 +2639,7 @@
           }
           const expected = currentAnswer.form;
           const typed = normalizeLatinForm(userInput);
-          const isCorrect = finiteAnswers(currentVerb, currentAnswer).includes(typed);
+          const isCorrect = finiteAnswers(currentAnswer).includes(typed);
           document.getElementById("correctAnswerDisplay").textContent = "";
           flashFeedback(isCorrect);
           if (isCorrect) sessionCorrectCount++;
@@ -2727,7 +2698,7 @@
       document.getElementById("practiceView").classList.add("hidden");
       document.getElementById("synopsisView").classList.add("hidden");
       document.getElementById("finalView").classList.remove("hidden");
-      const totalPossibleScore = practiceMode === "synopsis" ? synopsisPossibleScore : totalRounds;
+      const totalPossibleScore = practiceMode === "synopsis" ? totalRounds * Object.keys(currentSynopsisAnswers).length : totalRounds;
       document.getElementById("finalScoreDisplay").textContent = sessionCorrectCount + " / " + totalPossibleScore;
       const elapsed = Math.floor((Date.now() - sessionStartTime) / 1000);
       const minutes = Math.floor(elapsed / 60);
@@ -3014,7 +2985,7 @@
         const preferredRounds = document.querySelector('input[name="roundCount"][value="' + (synopsisSelected ? "1" : "5") + '"]');
         if (preferredRounds) preferredRounds.checked = true;
         document.getElementById("setupMessage").textContent = synopsisSelected
-          ? "Choose a conjugation, person, and number to practice up to 30 forms."
+          ? "Choose a conjugation, person, and number to practice all 30 forms."
           : "Macrons are optional when typing answers. Your timer begins when the session starts.";
         document.getElementById("setupMessage").style.color = "";
       });
@@ -3037,29 +3008,22 @@
     /***********************
      * FULL VERB LIBRARY
      ***********************/
-    // impersonalPassive marks entries taught in their ordinary intransitive sense.
+    // Practice uses verbs with a full personal passive paradigm in ordinary usage.
     const verbLibrary = [
       { principalParts: ["scio","scire","scivi","scitum"] },
       { principalParts: ["reperio","reperire","repperi","repertum"] },
-      { principalParts: ["dormio","dormire","dormivi","dormitum"], impersonalPassive: true },
-      { principalParts: ["venio","venire","veni","ventum"], impersonalPassive: true },
       { principalParts: ["audio","audire","audivi","auditum"] },
       { principalParts: ["sentio","sentire","sensi","sensum"] },
-      { principalParts: ["convenio","convenire","conveni","conventum"] },
       { principalParts: ["aperio","aperire","aperui","apertum"] },
       { principalParts: ["invenio","invenire","inveni","inventum"] },
       { principalParts: ["colo","colere","colui","cultum"] },
-      { principalParts: ["cresco","crescere","crevi","cretum"], impersonalPassive: true },
-      { principalParts: ["curro","currere","cucurri","cursum"], impersonalPassive: true },
       { principalParts: ["trado","tradere","tradidi","traditum"] },
       { principalParts: ["pendo","pendere","pependi","pensum"] },
       { principalParts: ["tego","tegere","tēxi","tēctum"] },
       { principalParts: ["fallo","fallere","fefelli","falsum"] },
       { principalParts: ["fundo","fundere","fudi","fusum"] },
       { principalParts: ["spargo","spargere","sparsi","sparsum"] },
-      { principalParts: ["surgo","surgere","surrexi","surrectum"] },
       { principalParts: ["effundo","effundere","effudi","effusum"] },
-      { principalParts: ["fluo","fluere","fluxi","fluxum"], impersonalPassive: true },
       { principalParts: ["credo","credere","credidi","creditum"] },
       { principalParts: ["quaero","quaerere","quaesivi","quaesitum"] },
       { principalParts: ["cognosco","cognoscere","cognovi","cognitum"] },
@@ -3070,11 +3034,9 @@
       { principalParts: ["contemno","contemnere","contempsi","contemptum"] },
       { principalParts: ["rideo","ridere","risi","risum"] },
       { principalParts: ["statuo","statuere","statui","statutum"] },
-      { principalParts: ["vivo","vivere","vixi","victum"], impersonalPassive: true },
       { principalParts: ["gigno","gignere","genui","genitum"] },
       { principalParts: ["alo","alere","alui","alitum"] },
       { principalParts: ["consumo","consumere","consumpsi","consumptum"] },
-      { principalParts: ["quiesco","quiescere","quievi","quietum"] },
       { principalParts: ["diligo","diligere","dilexi","dilectum"] },
       { principalParts: ["compono","componere","composui","compositum"] },
       { principalParts: ["iungo","iungere","iunxi","iunctum"] },
@@ -3087,12 +3049,9 @@
       { principalParts: ["verto","vertere","verti","versum"] },
       { principalParts: ["sumo","sumere","sumpsi","sumptum"] },
       { principalParts: ["desero","deserere","deserui","desertum"] },
-      { principalParts: ["procedo","procedere","processi","processum"], impersonalPassive: true },
-      { principalParts: ["pergo","pergere","perrexi","perrectum"] },
       { principalParts: ["converto","convertere","converti","conversum"] },
       { principalParts: ["intendo","intendere","intendi","intentum"] },
       { principalParts: ["adverto","advertere","adverti","adversum"] },
-      { principalParts: ["reverto","revertere","reverti","reversum"] },
       { principalParts: ["ostendo","ostendere","ostendi","ostentum"] },
       { principalParts: ["tango","tangere","tetigi","tactum"] },
       { principalParts: ["mitto","mittere","misi","missum"] },
@@ -3104,7 +3063,6 @@
       { principalParts: ["tendo","tendere","tetendi","tentum"] },
       { principalParts: ["veho","vehere","vexi","vectum"] },
       { principalParts: ["deduco","deducere","deduxi","deductum"] },
-      { principalParts: ["descendo","descendere","descendi","descensum"], impersonalPassive: true },
       { principalParts: ["ago","agere","egi","actum"] },
       { principalParts: ["duco","ducere","duxi","ductum"] },
       { principalParts: ["traho","trahere","traxi","tractum"] },
@@ -3112,7 +3070,6 @@
       { principalParts: ["sino","sinere","sivi","situm"] },
       { principalParts: ["pono","ponere","posui","positum"] },
       { principalParts: ["prodo","prodere","prodidi","proditum"] },
-      { principalParts: ["cado","cadere","cecidi","casum"], impersonalPassive: true },
       { principalParts: ["frango","frangere","fregi","fractum"] },
       { principalParts: ["rumpo","rumpere","rupi","ruptum"] },
       { principalParts: ["pello","pellere","pepuli","pulsum"] },
@@ -3122,8 +3079,6 @@
       { principalParts: ["vinco","vincere","vici","victum"] },
       { principalParts: ["gero","gerere","gessi","gestum"] },
       { principalParts: ["premo","premere","pressi","pressum"] },
-      { principalParts: ["cedo","cedere","cessi","cessum"] },
-      { principalParts: ["parco","parcere","peperci","parsum"], impersonalPassive: true },
       { principalParts: ["defendo","defendere","defendi","defensum"] },
       { principalParts: ["cingo","cingere","cinxi","cinctum"] },
       { principalParts: ["cano","canere","cecini","cantum"] },
@@ -3141,7 +3096,6 @@
       { principalParts: ["interficio","interficere","interfeci","interfectum"] },
       { principalParts: ["respicio","respicere","respexi","respectum"] },
       { principalParts: ["capio","capere","cepi","captum"] },
-      { principalParts: ["ardeo","ardere","arsi","arsum"], impersonalPassive: true },
       { principalParts: ["debeo","debere","debui","debitum"] },
       { principalParts: ["misceo","miscere","miscui","mixtum"] },
       { principalParts: ["doceo","docere","docui","doctum"] },
@@ -3157,20 +3111,15 @@
       { principalParts: ["sustineo","sustinere","sustinui","sustentum"] },
       { principalParts: ["respondeo","respondere","respondi","responsum"] },
       { principalParts: ["moneo","monere","monui","monitum"] },
-      { principalParts: ["persuadeo","persuadere","persuasi","persuasum"] },
-      { principalParts: ["sedeo","sedere","sedi","sessum"], impersonalPassive: true },
       { principalParts: ["solvo","solvere","solvi","solutum"] },
-      { principalParts: ["maneo","manere","mansi","mansum"] },
       { principalParts: ["caveo","cavere","cavi","cautum"] },
       { principalParts: ["video","videre","vidi","visum"] },
       { principalParts: ["comparo","comparare","comparavi","comparatum"] },
-      { principalParts: ["laboro","laborare","laboravi","laboratum"] },
       { principalParts: ["puto","putare","putavi","putatum"] },
       { principalParts: ["cogito","cogitare","cogitavi","cogitatum"] },
       { principalParts: ["existimo","existimare","existimavi","existimatum"] },
       { principalParts: ["spero","sperare","speravi","speratum"] },
       { principalParts: ["damno","damnare","damnavi","damnatum"] },
-      { principalParts: ["sto","stare","steti","statum"], impersonalPassive: true },
       { principalParts: ["amo","amare","amavi","amatum"] },
       { principalParts: ["curo","curare","curavi","curatum"] },
       { principalParts: ["paro","parare","paravi","paratum"] },
@@ -3188,7 +3137,6 @@
       { principalParts: ["servo","servare","servavi","servatum"] },
       { principalParts: ["fugo","fugare","fugavi","fugatum"] },
       { principalParts: ["probo","probare","probavi","probatum"] },
-      { principalParts: ["pugno","pugnare","pugnavi","pugnatum"], impersonalPassive: true },
       { principalParts: ["exspecto","exspectare","exspectavi","exspectatum"] },
       { principalParts: ["specto","spectare","spectavi","spectatum"] }
     ];
