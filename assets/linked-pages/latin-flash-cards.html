@@ -743,6 +743,23 @@
       outline:3px solid var(--accent);
       outline-offset:3px;
     }
+    #matching-count-settings{
+      width:min(100%, 360px);
+      margin:16px auto 0;
+      text-align:center;
+    }
+    #matching-count-settings label{font-weight:800;}
+    #matching-count{
+      width:6rem;
+      margin-inline-start:6px;
+      padding:.5rem;
+      font:inherit;
+      color:var(--ink);
+      background:#fffbef;
+      border:1px solid var(--edge);
+      border-radius:8px;
+    }
+    #matching-count-hint{margin:8px 0 0;}
     body:not(.studying) .toolbar-status{visibility:hidden;}
     .quiz-wrap{width:min(100%, 720px); margin:0 auto;}
     .quiz-wrap h2, .quiz-wrap p{margin:0;}
@@ -959,6 +976,12 @@
             <label class="practice-mode"><input type="radio" name="practice-mode" value="blank" /><span class="btn secondary">Fill in the Blank</span></label>
           </fieldset>
 
+          <div id="matching-count-settings" hidden>
+            <label for="matching-count">Words to match</label>
+            <input id="matching-count" type="number" min="1" step="1" inputmode="numeric" placeholder="All" aria-describedby="matching-count-hint" />
+            <p id="matching-count-hint" class="hint"></p>
+          </div>
+
           <div class="direction-options" role="group" aria-label="Choose a direction to start">
             <label class="direction-choice">
               <input type="radio" name="direction" value="latToEn" />
@@ -1149,6 +1172,9 @@ const reviewBtn = document.getElementById('review-btn');
 const reviewStatus = document.getElementById('review-status');
 const reviewCountLabel = document.getElementById('review-count-label');
 const studyModePill = document.getElementById('study-mode-pill');
+const matchingCountSettings = document.getElementById('matching-count-settings');
+const matchingCount = document.getElementById('matching-count');
+const matchingCountHint = document.getElementById('matching-count-hint');
 
 let available = [];
 let history = [];
@@ -1242,6 +1268,10 @@ startBtn.addEventListener('click', () => {
     return;
   }
   initialPool = buildSessionDeck();
+  const matchingWordTotal = uniquePracticeCards().length;
+  matchingCount.value = '';
+  matchingCount.max = matchingWordTotal;
+  matchingCountHint.textContent = 'Choose up to ' + matchingWordTotal + ' words or leave blank to match them all.';
   available = initialPool.slice();
   history = [];
   currentIndex = -1;
@@ -1252,10 +1282,18 @@ startBtn.addEventListener('click', () => {
 });
 
 document.getElementById('direction-container').addEventListener('change', e => {
+  const mode = screens.direction.querySelector('input[name="practice-mode"]:checked').value;
+  if(e.target.name === 'practice-mode'){
+    matchingCountSettings.hidden = mode !== 'matching';
+    return;
+  }
   if(e.target.name !== 'direction') return;
+  if(mode === 'matching' && !matchingCount.reportValidity()){
+    e.target.checked = false;
+    return;
+  }
   direction = e.target.value;
   directionLabel.textContent = direction === 'latToEn' ? 'Latin → English' : 'English → Latin';
-  const mode = screens.direction.querySelector('input[name="practice-mode"]:checked').value;
   if(mode !== 'flashcards'){
     startQuiz(mode);
     return;
@@ -1578,19 +1616,27 @@ function matchingRounds(cards){
   return rounds;
 }
 
-function startQuiz(mode){
+function uniquePracticeCards(){
   const uniqueCards = new Map();
   for(const card of initialPool){
     const key = JSON.stringify([normalizeAnswer(card.latin), normalizeAnswer(card.english)]);
-    if(!uniqueCards.has(key)) uniqueCards.set(key, {
-      ...card,
-      variants: {
-        latin: answerVariants(card.latin, 'latin'),
-        english: answerVariants(card.english, 'english')
-      }
-    });
+    if(!uniqueCards.has(key)) uniqueCards.set(key, card);
   }
-  const cards = shuffle([...uniqueCards.values()]);
+  return [...uniqueCards.values()];
+}
+
+function startQuiz(mode){
+  let selectedCards = shuffle(uniquePracticeCards());
+  if(mode === 'matching' && matchingCount.value){
+    selectedCards = selectedCards.slice(0, matchingCount.valueAsNumber);
+  }
+  const cards = selectedCards.map(card => ({
+    ...card,
+    variants: {
+      latin: answerVariants(card.latin, 'latin'),
+      english: answerVariants(card.english, 'english')
+    }
+  }));
   const promptSide = direction === 'latToEn' ? 'latin' : 'english';
   const answerSide = direction === 'latToEn' ? 'english' : 'latin';
   const answersByPrompt = new Map();
