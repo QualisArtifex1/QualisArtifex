@@ -1,0 +1,47 @@
+/* Shared library frame. Set --illustration, --crop and --leather per book. */
+@font-face{font-family:Artifex;src:url(../../roman.ttf) format("truetype");font-weight:700;font-display:swap}
+.qa-library{
+ --qa-ink:#321f16;--qa-muted:#664b37;--qa-line:#c9ae80;--qa-red:#7b261b;
+ --leaf:linear-gradient(#fff2ba 5%,#e5ae51 35%,#fff3b4 50%,#d69948 62%,#ffdc88 85%);
+ --page:linear-gradient(96deg,#a7713724,transparent 5%,#fff9ed44 62%,#c28d4514),radial-gradient(ellipse at top,#fff9e8,#efdfbc);
+ --binding:linear-gradient(110deg,#271407ef,#49200df5,#1d0d06f5),url(../../library.webp) center top/cover;
+ background:#201005;color:var(--qa-ink);padding:clamp(14px,3vh,36px) 3vw;min-height:100svh;
+ display:flex;flex-direction:column;align-items:center;font-family:Georgia,serif
+}
+body.qa-library::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:1;background:linear-gradient(110deg,#16080250,#14050094 55%,#12060099),url(../../library.webp) center/cover}
+.qa-volume{
+ position:relative;margin:auto;width:100%;max-width:1150px;isolation:isolate;
+ padding:10px;border:1px solid #d39344;border-radius:10px;
+ background:linear-gradient(110deg,#fff3,transparent 8%,#0004 35%,transparent 72%,#0004),var(--leather,#173b30);
+ box-shadow:inset 0 0 0 3px #1706029c,inset 0 0 0 4px #eabb6e,0 15px 46px #100300cc,0 5px 0 #280e07
+}
+.qa-volume::before{display:none}
+.qa-volume>main{border:1px solid #8f5e26;box-shadow:inset 0 0 32px #7c4b2136,0 2px 0 #c09658;background:var(--page)}
+.qa-spread{display:grid;grid-template-columns:37% minmax(0,1fr);min-height:0}
+.qa-plate{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;overflow:hidden;padding:28px 14px;background:#271107;color:#ffe3a4}
+.qa-plate::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#21090042,transparent 26%,transparent 59%,#210900ea 86%,#140500),var(--illustration) var(--crop,center)/auto 158% no-repeat;box-shadow:inset -12px 0 19px #1d080785}
+.qa-plate::after,.qa-folio::after{content:"";position:absolute;inset:8px;border:1px solid #f6cc78ab;pointer-events:none}
+.qa-folio{position:relative;box-shadow:inset 10px 0 18px -8px #68360e82}
+.qa-folio::after{border-color:#b58c508c}
+.qa-brand{font:700 clamp(32px,3.45vw,46px)/1 Artifex,Georgia,serif;font-variant:small-caps;letter-spacing:.015em;background:var(--leaf);background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px #140701)}
+.qa-vine{display:block;background:url(vine.svg) center/contain no-repeat;height:14px;width:65%;margin:5px auto 0}
+.qa-plate .qa-vine{filter:brightness(1.6);height:16px}
+.qa-back{position:absolute;top:22px;left:22px;display:flex;align-items:center;gap:8px;padding:9px 15px;background:#261207d9;color:#ffdf9e;border:1px solid #edc373;border-radius:4px;font:700 16px Georgia,serif;text-decoration:none;box-shadow:0 2px 8px #1f0b0359}
+.qa-back:hover{background:#4b2012;color:white}
+.qa-library .qa-action{background:linear-gradient(#23543e,#0d3227);border:1px solid #14291e;box-shadow:inset 0 0 0 2px #163529,inset 0 0 0 3px #cfa866,0 3px 6px #532a1333;color:#ffedbd;font:700 18px Georgia,serif;border-radius:5px;padding:12px 22px;min-height:48px}
+.qa-library .qa-action:hover{background:linear-gradient(#31684c,#174431)}
+.qa-library :is(a,button,input):focus-visible,.qa-library label input:focus-visible+span{outline:3px solid #bd7715;outline-offset:2px}
+@media(max-width:930px){
+ .qa-spread{grid-template-columns:1fr}
+ .qa-plate{padding:0 24px;min-height:108px;align-items:flex-end;justify-content:center}
+ .qa-plate::before{background:linear-gradient(90deg,#1e080347,transparent 30%,#210b03e8 68%),var(--illustration) 27% 36%/161% auto}
+ .qa-plate .qa-vine{display:none}
+ .qa-back{top:50%;transform:translateY(-50%)}
+}
+@media(max-width:620px){
+ .qa-library{padding:0}
+ .qa-volume{border:0;border-radius:0;padding:0;box-shadow:none;margin:0}
+ .qa-plate{min-height:90px;padding:0 16px}
+ .qa-brand{font-size:clamp(22px,6.9vw,32px)}
+ .qa-back{left:16px;font-size:14px;padding:8px 10px}
+}

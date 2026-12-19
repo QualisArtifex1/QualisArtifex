@@ -3,12 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111d32">
-  <title>Latin Verb Practice Game</title>
-  <!-- Google Fonts for a Classical Feel -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#46150f">
+  <title>Verb ID · Qualis Artifex</title>
   <style>
     /* Global and layout styling with classical colors and gradients */
     body {
@@ -1018,18 +1014,19 @@
       .quit-btn { grid-column: 3; grid-row: 2; }
     }
   </style>
+  <link rel="stylesheet" href="../theme/artifex.css">
+  <link rel="stylesheet" href="./verb-id.css">
 </head>
-<body>
-  <div class="container">
+<body class="qa-library">
+  <div class="container qa-volume">
     <!-- SETUP VIEW -->
-    <main id="setupView" class="view fade-in">
-      <header class="masthead">
-        <a class="home-link" href="../../index.html">← Qualis Artifex home</a>
-        <p class="eyebrow">Qualis Artifex · Latin Studio</p>
-        <h1>Master the architecture of Latin verbs.</h1>
-        <p class="lede">Build a focused practice set, identify each form, and review your results—all in one deliberate study session.</p>
+    <main id="setupView" class="view fade-in qa-spread">
+      <header class="qa-plate">
+        <a class="qa-back" href="../../index.html">← Library</a>
+        <div class="qa-brand">Qualis Artifex</div>
+        <span class="qa-vine" aria-hidden="true"></span>
       </header>
-      
+
       <!-- Hidden principal parts boxes (auto-filled) -->
       <div class="input-group hidden">
         <label for="pp1">Principal Part 1:</label>
@@ -1048,14 +1045,30 @@
         <input type="text" id="pp4" readonly>
       </div>
       
-      <section class="setup-content" aria-labelledby="setupHeading">
+      <section class="setup-content qa-folio" aria-labelledby="setupHeading">
         <div class="section-heading">
-          <h2 id="setupHeading">Design your session</h2>
-          <p id="matrixFilterGuide">Matrix Select asks only about categories with selected options. Clear a category to skip it.</p>
+          <h1 id="setupHeading">Verb Identification</h1><span class="qa-vine" aria-hidden="true"></span>
+          <p id="matrixFilterGuide">Clear a category to skip it in Matrix Select.</p>
         </div>
 
         <!-- Filter Options -->
         <div class="filter-grid">
+          <fieldset class="modes">
+            <legend>Challenge style</legend>
+            <div class="mode-card">
+              <div class="radio-group mode-option">
+                <label><input type="radio" name="practiceMode" value="identify" checked><span><strong class="mode-title">Matrix Select</strong><small class="mode-copy">Choose the features</small></span></label>
+              </div>
+              <div class="radio-group mode-option">
+                <label><input type="radio" name="practiceMode" value="produce" id="hardModeToggle"><span><strong class="mode-title">Produce</strong><small class="mode-copy">Type the correct form</small></span></label>
+              </div>
+              <div class="radio-group mode-option">
+                <label><input type="radio" name="practiceMode" value="synopsis" id="synopsisModeToggle"><span><strong class="mode-title">Synopsis</strong><small class="mode-copy">Complete all 30 forms</small></span></label>
+              </div>
+            </div>
+          </fieldset>
+
+
           <fieldset class="standard-filter">
             <legend>Mood</legend>
             <div class="choice-row">
@@ -1101,7 +1114,7 @@
             </div>
           </fieldset>
 
-          <fieldset>
+          <fieldset class="rounds">
             <legend>Rounds</legend>
             <div class="choice-row">
               <div class="radio-group"><label><input type="radio" name="roundCount" value="1"><span>1</span></label></div>
@@ -1110,21 +1123,6 @@
               <div class="radio-group"><label><input type="radio" name="roundCount" value="15"><span>15</span></label></div>
               <div class="radio-group"><label><input type="radio" name="roundCount" value="20"><span>20</span></label></div>
               <div class="radio-group"><label><input type="radio" name="roundCount" value="25"><span>25</span></label></div>
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend>Challenge style</legend>
-            <div class="mode-card">
-              <div class="radio-group mode-option">
-                <label><input type="radio" name="practiceMode" value="identify" checked><span><strong class="mode-title">Matrix Select</strong><small class="mode-copy">Choose answers top to bottom</small></span></label>
-              </div>
-              <div class="radio-group mode-option">
-                <label><input type="radio" name="practiceMode" value="produce" id="hardModeToggle"><span><strong class="mode-title">Produce</strong><small class="mode-copy">Type the correct form</small></span></label>
-              </div>
-              <div class="radio-group mode-option">
-                <label><input type="radio" name="practiceMode" value="synopsis" id="synopsisModeToggle"><span><strong class="mode-title">Synopsis</strong><small class="mode-copy">Complete all principal forms</small></span></label>
-              </div>
             </div>
           </fieldset>
 
@@ -1167,8 +1165,8 @@
         </div>
 
         <div class="setup-footer">
-          <p id="setupMessage" class="setup-note" role="status" aria-live="polite">Macrons are optional when typing answers. Your timer begins when the session starts.</p>
-          <button id="startPracticeBtn" type="button">Begin session <span class="button-arrow" aria-hidden="true">→</span></button>
+          <p id="setupMessage" class="setup-note" role="status" aria-live="polite">Macrons are optional. The timer starts with the first question.</p>
+          <button class="qa-action" id="startPracticeBtn" type="button">Begin session <span class="button-arrow" aria-hidden="true">→</span></button>
         </div>
       </section>
     </main>
@@ -1201,7 +1199,7 @@
         </div>
         <div class="answer-actions">
           <div id="correctAnswerDisplay" role="status" aria-live="polite"></div>
-          <button id="checkAnswerBtn" type="button">Check answer</button>
+          <button class="qa-action" id="checkAnswerBtn" type="button">Check answer</button>
         </div>
       </div>
     </main>
@@ -1281,7 +1279,7 @@
 
         <div class="synopsis-actions">
           <div id="synopsisRoundFeedback" role="status" aria-live="polite">Macrons are optional. Empty answers will be marked incorrect.</div>
-          <button id="checkSynopsisBtn" type="button">Check answers</button>
+          <button class="qa-action" id="checkSynopsisBtn" type="button">Check answers</button>
         </div>
       </div>
     </main>
@@ -1309,7 +1307,7 @@
       </div>
       <div class="final-actions">
         <button id="retryMissedBtn" type="button" class="hidden">Retry the ones I missed</button>
-        <button id="restartBtn" type="button">New session</button>
+        <button class="qa-action" id="restartBtn" type="button">New session</button>
         <a class="home-link" href="../../index.html">← Qualis Artifex home</a>
       </div>
     </main>

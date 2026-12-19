@@ -1,0 +1,104 @@
+.qa-library{
+ --illustration:url(../../03.webp);--crop:31% 50%;--leather:#761c14;
+ --ink:var(--qa-ink);--crimson:var(--qa-red);--line:var(--qa-line);--ink-soft:var(--qa-muted);
+ --gold:#956522;--gold-light:#ffdf9c;--paper:#fff8e8;--navy:#4d2a17;--navy-2:#612619
+}
+.setup-content{padding:24px clamp(26px,3vw,42px)}
+.section-heading{text-align:center;display:block;margin:0 0 14px}
+#setupHeading,.final-header h1,.synopsis-intro h1,.review-heading{font:700 clamp(32px,3.5vw,45px)/1 Artifex,Georgia,serif;letter-spacing:-.02em;color:var(--crimson)}
+#setupHeading{text-align:center;margin:0}
+.section-heading p{font:15px/1.35 Georgia,serif;text-align:center;margin:6px auto 0;color:var(--ink-soft)}
+.filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+.filter-grid fieldset{padding:7px 0 0;border:none;box-shadow:none;background:none}
+.filter-grid legend{float:left;display:block;width:100%;margin:0 0 7px;padding:0;color:#572a18;font:700 13px/1.2 Georgia,serif;letter-spacing:.09em;text-align:left}
+.group-tools{background:none;right:-5px;top:2px;gap:0;padding:0}
+.group-tools button{font:14px/1.25 Georgia,serif;text-decoration:none;padding:4px 6px}
+.group-tools button:hover{text-decoration:underline}
+.group-tools span{color:#96764e}
+.choice-row,.mode-card{clear:both;display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.wide .choice-row,fieldset:has([name=filterPerson]) .choice-row,.mode-card{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rounds .choice-row{grid-template-columns:repeat(6,minmax(0,1fr))}
+.modes,.rounds,.wide{grid-column:1/-1}
+#setupView label span{border:1px solid #be9b63;background:#fff9ed;color:#4e3929;min-height:38px;padding:7px 3px;border-radius:4px;font:16px/1.2 Georgia,serif;box-shadow:0 1px 2px #5c351216;text-align:center}
+#setupView .checkbox-group input:checked+span::before{color:#ffe2a2;font-size:14px}
+#setupView .checkbox-group input:not(:checked)+span{border-style:dashed;color:#755e47}
+/* Use the same gilt maroon selection until grading takes over. */
+#setupView :is(.radio-group,.checkbox-group) input:checked+span,
+#answerChoices .option-button.selected:not(.answer-correct,.answer-incorrect,.answer-reveal){background:linear-gradient(#902f22,#65180f);color:#fff3ce;border-color:#5d190e;box-shadow:inset 0 0 0 2px #772517,inset 0 0 0 3px #d69d58,0 2px 5px #5d2f1522}
+#setupView label:hover input:not(:checked)+span{border-color:#883c16;box-shadow:0 2px 6px #66391133}
+#setupView .mode-option span{align-items:center;min-height:65px;padding:8px 4px}
+.mode-title{font:700 19px/1.1 Artifex,Georgia,serif}
+.mode-copy{font-size:13px;opacity:.92}
+.setup-footer{margin-top:18px;padding-top:16px;gap:14px}
+.setup-note{font:14px/1.4 Georgia,serif;max-width:320px}
+.setup-note::before{display:none}
+#startPracticeBtn{white-space:nowrap}
+.synopsis-options-grid{grid-template-columns:1fr 1fr;gap:12px}
+.synopsis-options-grid fieldset:has([name=synopsisConjugation]){grid-column:1/-1}
+fieldset:has([name=synopsisConjugation]) .choice-row{grid-template-columns:repeat(5,minmax(0,1fr))}
+fieldset:has([name=synopsisPerson]) .choice-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+#topBar,.synopsis-topbar{background:var(--binding);color:#fff4d1;border-bottom:2px solid #bd873a}
+#synopsisView,#practiceView,#finalView{background:var(--page);min-height:0}
+#questionDisplay,.synopsis-section,.stat-card,.breakdown-item,#answerChoices .practice-option,.option-button,.synopsis-field input{border-radius:5px;box-shadow:none}
+#questionDisplay,.synopsis-section,.stat-card,.breakdown-item{background:#fff8e6aa}
+#verbFormDisplay{color:var(--crimson);font-family:Georgia,serif}
+#answerChoices .option-button{font-family:Georgia,serif}
+#finalView .home-link{color:var(--crimson)}
+@media(min-width:621px){
+ .practice-content,.synopsis-content,#finalView{padding:clamp(18px,2.5vw,34px)}
+ #questionDisplay{padding:16px;margin-bottom:18px}
+ .answer-actions{margin-top:16px}
+}
+@media(max-width:930px){
+ .qa-volume{max-width:720px}
+ .qa-volume:has(#setupView.hidden){max-width:100%}
+ .setup-content{padding:18px 25px 24px}
+}
+@media(max-width:620px){
+ .filter-grid,.synopsis-options-grid{gap:10px 14px}
+ .setup-content{padding:16px 18px 22px}
+ .section-heading{margin-bottom:6px}
+ .filter-grid legend{font-size:12px}
+ .choice-row,.mode-card{gap:5px}
+ #setupView label span{font-size:14px;gap:3px;min-height:42px}
+ .mode-title{font-size:16px}
+ .mode-copy{font-size:12px}
+ #setupView .mode-option span{min-height:76px}
+ .setup-footer{flex-direction:column-reverse;margin-top:14px;padding-top:12px}
+ .setup-note{max-width:none;text-align:center;display:block}
+ .group-tools{top:1px}
+ .group-tools button{font-size:13px;padding:5px}
+ #setupView .standard-filter:not(.wide) .choice-row{grid-template-columns:1fr}
+ #setupView fieldset:has([name=filterPerson]) .choice-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #setupView fieldset:has([name=filterNumber]) .choice-row{grid-template-columns:1fr 1fr}
+ #setupView fieldset:has([name=filterNumber]),#setupView fieldset:has([name=filterPerson]),.synopsis-options-grid fieldset{grid-column:1/-1}
+ #setupView .wide .choice-row{grid-template-columns:1fr 1fr}
+}
+@media(max-width:380px){
+ .filter-grid .standard-filter{grid-column:1/-1}
+ #setupView .standard-filter:not(.wide) .choice-row{grid-template-columns:1fr 1fr}
+ .mode-card{grid-template-columns:1fr}
+ #setupView .mode-option span{min-height:46px}
+}
+/* Keep all six tenses together even under the legacy phone breakpoint. */
+.filter-grid fieldset.wide{grid-column:1/-1}
+@media(max-width:620px){
+ #setupView .standard-filter:has([name=filterPerson]) .choice-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #setupView .standard-filter:has([name=filterNumber]) .choice-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .qa-plate::before{background-position:center,32% 36%}
+ .qa-brand{font-size:6.3vw}
+}
+@media(min-width:621px) and (max-height:820px){
+ .qa-library{padding-block:12px}
+ .setup-content{padding-block:17px}
+ .filter-grid{row-gap:9px}
+ .setup-footer{margin-top:12px;padding-top:12px}
+ .section-heading{margin-bottom:8px}
+ #topBar{padding:12px 24px}
+ .practice-content{padding:14px 20px}
+ #questionDisplay{padding:8px;margin-bottom:10px}
+ #verbFormDisplay{font-size:44px}
+ #principalPartsDisplay{font-size:21px;margin-top:5px}
+ #answerChoices.matrix-columns .option-button{margin-bottom:4px;min-height:34px;padding:7px 4px}
+ .answer-actions{margin-top:9px}
+}
