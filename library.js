@@ -1,0 +1,149 @@
+const saved={};
+function readPref(k){
+ try{return localStorage.getItem('qa.'+k)??saved[k]}catch{return saved[k]}
+}
+function writePref(k,v){
+ saved[k]=String(v);
+ try{localStorage.setItem('qa.'+k,v)}catch{}
+}
+$('instant').checked=readPref('instant')==='true';
+$('instant').onchange=()=>writePref('instant',$('instant').checked);
+const drawer=$('drawer'),choices=$('choices'),searchLinks=$('searchLinks');
+function displayDrawer(title,isDirectory=false){
+ $('drawerHeading').textContent=title;
+ $('directory').hidden=!isDirectory;
+ $('reading').hidden=isDirectory;
+ if(!drawer.open)drawer.showModal();
+ drawer.scrollTop=0;$('shut').focus({preventScroll:true})
+}
+$('shut').onclick=()=>drawer.close();
+drawer.onclick=e=>{if(e.target===drawer){const r=drawer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)drawer.close()}};
+function group(title){
+ const box=document.createElement('section'),h=document.createElement('h3');
+ h.textContent=title;box.append(h);choices.append(box);return box
+}
+function command(box,label,fn){
+ const b=document.createElement('button');b.textContent=label;b.onclick=fn;box.append(b);return b
+}
+volumes.forEach(([name,,,entries],i)=>{
+ const box=group(name);
+ if(i===6){command(box,'Mythology quiz',()=>{drawer.close();chosen=6;$('scene').src=volumes[6][1]+'.webp';$('scene').alt=volumes[6][2];show(true)});return}
+ if(i===1)box.className='numbers';
+ (entries||[['Annotate Text',$('banner').href]]).forEach(([label,path],n)=>{
+  const a=document.createElement('a');a.href=new URL(path,pages);a.target='_blank';a.rel='noopener';a.textContent=label;
+  if(i===1&&label.startsWith('Chapter ')){a.textContent=n+1;a.setAttribute('aria-label',label)}
+  else a.className='wide';
+  box.append(a)
+ })
+});
+const extras=group('In the library');
+command(extras,'Latin word of the day',wordToday);
+command(extras,'Stoic wisdom',wisdom);
+const lampChoice=command(extras,'',()=>{drawer.close();toggleLamp()});
+const empty=document.createElement('p');empty.textContent='No matches. Try a chapter number or a shorter word.';choices.append(empty);
+function filterLinks(){
+ const q=searchLinks.value.trim().toLowerCase().replace(/\s/g,'');
+ let matches=0;
+ for(const section of choices.querySelectorAll('section')){
+  let count=0;
+  for(const el of section.querySelectorAll('button,a')){
+   const key=section.firstChild.textContent+' '+(el.getAttribute('aria-label')||el.textContent);
+   el.hidden=!key.toLowerCase().replace(/\s/g,'').includes(q);
+   if(!el.hidden)count++
+  }
+  section.hidden=!count;matches+=count
+ }
+ empty.hidden=!!matches;choices.scrollTop=0
+}
+searchLinks.oninput=filterLinks;
+$('quick').onclick=()=>{searchLinks.value='';filterLinks();displayDrawer('Quick Access',true);choices.scrollTop=0};
+function setNight(on){
+ document.documentElement.classList.toggle('night',on);
+ const title=on?'Relight lamp':'Extinguish lamp';
+ lampChoice.textContent=title;$('lamp').title=title;$('lamp').setAttribute('aria-label',title)
+}
+function toggleLamp(){setNight(!document.documentElement.classList.contains('night'))}
+setNight(false);$('lamp').onclick=toggleLamp;
+const thoughts=Object.values(dailyQuotes).filter(row=>row[2].includes('Seneca'));
+let thoughtIndex=Math.floor(Math.random()*thoughts.length);
+const meditation=$('meditation'),verse=meditation.querySelector('figure');
+function newThought(){
+ const [latin,en,source]=thoughts[thoughtIndex++%thoughts.length];
+ $('maxim').textContent=latin;
+ $('gloss').textContent=en;
+ $('citation').textContent=source
+}
+function wisdom(){
+ if(drawer.open)drawer.close();
+ newThought();
+ meditation.classList.toggle('still',quietMode());
+ meditation.show();
+ meditation.scrollTop=0
+}
+function quietMode(){return reduced.matches||$('instant').checked}
+let turning=false,leaving=false;
+$('nextWisdom').onclick=async()=>{
+ if(turning||leaving)return;
+ if(quietMode())return newThought();
+ turning=true;
+ await verse.animate([{opacity:1},{opacity:0}],250).finished;
+ if(!leaving&&meditation.open){
+  newThought();
+  await verse.animate([{opacity:0},{opacity:1}],{duration:530,easing:'ease-out'}).finished
+ }
+ turning=false
+};
+async function leaveWisdom(){
+ if(leaving)return;
+ leaving=true;
+ if(!quietMode())await meditation.animate([{opacity:1},{opacity:0}],{duration:280,easing:'ease-in-out'}).finished;
+ meditation.close();leaving=false
+}
+$('bust').onclick=()=>meditation.open?leaveWisdom():wisdom();
+$('leaveWisdom').onclick=leaveWisdom;
+meditation.oncancel=e=>{e.preventDefault();leaveWisdom()};
+document.addEventListener('click',e=>{
+ if(meditation.open&&!meditation.contains(e.target)&&!$('bust').contains(e.target)&&!drawer.contains(e.target))leaveWisdom()
+},true);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&meditation.open)leaveWisdom()
+});
+const vocabulary=`liber, librī, m.|book|Librum legō.|I am reading a book.
+lūx, lūcis, f.|light|Lūx per fenestram intrat.|Light comes through the window.
+vēritās, vēritātis, f.|truth|Vēritātem quaerimus.|We seek the truth.
+tempus, temporis, n.|time|Tempus fugit.|Time flies.
+animus, animī, m.|mind, spirit|Animus meus tranquillus est.|My mind is calm.
+amīcitia, amīcitiae, f.|friendship|Amīcitia vītam ōrnat.|Friendship enriches life.
+urbs, urbis, f.|city|Ad urbem ambulāmus.|We walk toward the city.
+virtūs, virtūtis, f.|courage, excellence|Mīlitēs virtūtem ostendunt.|The soldiers show courage.
+cōnsilium, cōnsiliī, n.|plan, advice|Cōnsilium tuum laudō.|I praise your plan.
+vēlum, vēlī, n.|sail|Ventus vēla implet.|The wind fills the sails.
+nox, noctis, f.|night|Nocte stēllās vidēmus.|At night we see the stars.
+dōnum, dōnī, n.|gift|Puer dōnum accipit.|The boy receives a gift.
+iter, itineris, n.|journey, route|Iter longum est.|The journey is long.
+pāx, pācis, f.|peace|Pācem petimus.|We seek peace.
+mare, maris, n.|sea|Nāvēs per mare nāvigant.|The ships sail across the sea.
+perseverantia, perseverantiae, f.|perseverance|Perseverantia difficultātēs vincit.|Perseverance overcomes difficulties.
+sapientia, sapientiae, f.|wisdom|Sapientiam discendō petimus.|We seek wisdom by learning.
+ignis, ignis, m.|fire|Ignis in ārā ārdet.|A fire burns on the altar.
+spēs, speī, f.|hope|Spem nōn āmittō.|I do not lose hope.
+fātum, fātī, n.|fate|Aenēās fāta sequitur.|Aeneas follows the decrees of fate.
+rēx, rēgis, m.|king|Rēx cīvēs audit.|The king listens to the citizens.
+manus, manūs, f.|hand|Manum tollō.|I raise my hand.
+via, viae, f.|road, way|Via ad forum dūcit.|The road leads to the forum.
+aqua, aquae, f.|water|Aquam bibimus.|We drink water.
+vōx, vōcis, f.|voice|Vōcem magistrī audiō.|I hear the teacher’s voice.
+bellum, bellī, n.|war|Bellum finem habet.|The war comes to an end.
+terra, terrae, f.|earth, land|Nautae terram vident.|The sailors see land.
+ars, artis, f.|art, skill|Ars exercitātiōne crēscit.|Skill grows with practice.
+cīvis, cīvis, m. or f.|citizen|Cīvēs in forō conveniunt.|The citizens gather in the forum.
+poēta, poētae, m.|poet|Poēta carmen scrībit.|The poet writes a poem.
+mēns, mentis, f.|mind|Mēns mea multa quaerit.|My mind asks many questions.
+memoria, memoriae, f.|memory|Memoria exercitātiōne valet.|Memory thrives on practice.`.split('\n').map(row=>row.split('|'));
+function wordToday(){
+ const d=new Date(),day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+ const row=vocabulary[day%vocabulary.length];
+ ['lemma','meaning','example','translation'].forEach((key,i)=>$(key).textContent=row[i]);
+ displayDrawer('Latin word of the day')
+}
+$('daily').onclick=wordToday;

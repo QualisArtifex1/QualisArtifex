@@ -1,80 +1,286 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Qualis Artifex, a sepia-toned classical Latin resource library."
-    />
-    <title>Qualis Artifex</title>
-    <link
-      rel="preload"
-      as="image"
-      href="./assets/parchment-home-background.avif"
-      type="image/avif"
-      fetchpriority="high"
-    />
-    <link
-      rel="preload"
-      as="image"
-      href="./assets/generated-website-images/cards/01-annotated-manuscript-card.avif"
-      type="image/avif"
-    />
-    <script defer src="./assets/cultural-notes-link.js"></script>
-    <script type="module" crossorigin src="./assets/index-dc8a051c.js?v=landing-polish-1"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-4a42eae3.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@500;600&family=EB+Garamond:wght@400;500;600&display=swap"
-    />
-    <link rel="stylesheet" href="./assets/landing-polish.css?v=2" />
-    <style>
-      @property --active-border-angle {
-        syntax: "<angle>";
-        inherits: false;
-        initial-value: 0deg;
-      }
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Qualis Artifex</title>
+<style>
+@font-face{font-family:Roman;src:url(roman.ttf);font-display:swap;font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:#0c0603;color:#ffe4a6;font:700 18px Roman,Georgia,serif;overflow:hidden}
+main{height:100vh;height:100dvh;display:grid;place-items:center;isolation:isolate;position:relative;overflow:hidden}
+main:before{content:"";position:absolute;inset:-10%;background:center/cover url(library.webp);filter:blur(42px) brightness(.42);z-index:-2}
+#stage{position:absolute;width:min(100vw,197dvh);aspect-ratio:16/9;container-type:inline-size;transition:width .55s ease;mask-image:linear-gradient(transparent,#000 9%,#000 90%,transparent)}
+.media,canvas,.shade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.media{opacity:0}.active{opacity:1}
+.shade{background:linear-gradient(#080300a8,transparent 24%,transparent 75%,#080300bd),radial-gradient(ellipse at center,transparent 55%,#10050050);z-index:1}
+canvas{z-index:2}header{position:absolute;z-index:3;top:max(2.6%,env(safe-area-inset-top));width:100%;text-align:center;pointer-events:none;transition:.45s}
+h1{margin:0 auto;width:min(53vw,88dvh);line-height:0;filter:drop-shadow(0 3px 4px #120600)}
+h1 svg{width:100%;overflow:visible}
+.sweep{animation:polish 10s ease-in-out infinite}
+@keyframes polish{0%,12%{transform:translateX(-20%)}60%,100%{transform:translateX(110%)}}
+.subtitle{display:flex;align-items:center;justify-content:center;gap:.8em;margin:-.16em 0 0;color:#ffe2a1;text-transform:uppercase;font:700 clamp(14px,min(1.45vw,2.65dvh),32px)/1.2 Roman,Georgia,serif;letter-spacing:.22em;text-shadow:0 2px 4px #100500,0 1px 6px black}
+.subtitle svg{width:min(11vw,17dvh);fill:#efc374;filter:drop-shadow(0 1px 2px #1d0900)}
+button,a{color:inherit;cursor:pointer;font:inherit;background:none;border:0;padding:0;text-decoration:none;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid #ffe8ac;outline-offset:4px}
+.spine{position:absolute;top:24.5%;height:52.7%;left:25.8%;width:7.24%;border-radius:10% / 4%;transition:box-shadow .3s}
+.spine span{position:absolute;top:17%;left:0;width:100%;height:26%;display:grid;place-content:center;text-align:center;line-height:1.15;font-size:1.36cqw;letter-spacing:.015em;font-variant:small-caps;filter:drop-shadow(0 1px 1px black)}
+.spine:hover{box-shadow:0 0 1.8cqw #ffc4578c,inset 0 0 1cqw #fac35860}
+.control{position:absolute;z-index:4;display:flex;align-items:center;justify-content:center;min-height:44px;gap:10px;letter-spacing:.07em;font-size:clamp(16px,1.42vw,24px);text-shadow:0 2px 5px black}
+#cue,#skip{bottom:max(4%,env(safe-area-inset-bottom));font-variant:small-caps}
+#cue:before,#cue:after{content:'';width:clamp(32px,6vw,108px);height:1px;background:linear-gradient(90deg,transparent,#d7a34f)}
+#cue:after{transform:rotate(180deg)}
+.control:hover{color:#fff5d8}
+#sound{right:2.7%;bottom:max(4%,env(safe-area-inset-bottom));width:44px;border:1px solid #d7a34f77;border-radius:50%;background:#13090166}
+#back{top:max(3%,env(safe-area-inset-top));left:3%;padding:0 12px}
+#banner{bottom:max(3.7%,env(safe-area-inset-bottom));background:linear-gradient(90deg,#10281f,#27523a 48%,#10281f);padding:12px 38px;border:1px solid #edc279;box-shadow:inset 0 0 0 4px #122b20,inset 0 0 0 5px #b99759,0 5px 16px #100800;animation:rise .52s ease-out;font-variant:small-caps;font-size:clamp(20px,1.9vw,32px)}
+#banner:after{content:'↗';font:18px Georgia}
+#banner:hover{filter:brightness(1.2)}
+@keyframes rise{from{transform:translateY(20px);opacity:0}}
+[hidden]{display:none!important}
+body:not(.home) header{opacity:0;transform:translateY(-20px)}
+@media(max-aspect-ratio: 5/4){#stage{width:118vw}body:not(.home) #stage{width:126vw}header{top:7%}h1{width:69vw}.subtitle{font-size:2.2vw}#cue,#skip,#banner,#sound{bottom:9%}}
+@media(max-aspect-ratio: 4/5){#stage{width:181vw}body:not(.home) #stage{width:132vw}header{top:12%}h1{width:91vw}.subtitle{font-size:3.55vw;margin-top:.35em}.spine span{font-size:1.43cqw}#sound{bottom:2%;right:4%}#cue,#banner,#skip{bottom:12%}}
+@media(max-height:520px) and (orientation:landscape){#cue,#skip,#sound,#banner{bottom:1%}#banner{padding:7px 28px}#back{top:0}header{top:1%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-      @keyframes active-border-spin {
-        to {
-          --active-border-angle: 360deg;
-        }
-      }
+/* Foil stamped into the upper panel */
+.spine .foil{position:absolute;top:16.5%;left:2%;width:96%;height:27%;overflow:visible;filter:drop-shadow(0 1px .45px #1a0800) drop-shadow(0 0 2px #733902)}
+.foil text{font:700 25px Roman,Georgia,serif;letter-spacing:.3px;fill:url(#leaf);stroke:#ffdc78;stroke-width:.68;paint-order:stroke fill}
+.foil text.large{font-size:28px;letter-spacing:2px}
+.spine:is(:hover,:focus-visible) .foil,main:has(#cue:hover) .foil{filter:drop-shadow(0 1px 1px #190a00) brightness(1.22) drop-shadow(0 0 4px #ffb92f9c)}
+.spine:after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 26%,#ffd46640 45%,#fff8bd66 49%,transparent 61%) 115% 0/350% 100% no-repeat;mix-blend-mode:screen;transition:background-position 1.05s}
+.spine:is(:hover,:focus-visible):after{background-position:-15% 0}
+.air{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .42s;mix-blend-mode:screen}
+.home .air{opacity:1}
+.air:before,.air:after,.halo,.reflection{position:absolute;content:'';pointer-events:none}
+/* The moving penumbra dims the baked-in light as the new rays pass over it. */
+.penumbra,.air:before,.air .rays{
+ position:absolute;inset:0 auto auto 0;width:36%;height:68%;pointer-events:none;
+ mask-image:radial-gradient(ellipse 98% 95% at 0 0,#000 14%,#000a 56%,transparent 100%);
+ transform-origin:0 0
+}
+.penumbra{opacity:0;transition:opacity .45s}
+.home .penumbra{opacity:1}
+.penumbra:before{content:'';position:absolute;inset:0;transform-origin:0 0;
+ background:conic-gradient(at 0 0,transparent 108deg,#2c100387 122deg,transparent 132deg,#1c0904b0 142deg,transparent 159deg);
+ animation:leafShadow 8.5s ease-in-out infinite alternate}
+.air:before{background:conic-gradient(at 0 0,transparent 107deg,#ffbd6740 118deg,transparent 125deg,#ffe79696 131deg,#ffb74435 136deg,transparent 147deg);
+ animation:windowLight 6.8s ease-in-out infinite alternate}
+.air .rays{background:conic-gradient(at 0 0,transparent 112deg,#ffdf995c 116deg,transparent 119deg,transparent 137deg,#ffce735c 141deg,transparent 147deg);
+ animation:windowLight 9.3s -5s ease-in-out infinite alternate-reverse}
+@keyframes windowLight{
+ 0%{transform:rotate(-6deg);opacity:.42}
+ 47%{transform:rotate(1.8deg);opacity:1}
+ 69%{opacity:.78}
+ 100%{transform:rotate(6deg);opacity:.58}
+}
+@keyframes leafShadow{
+ from{transform:rotate(8deg);opacity:.42}
+ 55%{opacity:.95}
+ to{transform:rotate(-9deg);opacity:.55}
+}
+@media(prefers-reduced-motion:reduce){.penumbra,.air:before,.rays{display:none}}
+.halo,.reflection{background:radial-gradient(closest-side,#ffeb93ae,#ff931754 28%,#ff82011a 63%,transparent);animation:flicker 2.8s ease-in-out infinite}
+.halo{left:73.7%;top:54.3%;width:10%;height:18%}
+.reflection{left:76.9%;top:77%;width:3.6%;height:18%;filter:blur(3px)}
+.air:after{left:78.4%;top:60.85%;width:.61%;height:4.3%;border-radius:95% 20% 70% 50%;transform-origin:bottom;background:linear-gradient(#ff9d00aa,#ffffb4,#ffe8ae);filter:blur(.8px);animation:flame 1.35s ease-in-out infinite alternate}
+@keyframes flame{0%,66%{transform:rotate(-6deg) scaleY(.92)}18%,100%{transform:rotate(4deg) scaleY(1.1)}42%{transform:rotate(-2deg) scaleY(1)}}
+@keyframes flicker{0%,60%,100%{opacity:.48}13%,64%,85%{opacity:.82}26%,73%{opacity:.59}45%,92%{opacity:.95}}
+@media(prefers-reduced-motion:reduce){.air,.air:before,.air:after,.spine:after{animation:none;transition:none}}
+</style><link rel="stylesheet" href="gallery.css"><link rel="stylesheet" href="contents.css"><link rel="stylesheet" href="library.css"></head>
+<body class="home"><main>
+<div id="stage">
+<img id="shelf" class="media active" src="library.webp" alt="Seven leather volumes between a marble bust and an oil lamp">
+<img id="scene" class="media" src="cicero.webp" alt="Cicero addressing the Senate, with Catiline seated alone">
+<video id="textbookForward" class="media" playsinline muted preload="none" src="textbook-open-1080.mp4"></video>
+<video id="textbookReverse" class="media" playsinline muted preload="none" src="textbook-close-1080.mp4"></video>
+<video id="practiceForward" class="media" playsinline muted preload="none" src="practice-open-1080.mp4"></video>
+<video id="practiceReverse" class="media" playsinline muted preload="none" src="practice-close-1080.mp4"></video>
+<video id="cornologyForward" class="media" playsinline muted preload="none" src="cornology-open-1080.mp4"></video>
+<video id="cornologyReverse" class="media" playsinline muted preload="none" src="cornology-close-1080.mp4"></video>
+<video id="teamsForward" class="media" playsinline muted preload="none" src="teams-open-1080.mp4"></video>
+<video id="teamsReverse" class="media" playsinline muted preload="none" src="teams-close-1080.mp4"></video>
+<!-- Retake Book 6 later to correct the spine orientation in both clips. -->
+<video id="toolsForward" class="media" playsinline muted preload="none" src="tools-open-1080.mp4"></video>
+<video id="toolsReverse" class="media" playsinline muted preload="none" src="tools-close-1080.mp4"></video>
+<video id="forward" class="media" playsinline muted preload="auto" src="annotate-open-1080.mp4"></video>
+<video id="reverse" class="media" playsinline muted preload="none" src="annotate-close-1080.mp4"></video>
+<canvas id="mist" aria-hidden="true" width="400" height="500" style="filter:blur(.24cqw)"></canvas><div class="penumbra" aria-hidden="true"></div><div class="air" aria-hidden="true"><i class="rays"></i><i class="halo"></i><i class="reflection"></i></div>
+<div id="wick" aria-hidden="true"></div>
+<button class="secret" id="bust" aria-label="Stoic wisdom" title="Stoic wisdom"></button>
+<button class="secret" id="lamp" aria-label="Extinguish lamp"></button>
+<canvas id="fx" width="1440" height="810" aria-hidden="true"></canvas><button class="spine" id="spine" aria-label="Open Annotate Text"><svg aria-hidden="true" viewBox="0 0 140 146" class="foil" text-anchor="middle">
+<defs>
+<linearGradient id="leaf" x1="0" y1="0" x2=".15" y2="1">
+<stop stop-color="#b86609"/><stop offset=".23" stop-color="#ffcd49"/><stop offset=".34" stop-color="#fff6b0"/><stop offset=".48" stop-color="#ffa916"/><stop offset=".63" stop-color="#d88a0a"/><stop offset=".8" stop-color="#ffde5c"/><stop offset="1" stop-color="#fff5b0"/>
+</linearGradient>
+<g id="letters"><text x="70" y="67" textLength="122" lengthAdjust="spacingAndGlyphs">ANNOTATE</text><text x="71" y="100" class="large">TEXT</text></g>
+<pattern id="grain" width="8" height="6" patternUnits="userSpaceOnUse"><path d="M0 1l2 1M4 4h1M6 1h1" stroke="#fffda7" stroke-width="1"/><path d="M2 4h1M6 5h2" stroke="#6e3602"/></pattern>
+<clipPath id="type"><text style="font-size:25px" x="70" y="67" textLength="122" lengthAdjust="spacingAndGlyphs">ANNOTATE</text><text x="71" y="100" class="large">TEXT</text></clipPath>
+<path id="rule" fill="url(#leaf)" d="M21 28L61 27L63 29ZM70 21L76 28L70 35L64 28ZM77 29L79 27L119 28Z"/>
+</defs>
+<use href="#rule"/><use href="#rule" transform="translate(0 92)"/>
+<text x="70" y="67" textLength="122" lengthAdjust="spacingAndGlyphs">ANNOTATE</text><text x="71" y="100" class="large">TEXT</text><g clip-path="url(#type)"><rect width="140" height="146" fill="url(#grain)" opacity=".45"/><path id="spark" d="M-65 110L-34 36H-14L-45 110Z" fill="#fffccc" opacity=".85"/></g></svg></button>
+</div>
+<div class="shade"></div><canvas aria-hidden="true"></canvas>
+<header>
+<h1 aria-label="Qualis Artifex">
+<svg aria-hidden="true" viewBox="0 0 7224 900">
+<defs>
+<linearGradient id="bullion" x1="0" y1="0" x2="0" y2="1">
+<stop stop-color="#fff7cb"/><stop offset=".16" stop-color="#e2a947"/><stop offset=".37" stop-color="#fff1a1"/><stop offset=".46" stop-color="#fff9ce"/><stop offset=".5" stop-color="#dda143"/><stop offset=".63" stop-color="#efb94e"/><stop offset=".77" stop-color="#fff2a1"/><stop offset="1" stop-color="#ac5717"/>
+</linearGradient>
+<linearGradient id="reflection"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fffde1" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<path id="inscription" d="M491 662Q517 719 554.0 762.5Q591 806 632.0 830.5Q673 855 710 855Q721 855 729.5 854.5Q738 854 745 853Q748 852 749.5 857.0Q751 862 749 863Q731 868 711.0 871.5Q691 875 668 875Q617 875 561.0 851.5Q505 828 452.5 783.0Q400 738 359 672ZM366 686Q294 686 235.5 660.5Q177 635 135.5 590.0Q94 545 71.5 486.5Q49 428 49 362Q49 281 80.5 220.0Q112 159 164.0 118.5Q216 78 278.0 58.0Q340 38 401 38Q475 38 533.5 64.5Q592 91 633.0 136.0Q674 181 695.5 238.0Q717 295 717 355Q717 425 689.0 485.0Q661 545 612.5 590.0Q564 635 500.5 660.5Q437 686 366 686ZM399 661Q455 661 499.0 629.0Q543 597 568.5 535.0Q594 473 594 384Q594 292 566.0 220.0Q538 148 486.0 106.5Q434 65 361 65Q270 65 221.0 134.0Q172 203 172 325Q172 398 189.0 459.5Q206 521 236.5 566.5Q267 612 308.5 636.5Q350 661 399 661ZM1249 281Q1249 240 1229.5 215.0Q1210 190 1176 190Q1174 190 1174.0 185.0Q1174 180 1176 180Q1195 180 1216.0 181.5Q1237 183 1262 183Q1283 183 1303.5 181.5Q1324 180 1342 180Q1343 180 1343.0 185.0Q1343 190 1342 190Q1310 190 1293.0 215.0Q1276 240 1276 281V501Q1276 557 1251.5 598.5Q1227 640 1182.5 662.5Q1138 685 1079 685Q1022 685 976.5 663.0Q931 641 905.0 599.5Q879 558 879 499V244Q879 221 875.0 209.5Q871 198 859.0 194.0Q847 190 823 190Q821 190 821.0 185.0Q821 180 823 180Q844 180 869.0 181.5Q894 183 923 183Q953 183 978.0 181.5Q1003 180 1023 180Q1026 180 1026.0 185.0Q1026 190 1023 190Q999 190 987.5 194.5Q976 199 971.5 211.0Q967 223 967 246V472Q967 569 1005.5 612.5Q1044 656 1109 656Q1175 656 1212.0 616.0Q1249 576 1249 502ZM1523 493 1535 471H1763L1768 493ZM1955 665Q1959 665 1959.0 669.5Q1959 674 1955 674Q1931 674 1905.5 672.5Q1880 671 1856 671Q1829 671 1809.5 672.5Q1790 674 1765 674Q1762 674 1762.0 669.5Q1762 665 1765 665Q1798 665 1803.0 651.5Q1808 638 1788 600L1628 283L1666 215L1509 562Q1488 609 1508.5 637.0Q1529 665 1573 665Q1577 665 1577.0 669.5Q1577 674 1573 674Q1550 674 1530.0 672.5Q1510 671 1480 671Q1449 671 1430.5 672.5Q1412 674 1385 674Q1382 674 1382.0 669.5Q1382 665 1385 665Q1407 665 1422.0 655.5Q1437 646 1452.5 622.0Q1468 598 1488 554L1659 177Q1660 175 1666.5 174.5Q1673 174 1674 177L1871 566Q1890 603 1904.0 624.5Q1918 646 1930.0 655.5Q1942 665 1955 665ZM2176 245V607Q2176 626 2179.5 636.0Q2183 646 2192.5 649.0Q2202 652 2221 652H2248Q2310 652 2355.0 619.0Q2400 586 2415 530Q2416 528 2420.0 528.5Q2424 529 2424 532Q2421 558 2418.5 594.5Q2416 631 2416 662Q2416 674 2405 674H2032Q2030 674 2030.0 669.5Q2030 665 2032 665Q2056 665 2068.0 661.0Q2080 657 2084.5 645.0Q2089 633 2089 610V244Q2089 221 2084.5 209.5Q2080 198 2068.0 194.0Q2056 190 2032 190Q2030 190 2030.0 185.0Q2030 180 2032 180Q2051 180 2077.5 181.5Q2104 183 2132 183Q2162 183 2187.5 181.5Q2213 180 2232 180Q2235 180 2235.0 185.0Q2235 190 2232 190Q2209 190 2196.5 194.0Q2184 198 2180.0 210.0Q2176 222 2176 245ZM2672 610Q2672 633 2676.0 645.0Q2680 657 2691.5 661.0Q2703 665 2728 665Q2730 665 2730.0 669.5Q2730 674 2728 674Q2707 674 2682.0 673.0Q2657 672 2627 672Q2598 672 2572.0 673.0Q2546 674 2526 674Q2524 674 2524.0 669.5Q2524 665 2526 665Q2550 665 2562.5 661.0Q2575 657 2579.0 645.0Q2583 633 2583 610V244Q2583 221 2579.0 209.5Q2575 198 2562.5 194.0Q2550 190 2526 190Q2524 190 2524.0 185.0Q2524 180 2526 180Q2546 180 2572.0 181.5Q2598 183 2627 183Q2657 183 2682.5 181.5Q2708 180 2728 180Q2730 180 2730.0 185.0Q2730 190 2728 190Q2704 190 2692.0 194.5Q2680 199 2676.0 211.0Q2672 223 2672 246ZM2954 260Q2954 290 2969.5 312.5Q2985 335 3010.0 353.0Q3035 371 3062 390Q3092 409 3119.5 429.5Q3147 450 3165.0 477.5Q3183 505 3183 543Q3183 585 3160.0 616.5Q3137 648 3099.0 665.5Q3061 683 3012 683Q2988 683 2962.5 678.5Q2937 674 2916.0 667.0Q2895 660 2885 652Q2882 650 2880.0 647.0Q2878 644 2878 637L2875 511Q2874 507 2878.5 507.0Q2883 507 2884 510Q2896 534 2910.0 561.5Q2924 589 2942.0 612.0Q2960 635 2982.0 649.5Q3004 664 3032 664Q3051 664 3067.5 657.5Q3084 651 3094.5 634.5Q3105 618 3105 589Q3105 552 3088.5 525.5Q3072 499 3046.0 478.5Q3020 458 2991 440Q2964 422 2938.5 402.5Q2913 383 2897.5 358.5Q2882 334 2882 299Q2882 255 2906.5 226.5Q2931 198 2969.5 185.0Q3008 172 3047 172Q3076 172 3104.5 177.0Q3133 182 3149 189Q3157 192 3159.0 196.0Q3161 200 3161 205V321Q3161 323 3157.5 324.5Q3154 326 3152 323Q3148 314 3139.0 292.0Q3130 270 3116.0 246.5Q3102 223 3080.0 206.0Q3058 189 3026 189Q3006 189 2990.0 197.0Q2974 205 2964.0 220.5Q2954 236 2954 260ZM3672 445 3687 417H3975L3982 445ZM4218 662Q4223 662 4223.0 668.0Q4223 674 4218 674Q4188 674 4155.5 672.0Q4123 670 4093 670Q4059 670 4034.0 672.0Q4009 674 3978 674Q3974 674 3974.0 668.0Q3974 662 3978 662Q4019 662 4025.5 645.5Q4032 629 4007 580L3804 179L3853 93L3654 532Q3627 592 3653.0 627.0Q3679 662 3735 662Q3740 662 3740.0 668.0Q3740 674 3735 674Q3705 674 3680.0 672.0Q3655 670 3617 670Q3578 670 3554.5 672.0Q3531 674 3497 674Q3493 674 3493.0 668.0Q3493 662 3497 662Q3524 662 3543.5 650.5Q3563 639 3582.5 608.5Q3602 578 3627 522L3844 45Q3845 42 3853.0 41.5Q3861 41 3862 45L4112 537Q4136 584 4153.5 611.5Q4171 639 4186.5 650.5Q4202 662 4218 662ZM4689 674Q4677 674 4651.0 644.5Q4625 615 4587.5 559.0Q4550 503 4504 424L4576 402Q4640 498 4684.5 555.5Q4729 613 4763.5 639.0Q4798 665 4830 665Q4831 665 4831.0 669.5Q4831 674 4830 674Q4775 674 4740.0 674.0Q4705 674 4689 674ZM4519 178Q4592 178 4631.0 204.5Q4670 231 4670 278Q4670 325 4644.0 361.0Q4618 397 4577.5 416.5Q4537 436 4492 436Q4481 436 4469.5 436.0Q4458 436 4448 435V610Q4448 633 4452.0 645.0Q4456 657 4468.0 661.0Q4480 665 4504 665Q4506 665 4506.0 669.5Q4506 674 4504 674Q4484 674 4458.5 673.0Q4433 672 4403 672Q4375 672 4349.5 673.0Q4324 674 4303 674Q4301 674 4301.0 669.5Q4301 665 4303 665Q4327 665 4339.0 661.0Q4351 657 4355.5 645.0Q4360 633 4360 610V244Q4360 221 4356.0 209.5Q4352 198 4340.0 194.0Q4328 190 4304 190Q4302 190 4302.0 185.0Q4302 180 4304 180Q4324 180 4349.5 181.5Q4375 183 4403 183Q4429 183 4460.5 180.5Q4492 178 4519 178ZM4580 308Q4580 262 4570.5 237.5Q4561 213 4544.5 203.5Q4528 194 4507 194Q4475 194 4461.5 206.0Q4448 218 4448 246V413Q4459 415 4472.0 415.5Q4485 416 4494 416Q4541 416 4560.5 390.5Q4580 365 4580 308ZM5034 198Q4986 198 4952.5 230.0Q4919 262 4899 321Q4899 323 4895.0 322.5Q4891 322 4891 320Q4892 309 4893.5 289.0Q4895 269 4897.0 245.0Q4899 221 4900.5 199.0Q4902 177 4902 163Q4902 159 4906.0 159.0Q4910 159 4910 163Q4910 171 4918.5 174.5Q4927 178 4937.5 179.0Q4948 180 4955 180Q5023 183 5114 183Q5169 183 5202.5 181.5Q5236 180 5267 180Q5295 180 5309.5 176.5Q5324 173 5328 161Q5329 157 5333.5 157.0Q5338 157 5338 161Q5336 173 5335.0 195.5Q5334 218 5332.5 243.0Q5331 268 5330.5 289.0Q5330 310 5330 320Q5330 322 5326.0 322.0Q5322 322 5321 320Q5309 258 5276.5 228.0Q5244 198 5197 198Q5181 198 5173.0 202.5Q5165 207 5162.0 217.5Q5159 228 5159 246V610Q5159 633 5164.0 645.0Q5169 657 5182.5 661.0Q5196 665 5225 665Q5227 665 5227.0 669.5Q5227 674 5225 674Q5203 674 5175.0 673.0Q5147 672 5114 672Q5083 672 5055.0 673.0Q5027 674 5004 674Q5002 674 5002.0 669.5Q5002 665 5004 665Q5032 665 5046.0 661.0Q5060 657 5065.5 645.0Q5071 633 5071 610V244Q5071 227 5068.0 217.0Q5065 207 5057.0 202.5Q5049 198 5034 198ZM5600 610Q5600 633 5604.0 645.0Q5608 657 5620.0 661.0Q5632 665 5656 665Q5659 665 5659.0 669.5Q5659 674 5656 674Q5636 674 5610.5 673.0Q5585 672 5555 672Q5527 672 5501.0 673.0Q5475 674 5454 674Q5453 674 5453.0 669.5Q5453 665 5454 665Q5479 665 5491.0 661.0Q5503 657 5507.5 645.0Q5512 633 5512 610V244Q5512 221 5507.5 209.5Q5503 198 5491.0 194.0Q5479 190 5454 190Q5453 190 5453.0 185.0Q5453 180 5454 180Q5475 180 5501.0 181.5Q5527 183 5555 183Q5585 183 5611.0 181.5Q5637 180 5656 180Q5659 180 5659.0 185.0Q5659 190 5656 190Q5633 190 5620.5 194.5Q5608 199 5604.0 211.0Q5600 223 5600 246ZM5772 674Q5770 674 5770.0 669.5Q5770 665 5772 665Q5799 665 5812.0 661.0Q5825 657 5829.5 645.0Q5834 633 5834 610V244Q5834 221 5830.0 209.5Q5826 198 5814.0 194.0Q5802 190 5778 190Q5775 190 5775.0 185.0Q5775 180 5778 180H6113Q6120 180 6120 187L6122 292Q6122 294 6118.0 295.0Q6114 296 6113 293Q6100 247 6070.0 225.0Q6040 203 5991 203H5967Q5943 203 5932.0 213.5Q5921 224 5921 245V607Q5921 631 5927.5 643.0Q5934 655 5952.0 660.0Q5970 665 6006 665Q6007 665 6007.0 669.5Q6007 674 6006 674Q5979 674 5948.0 673.0Q5917 672 5875 672Q5846 672 5819.5 673.0Q5793 674 5772 674ZM6073 507Q6073 475 6048.5 456.5Q6024 438 5977 438H5879V416H5978Q6025 416 6048.5 399.0Q6072 382 6072 355Q6072 353 6077.0 353.0Q6082 353 6082 355Q6082 382 6081.5 396.5Q6081 411 6081 427Q6081 446 6081.5 465.0Q6082 484 6082 507Q6082 509 6077.5 509.0Q6073 509 6073 507ZM6593 674H6244Q6242 674 6242.0 669.5Q6242 665 6244 665Q6268 665 6280.0 661.0Q6292 657 6296.0 645.0Q6300 633 6300 610V244Q6300 221 6296.0 209.5Q6292 198 6280.0 194.0Q6268 190 6244 190Q6242 190 6242.0 185.0Q6242 180 6244 180H6579Q6587 180 6587 187L6588 292Q6588 294 6584.0 295.0Q6580 296 6579 293Q6566 247 6536.0 225.0Q6506 203 6457 203H6434Q6418 203 6407.5 207.5Q6397 212 6392.5 221.5Q6388 231 6388 245V607Q6388 622 6392.0 632.0Q6396 642 6403.5 647.0Q6411 652 6424 652H6450Q6512 652 6549.0 626.5Q6586 601 6603 548Q6604 546 6608.5 547.0Q6613 548 6613 550Q6610 573 6607.5 604.0Q6605 635 6605 662Q6605 674 6593 674ZM6549 498Q6549 465 6524.5 446.5Q6500 428 6452 428H6346V406H6453Q6500 406 6524.0 390.0Q6548 374 6548 346Q6548 344 6552.5 344.0Q6557 344 6557 346Q6557 372 6556.5 386.5Q6556 401 6556 417Q6556 437 6557.0 456.0Q6558 475 6558 498Q6558 499 6553.5 499.0Q6549 499 6549 498ZM7021 674Q7018 674 7018.0 669.5Q7018 665 7021 665Q7036 665 7044.0 659.0Q7052 653 7040 634L6794 253Q6772 218 6752.5 204.0Q6733 190 6711 190Q6709 190 6709.0 185.0Q6709 180 6711 180Q6727 180 6744.5 181.5Q6762 183 6778 183Q6812 183 6841.0 181.5Q6870 180 6892 180Q6894 180 6894.0 185.0Q6894 190 6892 190Q6877 190 6868.5 195.5Q6860 201 6872 221L7123 608Q7142 638 7163.0 651.5Q7184 665 7210 665Q7213 665 7213.0 669.5Q7213 674 7210 674Q7193 674 7172.0 673.0Q7151 672 7127 672Q7093 672 7068.0 673.0Q7043 674 7021 674ZM6706 674Q6703 674 6703.0 669.5Q6703 665 6706 665Q6728 665 6763.5 640.5Q6799 616 6840 559L6937 428L6951 439L6864 563Q6830 610 6832.5 637.5Q6835 665 6874 665Q6875 665 6875.0 669.5Q6875 674 6874 674Q6851 674 6830.5 673.0Q6810 672 6776 672Q6754 672 6740.0 673.0Q6726 674 6706 674ZM6966 428 6952 416 7040 292Q7073 244 7070.5 217.0Q7068 190 7029 190Q7028 190 7028.0 185.0Q7028 180 7029 180Q7052 180 7072.5 181.5Q7093 183 7127 183Q7150 183 7164.0 181.5Q7178 180 7198 180Q7200 180 7200.0 185.0Q7200 190 7198 190Q7175 190 7140.0 215.0Q7105 240 7063 296Z"/>
+<clipPath id="giltClip"><use href="#inscription"/></clipPath>
+<g id="vine"><path d="M0 18L204 17Q221 17 239 7Q225 21 204 19Z"/><path d="M229 15Q202 -6 190 11Q210 8 229 15M213 19Q197 33 181 24Q201 24 213 19M188 16Q179 6 161 11Q169 17 188 16M232 19Q221 28 209 29Q227 32 232 19"/><circle cx="148" cy="18" r="3"/><path d="M242 18Q226 11 234 26Q235 20 242 18"/></g>
+</defs>
+<g stroke-linejoin="round">
+<use href="#inscription" y="24" stroke="#361505" stroke-width="32" fill="#6c300c"/>
+<use href="#inscription" y="14" stroke="#b36a1e" stroke-width="16" fill="#874312"/>
+<use href="#inscription" stroke="#ffedac" stroke-width="10" fill="url(#bullion)"/>
+<use href="#inscription" stroke="#99500b" stroke-width="5" fill="none" transform="translate(2 5)" clip-path="url(#giltClip)" opacity=".6"/>
+</g>
+<g clip-path="url(#giltClip)"><g class="sweep"><rect width="1000" height="900" transform="skewX(-23)" fill="url(#reflection)"/></g></g>
+</svg></h1>
+<p class="subtitle"><svg aria-hidden="true" viewBox="0 0 250 35"><use href="#vine"/></svg>A Latin Classroom<svg aria-hidden="true" viewBox="0 0 250 35"><use href="#vine" transform="translate(250) scale(-1 1)"/></svg></p>
+</header>
+<!-- Foreground in original photo coordinates. Keep it independent of the zooming stage. -->
+<svg id="pugio" aria-hidden="true" focusable="false" viewBox="44 756 326 195">
+ <defs>
+  <path id="pugioShape" d="M72 798 Q78 780 98 779 Q115 779 119 800 Q149 807 180 821 L191 809 Q195 807 204 814 L201 819 Q278 842 339 888 Q265 890 175 851 L171 858 L160 852 L160 848 Q133 840 103 825 L98 832 Q81 839 76 819 Q71 810 72 798Z"/>
+  <filter id="deskBlur" x="-30%" y="-50%" width="160%" height="200%">
+   <feGaussianBlur stdDeviation="7"/>
+  </filter>
+  <mask id="pugioMask" maskUnits="userSpaceOnUse" x="44" y="756" width="326" height="195">
+   <g fill="white" filter="url(#deskBlur)">
+    <path d="M68 824 L93 807 L220 848 L343 886 L331 902 L213 894 L143 885 L72 873Z"/>
+    <path opacity=".55" d="M78 857 L268 877 L315 892 L253 917 L90 884Z"/>
+   </g>
+   <use href="#pugioShape" fill="white"/>
+  </mask>
+ </defs>
+ <image width="1920" height="1080" href="pugio-source.webp" mask="url(#pugioMask)"/>
+ <defs>
+  <clipPath id="bladeEdge">
+   <path d="M201 820 Q278 843 338 888 Q265 890 175 851Z"/>
+  </clipPath>
+  <linearGradient id="gore" x1="0" y1="0" x2=".15" y2="1">
+   <stop stop-color="#55090b"/><stop offset=".44" stop-color="#970f0f"/>
+   <stop offset=".58" stop-color="#490405"/><stop offset=".92" stop-color="#7d0b0a"/><stop offset="1" stop-color="#370404"/>
+  </linearGradient>
+ </defs>
+ <g id="idesStain">
+  <ellipse cx="296" cy="894" rx="43" ry="5" fill="#700402" opacity=".48" filter="url(#deskBlur)"/>
+  <g clip-path="url(#bladeEdge)">
+   <path fill="#9d100b" opacity=".5" d="M203 856L253 865L250 860L282 863L262 850L288 853L245 829L342 856V895L217 884L247 871Z"/>
+   <path fill="url(#gore)" opacity=".87" d="M234 874L258 874Q263 870 270 873L247 863L261 864L248 857L281 867L274 863Q281 860 277 855L256 841L279 849L273 842L344 861L344 894L223 883Z"/>
+   <path d="M228 847Q261 858 289 868L279 867L292 872L324 883Q270 867 228 847" fill="#3a0200" opacity=".72"/>
+   <path d="M262 859L274 863M276 864L313 878M303 884L325 886" fill="none" stroke="#ffc085" stroke-width="1.2" opacity=".65"/>
+   <g fill="#690509"><circle cx="237" cy="856" r="2.3"/><circle cx="229" cy="854" r=".9"/><circle cx="251" cy="852" r="1.8"/><circle cx="259" cy="854" r=".9"/><circle cx="247" cy="867" r="2.2"/><circle cx="216" cy="844" r="1.4"/></g>
+  </g>
+ </g>
+</svg>
+<button class="desk" id="quick" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h3m3 0h14M2 12h3m3 0h14M2 19h3m3 0h14"/></svg>Quick Access</button>
+<button class="desk" id="daily" aria-haspopup="dialog">Latin word<span> of the day</span></button>
+<dialog id="meditation" aria-labelledby="wisdomTitle">
+ <article>
+  <h2 id="wisdomTitle">Stoic wisdom</h2>
+  <svg viewBox="0 0 500 35" aria-hidden="true"><use href="#vine"/><use href="#vine" transform="translate(500) scale(-1 1)"/><path d="M250 5L256 18L250 31L244 18Z"/></svg>
+  <figure aria-live="polite" aria-atomic="true">
+   <blockquote lang="la" id="maxim"></blockquote>
+   <p id="gloss"></p>
+   <figcaption id="citation"></figcaption>
+  </figure>
+  <footer><button id="nextWisdom">Another thought <span aria-hidden="true">→</span></button>
+   <button id="leaveWisdom">Close</button></footer>
+ </article>
+</dialog>
+<dialog id="drawer" aria-labelledby="drawerHeading">
+<div class="drawerHead"><h2 id="drawerHeading"></h2><button id="shut">× Close</button></div>
+<div id="directory">
+<label class="preference"><input type="checkbox" id="instant"> Skip book animations</label>
+<input id="searchLinks" type="search" aria-label="Search resources" placeholder="Find a resource or chapter…">
+<div id="choices"></div>
+</div>
+<div id="reading" hidden><h3 id="lemma"></h3><p id="meaning"></p><p id="example"></p><p id="translation"></p></div>
+</dialog>
+<button id="cue" aria-pressed="false"></button>
+<button id="skip" class="control" hidden>Skip animation ›</button>
+<button id="back" class="control" hidden><span aria-hidden="true">←</span> Back to Library</button>
+<a id="banner" class="control" href="https://qualisartifex1.github.io/LatinNotes/" target="_blank" rel="noopener" hidden>Annotate Text</a>
+<button id="sound" class="control" aria-label="Enable sound" title="Enable sound"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H7L12 5V19L7 15H3Z"/><path id="waves" d="M16 10L21 15M21 10L16 15"/></svg></button>
+<button id="brass" class="control" aria-label="Art notes" title="See the original painting and read the notes" aria-haspopup="dialog" hidden><i aria-hidden="true">i</i> Art notes</button>
+<audio id="room" src="library.mp3" loop preload="none"></audio>
+<dialog id="gallery" aria-labelledby="artTitle"><button id="dismiss" aria-label="Close artwork" autofocus>×</button>
+<article>
+<div class="plate"><a id="artFull" target="_blank" rel="noopener"><img id="original" alt=""><span>Open full image ↗</span></a></div>
+<section><small id="artist"></small>
+<h2 id="artTitle"></h2>
+<p id="locationNote" class="caption"></p>
+<p id="story"></p>
+<p id="look"></p>
+<footer><a id="artSource" target="_blank" rel="noopener"></a>
+<a id="artCredit" target="_blank" rel="noopener">Image credit ↗</a></footer>
+</section></article></dialog><button id="menu" class="control" aria-controls="links" aria-expanded="false" hidden></button>
+<aside id="links" aria-labelledby="topic" hidden>
+ <div class="indexHead">
+  <span id="folio" aria-hidden="true"></span>
+  <h2 id="topic" tabindex="-1"></h2>
+  <svg viewBox="0 0 500 35" aria-hidden="true"><use href="#vine"/><use href="#vine" transform="translate(500 0) scale(-1 1)"/></svg>
+ </div>
+ <div id="list"></div>
+ <button id="exit" aria-controls="links"><span aria-hidden="true">×</span><span id="exitLabel">Hide links</span></button>
+</aside></main>
+<script>
+const $=id=>document.getElementById(id), reduced=matchMedia('(prefers-reduced-motion:reduce)');
+let mode='home',audio=false,running,timer;
+function show(open){
+ clearTimeout(timer);mode=open?'book':'home';document.body.className=mode;
+ if(running){running.pause();running.classList.remove('active');running=null}
+ $('scene').classList.toggle('active',open);$('shelf').classList.toggle('active',!open);
+ spines.forEach(b=>b.hidden=open);$('cue').hidden=open;$('brass').hidden=!open;$('banner').hidden=!open||chosen!==0;
+ $('back').hidden=!open;$('skip').hidden=true;
+ if(open&&chosen)buildIndex();
+ displayIndex(open&&chosen!==0);
+ ambience(open?chosen:-1);
+ (open?$(chosen?'topic':'banner'):spines[chosen]).focus({preventScroll:true});
+}
+const filmPairs=[['forward','reverse'],['textbookForward','textbookReverse'],['practiceForward','practiceReverse'],['cornologyForward','cornologyReverse'],['teamsForward','teamsReverse'],['toolsForward','toolsReverse']];
+function play(open){
+ if(!open)displayIndex(false);
+ document.body.classList.add('waiting');
+ if(reduced.matches||$('instant').checked)return show(open);
+ const pair=filmPairs[chosen];
+ if(!pair){
+  mode=open?'opening':'closing';document.body.className='turn';
+  spines.forEach(b=>b.hidden=true);
+  for(const id of ['cue','back','menu','brass'])$(id).hidden=true;
+  $('scene').classList.toggle('active',open);$('shelf').classList.toggle('active',!open);
+  timer=setTimeout(()=>show(open),560);return;
+ }
+ const v=$(pair[open?0:1]);running=v;mode=open?'opening':'closing';
+ spines.forEach(b=>b.hidden=true);for(const id of ['cue','spine','banner','back','brass','menu'])$(id).hidden=true;
+ $('skip').hidden=false;$('skip').focus({preventScroll:true});
+ v.muted=!audio||!open;v.volume=.95;v.currentTime=0;
+ const end=()=>{if(running===v)show(open)};
+ v.onended=end;v.onerror=end;timer=setTimeout(end,9500);
+ v.onplaying=()=>{if(running!==v)return;v.classList.add('active');document.body.className='moving';if(open)$(pair[1]).preload='auto'};
+ v.play().catch(end)
+}
 
-      .library-card.is-active::after {
-        z-index: 6;
-        padding: 2px;
-        border-radius: inherit;
-        background: conic-gradient(
-          from var(--active-border-angle),
-          transparent 0 12%,
-          rgba(199, 154, 70, 0.3) 22%,
-          #f1cc7a 37%,
-          #fff5d1 48%,
-          #a86f2c 61%,
-          transparent 78% 100%
-        );
-        box-shadow: none;
-        -webkit-mask:
-          linear-gradient(#000 0 0) content-box,
-          linear-gradient(#000 0 0);
-        -webkit-mask-composite: xor;
-        mask-composite: exclude;
-        animation: active-border-spin 3.4s linear infinite;
-        will-change: background;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .library-card.is-active::after {
-          animation: none;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
-</html>
+$('skip').onclick=()=>show(mode==='opening');
+$('back').onclick=()=>play(false);
+document.onkeydown=e=>{if(panel.open||$('drawer').open||e.key!=='Escape'||mode==='home')return;
+ if(!indexPanel.hidden)return tuckIndex();
+ mode==='book'?play(false):show(false)};
+const canvas=document.querySelector('main > canvas'),ctx=canvas.getContext('2d'),rand=Math.random;
+let dust=[],last=0;
+function size(){canvas.width=innerWidth;canvas.height=innerHeight;dust=Array.from({length:Math.min(365,innerWidth/4)},()=>[rand()**1.6,rand(),.3+rand()**3*1.5,rand()*6])}
+size();addEventListener('resize',size);
+function drift(t){
+ requestAnimationFrame(drift);if(t-last<32)return;let dt=Math.min(70,t-last);last=t;ctx.clearRect(0,0,canvas.width,canvas.height);
+ smoke(t);effects(t/1000);if(reduced.matches)return;
+ if(mode==='home')spines.forEach((b,i)=>b.querySelector('.shine').setAttribute('transform','translate('+Math.min(220,(t+7300-i*710)%7300*.135)+' 0)'));
+ for(let p of dust){let [x,y,r,a]=p;p[0]=(x+dt*.000004*(1+Math.sin(t/2400+a))+1)%1;p[1]=(y+1-dt*.000006*r)%1;
+ let light=Math.exp(-15*(x-y*.48)**2);ctx.fillStyle='rgba(255,223,147,'+((.20+.71*light)*(.63+.37*Math.sin(a+t/1400)))+')';if(r>1.33&&light>.32){ctx.globalAlpha=.15;ctx.beginPath();ctx.arc(x*canvas.width,y*canvas.height,r*2.1,0,7);ctx.fill();ctx.globalAlpha=1}
+ ctx.beginPath();ctx.arc(x*canvas.width,y*canvas.height,r,0,7);ctx.fill()}
+}
+</script><script src="quotes.js"></script><script src="books.js"></script><script src="artworks.js"></script><script src="gallery.js"></script><script src="library.js"></script><script src="pugio.js"></script></body></html>
