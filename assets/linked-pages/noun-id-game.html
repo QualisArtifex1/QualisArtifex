@@ -3,600 +3,73 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Latin Noun Identification Practice</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-
-:root{
-  --actionbar-h: 64px;
-  --bg: #0e1014;
-  --bg-accent: #131722;
-  --surface: #161a22;
-  --surface-2: #1a1f2b;
-  --text: #e8ecf1;
-  --muted: #9aa3b2;
-  --line: rgba(255,255,255,.08);
-  --accent: #8bd3c7;      /* seafoam */
-  --accent-2: #9ab9ff;    /* blue */
-  --success: #7ee787;
-  --danger: #ff7575;
-  --warn: #ffda6b;
-  --shadow: 0 6px 22px rgba(0,0,0,.35);
-  --radius: 16px;
-  --radius-sm: 12px;
-}
-
-*{box-sizing:border-box}
-html,body{height:100%}
-body{
-  margin:0;
-  color:var(--text);
-  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif;
-  background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(139,211,199,.18), transparent 40%),
-    radial-gradient(800px 500px at 105% 20%, rgba(154,185,255,.15), transparent 45%),
-    linear-gradient(180deg, var(--bg) 0%, #0f131b 100%);
-  display:flex; align-items:center; justify-content:center;
-  padding: 18px;
-}
-
-.app{
-  width:min(1120px, 96vw);
-  height:auto; max-height:96dvh; min-height:70dvh;
-  background:
-    linear-gradient(var(--surface), var(--surface)) padding-box,
-    radial-gradient(1200px 600px at 15% -10%, rgba(139,211,199,.25), transparent 40%),
-    radial-gradient(800px 500px at 110% 10%, rgba(154,185,255,.22), transparent 45%);
-  border:1px solid transparent;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding:20px;
-  display:flex; flex-direction:column; gap:12px;
-  position:relative;
-  overflow:hidden;
-}
-
-/* a whisper of texture */
-.app::after{
-  content:"";
-  position:absolute; inset:0;
-  background-image: url("data:image/svg+xml;utf8, \
-  <svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'>\
-  <g fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='0.6'>\
-  <path d='M0 80 H160 M80 0 V160'/>\
-  </g></svg>");
-  background-size: 160px 160px;
-  opacity:.45;
-  pointer-events:none;
-  mask-image: radial-gradient(120% 120% at 50% 0%, rgba(255,255,255,.75), transparent 60%);
-}
-
-/* HEADER */
-header{
-  font-family: Cinzel, serif;
-  font-weight:700;
-  font-size: clamp(18px, 2.0vw, 24px);
-  text-align:center;
-  letter-spacing:.5px;
-  margin: 0 0 2px 0;
-  position:relative;
-  padding-top: 4px;
-}
-/* Laurel glyph via pseudo element, no extra HTML needed */
-header::before{
-  content:"";
-  display:inline-block;
-  width:22px; height:22px;
-  margin-right:8px;
-  vertical-align:-4px;
-  background-image:url("data:image/svg+xml;utf8,\
-  <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>\
-  <g fill='none' stroke='%23A8FFC9' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>\
-  <path d='M20 44c-6-2-10-9-10-16 7 0 14 4 16 10'/>\
-  <path d='M44 44c6-2 10-9 10-16-7 0-14 4-16 10'/>\
-  <path d='M32 18v28'/>\
-  </g></svg>");
-  background-size:contain; background-repeat:no-repeat;
-}
-
-/* VIEWS */
-.view{ 
-  flex:1; display:none; flex-direction:column; align-items:center; justify-content:center; 
-  animation: fadeIn .35s ease both;
-}
-.view.active{ display:flex; }
-
-@keyframes fadeIn{
-  from{opacity:0; transform: translateY(6px)}
-  to{opacity:1; transform: translateY(0)}
-}
-
-h1.big, h2, h3{ font-family: Cinzel, serif; margin: 6px 0 14px 0; letter-spacing:.4px }
-h1.big{ font-size: clamp(24px, 3.2vw, 30px); }
-h2{ font-size: clamp(18px, 2.4vw, 22px); font-weight:700; }
-h3{ font-size: clamp(16px, 2vw, 18px); font-weight:600; color: var(--muted) }
-
-/* BUTTONS */
-.btn{
-  --btn-bg: linear-gradient(180deg, #a7f0e4 0%, #8bd3c7 100%);
-  --btn-text: #04251e;
-  border:0; border-radius: 12px;
-  padding: 10px 18px;
-  font-weight: 800; letter-spacing:.25px;
-  cursor:pointer;
-  color: var(--btn-text);
-  background: var(--btn-bg);
-  box-shadow: 0 6px 14px rgba(139, 211, 199, .28), inset 0 -1px 0 rgba(0,0,0,.12);
-  transition: transform .08s ease, box-shadow .2s ease, filter .2s ease, opacity .2s ease;
-  user-select:none;
-}
-.btn:hover{ transform: translateY(-1px); box-shadow: 0 10px 22px rgba(139,211,199,.28), inset 0 -1px 0 rgba(0,0,0,.12) }
-.btn:active{ transform: translateY(0); filter: saturate(1.1) }
-.btn:focus-visible{ outline: 2px solid var(--accent-2); outline-offset: 3px }
-.btn[disabled]{ opacity:.55; cursor:not-allowed; }
-
-/* Secondary button style (if you add .btn-ghost) */
-.btn-ghost{
-  --btn-bg: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
-  --btn-text: var(--text);
-  border: 1px solid var(--line);
-  box-shadow: none;
-}
-
-/* OPTION GRIDS */
-.options{
-  width: min(860px, 100%);
-  display:grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 10px;
-  margin: 8px 0 16px;
-}
-.opt{
-  display:flex; align-items:center; gap:10px;
-  padding: 10px 12px;
-  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  transition: border-color .2s ease, background .2s ease, transform .08s ease;
-  will-change: transform;
-}
-.opt:hover{ transform: translateY(-1px); }
-.opt:has(input:checked){
-  background: linear-gradient(180deg, rgba(139,211,199,.14), rgba(139,211,199,.06));
-  border-color: rgba(139,211,199,.55);
-}
-input[type=checkbox]{
-  width:18px; height:18px;
-  border-radius: 4px;
-  accent-color: var(--accent-2);
-}
-
-/* GAME LAYOUT */
-.game-wrap{
-  width:100%; height:100%;
-  display:grid;
-  grid-template-columns: 1.15fr .85fr;
-  gap:12px;
-  align-items:stretch;
-}
-.prompt, .choices{
-  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));
-  border:1px solid var(--line);
-  border-radius: var(--radius);
-  padding:16px;
-  box-shadow: 0 1px 0 rgba(255,255,255,.03) inset;
-}
-.prompt{ display:flex; flex-direction:column; }
-#dictEntry{
-  font-size: 14px; color: var(--muted);
-  letter-spacing:.2px;
-}
-.form{
-  font-family: Cinzel, serif;
-  font-size: clamp(34px, 5vw, 52px);
-  line-height:1.12;
-  text-align:center;
-  margin: 18px 0 8px;
-  text-shadow: 0 1px 0 rgba(0,0,0,.35);
-}
-
-.table{
-  border-collapse: collapse;
-  width: 100%; margin-top: 10px;
-  background: rgba(255,255,255,.02);
-  border-radius: 12px;
-  overflow:hidden;
-}
-.table th, .table td{
-  border: 1px solid var(--line);
-  padding: 8px;
-  text-align:center;
-  font-size: 14px;
-}
-.table th{ 
-  font-weight:800; letter-spacing:.3px; 
-  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
-}
-
-.covered{ position: relative; color: transparent !important; }
-.covered::after{ 
-  content: '—'; position:absolute; inset:0;
-  display:flex; align-items:center; justify-content:center;
-  color: rgba(255,255,255,.45); font-weight:700
-}
-
-/* Answer feedback hues */
-.ok  { background: rgba(126,231,135,.18) }
-.bad { background: rgba(255,117,117,.18) }
-.must{ background: rgba(255,218,107,.18) }
-
-.answers{ border-top:1px solid var(--line); padding-top:8px;  margin-top:10px; font-size:14px; color: var(--muted) }
-.tags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px }
-.tag{ padding:4px 8px; border-radius:999px; font-weight:700; font-size:12px; border:1px solid var(--line) }
-.tag-bad{ background:rgba(255,117,117,.14); color:#300; border-color: rgba(255,117,117,.45) }
-
-/* Choices column details */
-.choices h3{ margin-top: 0; }
-#answerBox{ display:grid; gap:8px; align-self:stretch; margin: 8px 0 12px }
-#answerBox button{
-  width:100%;
-  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
-  border:1px solid var(--line);
-  color:var(--text);
-  padding:10px 12px; border-radius: 12px; font-weight:700;
-  transition: background .2s ease, border-color .2s ease, transform .06s ease;
-  text-align:center;
-}
-#answerBox button:hover{ transform: translateY(-1px); }
-#answerBox button:focus-visible{ outline:2px solid var(--accent-2); outline-offset:3px }
-#answerBox button[aria-pressed='true']{ 
-  background: linear-gradient(180deg, rgba(139,211,199,.18), rgba(139,211,199,.08));
-  border-color: rgba(139,211,199,.55);
-}
-
-/* Result text */
-#resultMsg{ 
-  min-height: 24px; margin: 6px 0 0;
-  color: var(--muted); font-weight:700; letter-spacing:.3px;
-}
-
-/* Compact mode if you ever toggle body.compact */
-body.compact{ padding:8px }
-body.compact .app{ height: calc(100vh - 16px); padding:12px }
-body.compact .header{ padding:8px 12px }
-body.compact .container{ max-height: calc(100vh - 12px) }
-
-/* Responsive */
-@media (max-width: 900px){
-  .game-wrap{ grid-template-columns: 1fr; }
-}
-
-/* Respect reduced motion */
-@media (prefers-reduced-motion: reduce){
-  .view{ animation:none }
-  .btn, .opt, #answerBox button{ transition: none }
-}
-
-
-/* --- Enhancements v2: legibility, layout clarity, amber correlation --- */
-:root{
-  --actionbar-h: 64px;
-  --font-base: 16.5px;
-  --line-height: 1.45;
-}
-body{ font-size: var(--font-base); line-height: var(--line-height); }
-.app{ gap: 10px; }
-header{ margin-bottom: 4px; }
-
-/* Make important items stay in view */
-.game-wrap{
-  grid-template-columns: 1.25fr .75fr;
-  grid-auto-rows: 1fr;
-}
-.prompt, .choices{ display:flex; flex-direction:column; }
-.prompt{ overflow:auto; }
-.choices{ position: relative; }
-#answerBox{ flex: 1 1 auto; overflow:auto; padding-right: 2px; }
-
-
-/* Larger form display and clearer dict entry */
-#dictEntry{ font-size: 15px; }
-.form{ font-size: clamp(38px, 5.2vw, 56px); margin: 12px 0 10px; }
-
-/* Table legibility */
-.table th, .table td{ padding: 9px 8px; font-size: 15px; }
-.table th{ font-size: 13.5px; }
-
-/* Explanation tags: add amber mapping to match .must */
-.tag-warn{
-  background: rgba(255,218,107,.20);
-  color: #2b1f00;
-  border:1px solid rgba(255,218,107,.55);
-  font-weight: 800;
-}
-
-/* Improve result text visibility */
-#resultMsg{ font-size: 15px; margin-top: 10px; }
-
-/* Slightly stronger color for .must to aid visibility */
-.must{ background: rgba(255,218,107,.26); }
-
-.answers > div { font-weight: 800; color: var(--muted); letter-spacing:.2px; }
-
-/* --- Final polish v3: two-row chooser + organization tweaks --- */
-
-/* Force case chooser to 2 rows (10 items -> 5 columns x 2 rows) */
-#v-cases .options{
-  grid-template-columns: repeat(5, minmax(140px, 1fr));
-  gap: 12px;
-}
-
-/* Make declension chooser neat: 8 items -> 4 columns x 2 rows */
-#v-decls .options{
-  grid-template-columns: repeat(4, minmax(150px, 1fr));
-  gap: 12px;
-}
-
-/* Option tile clarity and consistent height */
-#v-cases .opt, #v-decls .opt{
-  min-height: 46px;
-  padding: 10px 12px;
-}
-#v-cases .opt label, #v-decls .opt label{
-  font-weight: 800;
-  letter-spacing: .2px;
-}
-
-/* Step titles get a subtle accent rule for visual grouping */
-.view h2{
-  position: relative;
-  padding-bottom: 6px;
-  margin-bottom: 12px;
-}
-.view h2::after{
-  content:"";
-  position:absolute;
-  left:50%; transform: translateX(-50%);
-  bottom:0; height:2px; width:140px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  opacity:.9;
-}
-
-/* Keep table header visible for long noun tables */
-.table tr:first-child th{
-  position: sticky; top: 0; z-index: 2;
-  background: linear-gradient(180deg, rgba(20,24,34,.96), rgba(20,24,34,.92));
-  backdrop-filter: blur(2px);
-}
-
-/* Tighter, clearer answer controls */
-#answerBox button{ padding: 12px 14px; font-size: 15.5px; }
-#btn-next{ width: 100%; margin-top: 6px; }
-
-/* Align elements a touch more */
-.game-wrap{ gap: 14px; }
-.answers .tags{ gap: 8px; }
-
-/* Bottom action bar with Restart (left) and Next (right) */
-.action-bar{
-  position: sticky; bottom: 0; z-index: 3;
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 10px;
-  padding-top: 6px;
-  background: linear-gradient(180deg, rgba(20,24,34,0), rgba(20,24,34,.85));
-  backdrop-filter: blur(2px);
-  border-top: 1px solid var(--line);
-}
-.action-bar .btn{ width: auto; min-width: 120px; }
-.action-bar #btn-restart{ margin-right: auto; }
-.action-bar #btn-next{ margin-left: auto; }
-
-/* Header layout & chip */
-header{ display:flex; align-items:center; justify-content:space-between; gap: 10px; }
-header .brand{ font-family: Cinzel, serif; font-size: clamp(18px,2vw,22px); }
-.head-actions{ display:flex; align-items:center; gap:10px; }
-.btn.sm{ padding: 6px 10px; border-radius: 10px; font-weight: 700; }
-.chip{
-  display:inline-flex; align-items:center; gap:6px;
-  border:1px solid var(--line); border-radius: 999px;
-  padding: 6px 10px; font-weight:800; font-size: 12.5px;
-  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
-}
-
-/* Hover/highlight link between explanation and table */
-td.focus, td:hover{
-  outline: 2px solid var(--accent-2);
-  outline-offset: -2px;
-}
-
-/* Parchment Light Theme */
-body[data-theme="parchment"]{
-  --bg: #f3efe4;
-  --bg-accent: #f7f3e9;
-  --surface: #ffffff;
-  --surface-2: #f7f4ec;
-  --text: #273032;
-  --muted: #6a7476;
-  --line: rgba(0,0,0,.10);
-  --accent: #5aa3a0;
-  --accent-2: #5b7dd8;
-  --shadow: 0 8px 24px rgba(0,0,0,.08);
-}
-body[data-theme="parchment"] .app{
-  background: linear-gradient(var(--surface), var(--surface)) padding-box;
-}
-body[data-theme="parchment"] .btn{
-  --btn-bg: linear-gradient(180deg, #a9e6dc 0%, #8bd3c7 100%);
-  --btn-text: #0c2a24;
-}
-body[data-theme="parchment"] .btn-ghost{
-  --btn-bg: linear-gradient(180deg, rgba(0,0,0,.04), rgba(0,0,0,.02));
-  --btn-text: var(--text);
-}
-body[data-theme="parchment"] .table th{
-  background: linear-gradient(180deg, rgba(0,0,0,.04), rgba(0,0,0,.01));
-}
-
-/* Reserve space for sticky action bar at various zoom levels */
-.choices{ padding-bottom: calc(var(--actionbar-h) + 8px); }
-#answerBox{ overflow:auto; max-height: 100%; }
-
-/* Sticky action bar dimensions are explicit to prevent overlap */
-.action-bar{ min-height: var(--actionbar-h); }
-
-/* Small-height safety: tighten layout to avoid overlaps at >100% zoom */
-@media (max-height: 760px){
-  :root{ --font-base: 15.5px; }
-  .form{ font-size: clamp(28px, 4.6vw, 46px); margin: 8px 0 8px; }
-  .table th, .table td{ padding: 6px; font-size: 14px; }
-  #answerBox button{ padding: 10px 12px; font-size: 14.5px; }
-  .action-bar .btn{ min-width: 104px; }
-  .game-wrap{ gap: 10px; }
-}
-
-/* Extra safety for very short viewports */
-@media (max-height: 640px){
-  header{ font-size: 18px; }
-  .answers{ padding-top: 6px; }
-}
-
-/* Floating dock for actions */
-.action-bar{
-  position: sticky; bottom: 8px; z-index: 4;
-  display: flex; justify-content: center; align-items: center;
-  background: transparent; border: 0; padding-top: 0;
-}
-.dock{
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 8px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
-  box-shadow: 0 8px 24px rgba(0,0,0,.28);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
-}
-.dock .btn{ min-width: 124px; }
-.divider{ width: 1px; height: 28px; background: var(--line); display: inline-block; }
-
-/* Iconified buttons */
-.btn.icon::before{
-  content:""; display:inline-block; width:18px; height:18px; margin-right:8px;
-  background: currentColor;
-  vertical-align: -3px;
-}
-.icon-restart::before{
-  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23000' d='M12 5a7 7 0 1 1-6.32 4H3l3.5-3.5L10 9H7.82a5 5 0 1 0 .64 2H12a1 1 0 1 0 0-2h-1.1A7 7 0 0 1 12 5Z'/></svg>") center/contain no-repeat;
-          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23000' d='M12 5a7 7 0 1 1-6.32 4H3l3.5-3.5L10 9H7.82a5 5 0 1 0 .64 2H12a1 1 0 1 0 0-2h-1.1A7 7 0 0 1 12 5Z'/></svg>") center/contain no-repeat;
-}
-.icon-next::before{
-  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23000' d='M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z'/></svg>") center/contain no-repeat;
-          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23000' d='M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z'/></svg>") center/contain no-repeat;
-}
-
-/* Light theme adjustments */
-body[data-theme="parchment"] .dock{
-  background: linear-gradient(180deg, rgba(0,0,0,.03), rgba(0,0,0,.01));
-  box-shadow: 0 8px 22px rgba(0,0,0,.10);
-}
-
-
-/* =========================================================
-   VISUAL OVERHAUL — Roman academy / illuminated manuscript UI
-   Gameplay logic is unchanged; this layer upgrades the shell.
-   ========================================================= */
-:root{
-  --bg:#08090d; --surface:rgba(18,21,30,.88); --surface-2:rgba(29,33,45,.82);
-  --text:#f7efe2; --muted:#c2b6a1; --line:rgba(244,213,155,.18);
-  --accent:#d7a84d; --accent-2:#7db5c8; --success:#9be27b; --danger:#ff8375; --warn:#ffd36e;
-  --shadow:0 26px 80px rgba(0,0,0,.52); --radius:28px; --radius-sm:18px;
-}
-html{background:#08090d}
-body{
-  min-height:100dvh; padding:clamp(10px,2.2vw,24px); overflow:hidden;
-  background:radial-gradient(900px 520px at 12% 7%, rgba(215,168,77,.24), transparent 58%),radial-gradient(740px 460px at 88% 14%, rgba(125,181,200,.20), transparent 58%),radial-gradient(900px 520px at 50% 110%, rgba(94,54,26,.26), transparent 60%),linear-gradient(135deg,#07080c 0%,#11131b 45%,#08090d 100%);
-}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px),radial-gradient(circle at 28% 20%,rgba(255,240,196,.12) 0 1px,transparent 1.8px),radial-gradient(circle at 72% 34%,rgba(255,240,196,.10) 0 1px,transparent 1.8px);background-size:76px 76px,76px 76px,180px 180px,220px 220px;opacity:.72;mask-image:radial-gradient(ellipse at center,#000 35%,transparent 92%)}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 44%,rgba(0,0,0,.56) 100%)}
-.app{width:min(1180px,97vw);height:min(900px,96dvh);min-height:680px;padding:clamp(14px,2vw,24px);gap:14px;border-radius:32px;border:1px solid rgba(245,213,155,.26);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02)) padding-box,linear-gradient(135deg,rgba(255,229,170,.58),rgba(125,181,200,.18),rgba(215,168,77,.42)) border-box;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.12);isolation:isolate;backdrop-filter:blur(16px) saturate(1.05);-webkit-backdrop-filter:blur(16px) saturate(1.05)}
-.app::before{content:"LATINA · NOMINA · CASUS · NUMERI";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-18deg);font-family:Cinzel,serif;font-weight:700;font-size:clamp(48px,9vw,128px);letter-spacing:.16em;color:rgba(255,232,180,.034);white-space:nowrap;pointer-events:none;z-index:-1}
-.app::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px 140px at 12% 0%,rgba(255,230,172,.18),transparent 72%),radial-gradient(520px 160px at 92% 0%,rgba(125,181,200,.14),transparent 72%),linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);opacity:.95;mask-image:none;z-index:-1}
-header{min-height:56px;padding:10px 12px 12px;border:1px solid rgba(244,213,155,.16);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-header::before{display:none} header .brand{position:relative;display:flex;align-items:center;gap:10px;color:#fff4da;text-shadow:0 2px 16px rgba(215,168,77,.22);letter-spacing:.05em}
-header .brand::before{content:"✦";display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#2b1b08;background:radial-gradient(circle at 35% 28%,#ffe9a7,#d7a84d 64%,#8b5d23 100%);box-shadow:0 0 0 1px rgba(255,238,184,.45),0 8px 22px rgba(215,168,77,.22);font-family:serif}.head-actions{gap:12px}.chip{color:#fff0cd;border-color:rgba(215,168,77,.32);background:linear-gradient(180deg,rgba(215,168,77,.18),rgba(215,168,77,.07));box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-.view{width:100%;border-radius:24px}.view.active{display:flex}#v-start,#v-cases,#v-decl{justify-content:center;padding:clamp(16px,3vw,34px);text-align:center}h1.big{max-width:850px;font-size:clamp(34px,5vw,64px);line-height:.98;margin-bottom:12px;color:#fff2d8;text-shadow:0 2px 0 rgba(0,0,0,.28),0 18px 50px rgba(215,168,77,.20)}
-.start-subtitle,.step-hint{max-width:720px;margin:0 auto 22px;color:var(--muted);font-size:clamp(15px,1.6vw,18px)}.hero-badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(760px,100%);margin:8px auto 24px}.hero-badge{padding:14px;border:1px solid rgba(244,213,155,.18);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 28px rgba(0,0,0,.20);color:#f8e8c7}.hero-badge strong{display:block;font-family:Cinzel,serif;color:#ffdf96;font-size:18px;margin-bottom:4px}.hero-badge span{font-size:13px;color:var(--muted)}
-h2{font-size:clamp(26px,3vw,42px);color:#fff2d8;margin-bottom:8px;text-shadow:0 12px 34px rgba(0,0,0,.36)}h3{width:100%;display:flex;align-items:center;justify-content:space-between;color:#ffdf96;font-size:clamp(16px,1.7vw,20px);margin:0 0 10px}h3::after{content:"";flex:1;height:1px;margin-left:12px;background:linear-gradient(90deg,rgba(215,168,77,.38),transparent)}.view h2::after{height:3px;width:190px;background:linear-gradient(90deg,transparent,#d7a84d,#7db5c8,transparent);border-radius:99px}
-.btn{position:relative;isolation:isolate;border-radius:999px;padding:12px 22px;color:#21160a;background:linear-gradient(180deg,#ffe7a1 0%,#d7a84d 55%,#af7828 100%);border:1px solid rgba(255,235,183,.58);box-shadow:0 12px 30px rgba(215,168,77,.25),inset 0 1px 0 rgba(255,255,255,.48),inset 0 -2px 0 rgba(60,34,8,.22);text-transform:uppercase;font-size:13px;letter-spacing:.08em}.btn::after{content:"";position:absolute;inset:1px 12px auto 12px;height:42%;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.42),transparent);opacity:.55;pointer-events:none;z-index:-1}.btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(215,168,77,.32),inset 0 1px 0 rgba(255,255,255,.48),inset 0 -2px 0 rgba(60,34,8,.22)}.btn:active{transform:translateY(0) scale(.99)}.btn-ghost{color:#f7e7c5;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.025));border:1px solid rgba(244,213,155,.20);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);text-transform:none}.btn.sm{padding:8px 12px;font-size:12px;letter-spacing:.03em}
-.options{width:min(980px,100%);gap:12px;margin-top:14px}#v-cases .options{grid-template-columns:repeat(5,minmax(128px,1fr))}#v-decl .options{grid-template-columns:repeat(4,minmax(150px,1fr))}.opt{position:relative;min-height:54px;padding:13px 14px;border-radius:20px;border:1px solid rgba(244,213,155,.18);background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.025)),radial-gradient(90px 50px at 0% 0%,rgba(215,168,77,.10),transparent 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 28px rgba(0,0,0,.20);color:#f8ead0}.opt:hover{transform:translateY(-2px);border-color:rgba(215,168,77,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 18px 32px rgba(0,0,0,.25)}.opt:has(input:checked){border-color:rgba(255,218,137,.70);background:linear-gradient(180deg,rgba(215,168,77,.28),rgba(215,168,77,.075)),radial-gradient(100px 60px at 0% 0%,rgba(255,230,165,.20),transparent 74%);box-shadow:0 0 0 1px rgba(215,168,77,.18),0 16px 34px rgba(215,168,77,.12),inset 0 1px 0 rgba(255,255,255,.14)}
-input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:0 0 22px;border-radius:8px;border:1px solid rgba(255,230,165,.45);background:rgba(0,0,0,.18);display:grid;place-content:center;transition:background .18s ease,border-color .18s ease,transform .12s ease}input[type=checkbox]::before{content:"";width:12px;height:12px;transform:scale(0) rotate(-8deg);transition:transform .14s ease;clip-path:polygon(14% 52%,0 66%,38% 100%,100% 18%,84% 6%,36% 72%);background:#21160a}input[type=checkbox]:checked{background:linear-gradient(180deg,#ffe7a1,#d7a84d);border-color:#ffe7a1}input[type=checkbox]:checked::before{transform:scale(1) rotate(0)}
-#v-game{align-items:stretch;justify-content:stretch;overflow:hidden}.game-wrap{height:100%;min-height:0;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:16px}.prompt,.choices{min-height:0;border-radius:26px;border:1px solid rgba(244,213,155,.20);background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.028)),radial-gradient(420px 160px at 10% 0%,rgba(215,168,77,.10),transparent 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 20px 45px rgba(0,0,0,.26)}.prompt{padding:18px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(215,168,77,.42) rgba(255,255,255,.05)}.choices{padding:18px;overflow:hidden}#dictEntry{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:999px;border:1px solid rgba(244,213,155,.18);background:rgba(0,0,0,.16);color:#f2d8a3;font-weight:800;font-size:14px}#dictEntry::before{content:"Lemma";color:#9dc7d3;font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:11px}.form{margin:16px 0;padding:18px 16px 20px;border-radius:28px;color:#1f160b;background:radial-gradient(120px 80px at 16% 0%,rgba(255,255,255,.58),transparent 72%),linear-gradient(135deg,#f7e7c6 0%,#e6c987 52%,#c5943e 100%);border:1px solid rgba(255,238,184,.72);box-shadow:0 22px 54px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(66,38,10,.18);text-shadow:0 1px 0 rgba(255,255,255,.35);letter-spacing:.03em}
-.table{border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid rgba(244,213,155,.22);border-radius:20px;background:rgba(0,0,0,.16);box-shadow:0 16px 36px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.06)}.table th,.table td{border:0;border-right:1px solid rgba(244,213,155,.14);border-bottom:1px solid rgba(244,213,155,.14);padding:11px 8px;color:#f8ead0;font-size:clamp(13px,1.25vw,15px)}.table tr:last-child th,.table tr:last-child td{border-bottom:0}.table tr th:last-child,.table tr td:last-child{border-right:0}.table th{color:#f7d486;background:linear-gradient(180deg,rgba(215,168,77,.20),rgba(215,168,77,.06));text-transform:uppercase;letter-spacing:.09em}.table tr:first-child th{top:0;background:linear-gradient(180deg,rgba(58,42,24,.97),rgba(34,31,33,.94))}.covered{background:rgba(255,255,255,.025)!important}.ok{color:#10210d!important;background:linear-gradient(180deg,rgba(155,226,123,.82),rgba(112,178,88,.58))!important;font-weight:900}.bad{color:#2d0906!important;background:linear-gradient(180deg,rgba(255,131,117,.88),rgba(211,81,70,.62))!important;font-weight:900}.must{color:#251705!important;background:linear-gradient(180deg,rgba(255,211,110,.92),rgba(216,158,62,.64))!important;font-weight:900}td.focus,td:hover{outline:2px solid rgba(125,181,200,.90);outline-offset:-2px}
-#answerBox{flex:1 1 auto;display:grid;align-content:start;gap:10px;overflow:auto;padding:2px 3px 4px 0;scrollbar-width:thin;scrollbar-color:rgba(215,168,77,.42) rgba(255,255,255,.05)}#answerBox .opt{width:100%;min-height:50px;cursor:pointer;font-weight:800;text-align:left}#answerBox .opt:has(input:checked)::after{content:"selected";margin-left:auto;color:#ffdf96;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.answers{margin-top:12px;padding:12px;border-top:1px solid rgba(244,213,155,.16);border-radius:18px;background:rgba(0,0,0,.10)}.answers:empty{display:none}.answers>div{color:#f3d69a}.tag{padding:7px 10px;border-radius:999px;color:#f7ead0;background:rgba(255,255,255,.07);border-color:rgba(244,213,155,.18)}.tag-bad{background:rgba(255,131,117,.18);color:#ffd8d3;border-color:rgba(255,131,117,.38)}.tag-warn{background:rgba(255,211,110,.18);color:#ffe6a8;border-color:rgba(255,211,110,.42)}#resultMsg{order:2;min-height:28px;margin:10px 4px 0;color:#ffe1a0;text-align:center;font-weight:900}.action-bar{order:3;position:relative;bottom:auto;min-height:auto;margin-top:12px}.dock{width:100%;justify-content:space-between;border-radius:22px;padding:10px;border-color:rgba(244,213,155,.18);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 32px rgba(0,0,0,.24)}.divider{background:rgba(244,213,155,.16)}.dock .btn{min-width:132px}
-body[data-theme="parchment"]{--bg:#e7dac0;--surface:rgba(255,250,237,.90);--surface-2:rgba(246,236,213,.88);--text:#251a10;--muted:#715f47;--line:rgba(87,59,25,.18);background:radial-gradient(900px 520px at 12% 7%,rgba(188,123,43,.24),transparent 58%),radial-gradient(740px 460px at 88% 14%,rgba(70,116,132,.16),transparent 58%),linear-gradient(135deg,#eadfc8 0%,#f7efd9 48%,#ddc9a4 100%)}body[data-theme="parchment"] .app{background:linear-gradient(180deg,rgba(255,250,237,.94),rgba(238,224,194,.90)) padding-box,linear-gradient(135deg,rgba(113,76,31,.32),rgba(215,168,77,.32),rgba(70,116,132,.20)) border-box;box-shadow:0 26px 70px rgba(95,64,32,.20),inset 0 1px 0 rgba(255,255,255,.58)}body[data-theme="parchment"] header,body[data-theme="parchment"] .prompt,body[data-theme="parchment"] .choices,body[data-theme="parchment"] .hero-badge,body[data-theme="parchment"] .opt,body[data-theme="parchment"] .dock{background:linear-gradient(180deg,rgba(255,255,255,.60),rgba(255,255,255,.24));border-color:rgba(83,58,25,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 14px 28px rgba(91,65,32,.09)}body[data-theme="parchment"] header .brand,body[data-theme="parchment"] h1.big,body[data-theme="parchment"] h2{color:#33210e;text-shadow:none}body[data-theme="parchment"] h3{color:#83591e}body[data-theme="parchment"] .start-subtitle,body[data-theme="parchment"] .step-hint{color:#715f47}body[data-theme="parchment"] .hero-badge{color:#32230f}body[data-theme="parchment"] .hero-badge strong{color:#7a4f17}body[data-theme="parchment"] .hero-badge span{color:#705e47}body[data-theme="parchment"] .btn-ghost{color:#33210e;background:rgba(255,255,255,.38)}body[data-theme="parchment"] .chip{color:#4b3414;background:rgba(215,168,77,.20)}body[data-theme="parchment"] #dictEntry{color:#5b3b16;background:rgba(255,255,255,.42)}body[data-theme="parchment"] .table{background:rgba(70,45,18,.06)}body[data-theme="parchment"] .table th,body[data-theme="parchment"] .table td{color:#34220e;border-color:rgba(83,58,25,.14)}body[data-theme="parchment"] .table th{color:#7a4f17;background:rgba(215,168,77,.16)}body[data-theme="parchment"] .table tr:first-child th{background:linear-gradient(180deg,rgba(247,234,207,.98),rgba(230,211,169,.96))}body[data-theme="parchment"] .answers{background:rgba(122,79,23,.06)}body[data-theme="parchment"] #resultMsg{color:#6b4616}body[data-theme="parchment"] input[type=checkbox]{background:rgba(88,60,25,.08);border-color:rgba(88,60,25,.32)}
-@media (max-width:980px){body{overflow:auto}.app{height:auto;min-height:calc(100dvh - 20px);overflow:visible}.game-wrap{grid-template-columns:1fr}.prompt,.choices{overflow:visible}#answerBox{max-height:none;overflow:visible}#v-cases .options{grid-template-columns:repeat(2,minmax(0,1fr))}#v-decl .options{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-badges{grid-template-columns:1fr}}
-@media (max-width:560px){body{padding:8px}.app{border-radius:22px;padding:10px}header{flex-direction:column;align-items:stretch}.head-actions{justify-content:space-between}#v-cases .options,#v-decl .options{grid-template-columns:1fr}.table th,.table td{padding:8px 5px;font-size:12px}.dock{gap:6px}.dock .btn{min-width:0;flex:1;padding-left:12px;padding-right:12px}.divider{display:none}}
-@media (max-height:760px) and (min-width:981px){.app{min-height:620px;height:96dvh}.form{font-size:clamp(30px,4.5vw,48px);padding:12px;margin:10px 0}.table th,.table td{padding:7px 5px}.opt{min-height:46px;padding:10px 12px}}
-
-</style>
+  <title>Case ID · Qualis Artifex</title>
+  <meta name="theme-color" content="#46150f">
+  <link rel="stylesheet" href="../theme/artifex.css">
+  <link rel="stylesheet" href="./case-id.css">
 </head>
-<body>
-  <div class="app">
-    <header><span class="brand">Latin Noun Identification Practice</span><div class="head-actions"><button class="btn btn-ghost sm" id="theme-toggle" aria-pressed="false" title="Toggle light/dark">Parchment</button><span class="chip" id="progress-chip" aria-live="polite">Round 1 • 0%</span></div></header>
-
-    <!-- START -->
-    <div class="view active" id="v-start">
-      <h1 class="big">Latin Noun Identification Practice</h1>
-      <p class="start-subtitle">A cleaner, calmer practice space for recognizing noun case and number from real Latin forms.</p>
-      <div class="hero-badges" aria-hidden="true">
-        <div class="hero-badge"><strong>Case</strong><span>Nom · Gen · Dat · Acc · Abl</span></div>
-        <div class="hero-badge"><strong>Number</strong><span>Singular and plural forms</span></div>
-        <div class="hero-badge"><strong>Syncretism</strong><span>Multiple correct answers allowed</span></div>
-      </div>
-      <button class="btn" id="btn-begin">Begin Practice</button>
+<body class="qa-library">
+<div class="app qa-volume">
+ <main class="qa-spread">
+  <header class="qa-plate">
+   <a class="qa-back" href="../../index.html">← Library</a>
+   <div class="qa-brand">Qualis Artifex</div><span class="qa-vine" aria-hidden="true"></span>
+  </header>
+  <div class="qa-folio">
+   <div class="bar">
+    <span class="kicker">Noun practice</span>
+    <span id="progress-chip" aria-live="polite">Round 1 • 0%</span>
+    <button class="btn" id="theme-toggle">☾ Dark mode</button>
+   </div>
+   <section class="view active" id="v-start">
+    <h1>Case Identification</h1><span class="qa-vine" aria-hidden="true"></span>
+    <p>Identify the case and number of each Latin noun.<br>Select every reading that fits the form.</p>
+    <div class="example">
+     <span class="kicker">Example</span>
+     <div class="form" lang="la">puellae</div>
+     <div class="entry" lang="la">puella, puellae f.</div>
+     <ul><li>Genitive singular</li><li>Dative singular</li><li>Nominative plural</li></ul>
     </div>
-
-    <!-- CASE CHOOSER -->
-    <div class="view" id="v-cases">
-      <h2>Which cases do you want to practice?</h2>
-      <p class="step-hint">Leave everything selected for full practice, or narrow the drill to the forms your students need right now.</p>
-      <div class="options" id="caseBox"></div>
-      <button class="btn" id="to-decl">Next</button>
-    </div>
-
-    <!-- DECLENSION CHOOSER -->
-    <div class="view" id="v-decl">
-      <h2>What declensions do you want to practice?</h2>
-      <p class="step-hint">Choose the declension families for this round. The game logic and noun bank are unchanged.</p>
-      <div class="options" id="declBox"></div>
-      <button class="btn" id="to-game">Next</button>
-    </div>
-
+    <button class="qa-action" id="btn-begin">Begin practice <span aria-hidden="true">→</span></button>
+   </section>
+   <section class="view" id="v-cases">
+    <h2>Choose your cases</h2><span class="qa-vine" aria-hidden="true"></span>
+    <p>Keep all ten forms or select the ones you want to practice.</p>
+    <div class="options" id="caseBox"></div>
+    <button class="qa-action" id="to-decl">Next <span aria-hidden="true">→</span></button>
+   </section>
+   <section class="view" id="v-decl">
+    <h2>Choose your declensions</h2><span class="qa-vine" aria-hidden="true"></span>
+    <p>Select one or more declensions. An <strong>N</strong> marks neuter nouns.</p>
+    <div class="options" id="declBox"></div>
+    <button class="qa-action" id="to-game">Start round <span aria-hidden="true">→</span></button>
+   </section>
     <!-- GAME -->
     <div class="view" id="v-game">
       <div class="game-wrap">
         <div class="prompt">
-          <div id="dictEntry"></div>
-          <div class="form" id="targetForm"></div>
-          <table class="table" id="fullTable"></table>
+          
+          <span class="kicker">Identify this form</span><div class="form" id="targetForm" aria-live="polite"></div><div id="dictEntry"></div><span class="qa-vine" aria-hidden="true"></span>
+          <div class="chart"><table class="table" id="fullTable" aria-label="Declension chart"></table></div>
           <div class="answers" id="wrongAnswers"></div>
         </div>
         <div class="choices">
-          <h3>Select the form</h3>
+          <h3>Select every match</h3>
           <div id="answerBox"></div>
           <div class="action-bar">
             <div class="dock">
               <button class="btn btn-ghost icon icon-restart" id="btn-restart">Restart</button>
               <span class="divider" aria-hidden="true"></span>
-              <button class="btn icon icon-next" id="btn-next">Next</button>
+              <button class="qa-action" id="btn-next">Next</button>
             </div>
           </div>
-          <p id="resultMsg"></p>
+          <p id="resultMsg" role="status"></p>
         </div>
       </div>
     </div>
   </div>
-
+ </main>
+</div>
 <script>
 // --- helpers: remove macrons/accents (and ligatures) ---
 function stripDiacritics(s){
@@ -980,19 +453,20 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 function go(id){ $$('.view').forEach(v=>v.classList.remove('active')); $(id).classList.add('active'); }
 
-// Theme toggle with localStorage
+// Default to parchment and keep this preference local to Case ID.
 (function(){
-  const saved = localStorage.getItem('theme');
-  if(saved){ document.body.setAttribute('data-theme', saved); }
   const btn = document.getElementById('theme-toggle');
-  if(btn){
-    btn.addEventListener('click', ()=>{
-      const current = document.body.getAttribute('data-theme') === 'parchment' ? '' : 'parchment';
-      if(current){ document.body.setAttribute('data-theme', current); localStorage.setItem('theme', current); }
-      else{ document.body.removeAttribute('data-theme'); localStorage.removeItem('theme'); }
-      btn.setAttribute('aria-pressed', current ? 'true' : 'false');
-    });
+  function apply(mode){
+    document.body.dataset.theme=mode;
+    btn.textContent=mode==='dark'?'☀ Parchment':'☾ Dark mode';
   }
+  let saved;
+  try { saved=localStorage.getItem('qa.case.theme') || localStorage.getItem('theme'); } catch {}
+  apply(saved==='dark'?'dark':'parchment');
+  btn.addEventListener('click',()=>{
+    apply(document.body.dataset.theme==='dark'?'parchment':'dark');
+    try { localStorage.setItem('qa.case.theme',document.body.dataset.theme); } catch {}
+  });
 })();
 
 // Progress chip helpers
@@ -1000,7 +474,8 @@ function updateProgress(){
   const chip = document.getElementById('progress-chip');
   if(!chip) return;
   const total = Math.max(1, state.round); // avoid div-by-zero
-  const pct = Math.round((state.correctCount / Math.max(1, state.round-1)) * 100) || 0;
+  const answered = state.round - (state.revealed ? 0 : 1);
+  const pct = answered ? Math.round(100 * state.correctCount / answered) : 0;
   chip.textContent = `Round ${total} • ${pct}%`;
 }
 
@@ -1063,9 +538,10 @@ function reveal(){
   const equal = pickSet.size===correctSet.size && [...pickSet].every(k=>correctSet.has(k));
   $('#resultMsg').textContent= equal ? 'Correct.' : 'Not quite. Review the highlighted forms.';
   const nextBtn=document.getElementById('btn-next'); if(nextBtn) nextBtn.textContent='Next Form';
-  if(!state.revealed && equal){ state.correctCount++; updateProgress(); }
+  if(!state.revealed && equal){ state.correctCount++; }
   renderFullTable(state.correctKeys,picks);
   state.revealed=true;
+  updateProgress();
 }
 
 function renderFullTable(correctKeys,picks){
