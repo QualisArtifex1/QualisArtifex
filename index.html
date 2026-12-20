@@ -243,6 +243,8 @@ function show(open){
  ambience(open?chosen:-1);
  (open?$(chosen?'topic':'banner'):spines[chosen]).focus({preventScroll:true});
 }
+const bookPlaybackRate=1.2;
+document.documentElement.style.setProperty('--book-playback-rate',bookPlaybackRate);
 const filmPairs=[['forward','reverse'],['textbookForward','textbookReverse'],['practiceForward','practiceReverse'],['cornologyForward','cornologyReverse'],['teamsForward','teamsReverse'],['toolsForward','toolsReverse']];
 function play(open){
  if(!open)displayIndex(false);
@@ -254,12 +256,13 @@ function play(open){
   spines.forEach(b=>b.hidden=true);
   for(const id of ['cue','back','menu','brass'])$(id).hidden=true;
   $('scene').classList.toggle('active',open);$('shelf').classList.toggle('active',!open);
-  timer=setTimeout(()=>show(open),560);return;
+  timer=setTimeout(()=>show(open),560/bookPlaybackRate);return;
  }
  const v=$(pair[open?0:1]);running=v;mode=open?'opening':'closing';
  spines.forEach(b=>b.hidden=true);for(const id of ['cue','spine','banner','back','brass','menu'])$(id).hidden=true;
  $('skip').hidden=false;$('skip').focus({preventScroll:true});
  v.muted=!audio||!open;v.volume=.95;v.currentTime=0;
+ v.defaultPlaybackRate=v.playbackRate=bookPlaybackRate;
  const end=()=>{if(running===v)show(open)};
  v.onended=end;v.onerror=end;timer=setTimeout(end,9500);
  v.onplaying=()=>{if(running!==v)return;v.classList.add('active');document.body.className='moving';if(open)$(pair[1]).preload='auto'};

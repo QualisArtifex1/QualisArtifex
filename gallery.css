@@ -15,7 +15,7 @@
 #gallery .caption{font-size:14px;color:#dfbb74;font-style:italic}
 @media(max-width:780px){#gallery article{grid-template-columns:1fr;padding-top:42px}#gallery{max-width:540px}}
 @font-face{font-family:Verse;src:url(italic.ttf);font-style:italic}
-.turn img.media{transition:opacity .55s ease}
+.turn img.media{transition:opacity calc(.55s / var(--book-playback-rate, 1)) ease}
 #cue{position:absolute;z-index:4;display:grid;justify-items:center;gap:5px;width:78%;font:italic clamp(19px,2vw,32px)/1.12 Verse,Georgia,serif;color:#ffdf97;text-shadow:0 2px 4px #100600;font-variant:normal}
 #cue:before,#cue:after{display:none}
 #cue small{font:700 clamp(12px,1vw,16px) Roman,serif;letter-spacing:.1em;color:#e7be79}
