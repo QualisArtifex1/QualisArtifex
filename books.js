@@ -3,10 +3,10 @@ const base='https://qualisartifex1.github.io/',pages=base+'QualisArtifex/assets/
 const volumes=[
  ['Annotate Text','cicero','Cicero denounces Catiline'],
  ['Textbook','02','The School of Athens',[...Array.from({length:20},(_,j)=>['Chapter '+(j+1),'textbook/chapter-'+(j+1)+'.html']),['Textbook Flashcards','latin-flash-cards.html']]],
- ['Practice','03','Pollice Verso',[['Frog Game','frog-game.html'],['Declension Chart','declension-architect.html'],['Declension Racer','declension-chart-game.html'],['Verb ID','verb-id-hard-mode.html'],['Case ID','noun-id-game.html'],['Conjugation ID',base+'ConjugationID/'],['Declension Dash','https://declension-dash-latin-arcade.qualisartifex.chatgpt.site/']]],
+ ['Practice','03','Pollice Verso',[['Frog Game','frog-game.html'],['Declension Chart','declension-architect.html'],['Declension Racer','declension-chart-game.html'],['Verb ID','verb-id-hard-mode.html'],['Case ID','noun-id-game.html'],['Conjugation ID',base+'ConjugationID/'],['Declension Dash','https://declension-dash-latin-arcade.qualisartifex.chatgpt.site/'],['Latin Quick Reference','latin-quick-reference.html']]],
  ['Cornology','04','The Oath of the Horatii',[['Game of Life','conways-game-of-life.html'],['Double Pendulum','double-pendulum.html'],['Plinko','plinko.html'],['Wheel of the Fates','wheel-of-the-fates.html'],['Stoicism',base+'Stoicism/'],['Daily Stoic',base+'daily-stoic-website/'],['Radix Daily',base+'radix/'],['Mono No Aware',base+'MonoNoAware/'],['Roman Roads','https://orbis.stanford.edu/']]],
  ['Teams / Clubs','05','The Course of Empire · Destruction',[['Quiz Bowl · Tournament scoring',base+'NAQT/'],['Quiz Bowl · Practice scoring',base+'QBPractice/'],['Quiz Bowl · Practice notes',base+'QBStudy/'],['Finance Club · Portfolio',base+'FinanceClubHoldings/']]],
- ['Tools / Resources','08','The Pantheon in Rome',[['Maps · Roman Roads (ORBIS)','https://orbis.stanford.edu/'],['AP Reading · Commentary','https://drive.google.com/file/d/1sBjjhkNOiDnHnQ6Oy4hqgf_Z2fVS7Bv3/view?usp=sharing'],['AP Reading · Word List','ap-vocabulary-papyrus-tabs.html'],['Latin Dictionary','latin-dictionary/index.html'],['Flash Cards',base+'FlashCardsAllSubjects/']]],
+ ['Tools / Resources','08','The Pantheon in Rome',[['Maps · Roman Roads (ORBIS)','https://orbis.stanford.edu/'],['AP Reading · Commentary','https://drive.google.com/file/d/1sBjjhkNOiDnHnQ6Oy4hqgf_Z2fVS7Bv3/view?usp=sharing'],['AP Reading · Word List','ap-vocabulary-papyrus-tabs.html'],['Latin Dictionary','latin-dictionary/index.html'],['Flash Cards',base+'FlashCardsAllSubjects/'],['Latin Quick Reference','latin-quick-reference.html']]],
  ['Mythology','07','Saturn Devouring His Son',[['Lectures · Listen to all 24 lectures','mythology-lectures/index.html'],['Art · Art slideshows by unit','mythology-art/index.html']]]
 ];
 const template=$('spine').outerHTML;
@@ -54,10 +54,10 @@ refreshQuote();
 const indexPanel=$('links'),list=$('list'),reveal=$('menu');
 const numerals=['I','II','III','IV','V','VI','VII'];
 const sections={
- 2:[['Games',[0,2,6]],['Grammar',[1,3,4,5]]],
+ 2:[['Games',[0,2,6]],['Grammar',[7,1,3,4,5]]],
  3:[['Simulations',[0,1,2,3]],['Daily reading & puzzles',[4,5,6,7]],['Maps',[8]]],
  4:[['Quiz Bowl',[0,1,2]],['Finance Club',[3]]],
- 5:[['Study tools',[3,4]],['AP Reading',[1,2]],['Maps',[0]]],
+ 5:[['Study tools',[5,3,4]],['AP Reading',[1,2]],['Maps',[0]]],
  6:[['Lectures',[0]],['Art',[1]]]
 };
 function addEntry(parent,i){
