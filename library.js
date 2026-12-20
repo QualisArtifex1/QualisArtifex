@@ -27,7 +27,6 @@ function command(box,label,fn){
 }
 volumes.forEach(([name,,,entries],i)=>{
  const box=group(name);
- if(i===6){command(box,'Mythology quiz',()=>{drawer.close();chosen=6;$('scene').src=volumes[6][1]+'.webp';$('scene').alt=volumes[6][2];show(true)});return}
  if(i===1)box.className='numbers';
  (entries||[['Annotate Text',$('banner').href]]).forEach(([label,path],n)=>{
   const a=document.createElement('a');a.href=new URL(path,pages);a.target='_blank';a.rel='noopener';a.textContent=label;

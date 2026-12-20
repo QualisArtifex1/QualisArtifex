@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Art slideshows for the Mythology course: paintings, sculpture and vases for each myth, organized by unit.">
+  <meta name="theme-color" content="#2a1208">
+  <title>Art Slideshows · Qualis Artifex</title>
+  <link rel="stylesheet" href="../../theme/artifex.css">
+  <link rel="stylesheet" href="./art.css?v=2026-12-20-2">
+  <script src="./decks.js?v=2026-12-20-1" defer></script>
+  <script src="./art.js?v=2026-12-20-3" defer></script>
+</head>
+<body class="qa-library">
+<div class="qa-volume" id="gallery">
+ <main class="qa-spread">
+  <header class="qa-plate">
+   <a class="qa-back" href="../../../index.html">← Library</a>
+   <div class="qa-brand">Qualis Artifex</div><span class="qa-vine" aria-hidden="true"></span>
+  </header>
+  <section class="qa-folio">
+   <span class="kicker">Mythology · Art</span>
+   <h1>Art Slideshows</h1><span class="qa-vine" aria-hidden="true"></span>
+   <p class="lede" id="summary"></p>
+   <div id="units"></div>
+  </section>
+ </main>
+</div>
+
+<section class="viewer" id="viewer" hidden aria-roledescription="slideshow" aria-labelledby="deck-title">
+ <header class="vbar">
+  <button type="button" class="vbtn back" id="close">← <span>All slideshows</span></button>
+  <div class="vtitle"><strong id="deck-title"></strong><small id="deck-unit"></small></div>
+  <span class="count" id="count" aria-live="polite"></span>
+  <button type="button" class="vbtn icon" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3zm10-5h6v5h-2V6h-4zM6 15v3h3v2H4v-5zm12 0h2v5h-5v-2h3z"/></svg></button>
+ </header>
+ <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+ <div class="stage" id="stage"></div>
+ <button type="button" class="nav prev" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l2 2-6 6 6 6-2 2-8-8z"/></svg></button>
+ <button type="button" class="nav next" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8-2-2 6-6-6-6z"/></svg></button>
+</section>
+</body>
+</html>
