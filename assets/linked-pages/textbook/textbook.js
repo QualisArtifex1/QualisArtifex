@@ -84,3 +84,29 @@ function finish(){
 $('retry').onclick=()=>{reset();boxes[0].scrollIntoView({block:'start'});boxes[0].querySelector('input').focus({preventScroll:true})};
 reset();
 })();
+
+// "Annotate these sentences": opens the Basic Sentences in Annotate Text (LatinNotes),
+// using its own #snapshot= link format, so any chapter with an .sententiae list gets the button.
+(()=>{
+const list=document.querySelector('ol.sententiae');
+if(!list||!window.CompressionStream)return;
+const APP='https://qualisartifex1.github.io/LatinNotes/';
+// Each sentence keeps its number ("4.1 Mercurius…") so the sentences stay apart in the annotator.
+const lines=[...list.querySelectorAll('li')].map(li=>{const la=li.querySelector('[lang="la"]'),ref=li.querySelector('.ref');return la?((ref?ref.textContent.trim()+' ':'')+la.textContent).replace(/\s+/g,' ').trim():''}).filter(Boolean);
+if(!lines.length)return;
+const id=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+// Same split the app uses for typed text: one row per line, words and spaces kept as separate pieces.
+const words=lines.map(l=>l.split(/(\s+)/).filter(w=>w.length).map(text=>({id:id(),text})));
+const session={words,lines:[],translation:'',notes:'',fontSize:innerWidth<640?28:48,lineSpacing:32};
+const data={format:'latin-notes-snapshot',version:1,session};
+const link=document.createElement('a');
+link.className='annotate-btn';link.target='_blank';link.rel='noopener';
+link.innerHTML='<span aria-hidden="true">✎</span> Annotate these sentences';
+link.title='Open the Basic Sentences in Annotate Text, in a new tab';
+link.hidden=true;list.after(link);
+new Response(new Blob([JSON.stringify(data)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer().then(buf=>{
+ let bin='';for(const b of new Uint8Array(buf))bin+=String.fromCharCode(b);
+ link.href=APP+'#snapshot='+btoa(bin).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+ link.hidden=false;
+}).catch(()=>link.remove());
+})();

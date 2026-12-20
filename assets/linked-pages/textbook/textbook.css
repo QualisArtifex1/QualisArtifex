@@ -170,7 +170,7 @@ section::after{content:"";display:block;clear:both}
 
 /* ---------- Chapter 2+ additions ---------- */
 .acc{color:#1d4fa0;font-weight:700}
-.vend{color:#0f6b5c;font-weight:700}
+.vend{color:#6b3fa0;font-weight:700}
 .chart tr.acc-row td{color:#1d4fa0}
 .chart tr.acc-row th{color:var(--ink)}
 .chart .verb-body td{font:19px/1.3 Georgia,serif;color:var(--ink)}
@@ -211,12 +211,37 @@ section::after{content:"";display:block;clear:both}
 .vocab dt:has(.case){white-space:nowrap}
 .sheet .hint{font-size:16px;color:var(--muted)}
 
+.gen{color:#2f7d32;font-weight:700}
+.chart tr.gen-row td{color:#2f7d32}
+.chart tr.gen-row th{color:var(--ink)}
+.page .sub-head{margin:1.6em auto .6em;font:700 24px Artifex,Georgia,serif;color:#12423e;text-align:left;letter-spacing:0;text-transform:none}
+.types{display:grid;gap:14px;margin:0 0 1.2em}
+.type{padding:14px 20px 4px;background:#fffaf0;border:1px solid #c9ae80;border-top:3px solid #2f7d32;border-radius:3px}
+.type-name{display:flex;align-items:baseline;gap:10px;font:700 19px Georgia,serif!important;color:#3a2314;margin-bottom:.3em!important}
+.type-name span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#2f7d32;color:#fff;font-size:14px;flex:none}
+.type-name small{font-weight:normal;font-style:italic;color:var(--muted)}
+.type .exemplum{border:0;padding:4px 0;margin:.2em auto .4em!important}
+.type .translation{margin-top:0!important}
+.clause{color:#8a5a12}
+.anatomy{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:1em auto 1.2em}
+.anatomy div{display:flex;flex-direction:column;align-items:center;padding:10px 16px 8px;background:#fffaf0;border:1px solid #c9ae80;border-bottom:3px solid #12423e;border-radius:3px;min-width:5.5em}
+.anatomy i{font-size:24px;font-weight:700;color:#3a2314}
+.anatomy i.gen{color:#2f7d32}
+.anatomy small{margin-top:4px;font:bold 11px Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:center}
+.vocab.compact{max-width:24em;grid-template-columns:1fr;padding:6px 18px}
+
+.annotate-btn{display:flex;width:fit-content;align-items:center;gap:8px;margin:-.4em auto 1.4em;padding:9px 18px;border:1px solid #12423e;border-radius:999px;background:#12423e;color:#fff8e6!important;font:bold 15px Georgia,serif;text-decoration:none!important;box-shadow:0 2px 6px rgba(18,66,62,.18)}
+.annotate-btn:hover,.annotate-btn:focus-visible{background:#0b2c29}
+.annotate-btn span{font-size:17px}
+@media print{.annotate-btn{display:none!important}}
+
 /* Worksheet extras */
 .sheet h3.verb-title{margin:22px 0 0;font:italic 700 20px Georgia,serif;color:#12423e}
 .sheet thead tr+tr th{background:#1d5a53;font-size:13px}
 .sheet thead th[colspan]{text-align:center;border-bottom:1px solid #4d7a6e}
 .sheet td.shade{background:#f4ead2}
 .print-only{display:none}
+.table-wrap.scrolls::before{content:"Swipe sideways to see the whole table →";display:block;position:sticky;left:0;font:italic 14px Georgia,serif;color:var(--muted);padding:0 0 6px}
 
 /* ---------- Chapter tabs (chapter, practice, narrative, exercises, flashcards) ---------- */
 .chapter-tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:8px 12px 0;background:linear-gradient(#0d2f2b,#0b2421);border-bottom:1px solid #8f5e26}
@@ -304,6 +329,7 @@ section::after{content:"";display:block;clear:both}
  .toc.open{transform:none}
  .toc-scrim{position:fixed;inset:0;z-index:29;background:#0008}
  .page{box-shadow:none}
+ .sheet tbody th{white-space:normal}
 }
 @media(max-width:620px){
  .textbook{padding:0}
@@ -330,6 +356,9 @@ section::after{content:"";display:block;clear:both}
  .chart tr.here td{font-size:18px}
  .chart caption{font-size:12px;letter-spacing:.08em}
  .pair,.trio,.charts-row{grid-template-columns:1fr}
+ .anatomy i{font-size:20px}
+ .anatomy div{padding:8px 10px 6px;min-width:0}
+ .type{padding:12px 14px 2px}
  .translation{font-size:19px}
  .exemplum .gloss{display:block;margin-top:4px}
  .exemplum .eq{display:none}

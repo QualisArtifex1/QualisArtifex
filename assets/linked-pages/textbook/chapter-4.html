@@ -2,367 +2,323 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chapter 4 | Latin Textbook</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #20201d;
-      --muted: #635f57;
-      --paper: #fffdf8;
-      --line: #ddd6c8;
-      --accent: #8f2f2f;
-      --accent-dark: #6f2222;
-      --gold: #bf8f35;
-      --sage: #566f60;
-      --blue: #295f86;
-      --pink: #b33b72;
-      --green: #2f7d52;
-      --soft-gold: #fbf4e5;
-      --shadow: 0 20px 50px rgba(55, 43, 28, 0.12);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        linear-gradient(180deg, rgba(255, 253, 248, 0.92), rgba(255, 253, 248, 0.98)),
-        repeating-linear-gradient(90deg, rgba(191, 143, 53, 0.05) 0 1px, transparent 1px 34px);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 18px;
-      line-height: 1.65;
-    }
-    a { color: var(--blue); font-weight: 700; text-underline-offset: 0.18em; }
-    img { display: block; max-width: 100%; height: auto; }
-    .page { width: calc(100% - 32px); max-width: 1120px; margin: 0 auto; padding: 32px 0 64px; }
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(300px, 1.1fr);
-      gap: 28px;
-      align-items: stretch;
-      min-height: 430px;
-      margin-bottom: 28px;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 28px;
-    }
-    .hero-copy { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 28px 0; }
-    .kicker {
-      margin: 0 0 10px;
-      color: var(--accent-dark);
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-    h1, h2, h3 { font-family: "Trebuchet MS", Arial, sans-serif; line-height: 1.12; letter-spacing: 0; }
-    h1 { margin: 0; color: #181715; font-size: clamp(3rem, 10vw, 6.5rem); }
-    .subtitle { max-width: 650px; margin: 18px 0 0; color: var(--muted); font-size: 1.2rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      border: 1px solid var(--accent);
-      border-radius: 6px;
-      padding: 9px 15px;
-      background: var(--accent);
-      color: #fff;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 0.95rem;
-      font-weight: 800;
-      text-decoration: none;
-    }
-    .button.secondary { background: transparent; color: var(--accent-dark); }
-    .hero-image { min-width: 0; overflow: hidden; border-radius: 8px; background: #181715; }
-    .hero-image img { width: 100%; height: 100%; min-height: 430px; object-fit: cover; object-position: center; }
-    .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; align-items: start; }
-    .toc {
-      position: sticky;
-      top: 18px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.82);
-      box-shadow: var(--shadow);
-      padding: 18px;
-      font-family: Arial, Helvetica, sans-serif;
-    }
-    .toc h2 { margin: 0 0 12px; font-size: 1rem; }
-    .toc ol { display: grid; gap: 8px; margin: 0; padding-left: 20px; color: var(--muted); }
-    .toc a { color: var(--ink); font-weight: 700; text-decoration: none; }
-    main { min-width: 0; }
-    section { padding: 34px 0; border-bottom: 1px solid var(--line); }
-    section:first-child { padding-top: 0; }
-    h2 { margin: 0 0 18px; color: var(--accent-dark); font-size: clamp(2rem, 6vw, 3.2rem); }
-    h3 { margin: 26px 0 10px; color: #312c25; font-size: 1.35rem; }
-    p { margin: 0 0 18px; }
-    .sentence-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 1.1rem; }
-    .sentence-list li, .callout, .example {
-      border-left: 5px solid var(--gold);
-      background: #fff;
-      box-shadow: var(--shadow);
-      padding: 14px 16px;
-    }
-    .note { color: var(--muted); font-style: italic; }
-    .topic-grid, .card-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin: 18px 0 0;
-    }
-    .topic, .info-card {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.86);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      font-family: Arial, Helvetica, sans-serif;
-    }
-    .topic strong, .info-card strong { display: block; margin-bottom: 8px; color: var(--accent-dark); }
-    figure.content-image {
-      margin: 24px 0;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      overflow: hidden;
-      background: #fff;
-      box-shadow: var(--shadow);
-    }
-    figure.content-image img { width: 100%; background: #f6f0e6; }
-    figcaption { padding: 10px 14px; color: var(--muted); font-family: Arial, Helvetica, sans-serif; font-size: 0.9rem; }
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #fff;
-      box-shadow: var(--shadow);
-      margin: 20px 0;
-    }
-    table { width: 100%; min-width: 660px; border-collapse: collapse; font-family: Arial, Helvetica, sans-serif; font-size: 0.98rem; line-height: 1.35; }
-    th, td { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px; text-align: left; vertical-align: middle; }
-    th:last-child, td:last-child { border-right: 0; }
-    tr:last-child td, tr:last-child th { border-bottom: 0; }
-    thead th { background: var(--accent-dark); color: #fff; font-weight: 800; }
-    tbody th { background: #faf6ed; font-weight: 800; }
-    .noun-ending { color: var(--accent); font-weight: 900; }
-    .gen-ending { color: var(--green); font-weight: 900; }
-    .acc-ending { color: var(--blue); font-weight: 900; }
-    .abl-ending { color: var(--pink); font-weight: 900; }
-    .latin { font-style: italic; font-weight: 800; }
-    .bracketed { color: var(--green); font-weight: 800; }
-    .vocab-table td:first-child { width: 58%; font-style: italic; font-weight: 800; }
-    .mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    @media (max-width: 880px) {
-      .hero, .layout, .mini-grid { grid-template-columns: 1fr; }
-      .toc { position: static; }
-      .hero-image img { min-height: 320px; }
-    }
-    @media (max-width: 640px) {
-      body { font-size: 16px; }
-      .page { width: calc(100% - 24px); padding-top: 20px; }
-      .topic-grid, .card-grid { grid-template-columns: 1fr; }
-      table { min-width: 620px; }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Latin Textbook, Chapter 4: the genitive case, 3rd and 4th conjugation verbs, causal clauses, and the Latin dictionary entry.">
+  <meta name="theme-color" content="#0f2a27">
+  <title>Chapter 4 · Latin Textbook · Qualis Artifex</title>
+  <link rel="stylesheet" href="../../theme/artifex.css">
+  <link rel="stylesheet" href="textbook.css?v=2026-12-20-12">
+  <script src="textbook.js?v=2026-12-20-8" defer></script>
 </head>
-<body>
-  <div class="page">
-    <header class="hero">
-      <div class="hero-copy">
-        <p class="kicker">Latin Textbook</p>
-        <h1>Chapter 4</h1>
-        <p class="subtitle">The genitive case, 3rd and 4th conjugation verbs, causal clauses, and how Latin dictionary entries work.</p>
-        <div class="hero-actions">
-<a class="button secondary" href="#vocabulary">Vocabulary</a>
-          <a class="button secondary" href="chapter-4-practice-sentences.html" target="_blank" rel="noopener">Practice Sentences</a>
-          <a class="button secondary" href="chapter-4-narrative.html" target="_blank" rel="noopener">Narrative</a>
-          <a class="button secondary" id="exercisesLink" href="chapter-4-exercises.html" target="_blank" rel="noopener">Exercises</a>
-        </div>
-      </div>
-      <figure class="hero-image">
-        <img src="chapter-4-image-1.png" alt="A Gallic warrior at the time of Caesar">
-      </figure>
-    </header>
-
-    <div class="layout">
-      <nav class="toc" aria-label="Chapter sections">
-        <h2>On This Page</h2>
-        <ol>
-          <li><a href="#basic-sentences">Basic Sentences</a></li>
-          <li><a href="#topics">Topics this Chapter</a></li>
-          <li><a href="#genitive">The Genitive Case</a></li>
-          <li><a href="#conjugations">Verb Conjugations 3 and 4</a></li>
-          <li><a href="#causal">Causal Clause</a></li>
-          <li><a href="#dictionary">The Latin Dictionary Entry</a></li>
-          <li><a href="#vocabulary">Vocabulary</a></li>
-        </ol>
-      </nav>
-
-      <main>
-        <section id="basic-sentences">
-          <h2>Basic Sentences</h2>
-          <ul class="sentence-list">
-            <li><span class="latin">4.1 Mercurius est nuntius deorum.</span></li>
-            <li><span class="latin">4.2 Necdum etiam causae irarum animo excidunt.</span> (slightly adapted from <span class="latin">Aeneid</span> 1.25)<br><span class="note">Explaining that after many years Juno is still upset with Aeneas and the Trojans.</span></li>
-            <li><span class="latin">4.3 Helvetii reliquos Gallos audaciā praecedunt, quod cotidianis proeliis cum Germanis contendunt.</span> (Slightly adapted from Caesar 1.1 DBG)<br><span class="note">Caesar is telling the reader why the Helvetians, a tribe from modern day Switzerland, is one of the fiercest of the Gallic Tribes.</span></li>
-          </ul>
-          <figure class="content-image">
-            <img src="chapter-4-image-1.png" alt="A Gallic warrior at the time of Caesar">
-            <figcaption>Image of a Gallic warrior at the time of Caesar.</figcaption>
-          </figure>
-        </section>
-
-        <section id="topics">
-          <h2>Topics this Chapter</h2>
-          <div class="topic-grid">
-            <div class="topic"><strong>1. The Genitive Case</strong></div>
-            <div class="topic"><strong>2. Verb Conjugations 3 and 4</strong></div>
-            <div class="topic"><strong>3. Causal Clause</strong></div>
-            <div class="topic"><strong>4. The Latin Dictionary Entry</strong></div>
-            <div class="topic"><strong>5. Vocabulary</strong></div>
-          </div>
-        </section>
-
-        <section id="genitive">
-          <h2>The Genitive Case</h2>
-          <p>The second to last main case is one of the most important partly because it is used frequently, but also because it is part of the dictionary entry of a noun that you have seen for 4 chapters now. In this chapter and in the future I will be denoting the genitive case in <strong class="gen-ending">green</strong>.</p>
-          <p>The genitive case is BEST handled when you see it by translating the noun with the word "of" before it. Just as the ablative case, there are many different versions of these genitives that some grammarians give special names to. Keep in mind that as you read these terms below, they are ALL still using the word "of" to express the genitive.</p>
-          <h3>Genitive types</h3>
-          <p><strong>1. Of Possession</strong> (the most common) In English this is sometimes expressed by adding an "'s" to a noun.</p>
-          <p>A good example of this is Basic Sentence 4.1.</p>
-          <p class="example"><span class="latin">Mercurius est nuntius deorum.</span><br>Mercury is the messenger of the gods.<br>Mercury is the gods' messenger.</p>
-          <p>The meaning is the same between the two interpretations. There is a video that might help elaborate a bit for you <a href="https://youtu.be/nJRk7DmpANM">here</a>.</p>
-          <p><strong>2. Objective</strong></p>
-          <p class="example"><span class="latin">Causa belli est ignota.</span><br>The cause of the war is unknown.</p>
-          <p>As you can see. This use still uses the word "of" but doesn't show possession.</p>
-          <p><strong>3. Partitive</strong></p>
-          <p class="example"><span class="latin">pars viae est recta.</span><br>part of the road is straight.</p>
-          <p>This example shows that if a genitive is showing that it is part of a larger whole then it is called a partitive genitive.</p>
-          <p>To sum up all this information it is best to go back to the basics. If you see a noun in the genitive, it is probably best to translate it using the word "of" before the noun and not worry so much at this point what kind of genitive it is. In fact, there are many more types that one day you may learn, but for now...KEEP IT SIMPLE.</p>
-          <p>To form the genitive case, refer to the familiar chart below:</p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th></th><th>Feminine</th><th>Masculine</th><th>Neuter</th></tr>
-              </thead>
-              <tbody>
-                <tr><th colspan="4">Singular</th></tr>
-                <tr><th>Nominative</th><td><span class="noun-ending">-a</span></td><td><span class="noun-ending">-us/r</span></td><td><span class="noun-ending">-um</span></td></tr>
-                <tr><th>Genitive</th><td><span class="gen-ending">-ae</span></td><td><span class="gen-ending">-i</span></td><td><span class="gen-ending">-i</span></td></tr>
-                <tr><th>Dative</th><td></td><td></td><td></td></tr>
-                <tr><th>Accusative</th><td><span class="acc-ending">-am</span></td><td><span class="acc-ending">-um</span></td><td><span class="acc-ending">-um</span></td></tr>
-                <tr><th>Ablative</th><td><span class="abl-ending">-ā</span></td><td><span class="abl-ending">-o</span></td><td><span class="abl-ending">-o</span></td></tr>
-                <tr><th colspan="4">Plural</th></tr>
-                <tr><th>Nominative</th><td><span class="noun-ending">-ae</span></td><td><span class="noun-ending">-i</span></td><td><span class="noun-ending">-a</span></td></tr>
-                <tr><th>Genitive</th><td><span class="gen-ending">-arum</span></td><td><span class="gen-ending">-orum</span></td><td><span class="gen-ending">-orum</span></td></tr>
-                <tr><th>Dative</th><td></td><td></td><td></td></tr>
-                <tr><th>Accusative</th><td><span class="acc-ending">-as</span></td><td><span class="acc-ending">-os</span></td><td><span class="acc-ending">-a</span></td></tr>
-                <tr><th>Ablative</th><td><span class="abl-ending">-īs</span></td><td><span class="abl-ending">-īs</span></td><td><span class="abl-ending">-īs</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section id="conjugations">
-          <h2>Verb Conjugations 3 and 4</h2>
-          <p>In chapter 3, you learned that a verb can be categorized into one of 4 conjugations. You learned that 1st conjugation verbs have an "a" in the stem and 2nd conjugation verbs have an "e" in the stem. The 3rd conjugation does not have a vowel in the stem.</p>
-          <p>At first glance, the 2nd and 3rd conjugations can look quite similar because both have an "e" in some of their forms. The way to tell them apart is by looking at the first two principal parts.</p>
-          <p class="example"><span class="latin">Video, videre, vidi, visum</span> = 2nd conjugation because it has an "eo" in the first principal part.<br><span class="latin">Dico, dicere, dixi, dictum</span> = 3rd conjugation because it has an "ere" infinitive and just an "o" in the first principal part.</p>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Dico, dicere, dixi, dictum</th><th>singular</th><th>plural</th></tr></thead>
-              <tbody>
-                <tr><th>1st person</th><td class="latin">dico</td><td class="latin">dicimus</td></tr>
-                <tr><th>2nd person</th><td class="latin">dicis</td><td class="latin">dicitis</td></tr>
-                <tr><th>3rd person</th><td class="latin">dicit</td><td class="latin">dicunt</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>There is no rhyme or reason to it, but for 3rd conjugation verbs, think: O, 4 i's, U.</p>
-          <p>4th conjugation verbs are more straightforward. They have an "i" in the stem and an infinitive ending in "ire".</p>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Venio, venire, veni, ventum</th><th>singular</th><th>plural</th></tr></thead>
-              <tbody>
-                <tr><th>1st person</th><td class="latin">venio</td><td class="latin">venimus</td></tr>
-                <tr><th>2nd person</th><td class="latin">venis</td><td class="latin">venitis</td></tr>
-                <tr><th>3rd person</th><td class="latin">venit</td><td class="latin">veniunt</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>The tricky form in 4th conjugation is the 3rd person plural, because it has a "u" after the "i": <span class="latin">veniunt</span>.</p>
-        </section>
-
-        <section id="causal">
-          <h2>Causal Clause</h2>
-          <p>A causal clause is a subordinate clause that gives the reason why something happens. In English, we often introduce this kind of clause with "because" or "since." Latin frequently uses <span class="latin">quod</span> for this same job.</p>
-          <p class="example"><span class="latin">Helvetii reliquos Gallos audaciā praecedunt, <span class="bracketed">[quod cotidianis proeliis cum Germanis contendunt.]</span></span><br>The Helvetians precede the rest of the Gauls in boldness, <span class="bracketed">[because they contend with the Germans in daily battles.]</span></p>
-          <p>The square brackets show the subordinate clause. It gives the cause or reason for the main statement.</p>
-        </section>
-
-        <section id="dictionary">
-          <h2>The Latin Dictionary Entry</h2>
-          <p>The way that a Latin word appears in the dictionary tells us a lot of information. We can use that information to determine what kind of word it is and how that word is going to behave in a sentence.</p>
-          <h3>Nouns</h3>
-          <p>When a noun is listed in the the dictionary you are given the following:</p>
-          <p class="example">NOMINATIVE, GENITIVE &nbsp; GENDER<br><span class="latin">Puella, puellae f</span></p>
-          <p>The gender abbreviation tells you whether the noun is masculine, feminine, or neuter. The genitive ending tells you which declension the noun belongs to and helps you find the stem of the noun.</p>
-          <h3>Verbs</h3>
-          <p>When a verb is listed in the dictionary you are usually given 4 principal parts. There is a video that explains these principal parts <a href="https://youtu.be/nBno-dmlw_8">here</a>.</p>
-          <p class="example">1st PERSON SINGULAR, INFINITIVE, 3rd PART, 4th PART<br><span class="latin">Amo, amare, amavi, amatum</span></p>
-          <p>The first principal part is the 1st person singular form. The second principal part is the infinitive. There is also a video on infinitives <a href="https://youtu.be/_XdvKNVlH9E">here</a>.</p>
-          <p class="example"><span class="latin">Amare</span> = to love<br><span class="latin">Dicere</span> = to speak<br><span class="latin">Habere</span> = to have</p>
-          <p>The infinitive is especially useful because it helps identify the conjugation of the verb. The last two principal parts will become more important later, but they are included now so that you can begin recognizing the full dictionary entry.</p>
-          <h3>All Other Words</h3>
-          <p>All other words, such as adverbs, conjunctions, and prepositions, are usually indeclinable. That means they do not change form the way nouns, adjectives, and verbs do.</p>
-        </section>
-
-        <section id="vocabulary">
-          <h2>Vocabulary</h2>
-          <p><a href="https://quizlet.com/_2expwh">Flash Cards</a></p>
-          <div class="table-wrap">
-            <table class="vocab-table">
-              <thead><tr><th>Word</th><th>Definition</th></tr></thead>
-              <tbody>
-                <tr><td>Nuntius, i m</td><td>messenger</td></tr>
-                <tr><td>etiam</td><td>even/also</td></tr>
-                <tr><td>Cado, cadere, cecidi, casum</td><td>To fall</td></tr>
-                <tr><td>quod</td><td>because</td></tr>
-                <tr><td>Proelium, proelii n</td><td>battle</td></tr>
-                <tr><td>Dico, dicere, dixi, dictum</td><td>To say/speak</td></tr>
-                <tr><td>Ago, agere, egi, actum</td><td>To do/drive/act</td></tr>
-                <tr><td>Peto, petere, petivi, petitum</td><td>To seek/ask</td></tr>
-                <tr><td>Vinco, vincere, vici, victum</td><td>To conquer</td></tr>
-                <tr><td>Venio, venire, veni, ventum</td><td>To arrive</td></tr>
-                <tr><td>Audio, audire, audivi, auditum</td><td>To hear</td></tr>
-                <tr><td>Scio, scire, scivi, scitum</td><td>To know</td></tr>
-                <tr><td>Periculum, i n</td><td>Danger</td></tr>
-                <tr><td>Ventus, i m</td><td>Wind</td></tr>
-                <tr><td>Cura, ae f</td><td>Care/concern</td></tr>
-                <tr><td>Unda, ae f</td><td>wave</td></tr>
-                <tr><td>Poena, ae f</td><td>punishment</td></tr>
-                <tr><td>Silva, ae f</td><td>forest/grove</td></tr>
-                <tr><td>Nec</td><td>And not</td></tr>
-                <tr><td>-que</td><td>and</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </main>
-    </div>
+<body class="qa-library textbook" data-chapter="4" data-chapters="20">
+<a class="skip" href="#text">Skip to the chapter text</a>
+<div class="qa-volume book">
+ <header class="topbar">
+  <a class="tb-btn" href="../../../index.html">← <span>Library</span></a>
+  <div class="tb-brand"><span class="qa-brand">Qualis Artifex</span><small>Latin Textbook</small></div>
+  <div class="tb-right">
+   <details class="chapters">
+    <summary class="tb-btn">Chapters</summary>
+    <nav aria-label="All chapters"><ol id="chapter-menu"></ol></nav>
+   </details>
+   <button type="button" class="tb-btn contents-btn" id="contents-btn" aria-controls="toc" aria-expanded="false">Contents</button>
   </div>
+ </header>
+ <nav class="chapter-tabs" aria-label="Chapter 4 materials"><a href="chapter-4.html" aria-current="page">Chapter 4</a><a href="chapter-4-practice-sentences.html">Practice Sentences</a><a href="chapter-4-narrative.html">Narrative</a><a href="chapter-4-exercises.html">Exercises</a><a href="../latin-flash-cards.html?chapter=4">Flash Cards</a></nav>
+ <div class="read-progress" aria-hidden="true"><span id="read-progress"></span></div>
 
-  <script>
-    document.getElementById("exercisesLink").addEventListener("click", (event) => {
-      event.preventDefault();
-      const exercisesUrl = new URL("chapter-4-exercises.html", window.location.href).href;
-      const opened = window.open(exercisesUrl, "_blank", "noopener");
-      if (!opened) {
-        window.location.href = exercisesUrl;
-      }
-    });
-  </script>
+ <div class="spread">
+  <aside class="toc" id="toc" aria-label="Chapter contents">
+   <span class="toc-kicker">Caput IV</span>
+   <strong class="toc-title">Chapter <span class="digits">4</span></strong>
+   <span class="qa-vine" aria-hidden="true"></span>
+   <nav aria-label="Sections in this chapter">
+    <ol id="toc-list">
+     <li><a href="#basic-sentences">Basic Sentences</a></li>
+     <li><a href="#genitive">The Genitive Case</a></li>
+     <li><a href="#conjugations">Verb Conjugations 3 &amp; 4</a></li>
+     <li><a href="#causal">Causal Clauses</a></li>
+     <li><a href="#dictionary">The Latin Dictionary Entry</a></li>
+     <li><a href="#vocabulary">Vocabulary</a></li>
+     <li><a href="#check">Check Your Understanding</a></li>
+     <li><a href="#practice">Practice &amp; Reading</a></li>
+    </ol>
+   </nav>
+   <div class="toc-resources">
+    <span class="toc-kicker">Also for this chapter</span>
+    <a href="chapter-4-practice-sentences.html">Practice Sentences</a>
+    <a href="chapter-4-narrative.html">Narrative: Minerva and the Student</a>
+    <a href="chapter-4-exercises.html">Exercises</a>
+    <a href="../latin-flash-cards.html?chapter=4">Flash Cards</a>
+   </div>
+  </aside>
+
+  <article class="page" id="text">
+   <header class="opener">
+    <span class="running">Latin Textbook</span>
+    <span class="numeral" aria-hidden="true">IV</span>
+    <p class="opener-kicker">Caput Quartum</p>
+    <h1>Chapter <span class="digits">4</span></h1>
+    <p class="opener-sub">The genitive case, 3rd and 4th conjugation verbs, causal clauses, and how Latin dictionary entries work.</p>
+    <span class="qa-vine" aria-hidden="true"></span>
+    <div class="plates">
+     <figure class="plate">
+      <img src="img/ch04-gaul.jpg" width="606" height="865" alt="Engraving of a Gallic warrior on horseback holding a spear">
+      <figcaption>A Gallic warrior at the time of Caesar.</figcaption>
+     </figure>
+    </div>
+   </header>
+
+   <section id="basic-sentences" aria-labelledby="h-basic">
+    <h2 id="h-basic"><span class="sec-no">I.</span> Basic Sentences</h2>
+    <ol class="sententiae">
+     <li><span class="ref">4.1</span><span lang="la">Mercurius est nuntius deorum.</span></li>
+     <li><span class="ref">4.2</span><span lang="la">Necdum etiam causae irarum animo excidunt.</span><cite>Slightly adapted from Vergil, <i>Aeneid</i> 1.25 · Explaining that after many years Juno is still upset with Aeneas and the Trojans.</cite></li>
+     <li><span class="ref">4.3</span><span lang="la">Helvetii reliquos Gallos audaciā praecedunt, quod cotidianis proeliis cum Germanis contendunt.</span><cite>Slightly adapted from Caesar, <i>De Bello Gallico</i> 1.1 · Caesar is telling the reader why the Helvetians, a tribe from modern-day Switzerland, are among the fiercest of the Gallic tribes.</cite></li>
+    </ol>
+   </section>
+
+   <section id="genitive" aria-labelledby="h-gen">
+    <h2 id="h-gen"><span class="sec-no">II.</span> The Genitive Case</h2>
+    <p class="first">The second-to-last main case is one of the most important, partly because it is used frequently, but also because it is part of the dictionary entry of a noun that you have seen for 4 chapters now. In this chapter and in the future I will be denoting the genitive case in <span class="gen">green</span>.</p>
+    <p>The genitive case is BEST handled when you see it by translating the noun with the word “of” before it. Just as with the ablative case, there are many different versions of these genitives that some grammarians give special names to. Keep in mind that as you read these terms below, they are ALL still using the word “of” to express the genitive.</p>
+
+    <h3 class="sub-head">Genitive types</h3>
+    <div class="types">
+     <div class="type">
+      <p class="type-name"><span>1</span> Of possession <small>(the most common)</small></p>
+      <p>In English this is sometimes expressed by adding an “’s” to a noun. A good example of this is Basic Sentence 4.1.</p>
+      <p class="exemplum" lang="la">Mercurius est nuntius <span class="gen">deorum</span>.</p>
+      <p class="translation">Mercury is the messenger <span class="gen">of the gods</span>.<br>Mercury is <span class="gen">the gods’</span> messenger.</p>
+      <p>The meaning is the same between the two interpretations. There is a video that might help elaborate a bit for you <a href="https://youtu.be/nJRk7DmpANM" target="_blank" rel="noopener">here ↗</a>.</p>
+     </div>
+     <div class="type">
+      <p class="type-name"><span>2</span> Objective</p>
+      <p class="exemplum" lang="la">Causa <span class="gen">belli</span> est ignota.</p>
+      <p class="translation">The cause <span class="gen">of the war</span> is unknown.</p>
+      <p>As you can see, this use still uses the word “of” but doesn’t show possession.</p>
+     </div>
+     <div class="type">
+      <p class="type-name"><span>3</span> Partitive</p>
+      <p class="exemplum" lang="la">Pars <span class="gen">viae</span> est recta.</p>
+      <p class="translation">Part <span class="gen">of the road</span> is straight.</p>
+      <p>This example shows that if a genitive is showing that something is part of a larger whole, then it is called a partitive genitive.</p>
+     </div>
+    </div>
+
+    <p>To sum up all this information, it is best to go back to the basics. If you see a noun in the genitive, it is probably best to translate it using the word “of” before the noun and not worry so much at this point what kind of genitive it is. In fact, there are many more types that one day you may learn, but for now… KEEP IT SIMPLE.</p>
+    <p>To form the genitive case, refer to the familiar chart below:</p>
+    <div class="chart-wrap">
+     <table class="chart">
+      <caption>Noun endings · 1st &amp; 2nd declension</caption>
+      <thead>
+       <tr><th scope="col"><span class="sr">Case</span></th><th scope="col">1st Decl.<small>feminine</small></th><th scope="col">2nd Decl.<small>masculine</small></th><th scope="col">2nd Decl.<small>neuter</small></th></tr>
+      </thead>
+      <tbody>
+       <tr class="num"><th scope="rowgroup" colspan="4">Singular</th></tr>
+       <tr class="here"><th scope="row">Nominative</th><td>-a</td><td>-us / -r</td><td>-um</td></tr>
+       <tr class="here gen-row"><th scope="row">Genitive</th><td>-ae</td><td>-i</td><td>-i</td></tr>
+       <tr class="later"><th scope="row">Dative</th><td></td><td></td><td></td></tr>
+       <tr class="here acc-row"><th scope="row">Accusative</th><td>-am</td><td>-um</td><td>-um</td></tr>
+       <tr class="here abl-row"><th scope="row">Ablative</th><td>-ā</td><td>-o</td><td>-o</td></tr>
+       <tr class="num"><th scope="rowgroup" colspan="4">Plural</th></tr>
+       <tr class="here"><th scope="row">Nominative</th><td>-ae</td><td>-i</td><td>-a</td></tr>
+       <tr class="here gen-row"><th scope="row">Genitive</th><td>-arum</td><td>-orum</td><td>-orum</td></tr>
+       <tr class="later"><th scope="row">Dative</th><td></td><td></td><td></td></tr>
+       <tr class="here acc-row"><th scope="row">Accusative</th><td>-as</td><td>-os</td><td>-a</td></tr>
+       <tr class="here abl-row"><th scope="row">Ablative</th><td>-īs</td><td>-īs</td><td>-īs</td></tr>
+      </tbody>
+     </table>
+    </div>
+   </section>
+
+   <section id="conjugations" aria-labelledby="h-conj">
+    <h2 id="h-conj"><span class="sec-no">III.</span> Verb Conjugations 3 &amp; 4</h2>
+    <p class="first">In Chapter 3, you learned that a verb can be categorized into one of 4 conjugations. You learned that 1st conjugation verbs have an “a” in the stem and 2nd conjugation verbs have an “e” in the stem. The 3rd conjugation does not have a vowel in the stem.</p>
+    <p>At first glance, the 2nd and 3rd conjugations can look quite similar because both have an “e” in some of their forms. The way to tell them apart is by looking at the first two principal parts.</p>
+    <div class="pair">
+     <aside class="note-box"><p class="note-head">2nd conjugation</p><p><i lang="la">vid<span class="stem">eo</span>, vid<span class="stem">ere</span>, vidi, visum</i></p><p class="small">It has an “eo” in the first principal part.</p></aside>
+     <aside class="note-box"><p class="note-head">3rd conjugation</p><p><i lang="la">dic<span class="stem">o</span>, dic<span class="stem">ere</span>, dixi, dictum</i></p><p class="small">It has an “ere” infinitive and just an “o” in the first principal part.</p></aside>
+    </div>
+    <div class="charts-row">
+     <div class="chart-wrap">
+      <table class="chart small-chart">
+       <caption><i lang="la">dico, dicere, dixi, dictum</i> · 3rd</caption>
+       <thead><tr><th scope="col"><span class="sr">Person</span></th><th scope="col">Singular</th><th scope="col">Plural</th></tr></thead>
+       <tbody class="verb-body">
+        <tr><th scope="row">1st person</th><td><i lang="la">dic<span class="stem">o</span></i></td><td><i lang="la">dic<span class="stem">i</span>mus</i></td></tr>
+        <tr><th scope="row">2nd person</th><td><i lang="la">dic<span class="stem">i</span>s</i></td><td><i lang="la">dic<span class="stem">i</span>tis</i></td></tr>
+        <tr><th scope="row">3rd person</th><td><i lang="la">dic<span class="stem">i</span>t</i></td><td><i lang="la">dic<span class="stem">u</span>nt</i></td></tr>
+       </tbody>
+      </table>
+     </div>
+     <div class="chart-wrap">
+      <table class="chart small-chart">
+       <caption><i lang="la">venio, venire, veni, ventum</i> · 4th</caption>
+       <thead><tr><th scope="col"><span class="sr">Person</span></th><th scope="col">Singular</th><th scope="col">Plural</th></tr></thead>
+       <tbody class="verb-body">
+        <tr><th scope="row">1st person</th><td><i lang="la">ven<span class="stem">i</span>o</i></td><td><i lang="la">ven<span class="stem">i</span>mus</i></td></tr>
+        <tr><th scope="row">2nd person</th><td><i lang="la">ven<span class="stem">i</span>s</i></td><td><i lang="la">ven<span class="stem">i</span>tis</i></td></tr>
+        <tr><th scope="row">3rd person</th><td><i lang="la">ven<span class="stem">i</span>t</i></td><td><i lang="la">ven<span class="stem">iu</span>nt</i></td></tr>
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <p>There is no rhyme or reason to it, but for 3rd conjugation verbs, think:</p>
+    <p class="formula">O · four i’s · U</p>
+    <p>4th conjugation verbs are more straightforward. They have an “i” in the stem and an infinitive ending in <span class="nw">“-ire.”</span> The tricky form in the 4th conjugation is the 3rd person plural, because it has a “u” after the “i”: <i lang="la">ven<span class="stem">iu</span>nt</i>.</p>
+   </section>
+
+   <section id="causal" aria-labelledby="h-causal">
+    <h2 id="h-causal"><span class="sec-no">IV.</span> Causal Clauses</h2>
+    <p class="first">A causal clause is a subordinate clause that gives the reason why something happens. In English, we often introduce this kind of clause with “because” or “since.” Latin frequently uses <i lang="la">quod</i> for this same job.</p>
+    <p class="exemplum" lang="la">Helvetii reliquos Gallos audaciā praecedunt, <span class="clause">[quod cotidianis proeliis cum Germanis contendunt.]</span></p>
+    <p class="translation">The Helvetians precede the rest of the Gauls in boldness, <span class="clause">[because they contend with the Germans in daily battles.]</span></p>
+    <p>The square brackets show the subordinate clause. It gives the cause or reason for the main statement.</p>
+   </section>
+
+   <section id="dictionary" aria-labelledby="h-dict">
+    <h2 id="h-dict"><span class="sec-no">V.</span> The Latin Dictionary Entry</h2>
+    <p class="first">The way that a Latin word appears in the dictionary tells us a lot of information. We can use that information to determine what kind of word it is and how that word is going to behave in a sentence.</p>
+
+    <h3 class="sub-head">Nouns</h3>
+    <p>When a noun is listed in the dictionary, you are given the following:</p>
+    <div class="anatomy" role="group" aria-label="Parts of a noun entry">
+     <div><i lang="la">puella,</i><small>nominative</small></div>
+     <div><i lang="la" class="gen">puellae</i><small>genitive</small></div>
+     <div><i lang="la">f.</i><small>gender</small></div>
+    </div>
+    <p>The gender abbreviation tells you whether the noun is masculine, feminine, or neuter. The genitive ending tells you which declension the noun belongs to and helps you find the stem of the noun.</p>
+
+    <h3 class="sub-head">Verbs</h3>
+    <p>When a verb is listed in the dictionary, you are usually given 4 principal parts. There is a video that explains these principal parts <a href="https://youtu.be/nBno-dmlw_8" target="_blank" rel="noopener">here ↗</a>.</p>
+    <div class="anatomy four" role="group" aria-label="Parts of a verb entry">
+     <div><i lang="la">amo,</i><small>1st person singular</small></div>
+     <div><i lang="la">amare,</i><small>infinitive</small></div>
+     <div><i lang="la">amavi,</i><small>3rd part</small></div>
+     <div><i lang="la">amatum</i><small>4th part</small></div>
+    </div>
+    <p>The first principal part is the 1st person singular form. The second principal part is the <strong>infinitive</strong>. There is also a video on infinitives <a href="https://youtu.be/_XdvKNVlH9E" target="_blank" rel="noopener">here ↗</a>.</p>
+    <dl class="vocab compact">
+     <div><dt lang="la">amare</dt><dd>to love</dd></div>
+     <div><dt lang="la">dicere</dt><dd>to speak</dd></div>
+     <div><dt lang="la">habere</dt><dd>to have</dd></div>
+    </dl>
+    <p>The infinitive is especially useful because it helps identify the conjugation of the verb. The last two principal parts will become more important later, but they are included now so that you can begin recognizing the full dictionary entry.</p>
+
+    <h3 class="sub-head">All other words</h3>
+    <p>All other words, such as adverbs, conjunctions, and prepositions, are usually <strong>indeclinable</strong>. That means they do not change form the way nouns, adjectives, and verbs do.</p>
+   </section>
+
+   <section id="vocabulary" aria-labelledby="h-vocab">
+    <h2 id="h-vocab"><span class="sec-no">VI.</span> Vocabulary</h2>
+    <p class="first">Use each verb’s first two principal parts to decide its conjugation, and each noun’s genitive to decide its declension. <a href="../latin-flash-cards.html?chapter=4">Study these as flash cards</a></p>
+    <h3 class="vocab-head">Verbs</h3>
+    <dl class="vocab wide">
+     <div><dt lang="la">cado, cadere, cecidi, casum</dt><dd>to fall</dd></div>
+     <div><dt lang="la">dico, dicere, dixi, dictum</dt><dd>to say, speak</dd></div>
+     <div><dt lang="la">ago, agere, egi, actum</dt><dd>to do, drive, act</dd></div>
+     <div><dt lang="la">peto, petere, petivi, petitum</dt><dd>to seek, ask</dd></div>
+     <div><dt lang="la">vinco, vincere, vici, victum</dt><dd>to conquer</dd></div>
+     <div><dt lang="la">venio, venire, veni, ventum</dt><dd>to arrive</dd></div>
+     <div><dt lang="la">audio, audire, audivi, auditum</dt><dd>to hear</dd></div>
+     <div><dt lang="la">scio, scire, scivi, scitum</dt><dd>to know</dd></div>
+    </dl>
+    <h3 class="vocab-head">Nouns</h3>
+    <dl class="vocab">
+     <div><dt lang="la">cura, -ae <abbr title="feminine">f.</abbr></dt><dd>care, concern</dd></div>
+     <div><dt lang="la">unda, -ae <abbr title="feminine">f.</abbr></dt><dd>wave</dd></div>
+     <div><dt lang="la">poena, -ae <abbr title="feminine">f.</abbr></dt><dd>punishment</dd></div>
+     <div><dt lang="la">silva, -ae <abbr title="feminine">f.</abbr></dt><dd>forest, grove</dd></div>
+     <div><dt lang="la">nuntius, -i <abbr title="masculine">m.</abbr></dt><dd>messenger</dd></div>
+     <div><dt lang="la">ventus, -i <abbr title="masculine">m.</abbr></dt><dd>wind</dd></div>
+     <div><dt lang="la">proelium, proelii <abbr title="neuter">n.</abbr></dt><dd>battle</dd></div>
+     <div><dt lang="la">periculum, -i <abbr title="neuter">n.</abbr></dt><dd>danger</dd></div>
+    </dl>
+    <h3 class="vocab-head">Other words</h3>
+    <dl class="vocab">
+     <div><dt lang="la">etiam</dt><dd>even, also</dd></div>
+     <div><dt lang="la">quod</dt><dd>because</dd></div>
+     <div><dt lang="la">nec</dt><dd>and not</dd></div>
+     <div><dt lang="la">-que</dt><dd>and</dd></div>
+    </dl>
+   </section>
+
+   <section id="check" class="quiz" aria-labelledby="h-check">
+    <h2 id="h-check"><span class="sec-no">VII.</span> Check Your Understanding</h2>
+    <p class="first">Choose the best answer for each question. You’ll see right away whether you’re correct, with a short explanation.</p>
+    <div id="quiz">
+     <div class="q"><fieldset>
+      <legend><b>1.</b>What is the best way to translate a noun in the genitive?</legend>
+      <div class="opts">
+       <label class="opt"><input type="radio" name="q1"><span>With “to” or “for” before it</span></label>
+       <label class="opt" data-right><input type="radio" name="q1"><span>With “of” before it</span></label>
+       <label class="opt"><input type="radio" name="q1"><span>With “by,” “with” or “from” before it</span></label>
+       <label class="opt"><input type="radio" name="q1"><span>As the subject of the sentence</span></label>
+      </div>
+      <p class="feedback" aria-live="polite" data-why="Possessive, objective and partitive genitives can all be translated with “of”: &lt;i lang=&quot;la&quot;&gt;nuntius deorum&lt;/i&gt;, “the messenger of the gods.”"></p>
+     </fieldset></div>
+     <div class="q"><fieldset>
+      <legend><b>2.</b>What is the genitive plural ending of the 1st declension?</legend>
+      <div class="opts">
+       <label class="opt"><input type="radio" name="q2"><span>-ae</span></label>
+       <label class="opt"><input type="radio" name="q2"><span>-īs</span></label>
+       <label class="opt"><input type="radio" name="q2"><span>-orum</span></label>
+       <label class="opt" data-right><input type="radio" name="q2"><span>-arum</span></label>
+      </div>
+      <p class="feedback" aria-live="polite" data-why="1st declension genitive plural is -arum (&lt;i lang=&quot;la&quot;&gt;puellarum&lt;/i&gt;). The 2nd declension uses -orum."></p>
+     </fieldset></div>
+     <div class="q"><fieldset>
+      <legend><b>3.</b>Which conjugation is <i lang="la">dico, dicere, dixi, dictum</i>?</legend>
+      <div class="opts">
+       <label class="opt" data-right><input type="radio" name="q3"><span>3rd</span></label>
+       <label class="opt"><input type="radio" name="q3"><span>2nd</span></label>
+       <label class="opt"><input type="radio" name="q3"><span>4th</span></label>
+       <label class="opt"><input type="radio" name="q3"><span>1st</span></label>
+      </div>
+      <p class="feedback" aria-live="polite" data-why="It has an -ere infinitive but just an “o” in the first principal part. A 2nd conjugation verb would have “eo,” as in &lt;i lang=&quot;la&quot;&gt;video&lt;/i&gt;."></p>
+     </fieldset></div>
+     <div class="q"><fieldset>
+      <legend><b>4.</b>In Basic Sentence 4.3, what does the clause beginning with <i lang="la">quod</i> do?</legend>
+      <div class="opts">
+       <label class="opt"><input type="radio" name="q4"><span>It names the subject of the sentence.</span></label>
+       <label class="opt"><input type="radio" name="q4"><span>It shows possession.</span></label>
+       <label class="opt" data-right><input type="radio" name="q4"><span>It gives the reason for the main statement.</span></label>
+       <label class="opt"><input type="radio" name="q4"><span>It tells how long something lasted.</span></label>
+      </div>
+      <p class="feedback" aria-live="polite" data-why="&lt;i lang=&quot;la&quot;&gt;Quod&lt;/i&gt; means “because,” so it introduces a causal clause: the Helvetians are bold because they fight the Germans every day."></p>
+     </fieldset></div>
+     <div class="q"><fieldset>
+      <legend><b>5.</b>In the dictionary entry <i lang="la">puella, puellae f.</i>, what is <i lang="la">puellae</i>?</legend>
+      <div class="opts">
+       <label class="opt"><input type="radio" name="q5"><span>The nominative plural</span></label>
+       <label class="opt" data-right><input type="radio" name="q5"><span>The genitive singular</span></label>
+       <label class="opt"><input type="radio" name="q5"><span>The gender</span></label>
+       <label class="opt"><input type="radio" name="q5"><span>The ablative singular</span></label>
+      </div>
+      <p class="feedback" aria-live="polite" data-why="The second word of a noun’s dictionary entry is always the genitive singular. It tells you the declension and helps you find the stem."></p>
+     </fieldset></div>
+     <div class="score"><p id="score-text" aria-live="polite">Answer every question to see your score.</p><button type="button" id="retry">Try again</button></div>
+    </div>
+   </section>
+
+   <section id="practice" aria-labelledby="h-practice">
+    <h2 id="h-practice"><span class="sec-no">VIII.</span> Practice &amp; Reading</h2>
+    <div class="cards">
+     <a class="card" href="chapter-4-practice-sentences.html"><b>Practice Sentences</b><span>Twenty sentences to translate.</span></a>
+     <a class="card" href="chapter-4-narrative.html"><b>Narrative</b><span><i lang="la">Minerva et Discipula</i>: a short reading.</span></a>
+     <a class="card" href="chapter-4-exercises.html"><b>Exercises</b><span>Conjugations, genitive forms, and principal parts.</span></a>
+     <a class="card" href="../latin-flash-cards.html?chapter=4"><b>Flash Cards</b><span>Study the twenty Chapter 4 vocabulary words.</span></a>
+    </div>
+   </section>
+
+   <nav class="pager" aria-label="Chapter navigation">
+    <a class="prev" href="chapter-3.html"><small>Previous chapter</small>← Chapter 3</a>
+    <a class="next" href="chapter-5.html"><small>Next chapter</small>Chapter 5 →</a>
+   </nav>
+   <p class="colophon">Finis Capitis Quarti</p>
+  </article>
+ </div>
+</div>
 </body>
 </html>

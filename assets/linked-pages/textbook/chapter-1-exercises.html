@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f2a27">
   <title>Exercises · Chapter 1 · Latin Textbook · Qualis Artifex</title>
   <link rel="stylesheet" href="../../theme/artifex.css">
-  <link rel="stylesheet" href="textbook.css?v=2026-12-20-10">
+  <link rel="stylesheet" href="textbook.css?v=2026-12-20-12">
 </head>
 <body class="qa-library textbook worksheet" data-chapter="1">
 <a class="skip" href="#sheet">Skip to the worksheet</a>
@@ -199,6 +199,9 @@ try { saved = localStorage.getItem(storageKey); } catch {}
 // Grow each answer box to fit what is typed.
 const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
 document.querySelectorAll('textarea[data-grow]').forEach(t=>{grow(t);t.addEventListener('input',()=>grow(t))});
+// Point out tables that are wider than the screen.
+const wide=()=>document.querySelectorAll('.table-wrap').forEach(w=>w.classList.toggle('scrolls',w.scrollWidth>w.clientWidth+8));
+wide();addEventListener('resize',wide);
 </script>
 <script src="erase-answers.js?v=20261123-1" defer></script>
 </body>
