@@ -1,6 +1,6 @@
 *,*::before,*::after{box-sizing:border-box}
 .qa-library{
- margin:0;--illustration:url(../../../07.webp);--crop:46% 40%;--leather:#512653;
+ margin:0;--illustration:url(../../07.webp)  /* resolved from theme/artifex.css, like the other pages */;--crop:46% 40%;--leather:#512653;
  --wash:#fff6df88;--ivory:#fff9ed;--mark:#98551d;--edge:#be9b63;--plum:#512653;
  --player-h:0px;padding-bottom:calc(var(--player-h) + clamp(14px,3vh,36px))
 }
