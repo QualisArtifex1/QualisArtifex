@@ -1,8 +1,16 @@
 *,*::before,*::after{box-sizing:border-box}
 .qa-library{
- margin:0;--illustration:url(../../07.webp)  /* resolved from theme/artifex.css, like the other pages */;--crop:46% 40%;--leather:#512653;
+ margin:0;--leather:#512653;
  --wash:#fff6df88;--ivory:#fff9ed;--mark:#98551d;--edge:#be9b63;--plum:#512653;
  --player-h:0px;padding-bottom:calc(var(--player-h) + clamp(14px,3vh,36px))
+}
+
+/* Side panel: Goya's Saturn Devouring His Son (Prado, public domain), shown at its
+   natural shape from the top instead of the theme's 158% zoom, which blurred it. */
+.qa-plate{background:#0d0805}
+.qa-plate::before{background:linear-gradient(#0d080533,transparent 18%,transparent 62%,#0d0805f2 88%,#0d0805),url(../saturn-goya.jpg) center top/100% auto no-repeat #0d0805}
+@media(max-width:930px){
+ .qa-plate::before{background:linear-gradient(90deg,#0d080500 30%,#0d0805e0 72%),url(../saturn-goya.jpg) left 0 top 15%/min(100%,520px) auto no-repeat #0d0805}
 }
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 button,select,input[type=range],label.done{cursor:pointer}
