@@ -289,6 +289,20 @@ section::after{content:"";display:block;clear:both}
 .numeral-key small{font-size:15px}
 .charts-row:has(.numeral-key){grid-template-columns:auto auto;justify-content:center;gap:40px}
 
+.export-status{flex-basis:100%;margin:0!important;font:italic 14px Georgia,serif;color:var(--muted)}
+.export-status:empty{display:none}
+
+.voc{color:#7a1010;font-weight:700}
+.chiasmus{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:1em auto .4em}
+.chiasmus div{display:flex;flex-direction:column;align-items:center;padding:8px 14px;background:#fffaf0;border:1px solid #c9ae80;border-radius:3px}
+.chiasmus .ch-a{border-bottom:3px solid #12423e}
+.chiasmus .ch-b{border-bottom:3px solid #1d4fa0}
+.chiasmus b{font:700 13px Georgia,serif;letter-spacing:.12em;color:var(--muted)}
+.chiasmus i{font-size:21px;color:#3a2314}
+.chiasmus small{font:bold 11px Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+.sheet tbody th.long-cell{white-space:normal;min-width:16em;line-height:1.45}
+
 /* Worksheet extras */
 .sheet h3.verb-title{margin:22px 0 0;font:italic 700 20px Georgia,serif;color:#12423e}
 .sheet thead tr+tr th{background:#1d5a53;font-size:13px}
