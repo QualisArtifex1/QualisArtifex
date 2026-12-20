@@ -110,3 +110,7 @@ new Response(new Blob([JSON.stringify(data)]).stream().pipeThrough(new Compressi
  link.hidden=false;
 }).catch(()=>link.remove());
 })();
+
+// Point out charts that are wider than the screen.
+(()=>{const wide=()=>document.querySelectorAll('.chart-wrap').forEach(w=>w.classList.toggle('scrolls',w.scrollWidth>w.clientWidth+8));
+wide();addEventListener('resize',wide);})();
