@@ -198,6 +198,19 @@ section::after{content:"";display:block;clear:both}
 .vocab.wide{grid-template-columns:1fr}
 .pager a.prev{text-align:left}
 
+.abl{color:#b0397a;font-weight:700}
+.chart tr.abl-row td{color:#b0397a}
+.chart tr.abl-row th{color:var(--ink)}
+.stem{color:#b5651d;font-weight:700}
+.plate.wide{flex-basis:560px}
+.plate.wide img{aspect-ratio:auto}
+.formula{text-align:center;font:bold 15px Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#7b261b}
+.blank{letter-spacing:.05em;color:var(--gilt)}
+.vocab abbr.case{font:italic 15px Georgia,serif;color:#b0397a;margin-left:4px}
+.vocab abbr.acc-case{color:#1d4fa0}
+.vocab dt:has(.case){white-space:nowrap}
+.sheet .hint{font-size:16px;color:var(--muted)}
+
 /* Worksheet extras */
 .sheet h3.verb-title{margin:22px 0 0;font:italic 700 20px Georgia,serif;color:#12423e}
 .sheet thead tr+tr th{background:#1d5a53;font-size:13px}
