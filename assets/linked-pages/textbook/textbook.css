@@ -126,6 +126,7 @@ section::after{content:"";display:block;clear:both}
 .vocab dt{font:italic 700 19px Georgia,serif;color:#3a2314}
 .vocab abbr{text-decoration:none;font:normal 15px Georgia,serif;color:var(--gilt)}
 .vocab dd{margin:0;text-align:right;color:var(--muted)}
+.vocab dd .decl{display:block;font-size:13px;font-style:italic}
 
 /* Quiz */
 .q{margin:0 auto 18px;padding:18px 20px 14px;background:#fffaf0;border:1px solid #c9ae80;border-radius:3px;box-shadow:0 2px 8px #6b3b1214}
@@ -166,6 +167,43 @@ section::after{content:"";display:block;clear:both}
 .pager a.next{text-align:right;margin-left:auto}
 .pager a:hover{filter:brightness(1.15)}
 .colophon{text-align:center;margin-top:28px!important;font:italic 15px Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- Chapter 2+ additions ---------- */
+.acc{color:#1d4fa0;font-weight:700}
+.vend{color:#0f6b5c;font-weight:700}
+.chart tr.acc-row td{color:#1d4fa0}
+.chart tr.acc-row th{color:var(--ink)}
+.chart .verb-body td{font:19px/1.3 Georgia,serif;color:var(--ink)}
+.chart .verb-body td i{font-size:20px}
+.chart .verb-body td small{display:block;font:15px/1.3 Georgia,serif;color:var(--muted);margin-top:2px}
+.chart .verb-body td small .vend{font-weight:700}
+.chart .verb-body th{width:auto}
+.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.charts-row .chart-wrap{margin-bottom:.4em}
+.small-chart{min-width:0}
+.chart-wrap.narrow{max-width:30em}
+.translation{text-align:center;font:italic 22px/1.4 Georgia,serif;color:#3a2314;margin:-.4em auto 1.2em!important}
+.translation::before{content:"Translation";display:block;font:bold 12px Georgia,serif;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.exemplum .eq{font-family:Georgia,serif;font-style:normal;color:var(--gilt);margin:0 .25em}
+.exemplum .gloss{font:italic .72em Georgia,serif;color:#3a2314}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.2em 0}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:1.2em 0}
+.pair .note-box,.trio .note-box{margin:0}
+.trio .note-box p:not(.note-head){font-size:16px;line-height:1.5}
+.eg.plain{list-style:none;padding:0;margin:0 0 .8em}
+.eg.plain li{padding:3px 0}
+.eg u{text-decoration:underline;text-decoration-color:#1d4fa0;text-decoration-thickness:2px;text-underline-offset:.2em}
+.note-box p.small{font-size:16px;color:var(--muted);margin-bottom:.4em}
+.vocab-head{margin:1.4em auto .2em;font:bold 13px Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#7b261b}
+.vocab.wide{grid-template-columns:1fr}
+.pager a.prev{text-align:left}
+
+/* Worksheet extras */
+.sheet h3.verb-title{margin:22px 0 0;font:italic 700 20px Georgia,serif;color:#12423e}
+.sheet thead tr+tr th{background:#1d5a53;font-size:13px}
+.sheet thead th[colspan]{text-align:center;border-bottom:1px solid #4d7a6e}
+.sheet td.shade{background:#f4ead2}
+.print-only{display:none}
 
 /* ---------- Chapter tabs (chapter, practice, narrative, exercises, flashcards) ---------- */
 .chapter-tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:8px 12px 0;background:linear-gradient(#0d2f2b,#0b2421);border-bottom:1px solid #8f5e26}
@@ -278,6 +316,12 @@ section::after{content:"";display:block;clear:both}
  .chart tbody th{width:auto;padding-left:8px}
  .chart tr.here td{font-size:18px}
  .chart caption{font-size:12px;letter-spacing:.08em}
+ .pair,.trio,.charts-row{grid-template-columns:1fr}
+ .translation{font-size:19px}
+ .exemplum .gloss{display:block;margin-top:4px}
+ .exemplum .eq{display:none}
+ .chart .verb-body td{font-size:16px}
+ .chart .verb-body td small{font-size:13px}
  .chapter-tabs{padding:6px 8px 0}
  .chapter-tabs a{padding:0 12px;font-size:14px;min-height:40px}
  .sheet{padding:22px 14px 30px;font-size:18px;border:0}
@@ -287,7 +331,12 @@ section::after{content:"";display:block;clear:both}
  .sheet th,.sheet td{padding:3px 6px}
  .sheet tbody th{font-size:17px;white-space:normal}
  .sheet thead th{font-size:13px;padding:8px 5px}
- .sheet .check-cell{width:auto}
+ .sheet .check-cell{width:auto;padding:3px 1px}
+ .sheet input[type=checkbox]{width:22px;height:22px;margin:2px}
+ .sheet thead tr+tr th,.sheet thead th.check-cell{font-size:11px;padding:6px 1px;letter-spacing:-.02em}
+ .sheet td input[type=text]{min-width:3.6em;font-size:17px}
+ .sheet thead th{font-size:12px}
+ .sheet th,.sheet td{padding-left:4px;padding-right:4px}
  .reading p{font-size:20px;line-height:1.8}
  .sheet-pager a{font-size:15px}
 }
@@ -297,10 +346,12 @@ section::after{content:"";display:block;clear:both}
  .book{border:0;box-shadow:none;background:none}.spread{display:block;border:0;background:none}
  .page{box-shadow:none;padding:0}
  .chapter-tabs,.sheet-actions,.sheet-pager,.save-note{display:none!important}
+ .print-only{display:block!important;margin:10px 0 0!important}
  .sheet{border:0;background:none;padding:0;font-size:12pt}
  .sheet table{break-inside:auto}.sheet tr{break-inside:avoid}
  .sheet section{margin-top:20px;break-inside:avoid-page}
  .sheet input[type=checkbox]{print-color-adjust:exact;-webkit-print-color-adjust:exact}
  .sheet thead th{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+.nw{white-space:nowrap}
 .digits{font-family:Georgia,serif;font-weight:700}
