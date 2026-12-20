@@ -303,6 +303,18 @@ section::after{content:"";display:block;clear:both}
 
 .sheet tbody th.long-cell{white-space:normal;min-width:16em;line-height:1.45}
 
+.video-fig{margin:1.2em auto 1.4em;max-width:640px}
+.video-fig video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:4px;background:#1c1917;box-shadow:0 8px 18px #3a1b0a40;border:1px solid #c9ae80}
+.video-fig figcaption{margin-top:8px;text-align:center;font:italic 15px/1.4 Georgia,serif;color:var(--muted)}
+.chart.pron td{font:italic 17px/1.25 Georgia,serif;color:var(--ink);padding-left:6px;padding-right:6px}
+.chart.pron th[scope=row]{width:1%;padding-right:8px}
+.chart.pron thead th{padding-left:6px;padding-right:6px}
+.chart.pron caption i{font-style:italic}
+.charts-row .chart-note{margin-top:.5em}
+.note-box.rule-box{max-width:420px;margin-left:auto;margin-right:auto;text-align:center}
+.note-box.rule-box p:not(.note-head){font-size:19px;line-height:1.6}
+.chart.compare td{width:50%}
+
 /* Worksheet extras */
 .sheet h3.verb-title{margin:22px 0 0;font:italic 700 20px Georgia,serif;color:#12423e}
 .sheet thead tr+tr th{background:#1d5a53;font-size:13px}
