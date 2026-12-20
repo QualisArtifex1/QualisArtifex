@@ -2,360 +2,35 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chapter 1 Exercises | Latin Textbook</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #20201d;
-      --muted: #635f57;
-      --paper: #fffdf8;
-      --panel: #ffffff;
-      --line: #ddd6c8;
-      --accent: #8f2f2f;
-      --accent-dark: #6f2222;
-      --sage: #566f60;
-      --blue: #295f86;
-      --soft-gold: #fbf4e5;
-      --shadow: 0 18px 42px rgba(55, 43, 28, 0.12);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        linear-gradient(180deg, rgba(255, 253, 248, 0.95), rgba(255, 253, 248, 1)),
-        repeating-linear-gradient(90deg, rgba(191, 143, 53, 0.05) 0 1px, transparent 1px 34px);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 17px;
-      line-height: 1.55;
-    }
-
-    a {
-      color: var(--blue);
-      font-weight: 700;
-      text-underline-offset: 0.18em;
-    }
-
-    .page {
-      width: calc(100% - 32px);
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 30px 0 64px;
-    }
-
-    header {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 20px;
-      align-items: end;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 24px;
-      margin-bottom: 28px;
-    }
-
-    .kicker {
-      margin: 0 0 8px;
-      color: var(--accent-dark);
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    h1,
-    h2 {
-      font-family: "Trebuchet MS", Arial, sans-serif;
-      line-height: 1.12;
-      letter-spacing: 0;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(2.4rem, 8vw, 5rem);
-    }
-
-    .subtitle {
-      max-width: 700px;
-      margin: 14px 0 0;
-      color: var(--muted);
-      font-size: 1.08rem;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: flex-end;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      border: 1px solid var(--accent);
-      border-radius: 6px;
-      padding: 9px 15px;
-      background: var(--accent);
-      color: #fff;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 0.95rem;
-      font-weight: 800;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .button.secondary {
-      background: transparent;
-      color: var(--accent-dark);
-    }
-
-    main {
-      display: grid;
-      gap: 26px;
-    }
-
-    section {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.86);
-      box-shadow: var(--shadow);
-      padding: 22px;
-    }
-
-    h2 {
-      margin: 0 0 12px;
-      color: var(--accent-dark);
-      font-size: clamp(1.6rem, 5vw, 2.3rem);
-    }
-
-    p {
-      margin: 0 0 16px;
-    }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #fff;
-    }
-
-    table {
-      width: 100%;
-      min-width: 720px;
-      border-collapse: collapse;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 0.98rem;
-      line-height: 1.35;
-    }
-
-    th,
-    td {
-      border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 10px;
-      text-align: left;
-      vertical-align: middle;
-    }
-
-    th:last-child,
-    td:last-child {
-      border-right: 0;
-    }
-
-    tr:last-child td {
-      border-bottom: 0;
-    }
-
-    thead th {
-      background: var(--accent-dark);
-      color: #fff;
-      font-weight: 800;
-    }
-
-    tbody th {
-      background: #faf6ed;
-      font-weight: 800;
-    }
-
-    .example-row td,
-    .example-row th {
-      background: var(--soft-gold);
-      font-style: italic;
-    }
-
-    .word-cell {
-      width: 22%;
-      font-style: italic;
-      font-weight: 800;
-    }
-
-    .answer-cell {
-      width: 32%;
-    }
-
-    input[type="text"],
-    textarea {
-      width: 100%;
-      border: 1px solid #cfc6b6;
-      border-radius: 6px;
-      background: #fff;
-      color: var(--ink);
-      font: inherit;
-      padding: 8px 10px;
-    }
-
-    input[type="text"] {
-      min-height: 38px;
-    }
-
-    textarea {
-      min-height: 88px;
-      resize: vertical;
-    }
-
-    .check-cell {
-      width: 10%;
-      text-align: center;
-    }
-
-    input[type="checkbox"] {
-      width: 22px;
-      height: 22px;
-      accent-color: var(--accent);
-    }
-
-    .writing-table td {
-      width: 50%;
-    }
-
-    .note {
-      margin: 16px 0 0;
-      border-left: 5px solid var(--sage);
-      padding: 12px 14px;
-      background: #f5f8f6;
-      color: #37463d;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 0.95rem;
-    }
-
-    .print-only {
-      display: none;
-    }
-
-    @media (max-width: 760px) {
-      header {
-        grid-template-columns: 1fr;
-      }
-
-      .actions {
-        justify-content: flex-start;
-      }
-
-      section {
-        padding: 16px;
-      }
-    }
-
-    @media print {
-      body {
-        background: #fff;
-        font-size: 11pt;
-      }
-
-      .page {
-        width: 100%;
-        max-width: none;
-        padding: 0;
-      }
-
-      header,
-      section {
-        box-shadow: none;
-      }
-
-      header {
-        display: block;
-        margin-bottom: 14pt;
-        padding-bottom: 10pt;
-      }
-
-      .actions,
-      .note {
-        display: none;
-      }
-
-      section {
-        break-inside: avoid;
-        border: 1px solid #bbb;
-        margin-bottom: 12pt;
-        padding: 12pt;
-      }
-
-      h1 {
-        font-size: 26pt;
-      }
-
-      h2 {
-        font-size: 17pt;
-      }
-
-      table {
-        min-width: 0;
-        font-size: 9.5pt;
-      }
-
-      th,
-      td {
-        padding: 6pt;
-      }
-
-      input[type="text"],
-      textarea {
-        border: 0;
-        border-bottom: 1px solid #444;
-        border-radius: 0;
-        padding: 0 0 2pt;
-      }
-
-      input[type="checkbox"] {
-        print-color-adjust: exact;
-        -webkit-print-color-adjust: exact;
-      }
-
-      .print-only {
-        display: inline;
-      }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f2a27">
+  <title>Exercises · Chapter 1 · Latin Textbook · Qualis Artifex</title>
+  <link rel="stylesheet" href="../../theme/artifex.css">
+  <link rel="stylesheet" href="textbook.css?v=2026-12-20-6">
 </head>
-<body>
-  <div class="page">
-    <header>
-      <div>
-        <p class="kicker">Latin Textbook</p>
-        <h1>Chapter 1 Exercises</h1>
-        <p class="subtitle">Type directly into the answer boxes. When you are done, use Export Answers as PDF and choose Save as PDF in the print dialog.</p>
-      </div>
-      <div class="actions">
-        <a class="button secondary" href="chapter-1.html">Back to Chapter</a>
-        <button class="button" type="button" id="printAnswers">Export Answers as PDF</button>
-      </div>
-    </header>
-
-    <main>
-      <section aria-labelledby="exercise-1-1">
-        <h2 id="exercise-1-1">1.1</h2>
-        <p>Change each noun from singular to plural or plural to singular. If a word is not a vocabulary word, look it up here if you need to: <a href="http://archives.nd.edu/words.html">Dictionary</a>. Check the box to indicate the noun’s declension.</p>
-
-        <div class="table-wrap">
+<body class="qa-library textbook worksheet" data-chapter="1">
+<a class="skip" href="#sheet">Skip to the worksheet</a>
+<div class="qa-volume book">
+ <header class="topbar">
+  <a class="tb-btn" href="chapter-1.html">← <span>Chapter 1</span></a>
+  <div class="tb-brand"><span class="qa-brand">Qualis Artifex</span><small>Latin Textbook</small></div>
+  <a class="tb-btn" href="../../../index.html">Library</a>
+ </header>
+ <nav class="chapter-tabs" aria-label="Chapter 1 materials"><a href="chapter-1.html">Chapter 1</a><a href="chapter-1-practice-sentences.html">Practice Sentences</a><a href="chapter-1-narrative.html">Narrative</a><a href="chapter-1-exercises.html" aria-current="page">Exercises</a><a href="../latin-flash-cards.html?chapter=1">Flash Cards</a></nav>
+ <main class="sheet" id="sheet">
+  <header class="sheet-head">
+   <span class="running">Latin Textbook · Caput I</span>
+   <p class="opener-kicker">Chapter 1</p>
+   <h1>Exercises</h1>
+   <span class="qa-vine" aria-hidden="true"></span>
+   <p class="sheet-intro">Type directly into the boxes. When you are done, choose Print / Save as PDF and pick “Save as PDF” in the print window.</p>
+   <div class="sheet-actions"><button class="btn" type="button" id="printAnswers">Print / Save as PDF</button></div>
+   <p class="save-note">Your answers save automatically in this browser.</p>
+  </header>
+  <section aria-labelledby="exercise-1-1">
+   <h2 id="exercise-1-1"><span class="ex-no">1.1</span>Singular & Plural</h2>
+   <p>Change each noun from singular to plural or plural to singular. If a word is not a vocabulary word, look it up here if you need to: <a href="http://archives.nd.edu/words.html" target="_blank" rel="noopener">dictionary ↗</a>. Check the box to indicate the noun’s declension.</p>
+   <div class="table-wrap">
           <table>
             <thead>
               <tr>
@@ -390,13 +65,11 @@
             </tbody>
           </table>
         </div>
-      </section>
-
-      <section aria-labelledby="exercise-1-2">
-        <h2 id="exercise-1-2">1.2</h2>
-        <p>For each sentence change the entire sentence including the verb from singular to plural or plural to singular as needed.</p>
-
-        <div class="table-wrap">
+  </section>
+  <section aria-labelledby="exercise-1-2">
+   <h2 id="exercise-1-2"><span class="ex-no">1.2</span>Whole Sentences</h2>
+   <p>For each sentence change the entire sentence including the verb from singular to plural or plural to singular as needed.</p>
+   <div class="table-wrap">
           <table>
             <thead>
               <tr>
@@ -422,14 +95,12 @@
             </tbody>
           </table>
         </div>
-      </section>
-
-      <section aria-labelledby="exercise-1-3">
-        <h2 id="exercise-1-3">1.3</h2>
-        <p>For each noun indicate the gender by checking off the box. Some of these words are NOT vocabulary words. Use this <a href="http://archives.nd.edu/words.html">link</a> to help or use any Latin dictionary.</p>
-
-        <div class="table-wrap">
-          <table>
+  </section>
+  <section aria-labelledby="exercise-1-3">
+   <h2 id="exercise-1-3"><span class="ex-no">1.3</span>Gender</h2>
+   <p>For each noun indicate the gender by checking off the box. Some of these words are NOT vocabulary words. Use this <a href="http://archives.nd.edu/words.html" target="_blank" rel="noopener">link ↗</a> to help or use any Latin dictionary.</p>
+   <div class="table-wrap">
+          <table class="gender">
             <thead>
               <tr>
                 <th scope="col">Noun</th>
@@ -457,13 +128,11 @@
             </tbody>
           </table>
         </div>
-      </section>
-
-      <section aria-labelledby="exercise-1-4">
-        <h2 id="exercise-1-4">1.4</h2>
-        <p>Create your own linking sentences in Latin and translate them. You could also create the sentences and swap with a partner to translate each others. Try to create two sentences using singular nouns and two sentences using plurals.</p>
-
-        <div class="table-wrap">
+  </section>
+  <section aria-labelledby="exercise-1-4">
+   <h2 id="exercise-1-4"><span class="ex-no">1.4</span>Your Own Sentences</h2>
+   <p>Create your own linking sentences in Latin and translate them. You could also create the sentences and swap with a partner to translate each other’s. Try to create two sentences using singular nouns and two sentences using plurals.</p>
+   <div class="table-wrap">
           <table class="writing-table">
             <thead>
               <tr>
@@ -472,19 +141,21 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><textarea aria-label="Latin sentence 1"></textarea></td><td><textarea aria-label="English translation 1"></textarea></td></tr>
-              <tr><td><textarea aria-label="Latin sentence 2"></textarea></td><td><textarea aria-label="English translation 2"></textarea></td></tr>
-              <tr><td><textarea aria-label="Latin sentence 3"></textarea></td><td><textarea aria-label="English translation 3"></textarea></td></tr>
-              <tr><td><textarea aria-label="Latin sentence 4"></textarea></td><td><textarea aria-label="English translation 4"></textarea></td></tr>
+              <tr><td><textarea data-grow rows="2" aria-label="Latin sentence 1"></textarea></td><td><textarea data-grow rows="2" aria-label="English translation 1"></textarea></td></tr>
+              <tr><td><textarea data-grow rows="2" aria-label="Latin sentence 2"></textarea></td><td><textarea data-grow rows="2" aria-label="English translation 2"></textarea></td></tr>
+              <tr><td><textarea data-grow rows="2" aria-label="Latin sentence 3"></textarea></td><td><textarea data-grow rows="2" aria-label="English translation 3"></textarea></td></tr>
+              <tr><td><textarea data-grow rows="2" aria-label="Latin sentence 4"></textarea></td><td><textarea data-grow rows="2" aria-label="English translation 4"></textarea></td></tr>
             </tbody>
           </table>
         </div>
-      </section>
-    </main>
-  </div>
-
-  <script>
-    const storageKey = "chapter-1-exercises-answers";
+  </section>
+  <nav class="sheet-pager" aria-label="Chapter 1 materials"><a href="chapter-1-narrative.html"><small>Previous</small>← Narrative</a><a class="next" href="../latin-flash-cards.html?chapter=1"><small>Next</small>Flash Cards →</a></nav>
+  <p class="colophon">Caput I</p>
+ </main>
+</div>
+<script>
+'use strict';
+const storageKey = "chapter-1-exercises-answers";
     const fields = () => Array.from(document.querySelectorAll("input, textarea"));
 
     function saveAnswers() {
@@ -494,11 +165,12 @@
         }
         return { type: field.type, value: field.value };
       });
-      localStorage.setItem(storageKey, JSON.stringify(answers));
+      try { localStorage.setItem(storageKey, JSON.stringify(answers)); } catch {}
     }
 
     function restoreAnswers() {
-      const saved = localStorage.getItem(storageKey);
+      let saved = null;
+try { saved = localStorage.getItem(storageKey); } catch {}
       if (!saved) return;
       try {
         JSON.parse(saved).forEach((answer, index) => {
@@ -523,7 +195,11 @@
       saveAnswers();
       window.print();
     });
-  </script>
+  
+// Grow each answer box to fit what is typed.
+const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+document.querySelectorAll('textarea[data-grow]').forEach(t=>{grow(t);t.addEventListener('input',()=>grow(t))});
+</script>
 <script src="erase-answers.js?v=20261123-1" defer></script>
 </body>
 </html>

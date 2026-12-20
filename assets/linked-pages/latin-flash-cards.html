@@ -675,4 +675,10 @@ quizRestart.addEventListener('click', () => startQuiz(quiz.mode));
 
 $('retry').onclick=()=>study(quiz.cards.filter(c=>errors.has(c.id)));
 home();
+// Deep link from a textbook chapter: latin-flash-cards.html?chapter=N opens that chapter's study setup.
+{const ch=new URLSearchParams(location.search).get('chapter');
+ if(ch&&chapters[ch]){
+  for(const el of document.querySelectorAll('#chapters input'))el.checked=el.value===ch;
+  $('continue').click();
+ }}
 </script></body></html>
