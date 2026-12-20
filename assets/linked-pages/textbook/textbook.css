@@ -201,7 +201,7 @@ section::after{content:"";display:block;clear:both}
 .abl{color:#b0397a;font-weight:700}
 .chart tr.abl-row td{color:#b0397a}
 .chart tr.abl-row th{color:var(--ink)}
-.stem{color:#b5651d;font-weight:700}
+.stem{color:#0f766e;font-weight:700}
 .plate.wide{flex-basis:560px}
 .plate.wide img{aspect-ratio:auto}
 .formula{text-align:center;font:bold 15px Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#7b261b}
@@ -234,6 +234,14 @@ section::after{content:"";display:block;clear:both}
 .annotate-btn:hover,.annotate-btn:focus-visible{background:#0b2c29}
 .annotate-btn span{font-size:17px}
 @media print{.annotate-btn{display:none!important}}
+
+.dat{color:#c45f00;font-weight:700}
+.chart tr.dat-row td{color:#c45f00}
+.chart tr.dat-row th{color:var(--ink)}
+.chart tr.lead-row td{font-size:25px}
+.vb{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.english-ex{text-align:center;font:italic 21px Georgia,serif;color:#3a2314;margin:.5em auto!important}
+.float figcaption{margin-top:6px;font:italic 14px/1.4 Georgia,serif;color:var(--muted);text-align:center}
 
 /* Worksheet extras */
 .sheet h3.verb-title{margin:22px 0 0;font:italic 700 20px Georgia,serif;color:#12423e}
