@@ -315,6 +315,18 @@ section::after{content:"";display:block;clear:both}
 .note-box.rule-box p:not(.note-head){font-size:19px;line-height:1.6}
 .chart.compare td{width:50%}
 
+.h-aside{display:block;font:italic 400 .55em Georgia,serif;color:var(--muted);letter-spacing:0;margin-top:4px}
+.agree{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:1.1em auto 1.3em;padding:14px 16px;background:#fffaf0;border:1px solid #c9ae80;border-radius:3px;max-width:620px}
+.agree-word{display:flex;flex-direction:column;align-items:center;min-width:96px}
+.agree-word i{font:italic 700 23px Georgia,serif}
+.agree-word small,.agree-checks small{font:bold 11px Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.agree-checks{display:flex;flex-direction:column;gap:5px;padding:0 14px;border-left:1px dashed #c9ae80;border-right:1px dashed #c9ae80}
+.agree-checks span{font:bold 16px Georgia,serif}
+.agree-checks small{margin-left:6px;font-weight:400;letter-spacing:.06em}
+.agree .ok{color:#2f7d32}
+.agree .no{color:#9a2b1f}
+@media (max-width:560px){.agree-checks{border:0;border-top:1px dashed #c9ae80;border-bottom:1px dashed #c9ae80;padding:8px 0;order:3;width:100%;align-items:center}.agree-word{order:1}.agree-word+.agree-checks+.agree-word{order:2}}
+
 /* Worksheet extras */
 .sheet h3.verb-title{margin:22px 0 0;font:italic 700 20px Georgia,serif;color:#12423e}
 .sheet thead tr+tr th{background:#1d5a53;font-size:13px}
