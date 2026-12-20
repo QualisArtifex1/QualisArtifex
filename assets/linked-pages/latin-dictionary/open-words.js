@@ -1,7 +1,7 @@
 const DATA_ROOT = "./open-words";
 // Keep browser caches from pairing a newly deployed parser with stale data.
 // Bump this whenever the bundled dictionary engine or its data contract changes.
-const ENGINE_ASSET_VERSION = "2026-08-12-2";
+const ENGINE_ASSET_VERSION = "2026-12-20-1";
 const PARTS = {
   N: "noun",
   V: "verb",
@@ -246,6 +246,7 @@ function formatPronounLemma(word) {
   if (declension === 6) return `${first}e, ${first}a, ${first}${variant === 2 ? "um" : "ud"}`;
   return "";
 }
+export const SUM_LEMMA = "sum, esse, fui, futurus";
 function formatLemma(word, inflections) {
   const rawParts = (word.parts ?? [word.orth]).map((part) => part.trim());
   const parts = rawParts.filter(Boolean);
@@ -271,7 +272,7 @@ function formatLemma(word, inflections) {
     const deponent = flag === "DEP";
     const semiDeponent = flag === "SEMIDEP";
     const impersonal = flag === "IMPERS";
-    if (flag === "TO_BE") return "sum, esse, fui, futurus";
+    if (flag === "TO_BE") return SUM_LEMMA;
     if (flag === "TO_BEING") return "possum, posse, potui";
     const presentForm = impersonal ? "PRES ACTIVE IND 3 S" : deponent ? "PRES PASSIVE IND 1 S" : "PRES ACTIVE IND 1 S";
     const infinitiveForm = deponent ? "PRES PASSIVE INF 0 X" : "PRES ACTIVE INF 0 X";
@@ -371,7 +372,11 @@ function normalizeExactWord(word) {
   const pronoun = word.pos === "P" && word.form?.startsWith("RON ");
   const adjective = word.pos === "A" && word.form?.startsWith("DJ");
   if (!pronoun && !adjective) {
-    if (word.pos === "V" && normalize(word.orth) === "sum") return { ...word, lemma: "sum, esse, fui, futurus" };
+    // The irregular table gives full forms without stems. Never attach regular endings.
+    if (word.pos === "V" && !word.lemma && (normalize(word.orth) === "sum" ||
+        (word.id == null && word.senses?.[0] === "to be, exist" && !word.parts?.length))) {
+      return { ...word, lemma: SUM_LEMMA };
+    }
     return word;
   }
   const tokens = word.form.trim().split(/\s+/);

@@ -1,4 +1,4 @@
-import { lookupLatinWord } from "./open-words.js?v=2026-08-12-2";
+import { lookupLatinWord, SUM_LEMMA } from "./open-words.js?v=2026-12-20-1";
 
 const SAMPLE = "Gallia est omnis divisa in partes tres.";
 const STORAGE_KEY = "latin-dictionary-study-list";
@@ -27,7 +27,9 @@ let savedEntries = loadSavedEntries();
 
 function loadSavedEntries() {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return saved.map(item => item.meaning === "to be, exist" && String(item.id).includes("-V-")
+      && /^([a-z]+)o, \1ere$/.test(item.lemma) ? { ...item, lemma: SUM_LEMMA } : item);
   } catch {
     return [];
   }
