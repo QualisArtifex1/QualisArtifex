@@ -344,6 +344,13 @@ section::after{content:"";display:block;clear:both}
 .ending-key thead th{font:bold 12px Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .ending-key b{color:#6b3fa0}
 
+.fig-center{margin:1.2em auto 1.4em;max-width:480px;text-align:center}
+.fig-center img{display:block;width:100%;height:auto}
+.fig-center img.multiply{mix-blend-mode:multiply}
+.fig-center figcaption{margin-top:6px;font:italic 15px/1.4 Georgia,serif;color:var(--muted)}
+
+@media (max-width:560px){.chart.pron tr.here td,.chart.pron td{font-size:15px;padding-left:3px;padding-right:3px}.chart.pron th[scope=row]{padding-left:6px;padding-right:4px}}
+
 /* Worksheet extras */
 .sheet h3.verb-title{margin:22px 0 0;font:italic 700 20px Georgia,serif;color:#12423e}
 .sheet thead tr+tr th{background:#1d5a53;font-size:13px}
