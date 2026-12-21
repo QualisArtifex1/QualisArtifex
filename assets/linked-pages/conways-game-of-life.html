@@ -56,6 +56,21 @@
     .hud-tools button{background:rgba(7,14,18,.72);backdrop-filter:blur(14px);min-width:44px;padding:8px 10px;font-size:1.05rem}
     .toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(7,14,18,.85);border:1px solid rgba(129,244,216,.25);border-radius:999px;padding:10px 14px;color:#dff8ff;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transition:opacity .2s,bottom .2s;pointer-events:none;font-size:.86rem;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
     .toast.show{opacity:1;bottom:24px}
+    .hud-card .mini,.hud-tools button{white-space:nowrap}
+    .hud-tools button.learn{font-size:.85rem;padding:8px 12px;color:#fff5d7;border-color:rgba(255,209,102,.45)}
+    .lesson{position:absolute;z-index:4;top:68px;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 28px));background:rgba(9,17,22,.93);border:1px solid rgba(255,209,102,.35);border-radius:20px;padding:12px 16px 12px;box-shadow:0 18px 50px rgba(0,0,0,.5);backdrop-filter:blur(16px);max-height:calc(100% - 90px);overflow:auto}
+    .lesson[hidden]{display:none}
+    .lesson-top{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:750}
+    .lesson-top button{min-height:36px;min-width:36px;padding:4px 8px;border:0;background:transparent;color:var(--muted);font-size:1rem}
+    .lesson h2{margin:2px 0 6px;font-size:1.15rem;line-height:1.2}
+    .lesson p{margin:0 0 8px;font-size:.93rem;line-height:1.45;color:#d4eaf0}
+    .lesson .lesson-ask{color:#fff5d7;font-weight:650}
+    .lesson .lesson-after{background:rgba(129,244,216,.1);border:1px solid rgba(129,244,216,.35);border-radius:12px;padding:8px 10px;color:#eafffb}
+    .lesson b{color:#fff}
+    .lesson-nav{display:grid;grid-template-columns:52px 1fr auto;gap:8px;margin-top:4px}
+    .lesson-nav button{min-height:44px}
+    .lesson-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+    .lesson-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2)}.lesson-dots i.on{background:var(--gold)}
     .dock,.sheet-head,.scrim,.mobileOnly{display:none}
     button,select,input,.dock{touch-action:manipulation;-webkit-touch-callout:none}
     .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -67,6 +82,11 @@
       main{position:absolute;inset:0;border-radius:0;border:0;box-shadow:none}
       .hud{top:max(10px,env(safe-area-inset-top));left:10px;right:10px}
       .hud-card .desk{display:none}
+      .lesson{top:calc(max(10px,env(safe-area-inset-top)) + 58px);padding:10px 14px;max-height:calc(100% - 180px)}
+      .lesson h2{font-size:1.05rem}.lesson p{font-size:.9rem;margin-bottom:6px}
+      .lesson-dots{display:none}
+      .hud-tools{gap:5px}.hud-tools button{min-width:40px;padding:8px}
+      .hud-card{padding:7px 10px}.hud-card .mini{font-size:.7rem}
       .mobileOnly{display:block}
       .dock{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;position:absolute;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;padding:6px;border-radius:20px;background:rgba(9,17,22,.88);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(16px);box-shadow:0 10px 40px rgba(0,0,0,.5)}
       .dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:4px 2px;border-radius:14px;font-size:1.1rem;line-height:1}
@@ -171,6 +191,10 @@
         <p class="hint">Import a saved board or an RLE pattern file, like the ones on LifeWiki.</p>
       </div>
 
+      <div class="section">
+        <button id="learnBtn2" style="width:100%">🎓 Learn the rules, step by step</button>
+      </div>
+
       <div class="section mini desktopOnly">
         <b>Shortcuts:</b> <span class="kbd">Enter</span> start/stop · <span class="kbd">.</span> step · <span class="kbd">Ctrl Z</span> undo · <span class="kbd">C</span> clear · <span class="kbd">R</span> rotate · <span class="kbd">F</span> flip · <span class="kbd">1–5</span> tools · <span class="kbd">+</span>/<span class="kbd">−</span> zoom
       </div>
@@ -185,12 +209,26 @@
           <button id="undoBtn" title="Undo (Ctrl Z)" aria-label="Undo" disabled>↶</button>
           <button id="redoBtn" title="Redo (Ctrl Shift Z)" aria-label="Redo" disabled>↷</button>
           <button id="fitBtn2" title="Fit live cells" aria-label="Fit live cells">⤢</button>
+          <button id="learnBtn" class="learn" title="Step-by-step lessons on the rules">🎓 Learn</button>
         </div>
       </div>
+      <section class="lesson" id="lesson" hidden aria-live="polite" aria-label="Lesson">
+        <div class="lesson-top"><span id="lessonCount">Lesson 1 of 7</span><button id="lessonClose" aria-label="Close lessons">✕</button></div>
+        <h2 id="lessonTitle"></h2>
+        <p id="lessonBody"></p>
+        <p class="lesson-ask" id="lessonAsk"></p>
+        <p class="lesson-after" id="lessonAfter" hidden></p>
+        <div class="lesson-nav">
+          <button id="lessonPrev" aria-label="Previous lesson">‹</button>
+          <button id="lessonDo" class="primary"></button>
+          <button id="lessonNext">Next ›</button>
+        </div>
+        <div class="lesson-dots" id="lessonDots" aria-hidden="true"></div>
+      </section>
       <div class="toast" id="toast" role="status">Ready</div>
     </main>
 
-    <nav class="dock" aria-label="Main controls">
+    <nav class="dock" id="dock" aria-label="Main controls">
       <button id="dockRun" class="primary" aria-label="Start">▶<small>Start</small></button>
       <button id="dockStep" aria-label="Step one generation">›<small>Step</small></button>
       <button data-dock-tool="draw" class="active">✎<small>Draw</small></button>
@@ -450,7 +488,7 @@
     gesture = { d:Math.hypot(a.x-b.x, a.y-b.y) || 1, mx:(a.x+b.x)/2, my:(a.y+b.y)/2, size:cellSize, camX, camY };
   }
   stage.addEventListener('pointerdown', e => {
-    if(e.target.closest('.hud-tools, .hud-card')) return;
+    if(e.target.closest('.hud-tools, .hud-card, .lesson')) return;
     try{ stage.setPointerCapture(e.pointerId); }catch{}
     const p = local(e); pointers.set(e.pointerId, p);
     if(pointers.size === 2){
@@ -539,9 +577,12 @@
     if(!live.size) return center();
     let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
     for(const k of live){ const x = KX(k), y = KY(k); if(x<minX)minX=x; if(x>maxX)maxX=x; if(y<minY)minY=y; if(y>maxY)maxY=y; }
-    const w = maxX-minX+1, h = maxY-minY+1, bottomPad = phone.matches ? 90 : 0;
-    cellSize = Math.max(3, Math.min(40, Math.floor(Math.min(W/(w+6), (H-bottomPad-60)/(h+6)))));
-    camX = minX - (W/cellSize - w)/2; camY = minY - ((H-bottomPad+30)/cellSize - h)/2; dirty = true;
+    const w = maxX-minX+1, h = maxY-minY+1, maxSize = typeof arguments[0] === 'number' ? arguments[0] : 40;
+    const card = $('lesson').hidden ? null : $('lesson').getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    const top = card ? card.bottom - sr.top + 8 : 64, bottom = phone.matches ? H - ($('dock').getBoundingClientRect().top - sr.top) + 8 : 12;
+    const room = Math.max(80, H - top - bottom), margin = phone.matches ? 3 : 6;
+    cellSize = Math.max(3, Math.min(maxSize, Math.floor(Math.min(W/(w+margin), room/(h+margin)))));
+    camX = minX - (W/cellSize - w)/2; camY = minY - (top + (room - h*cellSize)/2)/cellSize; dirty = true;
   }
 
   // Save & share
@@ -653,10 +694,95 @@
     else if(k === 'f') $('flipBtn').click();
     else if(e.key === '+' || e.key === '=') zoomAt(W/2, H/2, cellSize*1.2);
     else if(e.key === '-' || e.key === '_') zoomAt(W/2, H/2, cellSize/1.2);
-    else if(k === 'escape') closeSheet();
+    else if(k === 'escape'){ closeSheet(); closeLesson(); }
     else if('12345'.includes(e.key) && e.key) setTool(['draw','erase','toggle','pattern','pan'][Number(e.key)-1]);
   });
   addEventListener('keyup', e => { if(e.code === 'Space'){ spaceDown = false; stage.classList.toggle('panning', tool === 'pan'); } });
+  // ---------- Lessons ----------
+  // Each board was checked by simulation, so what the lesson promises is what happens.
+  const LESSONS = [
+    { title:'Every cell counts its neighbors',
+      body:'Each square is a cell, alive (lit) or dead (dark). Every cell has <b>8 neighbors</b>: the squares touching it on the sides and corners. All cells change at once, one generation at a time.',
+      ask:'A cell with <b>0 or 1</b> live neighbors dies of loneliness. Predict: which of these cells will still be alive after one step?',
+      cells:[[0,0],[4,0],[5,0]], act:'Step once', steps:1,
+      after:'All three died. The lone cell had no neighbors, and each cell in the pair had only one.' },
+    { title:'Three neighbors bring a birth',
+      body:'An empty square with <b>exactly 3</b> live neighbors comes to life.',
+      ask:'Find the empty square that touches all three of these cells. What happens to it?',
+      cells:[[0,0],[1,0],[0,1]], act:'Step once', steps:1,
+      after:'The empty corner was born. Now every cell has 3 neighbors, so this <b>block</b> will never change. A shape like this is called a <b>still life</b>.' },
+    { title:'Crowding kills',
+      body:'A live cell with <b>4 or more</b> neighbors dies of overcrowding. A live cell with <b>2 or 3</b> survives.',
+      ask:'Count for this square. The middle cell has 8 neighbors and the edge cells have 5. The corners have 3. Which cells survive?',
+      cells:[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]], act:'Step once', steps:1,
+      after:'Only the four corners survived. The middle and edges were crowded out, and four new cells were born outside the square.' },
+    { title:'Shapes that repeat',
+      body:'Those are all the rules. <b>Fewer than 2</b> neighbors: die. <b>2 or 3</b>: survive. <b>More than 3</b>: die. <b>Exactly 3</b> around an empty square: birth.',
+      ask:'This is a blinker. Draw in your head what it will look like after one step, then check.',
+      cells:[[0,0],[1,0],[2,0]], act:'Step once', steps:1, again:true,
+      after:'It turned on its side. Step again and it turns back. A shape that repeats is an <b>oscillator</b>.' },
+    { title:'Shapes that travel',
+      body:'Some shapes rebuild themselves one square over. This 5-cell shape is the famous <b>glider</b>.',
+      ask:'Watch it for 4 steps. Where does it end up?',
+      cells:[[1,0],[2,1],[0,2],[1,2],[2,2]], act:'Step 4 times', steps:4, again:true,
+      after:'After 4 steps it has the same shape, moved one square down and one to the right. It will keep going forever. Shapes that move are called <b>spaceships</b>.' },
+    { title:'Small start, big story',
+      body:'This is the <b>R-pentomino</b>: just 5 cells.',
+      ask:'Make a guess: how many generations will it keep changing before it settles down?',
+      cells:[[1,0],[2,0],[0,1],[1,1],[1,2]], act:'Run it', run:true,
+      after:'It keeps changing for <b>1,103 generations</b> and ends with 116 cells, including 6 gliders flying off forever. Simple rules can make very complicated behavior.' },
+    { title:'Your turn',
+      body:'Now you know the rules. Try to design a shape that never changes, one that repeats, or one that travels.',
+      ask:'Clear the board, draw with Draw, then press Start. The Shapes list has more ideas to stamp down and study.',
+      cells:null, act:'Clear the board', clear:true,
+      after:'Have fun! Undo (↶) brings back anything you didn’t mean to change.' }
+  ];
+  let lessonIx = 0, lessonTimer = null;
+  function showLesson(i){
+    lessonIx = Math.max(0, Math.min(LESSONS.length-1, i));
+    const L = LESSONS[lessonIx]; L._done = false;
+    clearInterval(lessonTimer); if(running) setRunning(false);
+    closeSheet(); $('lesson').hidden = false;
+    $('lessonCount').textContent = 'Lesson ' + (lessonIx+1) + ' of ' + LESSONS.length;
+    $('lessonTitle').textContent = L.title; $('lessonBody').innerHTML = L.body; $('lessonAsk').innerHTML = L.ask;
+    $('lessonAfter').hidden = true; $('lessonAfter').innerHTML = L.after;
+    $('lessonDo').textContent = L.act; $('lessonDo').disabled = false;
+    $('lessonPrev').disabled = lessonIx === 0;
+    $('lessonNext').textContent = lessonIx === LESSONS.length-1 ? 'Finish' : 'Next ›';
+    $('lessonDots').innerHTML = LESSONS.map((_,j) => '<i' + (j === lessonIx ? ' class="on"' : '') + '></i>').join('');
+    if(L.cells){
+      snapshot();
+      if(rule.id !== 'B3/S23'){ rule = parseRule('B3/S23'); $('ruleSelect').value = 'B3/S23'; }
+      $('wrapToggle').checked = false;
+      live = new Set(L.cells.map(([x,y]) => K(x,y))); newborn = new Set(); generation = 0; history = []; edited();
+      setTool('draw');
+      requestAnimationFrame(() => { fitLive(phone.matches ? 30 : 36); if(L.run){ zoomAt(W/2, H/2, phone.matches ? 6 : 9); } });
+    }
+  }
+  function lessonAction(){
+    const L = LESSONS[lessonIx];
+    if(L.clear){ clearBoard(); $('lessonAfter').hidden = false; return; }
+    if(L.run){
+      if(running){ setRunning(false); $('lessonDo').textContent = 'Keep running'; return; }
+      speed = 40; $('speed').value = 40; setRunning(true); $('lessonDo').textContent = 'Pause';
+      const watch = setInterval(() => {
+        if(LESSONS[lessonIx] !== L){ clearInterval(watch); return; }
+        if(generation >= 1103 && $('lessonAfter').hidden){ $('lessonAfter').hidden = false; setRunning(false); $('lessonDo').textContent = 'Keep running'; fitLive(phone.matches ? 30 : 36); clearInterval(watch); }
+      }, 200);
+      lessonTimer = watch; return;
+    }
+    let n = L.steps; $('lessonDo').disabled = true;
+    const tick = () => { doStep(); if(--n <= 0){ clearInterval(lessonTimer); $('lessonAfter').hidden = false; $('lessonDo').disabled = false; if(L.again) $('lessonDo').textContent = L.steps > 1 ? 'Step 4 more' : 'Step again'; else $('lessonDo').textContent = 'Start over'; L._done = true; } };
+    if(L._done && !L.again){ L._done = false; showLesson(lessonIx); return; }
+    tick(); if(n > 0) lessonTimer = setInterval(tick, 550);
+  }
+  function closeLesson(){ clearInterval(lessonTimer); $('lesson').hidden = true; dirty = true; }
+  $('learnBtn').onclick = $('learnBtn2').onclick = () => $('lesson').hidden ? showLesson(lessonIx) : closeLesson();
+  $('lessonClose').onclick = closeLesson;
+  $('lessonPrev').onclick = () => showLesson(lessonIx - 1);
+  $('lessonNext').onclick = () => lessonIx === LESSONS.length-1 ? closeLesson() : showLesson(lessonIx + 1);
+  $('lessonDo').onclick = lessonAction;
+
   // Size the page to the part of the screen the browser really shows, so its toolbars never cover the controls.
   function fitViewport(){
     const h = Math.round(window.visualViewport ? visualViewport.height : innerHeight);
@@ -668,10 +794,16 @@
   addEventListener('resize', () => { fitViewport(); resize(); refreshThumbs(); });
   addEventListener('orientationchange', () => setTimeout(() => { fitViewport(); resize(); }, 300));
 
-  // Start-up: a shared board from the link, or a glider gun to watch
+  // Start-up: a shared board from the link; otherwise a glider gun on wide screens
+  // and a pulsar on phones, where the gun would be too small to see or tap.
   buildShapeList(); resize(); syncUndo();
   loadFromHash().then(found => {
-    if(!found){ for(const [dx,dy] of shapePoints('Gosper Glider Gun', 0, false)) setCell(dx-18, dy-4, true); fitLive(); }
+    if(!found){
+      if(phone.matches){ for(const [dx,dy] of shapePoints('Pulsar', 0, false)) setCell(dx-6, dy-6, true); fitLive(22); }
+      else { for(const [dx,dy] of shapePoints('Gosper Glider Gun', 0, false)) setCell(dx-18, dy-4, true); fitLive(); }
+      let seen = false; try{ seen = localStorage.getItem('life-learn-seen'); localStorage.setItem('life-learn-seen','1'); }catch{}
+      if(!seen) setTimeout(() => toast('New to the Game of Life? Tap 🎓 Learn'), 700);
+    }
     updateStats(); setTool('draw');
   });
   requestAnimationFrame(loop);
