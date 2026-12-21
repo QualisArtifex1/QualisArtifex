@@ -57,28 +57,30 @@
     .toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(7,14,18,.85);border:1px solid rgba(129,244,216,.25);border-radius:999px;padding:10px 14px;color:#dff8ff;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transition:opacity .2s,bottom .2s;pointer-events:none;font-size:.86rem;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
     .toast.show{opacity:1;bottom:24px}
     .dock,.sheet-head,.scrim,.mobileOnly{display:none}
+    button,select,input,.dock{touch-action:manipulation;-webkit-touch-callout:none}
     .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
     /* Phones and small tablets: full-screen board, a dock of main controls, and the panel as a bottom sheet */
     @media (max-width:900px){
-      .app{display:block;padding:0;height:100dvh}
-      main{position:fixed;inset:0;border-radius:0;border:0;box-shadow:none}
+      html,body{height:var(--vh,100dvh)}
+      .app{display:block;position:relative;padding:0;height:var(--vh,100dvh);overflow:hidden}
+      main{position:absolute;inset:0;border-radius:0;border:0;box-shadow:none}
       .hud{top:max(10px,env(safe-area-inset-top));left:10px;right:10px}
       .hud-card .desk{display:none}
       .mobileOnly{display:block}
-      .dock{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;position:fixed;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:5;padding:6px;border-radius:20px;background:rgba(9,17,22,.88);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(16px);box-shadow:0 10px 40px rgba(0,0,0,.5)}
+      .dock{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;position:absolute;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;padding:6px;border-radius:20px;background:rgba(9,17,22,.88);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(16px);box-shadow:0 10px 40px rgba(0,0,0,.5)}
       .dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:4px 2px;border-radius:14px;font-size:1.1rem;line-height:1}
       .dock button small{font-size:.62rem;font-weight:700;color:#bcd6dd;letter-spacing:.02em}
       .dock button.active{background:rgba(129,244,216,.16);border-color:rgba(129,244,216,.6)}
       .dock button.primary small{color:#041215}
       .toast{bottom:calc(84px + env(safe-area-inset-bottom))}.toast.show{bottom:calc(90px + env(safe-area-inset-bottom))}
-      aside{position:fixed;left:0;right:0;bottom:0;z-index:7;max-height:78dvh;border-radius:22px 22px 0 0;padding:0 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .26s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+      aside{position:absolute;left:0;right:0;bottom:0;z-index:7;max-height:calc(var(--vh,100dvh) * .8);border-radius:22px 22px 0 0;padding:0 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .26s cubic-bezier(.2,.8,.2,1);visibility:hidden}
       aside.open{transform:none;visibility:visible}
       .sheet-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1;padding:10px 0 8px;background:linear-gradient(180deg,rgba(18,31,40,1) 75%,rgba(18,31,40,0))}
       .sheet-head::before{content:"";position:absolute;left:50%;top:6px;width:42px;height:5px;margin-left:-21px;border-radius:3px;background:rgba(255,255,255,.25)}
       .sheet-head b{font-size:1rem;padding-top:6px}
       .sheet-head button{padding:6px 14px;margin-top:6px}
-      .scrim{display:block;position:fixed;inset:0;z-index:6;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s}
+      .scrim{display:block;position:absolute;inset:0;z-index:6;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s}
       .scrim.open{opacity:1;pointer-events:auto}
       .brand,.desktopOnly{display:none}
       .shapes{grid-template-columns:repeat(4,1fr)}
@@ -655,7 +657,16 @@
     else if('12345'.includes(e.key) && e.key) setTool(['draw','erase','toggle','pattern','pan'][Number(e.key)-1]);
   });
   addEventListener('keyup', e => { if(e.code === 'Space'){ spaceDown = false; stage.classList.toggle('panning', tool === 'pan'); } });
-  addEventListener('resize', () => { resize(); refreshThumbs(); });
+  // Size the page to the part of the screen the browser really shows, so its toolbars never cover the controls.
+  function fitViewport(){
+    const h = Math.round(window.visualViewport ? visualViewport.height : innerHeight);
+    document.documentElement.style.setProperty('--vh', h + 'px');
+    window.scrollTo(0, 0);
+  }
+  fitViewport();
+  window.visualViewport?.addEventListener('resize', () => { fitViewport(); resize(); });
+  addEventListener('resize', () => { fitViewport(); resize(); refreshThumbs(); });
+  addEventListener('orientationchange', () => setTimeout(() => { fitViewport(); resize(); }, 300));
 
   // Start-up: a shared board from the link, or a glider gun to watch
   buildShapeList(); resize(); syncUndo();
