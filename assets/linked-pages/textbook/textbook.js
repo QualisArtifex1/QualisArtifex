@@ -3,7 +3,7 @@
 // reading progress, and the end-of-chapter comprehension quiz.
 (()=>{
 const $=id=>document.getElementById(id);
-const body=document.body,current=+body.dataset.chapter||1,count=+body.dataset.chapters||20;
+const body=document.body,current=+body.dataset.chapter||0,count=+body.dataset.chapters||20;
 
 // ---------- Chapter menu ----------
 const menu=$('chapter-menu');
@@ -13,11 +13,21 @@ if(menu)for(let n=1;n<=count;n++){
  if(n===current)a.setAttribute('aria-current','page');
  li.append(a);menu.append(li);
 }
+// The index and the four reviews, after the chapter numbers.
+if(menu){
+ const here=location.pathname.split('/').pop();
+ [['topics.html','Index of Topics'],['review-1.html','Review I · Ch 1–5'],['review-2.html','Review II · Ch 6–10'],['review-3.html','Review III · Ch 11–15'],['review-4.html','Review IV · Ch 16–20'],['build-review.html','Build a Review']].forEach(([h,t],i)=>{
+  const li=document.createElement('li'),a=document.createElement('a');
+  li.className='menu-extra'+(i===0?' first':'');a.href=h;a.textContent=t;
+  if(h===here)a.setAttribute('aria-current','page');
+  li.append(a);menu.append(li);
+ });
+}
 const chapters=document.querySelector('.chapters');
 document.addEventListener('click',e=>{if(chapters&&chapters.open&&!chapters.contains(e.target))chapters.open=false});
 
 // ---------- Contents drawer (narrow screens) ----------
-const toc=$('toc'),btn=$('contents-btn');let scrim=null;
+const toc=$('toc')||document.createElement('nav'),btn=$('contents-btn');let scrim=null;
 function drawer(open){
  toc.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));
  if(open){scrim=document.createElement('div');scrim.className='toc-scrim';scrim.onclick=()=>drawer(false);toc.before(scrim);toc.querySelector('a').focus()}
@@ -35,8 +45,9 @@ document.addEventListener('keydown',e=>{
 const links=[...toc.querySelectorAll('ol a[href^="#"]')];
 const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
 function spy(){
+ if(!sections.length)return;
  const y=window.scrollY+window.innerHeight*.3;let active=sections[0];
- for(const s of sections)if(s.offsetTop<=y)active=s;
+ for(const s of sections)if(!s.hidden&&s.offsetTop<=y)active=s;
  links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+active.id));
  const max=document.documentElement.scrollHeight-window.innerHeight;
  $('read-progress').style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+'%';
@@ -51,7 +62,7 @@ window.addEventListener('resize',spy);spy();
 const host=$('quiz');
 if(!host)return;
 const boxes=[...host.querySelectorAll('.q')];
-const KEY='qa-textbook-quiz-ch'+current;
+const KEY=body.dataset.quizKey||'qa-textbook-quiz-ch'+current;
 let answered=0,correct=0;
 const best=()=>{try{return +localStorage.getItem(KEY)||0}catch{return 0}};
 function reset(){

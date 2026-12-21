@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Latin Textbook: build a review sheet and practice quiz for any chapters you choose.">
+  <meta name="theme-color" content="#0f2a27">
+  <title>Build a Review · Latin Textbook · Qualis Artifex</title>
+  <link rel="stylesheet" href="../../theme/artifex.css">
+  <link rel="stylesheet" href="textbook.css?v=2026-12-20-24">
+  <script src="review-bank.js?v=2026-12-20-2" defer></script>
+  <script src="review.js?v=2026-12-20-2" defer></script>
+  <script src="textbook.js?v=2026-12-20-10" defer></script>
+</head>
+<body class="qa-library textbook" data-chapters="20">
+<a class="skip" href="#text">Skip to the review</a>
+<div class="qa-volume book">
+ <header class="topbar">
+  <a class="tb-btn" href="../../../index.html">← <span>Library</span></a>
+  <div class="tb-brand"><span class="qa-brand">Qualis Artifex</span><small>Latin Textbook</small></div>
+  <div class="tb-right">
+   <details class="chapters">
+    <summary class="tb-btn">Chapters</summary>
+    <nav aria-label="All chapters"><ol id="chapter-menu"></ol></nav>
+   </details>
+   <button type="button" class="tb-btn contents-btn" id="contents-btn" aria-controls="toc" aria-expanded="false">Contents</button>
+  </div>
+ </header>
+ <div class="read-progress" aria-hidden="true"><span id="read-progress"></span></div>
+
+ <div class="spread">
+  <aside class="toc" id="toc" aria-label="Review contents">
+   <span class="toc-kicker">Recognitio Tua</span>
+   <strong class="toc-title">Build a Review</strong>
+   <span class="qa-vine" aria-hidden="true"></span>
+   <nav aria-label="On this page"><ol id="toc-list"><li><a href="#setup">Choose What to Review</a></li><li><a href="#output">Your Review</a></li></ol></nav>
+   <div class="toc-resources">
+    <span class="toc-kicker">Reviews</span>
+    <a href="review-1.html">Review I · Chapters 1–5</a>
+    <a href="review-2.html">Review II · Chapters 6–10</a>
+    <a href="review-3.html">Review III · Chapters 11–15</a>
+    <a href="review-4.html">Review IV · Chapters 16–20</a>
+    <a href="build-review.html">Build a Review</a>
+    <a href="topics.html">Index of Topics</a>
+   </div>
+  </aside>
+
+  <article class="page" id="text">
+   <header class="opener">
+    <span class="running">Latin Textbook</span>
+    <p class="opener-kicker">Recognitio Tua</p>
+    <h1>Build a Review</h1>
+    <p class="opener-sub">A review sheet and practice quiz for the chapters you choose.</p>
+    <span class="qa-vine" aria-hidden="true"></span>
+   </header>
+   <section id="setup" aria-labelledby="h-setup">
+    <h2 id="h-setup"><span class="sec-no">I.</span> Choose What to Review</h2>
+    <p class="first intro-note">Tap the chapters you want to review, choose how many questions, and you’ll get a review sheet of each chapter’s topics and vocabulary, plus a practice quiz drawn from those chapters. The link it makes always gives the same questions, so you can share it with a class.</p>
+    <form class="builder" id="builder">
+     <fieldset><legend>Chapters</legend>
+      <div class="ch-grid" id="ch-grid"></div>
+      <div class="presets"><button type="button" class="plain" data-range="1-20">All 20</button><button type="button" class="plain" data-range="0-0">Clear</button></div>
+     </fieldset>
+     <fieldset><legend>Questions</legend>
+      <select id="q-count" aria-label="Number of questions"><option value="10">10 questions</option><option value="20">20 questions</option><option value="30" selected>30 questions</option><option value="40">40 questions</option><option value="60">60 questions</option><option value="all">Every question</option></select>
+      <label class="check-line"><input type="checkbox" id="use-chapter-quizzes" checked> Include the end-of-chapter quiz questions</label>
+     </fieldset>
+     <p class="q-available" id="q-available"></p>
+     <button type="submit" id="make">Make my review</button>
+    </form>
+   </section>
+   <section id="output" class="output" hidden aria-labelledby="out-title">
+    <div class="out-head"><h2 id="out-title">Review</h2></div>
+    <div class="out-actions"><button type="button" data-print="questions">Print sheet &amp; questions</button><button type="button" class="plain" data-print="key">Print with answer key</button><button type="button" class="plain" id="reshuffle">New set of questions</button><button type="button" class="plain" id="copy-link">Copy link for students</button></div>
+    <p class="print-only" id="print-title"></p>
+    <h3 class="review-part">Review Sheet</h3>
+    <div id="sheet-body"></div>
+    <div id="quiz-block">
+     <h3 class="review-part">Practice Questions <small id="out-count"></small></h3>
+     <div id="custom-quiz" class="quiz"></div>
+    </div>
+   </section>
+
+   <nav class="pager" aria-label="Textbook navigation">
+    <a class="prev" href="topics.html"><small>Find a topic</small>← Index of Topics</a>
+    <a class="next" href="review-1.html"><small>Ready-made</small>Review I →</a>
+   </nav>
+   <p class="colophon">Recognitio Tua</p>
+  </article>
+ </div>
+</div>
+</body>
+</html>
