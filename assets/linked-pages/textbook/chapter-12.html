@@ -2,368 +2,323 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chapter 12 | Latin Textbook</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #20201d;
-      --muted: #635f57;
-      --paper: #fffdf8;
-      --line: #ddd6c8;
-      --accent: #8f2f2f;
-      --accent-dark: #6f2222;
-      --gold: #bf8f35;
-      --sage: #566f60;
-      --blue: #295f86;
-      --soft-gold: #fbf4e5;
-      --shadow: 0 20px 50px rgba(55, 43, 28, 0.12);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        linear-gradient(180deg, rgba(255, 253, 248, 0.93), rgba(255, 253, 248, 0.99)),
-        repeating-linear-gradient(90deg, rgba(191, 143, 53, 0.05) 0 1px, transparent 1px 34px);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 18px;
-      line-height: 1.65;
-    }
-    a { color: var(--blue); font-weight: 700; text-underline-offset: 0.18em; }
-    img { display: block; max-width: 100%; height: auto; }
-    .page { width: calc(100% - 32px); max-width: 1180px; margin: 0 auto; padding: 32px 0 64px; }
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(300px, 1.05fr);
-      gap: 28px;
-      align-items: stretch;
-      min-height: 420px;
-      margin-bottom: 28px;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 28px;
-    }
-    .hero-copy { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 28px 0; }
-    .kicker {
-      margin: 0 0 10px;
-      color: var(--accent-dark);
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-    h1, h2, h3 { font-family: "Trebuchet MS", Arial, sans-serif; line-height: 1.12; letter-spacing: 0; }
-    .hero h1 { margin: 0; color: #181715; font-size: clamp(3rem, 10vw, 6.5rem); }
-    .subtitle { max-width: 660px; margin: 18px 0 0; color: var(--muted); font-size: 1.2rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      border: 1px solid var(--accent);
-      border-radius: 6px;
-      padding: 9px 15px;
-      background: var(--accent);
-      color: #fff;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 0.95rem;
-      font-weight: 800;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .button.secondary { background: transparent; color: var(--accent-dark); }
-    .hero-image { min-width: 0; overflow: hidden; border-radius: 8px; background: #181715; }
-    .hero-image img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; object-position: center; }
-    .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; align-items: start; }
-    .toc {
-      position: sticky;
-      top: 18px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.84);
-      box-shadow: var(--shadow);
-      padding: 18px;
-      font-family: Arial, Helvetica, sans-serif;
-    }
-    .toc h2 { margin: 0 0 12px; font-size: 1rem; color: var(--accent-dark); }
-    .toc ol { display: grid; gap: 8px; margin: 0; padding-left: 20px; color: var(--muted); }
-    .toc a { color: var(--ink); font-weight: 700; text-decoration: none; }
-    main { min-width: 0; }
-    .doc-content {
-      min-width: 0;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.9);
-      box-shadow: var(--shadow);
-      padding: 28px;
-      overflow: hidden;
-    }
-    .doc-content, .doc-content p, .doc-content li { font-family: Georgia, "Times New Roman", serif; }
-    .doc-content p { margin-top: 0; margin-bottom: 15px; }
-    .doc-content h1, .doc-content h2, .doc-content h3 { font-family: "Trebuchet MS", Arial, sans-serif; line-height: 1.15; letter-spacing: 0; }
-    .doc-content h1 { margin: 32px 0 16px; color: var(--accent-dark); font-size: clamp(2rem, 6vw, 3.2rem); }
-    .doc-content h2 { margin: 26px 0 12px; color: #312c25; font-size: 1.45rem; }
-    .doc-content table {
-      display: block;
-      width: 100%;
-      max-width: 100%;
-      overflow-x: auto;
-      overscroll-behavior-inline: contain;
-      border-collapse: collapse;
-      margin: 18px 0;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 0.97rem;
-      line-height: 1.35;
-    }
-    .doc-content table[style] { margin-left: 0 !important; }
-    .doc-content th, .doc-content td { border: 1px solid var(--line); padding: 9px !important; vertical-align: top; }
-    .doc-content img { max-width: 100%; height: auto !important; margin: 18px auto; border-radius: 6px; }
-    .doc-content span[style*="overflow: hidden"][style*="display: inline-block"] {
-      display: block !important;
-      width: 100% !important;
-      max-width: 100%;
-      height: auto !important;
-    }
-    .doc-content span[style*="overflow: hidden"][style*="display: inline-block"] img {
-      width: 100% !important;
-      max-width: 100% !important;
-      height: auto !important;
-      margin: 18px auto !important;
-      transform: none !important;
-      -webkit-transform: none !important;
-    }
-    .doc-content ul, .doc-content ol { padding-left: 28px; }
-    @media (min-width: 641px), print {
-      .doc-content table { display: table; table-layout: fixed; overflow: visible; }
-      .doc-content th, .doc-content td { width: auto !important; overflow-wrap: anywhere; }
-    }
-    @media (max-width: 900px) { .hero, .layout { grid-template-columns: 1fr; } .toc { position: static; } .hero-image img { min-height: 310px; } }
-    @media (max-width: 640px) { body { font-size: 16px; } .page { width: calc(100% - 24px); padding-top: 20px; } .doc-content { padding: 18px; } }
-</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Latin Textbook, Chapter 12: the pluperfect tense and the ablative absolute.">
+  <meta name="theme-color" content="#0f2a27">
+  <title>Chapter 12 · Latin Textbook · Qualis Artifex</title>
+  <link rel="stylesheet" href="../../theme/artifex.css">
+  <link rel="stylesheet" href="textbook.css?v=2026-12-20-20">
+  <script src="textbook.js?v=2026-12-20-9" defer></script>
 </head>
-<body>
-  <div class="page">
-    <header class="hero">
-      <div class="hero-copy">
-        <p class="kicker">Latin Textbook</p>
-        <h1>Chapter 12</h1>
-        <p class="subtitle">Pluperfect tense, ablative absolute, and vocabulary.</p>
-        <div class="hero-actions">
-          <a class="button secondary" href="#vocabulary">Vocabulary</a>
-          <a class="button secondary" href="chapter-12-practice-sentences.html" target="_blank" rel="noopener">Practice Sentences</a>
-          <a class="button secondary" href="chapter-12-narrative.html" target="_blank" rel="noopener">Narrative</a>
-          <a class="button secondary" id="exercisesLink" href="chapter-12-exercises.html" target="_blank" rel="noopener">Exercises</a>
-        </div>
-      </div>
-      <figure class="hero-image" aria-label="Chapter 12 illustration">
-        <img src="chapter-12-image-1.png" alt="Illustration used in Chapter 12">
-      </figure>
-    </header>
-
-    <div class="layout">
-      <nav class="toc" aria-label="Chapter sections">
-        <h2>Chapter Sections</h2>
-        <ol>
-          <li><a href="#pluperfect-tense">Pluperfect Tense</a></li>
-          <li><a href="#ablative-absolute">Ablative Absolute</a></li>
-          <li><a href="#vocabulary">Vocabulary</a></li>
-        </ol>
-      </nav>
-      <main>
-        <article class="doc-content">
-<p></p>
-<h1><span style="text-decoration:underline">Basic Sentences</span></h1>
-<p><span style="font-size:16pt">12.1 </span><span style="color:#333333;font-size:16pt"> Atque nostris militibus cunctantibus, maxime propter altitudinem maris, (miles) X legionis aquilam in hostes gerebat.</span></p>
-<p><span style="font-style:italic;color:#333333;font-size:16pt">(Caesar DBG 4.26. The Roman soldiers are in a tough spot.  Slightly edited)</span></p>
-<p></p>
-<p><span style="color:#333333;font-size:16pt">12.2 Erat ob has causas summa difficultas, quod naves propter magnitudinem nisi in alto constitui non poterant, militibus autem, ignotis locis, impeditis manibus, magno et gravi onere armorum oppressis…</span></p>
-<p><span style="font-style:italic;color:#333333;font-size:16pt">(Caesar DBG 4.25. More rough times for the Romans)</span></p>
-<p><span style="font-style:italic;color:#333333;font-size:16pt">q</span></p>
-<p><span style="color:#333333;font-size:16pt">12.3 </span><span style="color:#333333;font-size:16pt">Is</span><span style="color:#333333;font-size:16pt"> M. Messala et M. Pisone consulibus regni cupiditate inductus coniurationem nobilitatis fecit</span></p>
-<p><span style="font-style:italic;color:#333333;font-size:16pt">(Caesar DBG 1.2. Orgetorix has a plan)</span></p>
-<p><span style="font-style:italic;color:#333333;font-size:16pt"> </span></p>
-<p><span style="color:#333333;font-size:16pt">12.4 Omnibus rebus ad profectionem comparatis diem </span><span style="text-decoration:underline;color:#333333;font-size:16pt">dicunt</span><span style="color:#333333;font-size:16pt">, </span></p>
-<p><span style="font-style:italic;color:#333333;font-size:16pt">(Caesar DBG 1.6. Helvetians set a date)</span></p>
-<p></p>
-<p><span style="color:#333333;font-size:16pt">12.5 Vina, quae deinde cadis oneraverat bonus Acestes               </span><span style="color:#333333;font-size:13pt">195</span></p>
-<p><span style="color:#333333;font-size:16pt">litore Trinacrio dederatque abeuntibus heros,</span></p>
-<p><span style="color:#333333;font-size:16pt">Dividit, </span><span style="font-style:italic;color:#333333;font-size:16pt">(Aeneas is the subject)</span></p>
-<p><span style="font-style:italic;color:#333333;font-size:16pt">(Aeneid 1.195-197. Aeneas feeds his weary companions)</span></p>
-<p></p>
-<p></p>
-<p></p>
-<p><img src="chapter-12-image-1.png" alt="Chapter 12 image"></p>
-<p><span style="color:#333333;font-size:16pt">(</span><span style="font-style:italic;color:#333333;font-size:16pt">The eagle bearer leads by example)</span></p>
-<p></p>
-<p><img src="chapter-12-image-2.png" alt="Chapter 12 image"></p>
-<p><span style="font-style:italic;color:#333333;font-size:16pt">(Aeneas hands out food and wine to his companions)</span></p>
-<p></p>
-<h1><span style="text-decoration:underline">Topics this Chapter</span></h1>
-<h1><span>1. </span><a href="#" target="_blank" rel="noopener"><span style="text-decoration:underline;color:#1155cc">Pluperfect Tense</span></a></h1>
-<h1><span>2. </span><a href="#" target="_blank" rel="noopener"><span style="text-decoration:underline;color:#1155cc">Ablative Absolute</span></a></h1>
-<h1><span>3. </span><a href="#" target="_blank" rel="noopener"><span style="text-decoration:underline;color:#1155cc">Vocabulary</span></a></h1>
-<p></p>
-<p></p>
-<p><img src="chapter-12-image-3.png" alt="Chapter 12 image"></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<a id="pluperfect-tense"></a><h1 style="text-align:center;"><span style="font-weight:700;text-decoration:underline">Pluperfect Tense</span></h1>
-<p></p>
-<p><span>The pluperfect is formed in English with the auxiliary verb “HAD”, followed by the past participle of the main verb:</span></p>
-<p></p>
-<p></p>
-<table><tr><td><p><span>He had always wanted to travel in Africa. </span></p><p></p><p><span>She had already left when Philippe arrived. </span></p><p></p><p><span>I bought the book that Corinne had recommended to me. </span></p></td></tr></table>
-<p></p>
-<p><span>The pluperfect shows that the action has been done before another action (in the past). Adverbs such as &quot;already&quot; reinforce this impression.</span></p>
-<p></p>
-<table><tr><td><p><span>She learned to love the dog that had bitten her the week before.</span><span> </span></p><p></p><p><span>When I got home, I had already heard the bad news. </span></p><p></p><p><span>The children ate all the cookies that their father had bought.</span><span> </span></p></td></tr></table>
-<p></p>
-<p><span> The most important thing when translating the pluperfect tense in English is to use the word “HAD”.  It is the farthest back in time that can be described using the Latin language.</span></p>
-<p style="text-align:center;"><span style="font-size:50pt">HAD! HAD! HAD!</span></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<h1><span style="text-decoration:underline">Latin Forms: </span><span> </span></h1>
-<p></p>
-<p><span>Now that we also know the passive voice </span><span>from the last</span><span> chapter, we will have to tackle this in two waves just like the forms were introduced in Chapter 11.</span></p>
-<p></p>
-<p><span>First the </span><span style="text-decoration:underline">pluperfect active:</span></p>
-<p></p>
-<p></p>
-<table><tr><td><p style="text-align:center;"><span>3rd principal part (minus “i”) + pluperfect endings</span></p></td></tr></table>
-<p></p>
-<p style="text-align:center;"><span>Amo, amare, </span><span style="font-weight:700;font-size:18pt">amavi</span><span>, amatus</span></p>
-<p><span>                                                               +</span></p>
-<table><tr><td><p style="text-align:center;"><span style="font-weight:700;text-decoration:underline;font-size:18pt">Pluperfect Active Verb Endings</span></p></td><td><p><span>singular</span></p></td><td><p><span>plural</span></p></td></tr><tr><td><p><span>1st person</span></p></td><td><p><span>-eram </span></p></td><td><p><span>-eramus</span></p></td></tr><tr><td><p><span>2nd person</span></p></td><td><p><span>-eras</span></p></td><td><p><span>-eratis</span></p></td></tr><tr><td><p><span>3rd person</span></p></td><td><p><span>-erat</span></p></td><td><p><span>-erant</span></p></td></tr></table>
-<p></p>
-<p></p>
-<p></p>
-<table><tr><td><p style="text-align:center;"><span style="font-weight:700;text-decoration:underline;font-size:18pt">Pluperfect Active Verb Endings</span></p><p style="text-align:center;"><span style="font-weight:700;text-decoration:underline;font-size:18pt">Example</span></p></td><td><p><span>singular</span></p></td><td><p><span>plural</span></p></td></tr><tr><td><p><span>1st person</span></p></td><td><p><span>Amav+eram = amaveram</span></p></td><td><p><span>Amav+eramus = amaveramus</span></p></td></tr><tr><td><p><span>2nd person</span></p></td><td><p><span>Amav+eras = amaveras</span></p></td><td><p><span>Amav+eratis = amaveratis</span></p></td></tr><tr><td><p><span>3rd person</span></p></td><td><p><span>Amav+erat = amaverat </span></p></td><td><p><span>Amav+erant = amaverant</span></p></td></tr></table>
-<p></p>
-<p></p>
-<p><span style="text-decoration:underline">Plup</span><span style="text-decoration:underline">erfect Passive: </span></p>
-<p></p>
-<p><span>The </span><span>p</span><span>luperfect passive is even easier!  All you do is the following:</span></p>
-<p></p>
-<p></p>
-<table><tr><td><p style="text-align:center;"><span>4th principal part + imperfect form of “sum”</span></p><p style="text-align:center;"></p><p style="text-align:center;"><span>It will be a two word verb!</span></p></td></tr></table>
-<p></p>
-<p><span>N.B.  All perfect and passive verbs will be two words!!</span></p>
-<p></p>
-<p style="text-align:center;"><span>Amo, amare, amavi,</span><span style="font-weight:700;font-size:18pt"> amatus </span></p>
-<p><span>                                                               +</span></p>
-<p></p>
-<table><tr><td><p style="text-align:center;"><span style="font-weight:700;text-decoration:underline;font-size:18pt">Pluerfect Passive Verb Endings</span></p></td><td><p><span>singular</span></p></td><td><p><span>plural</span></p></td></tr><tr><td><p><span>1st person</span></p></td><td><p><span>eram</span></p></td><td><p><span>eramus</span></p></td></tr><tr><td><p><span>2nd person</span></p></td><td><p><span>eras</span></p></td><td><p><span>eratis</span></p></td></tr><tr><td><p><span>3rd person</span></p></td><td><p><span>erat</span></p></td><td><p><span>erant</span></p></td></tr></table>
-<p></p>
-<table><tr><td><p style="text-align:center;"><span style="font-weight:700;text-decoration:underline;font-size:18pt">Pluperfect Passive Verb Endings</span></p><p style="text-align:center;"><span style="font-weight:700;text-decoration:underline;font-size:18pt">Example</span></p></td><td><p><span>singular</span></p></td><td><p><span>plural</span></p></td></tr><tr><td><p><span>1st person</span></p></td><td><p><span>Amat</span><span>us</span><span> eram</span></p></td><td><p><span>Amati eramus</span></p></td></tr><tr><td><p><span>2nd person</span></p></td><td><p><span>Amatus eras</span></p></td><td><p><span>Amati eratis</span></p></td></tr><tr><td><p><span>3rd person</span></p></td><td><p><span>Amatus </span><span>erat</span></p></td><td><p><span>Amati erant</span></p></td></tr></table>
-<p></p>
-<p><span>You might even notice that it almost looks like the passive forms are an active form torn apart.</span></p>
-<p><span>N.B.  The first word of this verb will change endings to match the subject.  You’ll notice “amati” and “amatus” in the singular.  This could be different as well.  If the subject were a woman, then it would be “amata” instead. This is the same for all Latin verbs that are two words.</span></p>
-<p></p>
-<p><span>To translate these forms we will keep the HAD helping verb that was used in the active voice but to make it passive the word “been” needs to be added.</span></p>
-<p></p>
-<p><span style="font-weight:700">Example:</span></p>
-<p></p>
-<p><span style="font-weight:700">Amatus erat = he had been loved.  </span></p>
-<p></p>
-<p><span>The “HAD” indicates a pluperfect tense verb and the “BEEN” indicates that it’s passive.</span></p>
-<p></p>
-<p><span>Let’s take a look at Basic Sentence 12.5</span></p>
-<p></p>
-<p></p>
-<p><span style="color:#0000ff">Vina</span><span> [</span><span style="color:#ff0000">bonus</span><span> </span><span style="color:#0000ff">quae</span><span> deinde </span><span style="color:#ff00ff">cadis</span><span> </span><span style="text-decoration:underline">onerarat</span><span> </span><span style="color:#ff0000">Acestes</span><span>               195</span></p>
-<p><span style="color:#0000ff">litore Trinacrio</span><span> </span><span style="text-decoration:underline">dederat</span><span>que </span><span style="color:#ff9900">abeuntibus</span><span> </span><span style="color:#ff0000">heros</span><span>],</span></p>
-<p><span style="text-decoration:underline">Dividit</span></p>
-<p></p>
-<p><span>First notice that the relative clause is describing “vina” and the “quae” is delayed because poetry has that flexibility and that the verb deinde probably should be read with “dividit”.  Can you notice the pluperfect verbs?  Notice also that the PAP “abeuntibus” is describing a noun that is not written out so one must be provided.</span></p>
-<p></p>
-<p><span>He then </span><span style="text-decoration:underline">divided</span><span> </span><span style="color:#0000ff">the wine(s)</span><span>, </span><span style="color:#0000ff">which</span><span> </span><span style="color:#ff0000">the good hero Acestes</span><span> </span><span style="text-decoration:underline">had carried</span><span> </span><span style="color:#ff00ff">in jars</span><span> </span><span style="color:#ff00ff">from the Sicilian shore</span><span> and </span><span style="text-decoration:underline">had given</span><span> (it) </span><span style="color:#ff9900">to the departing (people)</span><span>.</span></p>
-<h1><span>Here are some helpful videos:  </span></h1>
-<h1><a href="https://youtu.be/b3JtdIh94v8" target="_blank" rel="noopener"><span style="text-decoration:underline;color:#1155cc">Pluperfect Active</span></a></h1>
-<h1><a href="https://youtu.be/5wb7R-LJCF4" target="_blank" rel="noopener"><span style="text-decoration:underline;color:#1155cc">Pluperfect Passive</span></a></h1>
-<p></p>
-<a id="ablative-absolute"></a><h1 style="text-align:center;"><span style="text-decoration:underline">Ablative Absolute</span></h1>
-<p></p>
-<p><span>You might have noticed that the amount of Basic Sentence used to show off an Ablative Absolute was high.  This is because the Ablative Absolute is one one of the most common grammatical constructions in Latin and it can be read in a lot of ways.  Caesar uses this construction a great deal too.</span></p>
-<p></p>
-<p><span>English does not have an Ablative Absolute so it is sometimes difficult to draw an analogue.  English does have a Nominative Absolute which Latin does not have.  So, the best thing to start with is perhaps to describe what is meant by “Absolute”.</span></p>
-<p></p>
-<p><span>If a phrase is </span><span style="text-decoration:underline">absolute</span><span> it means this:</span></p>
-<p></p>
-<p></p>
-<table><tr><td><p><span>The phrase has </span><span style="font-weight:700">no grammatical connection</span><span> to the rest of the sentence.  The phrase can be removed in its entirety and will not affect the rest of the sentence.</span></p></td></tr></table>
-<p></p>
-<p><span>Now, this does not mean that the phrase does not add meaning, just that grammatically the sentence will still survive without it.</span></p>
-<p></p>
-<table><tr><td><p style="text-align:center;"><span style="text-decoration:underline">ABLATIVE ABSOLUTE</span></p><p style="text-align:center;"></p><p style="text-align:center;"><span style="text-decoration:underline">Noun(Pronoun) + Participle </span></p><p style="text-align:center;"><span style="text-decoration:underline">ALL IN THE ABLATIVE CASE</span></p></td></tr></table>
-<p><span>The rule above does NOT mean that there cannot be more words in the Ablative Absolute, just that those are the things that are needed AT LEAST.  Often times the noun and participle are the first and last word in the phrase forming a kind of bracket for the phrase since Latin didn’t use commas.  This often irritates new students because this noun-participle pair can be separated by a great distance, but you’ll soon see that this is serving as punctuation.  There is one exception to the rule that we’ll pick up at the end.</span></p>
-<p></p>
-<p><span>The ablatives of a participle and a noun (or pronoun) are used to form a substitute for a subordinate clause defining the circumstances or situation in which the action of the main verb occurs. An Ablative Absolute with a perfect passive participle is widely used in classical Latin to express the cause or time of an action: </span></p>
-<p></p>
-<p></p>
-<table><tr><td><p style="text-align:center;"><span style="text-decoration:underline;font-size:18pt">EXAMPLES WITH A PPP</span></p><p></p><p><span style="font-style:italic">Hīs verbīs dictīs, Caesar discēdit.</span><span> With these words having been said, Caesar departs. </span></p><p></p><p><span style="font-style:italic">Acceptīs litterīs, Caesar discēdit.</span><span> With the letter having been received, Caesar departs.</span></p><p><span> </span></p><p><span style="font-style:italic">Leōne vīsō, fēminae discessērunt.</span><span> With the lion having been seen, the women departed. </span></p><p style="text-align:left;"></p></td></tr></table>
-<p></p>
-<p style="text-align:center;"><img src="chapter-12-image-4.png" alt="Chapter 12 image"></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<p><span>Equally common is an Ablative Absolute with a present active participle: </span></p>
-<p></p>
-<table><tr><td><p style="text-align:center;"><span style="text-decoration:underline;font-size:18pt">EXAMPLES WITH A PAP</span></p><p style="text-align:center;"></p><p><span style="font-style:italic">Leōne </span><span style="font-style:italic">adveniente</span><span style="font-style:italic">, fēmina discēssit.</span><span> With the lion approaching, the woman left.</span></p></td></tr></table>
-<p></p>
-<p><span> On occasion, another noun may take the place of the participle in the Ablative Absolute construction.  This is the exception that was referenced earlier.  You’ll see this is Basic Sentence 12.3: </span></p>
-<p></p>
-<p></p>
-<table><tr><td><p style="text-align:center;"><span style="text-decoration:underline;font-size:18pt">EXCEPTION</span></p><p style="text-align:center;"></p><p><span style="font-style:italic">Caesare duce vincēmus</span><span>. With Caesar as leader, we shall conquer.</span></p></td></tr></table>
-<p></p>
-<p></p>
-<p><span> </span><span style="font-weight:700">Note: The noun (or pronoun) expressed in the Ablative Absolute is never the subject of the sentence.</span><span> If we wish to say “When she was departing, the woman saw the lion,” we cannot use the Ablative Absolute, because the subject of each clause (“she” and “woman”) is the same. Instead, a simple participle is used: Fēmina discēdēns leōnem vīdit. </span></p>
-<p></p>
-<p><span>See if you can find and bracket all of the Ablative Absolute in the Basic Sentences.</span></p>
-<p></p>
-<p><span>Check out the video below for a good explanation of all of these possibilities.</span></p>
-<p></p>
-<p><a href="https://youtu.be/1_BUn1zH7IM" target="_blank" rel="noopener"><span style="text-decoration:underline;color:#1155cc;font-size:24pt">ABLATIVE ABSOLUTES</span></a></p>
-<p></p>
-<h1></h1>
-<p></p>
-<a id="vocabulary"></a><h1><span>Vocabulary &nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp; </span><a href="https://quizlet.com/_2y6013" target="_blank" rel="noopener"><span style="text-decoration:underline;color:#1155cc">Flash Cards</span></a></h1>
-<p></p>
-<table><tr><td><p><span style="font-style:italic">Word</span></p></td><td><p><span style="font-style:italic">Definition</span></p></td></tr><tr><td><p><span>Deinde/dein      </span></p></td><td><p><span>Then/next</span></p></td></tr><tr><td><p><span>Volo, velle, volui      </span></p></td><td><p><span>To want/wish        </span></p></td></tr><tr><td><p><span>Totus, a, um</span></p></td><td><p><span>Whole/entire</span></p></td></tr><tr><td><p><span>Arma, armorum n</span></p></td><td><p><span>Weapons/arms</span></p></td></tr><tr><td><p><span>Legio, legionis f</span></p></td><td><p><span>legion</span></p></td></tr><tr><td><p><span>Propter + acc      </span></p></td><td><p><span>Because of</span></p></td></tr><tr><td><p><span>Gero, gerere, gessi, gestum    </span></p></td><td><p><span>Bear/Manage/Wage (war)</span></p></td></tr><tr><td><p><span>Navis, navis f</span></p></td><td><p><span>Ship</span></p></td></tr><tr><td><p><span>Onus, oneris n</span></p></td><td><p><span>Burden</span></p></td></tr><tr><td><p><span>Litus, litoris n           </span></p></td><td><p><span>Shore</span></p></td></tr><tr><td><p><span>Abeo, abire, abivi, abitum    </span></p></td><td><p><span>To go away</span></p></td></tr><tr><td><p><span>Vultus, us m</span></p></td><td><p><span>Look/Expression/Face</span></p></td></tr><tr><td><p><span>Autem</span></p></td><td><p><span>however</span></p></td></tr><tr><td><p><span>Quia</span></p></td><td><p><span>Because</span></p></td></tr><tr><td><p><span>Ergo             </span></p></td><td><p><span>Therefore</span></p></td></tr><tr><td><p><span>Miser, misera, miserum</span></p></td><td><p><span>Miserable/wretched</span></p></td></tr><tr><td><p><span>Saepe</span></p></td><td><p><span>Often</span></p></td></tr><tr><td><p><span>Os, oris n  </span></p></td><td><p><span>Mouth/face</span></p></td></tr><tr><td><p><span>Ignis, ignis m</span></p></td><td><p><span>Fire</span></p></td></tr><tr><td><p><span>Vivo, vivere, vixi, victum</span></p></td><td><p><span>To live</span></p></td></tr></table>
-<p></p>
-<p></p>
-<table><tr><td><p><span style="text-decoration:underline;color:#333333;font-size:16pt">Present</span></p></td><td><p><span style="text-decoration:underline;color:#333333;font-size:16pt">Imperfect</span></p></td><td><p><span style="text-decoration:underline;color:#333333;font-size:16pt">Future</span></p></td><td><p><span style="text-decoration:underline;color:#333333;font-size:16pt">Perfect</span></p></td><td><p><span style="text-decoration:underline;color:#333333;font-size:16pt">Pluperfect</span></p></td></tr><tr><td><p><span style="text-decoration:underline;color:#333333;font-size:16pt">amat</span></p></td><td><p></p></td><td><p></p></td><td><p></p></td><td><p></p></td></tr><tr><td><p><span style="text-decoration:underline;color:#333333;font-size:16pt">dat</span></p></td><td><p></p></td><td><p></p></td><td><p></p></td><td><p></p></td></tr><tr><td><p><span style="text-decoration:underline;color:#333333;font-size:16pt">necatur</span></p></td><td><p></p></td><td><p></p></td><td><p></p></td><td><p></p></td></tr><tr><td><p><span style="text-decoration:underline;color:#333333;font-size:16pt">habemus</span></p></td><td><p></p></td><td><p></p></td><td><p></p></td><td><p></p></td></tr><tr><td><p><span style="text-decoration:underline;color:#333333;font-size:16pt">videntur</span></p></td><td><p></p></td><td><p></p></td><td><p></p></td><td><p></p></td></tr><tr><td><p><span style="text-decoration:underline;color:#333333;font-size:16pt">regis</span></p></td><td><p></p></td><td><p></p></td><td><p></p></td><td><p></p></td></tr><tr><td><p><span style="text-decoration:underline;color:#333333;font-size:16pt">potest</span></p></td><td><p></p></td><td><p></p></td><td><p></p></td><td><p></p></td></tr></table>
-<p></p>
-<p></p>
-<p></p>
-        </article>
-      </main>
-    </div>
+<body class="qa-library textbook" data-chapter="12" data-chapters="20">
+<a class="skip" href="#text">Skip to the chapter text</a>
+<div class="qa-volume book">
+ <header class="topbar">
+  <a class="tb-btn" href="../../../index.html">← <span>Library</span></a>
+  <div class="tb-brand"><span class="qa-brand">Qualis Artifex</span><small>Latin Textbook</small></div>
+  <div class="tb-right">
+   <details class="chapters">
+    <summary class="tb-btn">Chapters</summary>
+    <nav aria-label="All chapters"><ol id="chapter-menu"></ol></nav>
+   </details>
+   <button type="button" class="tb-btn contents-btn" id="contents-btn" aria-controls="toc" aria-expanded="false">Contents</button>
   </div>
-  <script>
-    document.getElementById("exercisesLink").addEventListener("click", (event) => {
-      event.preventDefault();
-      const exercisesUrl = new URL("chapter-12-exercises.html", window.location.href).href;
-      const opened = window.open(exercisesUrl, "_blank", "noopener");
-      if (!opened) {
-        window.location.href = exercisesUrl;
-      }
-    });
-  </script>
+ </header>
+ <nav class="chapter-tabs" aria-label="Chapter 12 materials"><a href="chapter-12.html" aria-current="page">Chapter 12</a><a href="chapter-12-practice-sentences.html">Practice Sentences</a><a href="chapter-12-narrative.html">Narrative</a><a href="chapter-12-exercises.html">Exercises</a><a href="../latin-flash-cards.html?chapter=12">Flash Cards</a></nav>
+ <div class="read-progress" aria-hidden="true"><span id="read-progress"></span></div>
+
+ <div class="spread">
+  <aside class="toc" id="toc" aria-label="Chapter contents">
+   <span class="toc-kicker">Caput XII</span>
+   <strong class="toc-title">Chapter <span class="digits">12</span></strong>
+   <span class="qa-vine" aria-hidden="true"></span>
+   <nav aria-label="Sections in this chapter">
+    <ol id="toc-list">
+     <li><a href="#basic-sentences">Basic Sentences</a></li>
+     <li><a href="#pluperfect">The Pluperfect Tense</a></li>
+     <li><a href="#ablative-absolute">The Ablative Absolute</a></li>
+     <li><a href="#vocabulary">Vocabulary</a></li>
+     <li><a href="#check">Check Your Understanding</a></li>
+     <li><a href="#practice">Practice &amp; Reading</a></li>
+    </ol>
+   </nav>
+   <div class="toc-resources">
+    <span class="toc-kicker">Also for this chapter</span>
+    <a href="chapter-12-practice-sentences.html">Practice Sentences</a>
+    <a href="chapter-12-narrative.html">Narrative: Caesar Crosses the River</a>
+    <a href="chapter-12-exercises.html">Exercises</a>
+    <a href="../latin-flash-cards.html?chapter=12">Flash Cards</a>
+   </div>
+  </aside>
+
+  <article class="page" id="text">
+   <header class="opener">
+    <span class="running">Latin Textbook</span>
+    <span class="numeral" aria-hidden="true">XII</span>
+    <p class="opener-kicker">Caput Duodecimum</p>
+    <h1>Chapter <span class="digits">12</span></h1>
+    <p class="opener-sub">The pluperfect tense and the ablative absolute.</p>
+    <span class="qa-vine" aria-hidden="true"></span>
+    <div class="plates">
+     <figure class="plate wide">
+      <img src="img/ch12-aeneas.jpg" width="900" height="696" alt="Engraving: Aeneas stands among his men beside slain deer while others unload wine jars from a ship">
+      <figcaption>Aeneas hands out food and wine to his companions.</figcaption>
+     </figure>
+    </div>
+   </header>
+
+   <section id="basic-sentences" aria-labelledby="h-basic">
+    <h2 id="h-basic"><span class="sec-no">I.</span> Basic Sentences</h2>
+    <ol class="sententiae">
+     <li><span class="ref">12.1</span><span lang="la">Atque nostris militibus cunctantibus, maxime propter altitudinem maris, (miles) X legionis aquilam in hostes gerebat.</span><cite>Caesar, <i>De Bello Gallico</i> 4.26, slightly edited · The Roman soldiers are in a tough spot, and the eagle bearer leads by example.</cite></li>
+     <li><span class="ref">12.2</span><span lang="la">Erat ob has causas summa difficultas, quod naves propter magnitudinem nisi in alto constitui non poterant, militibus autem, ignotis locis, impeditis manibus, magno et gravi onere armorum oppressis…</span><cite>Caesar, <i>De Bello Gallico</i> 4.25 · More rough times for the Romans.</cite></li>
+     <li><span class="ref">12.3</span><span lang="la">Is M. Messala et M. Pisone consulibus regni cupiditate inductus coniurationem nobilitatis fecit.</span><cite>Caesar, <i>De Bello Gallico</i> 1.2 · Orgetorix has a plan.</cite></li>
+     <li><span class="ref">12.4</span><span lang="la">Omnibus rebus ad profectionem comparatis diem dicunt.</span><cite>Caesar, <i>De Bello Gallico</i> 1.6 · The Helvetians set a date.</cite></li>
+     <li><span class="ref">12.5</span><span lang="la">Vina, quae deinde cadis oneraverat bonus Acestes <br>litore Trinacrio dederatque abeuntibus heros, <br>dividit.</span><cite>Vergil, <i>Aeneid</i> 1.195–197 · Aeneas (the subject) feeds his weary companions.</cite></li>
+    </ol>
+   </section>
+
+   <section id="pluperfect" aria-labelledby="h-plup">
+    <h2 id="h-plup"><span class="sec-no">II.</span> The Pluperfect Tense</h2>
+    <p class="first">The pluperfect is formed in English with the helping verb “<strong>had</strong>,” followed by the past participle of the main verb:</p>
+    <ul class="examples">
+     <li>He <strong>had</strong> always wanted to travel in Africa.</li>
+     <li>She <strong>had</strong> already left when Philippe arrived.</li>
+     <li>I bought the book that Corinne <strong>had</strong> recommended to me.</li>
+    </ul>
+    <p>The pluperfect shows that an action was done <em>before</em> another action in the past. Adverbs such as “already” reinforce this impression.</p>
+    <ul class="examples">
+     <li>She learned to love the dog that <strong>had</strong> bitten her the week before.</li>
+     <li>When I got home, I <strong>had</strong> already heard the bad news.</li>
+     <li>The children ate all the cookies that their father <strong>had</strong> bought.</li>
+    </ul>
+    <p>The most important thing when translating the pluperfect tense into English is to use the word “HAD.” It is the farthest back in time that can be described using the Latin language.</p>
+    <p class="formula">Had! Had! Had!</p>
+
+    <h3 class="sub-head">The pluperfect active</h3>
+    <p>Since we also know the passive voice, we will tackle this in two waves, just like the forms in Chapter 11. First, the pluperfect active:</p>
+    <p class="formula">3rd principal part (minus “i”) + pluperfect endings</p>
+    <p class="exemplum" lang="la">amo, amare, <strong>amavi</strong>, amatus</p>
+    <div class="charts-row">
+     <div class="chart-wrap">
+      <table class="chart small-chart">
+       <caption>Pluperfect active endings</caption>
+       <thead><tr><th scope="col"><span class="sr">Person</span></th><th scope="col">Singular</th><th scope="col">Plural</th></tr></thead>
+       <tbody class="verb-body">
+        <tr><th scope="row">1st person</th><td><span class="vend">-eram</span></td><td><span class="vend">-eramus</span></td></tr>
+        <tr><th scope="row">2nd person</th><td><span class="vend">-eras</span></td><td><span class="vend">-eratis</span></td></tr>
+        <tr><th scope="row">3rd person</th><td><span class="vend">-erat</span></td><td><span class="vend">-erant</span></td></tr>
+       </tbody>
+      </table>
+     </div>
+     <div class="chart-wrap">
+      <table class="chart small-chart">
+       <caption>Example · <i lang="la">amav-</i></caption>
+       <thead><tr><th scope="col"><span class="sr">Person</span></th><th scope="col">Singular</th><th scope="col">Plural</th></tr></thead>
+       <tbody class="verb-body">
+        <tr><th scope="row">1st person</th><td><i lang="la"><span class="hi">amav</span><span class="vend">eram</span></i><small>I had loved</small></td><td><i lang="la"><span class="hi">amav</span><span class="vend">eramus</span></i><small>we had loved</small></td></tr>
+        <tr><th scope="row">2nd person</th><td><i lang="la"><span class="hi">amav</span><span class="vend">eras</span></i><small>you had loved</small></td><td><i lang="la"><span class="hi">amav</span><span class="vend">eratis</span></i><small>you all had loved</small></td></tr>
+        <tr><th scope="row">3rd person</th><td><i lang="la"><span class="hi">amav</span><span class="vend">erat</span></i><small>he had loved</small></td><td><i lang="la"><span class="hi">amav</span><span class="vend">erant</span></i><small>they had loved</small></td></tr>
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <p class="chart-note">Look closely: the pluperfect endings are just the imperfect of <i lang="la">sum</i> (<i lang="la">eram, eras, erat…</i>) stuck onto the perfect stem.</p>
+
+    <h3 class="sub-head">The pluperfect passive</h3>
+    <p>The pluperfect passive is even easier! All you do is the following:</p>
+    <p class="formula">4th principal part + imperfect of <i lang="la">sum</i></p>
+    <p>It will be a two-word verb!</p>
+    <aside class="note-box rule-box"><p class="note-head">N.B.</p><p>All perfect <strong>passive</strong> verbs, and now all pluperfect passive verbs, are two words.</p></aside>
+    <p class="exemplum" lang="la">amo, amare, amavi, <strong>amatus</strong></p>
+    <div class="charts-row">
+     <div class="chart-wrap">
+      <table class="chart small-chart">
+       <caption>Imperfect of <i lang="la">sum</i></caption>
+       <thead><tr><th scope="col"><span class="sr">Person</span></th><th scope="col">Singular</th><th scope="col">Plural</th></tr></thead>
+       <tbody class="verb-body">
+        <tr><th scope="row">1st person</th><td><i lang="la">eram</i></td><td><i lang="la">eramus</i></td></tr>
+        <tr><th scope="row">2nd person</th><td><i lang="la">eras</i></td><td><i lang="la">eratis</i></td></tr>
+        <tr><th scope="row">3rd person</th><td><i lang="la">erat</i></td><td><i lang="la">erant</i></td></tr>
+       </tbody>
+      </table>
+     </div>
+     <div class="chart-wrap">
+      <table class="chart small-chart">
+       <caption>Example · <i lang="la">amatus</i></caption>
+       <thead><tr><th scope="col"><span class="sr">Person</span></th><th scope="col">Singular</th><th scope="col">Plural</th></tr></thead>
+       <tbody class="verb-body">
+        <tr><th scope="row">1st person</th><td><i lang="la">amat<span class="hi">us</span> eram</i></td><td><i lang="la">amat<span class="hi">i</span> eramus</i></td></tr>
+        <tr><th scope="row">2nd person</th><td><i lang="la">amat<span class="hi">us</span> eras</i></td><td><i lang="la">amat<span class="hi">i</span> eratis</i></td></tr>
+        <tr><th scope="row">3rd person</th><td><i lang="la">amat<span class="hi">us</span> erat</i></td><td><i lang="la">amat<span class="hi">i</span> erant</i></td></tr>
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <p>You might even notice that the passive forms look almost like an active form torn apart: <i lang="la">amav|erat</i> and <i lang="la">amatus erat</i>.</p>
+    <p class="chart-note">N.B. The first word of this verb changes its ending to match the subject. Notice <i lang="la">amatus</i> in the singular and <i lang="la">amati</i> in the plural. If the subject were a woman, it would be <i lang="la">amata</i> instead. This is true of every Latin verb that is two words.</p>
+    <p>To translate these forms, we keep the HAD helping verb from the active voice, but to make it passive, the word “been” is added.</p>
+    <div class="pair">
+     <aside class="note-box"><p class="note-head">Pluperfect active</p><p><i lang="la">amaverat</i> = he <strong>had</strong> loved</p></aside>
+     <aside class="note-box"><p class="note-head">Pluperfect passive</p><p><i lang="la">amatus erat</i> = he <strong>had been</strong> loved</p></aside>
+    </div>
+    <p>The “HAD” indicates a pluperfect tense verb, and the “BEEN” indicates that it’s passive.</p>
+
+    <h3 class="sub-head">Basic Sentence 12.5</h3>
+    <p>Here is 12.5 in Vergil’s own word order (<i lang="la">onerarat</i> is a shortened form of <i lang="la">oneraverat</i>), with the relative clause in brackets:</p>
+    <p class="exemplum" lang="la"><span class="acc">Vina</span> [<span class="nom">bonus</span> <span class="acc">quae</span> deinde <span class="abl">cadis</span> <span class="vb">onerarat</span> <span class="nom">Acestes</span> <br><span class="abl">litore Trinacrio</span> <span class="vb">dederat</span>que <span class="dat">abeuntibus</span> <span class="nom">heros</span>], <br><span class="vb">dividit</span>.</p>
+    <p class="translation"><span class="vb">He</span> then <span class="vb">divided</span> <span class="acc">the wine(s)</span>, <span class="acc">which</span> <span class="nom">the good hero Acestes</span> <span class="vb">had carried</span> <span class="abl">in jars</span> <span class="abl">from the Sicilian shore</span> and <span class="vb">had given</span> (it) <span class="dat">to the departing (people)</span>.</p>
+    <p>First, notice that the relative clause describes <i lang="la">vina</i>, and that <i lang="la">quae</i> is delayed, because poetry has that flexibility. The word <i lang="la">deinde</i> should probably be read with <i lang="la">dividit</i>. Can you spot the pluperfect verbs? Notice also that the PAP <i lang="la">abeuntibus</i> describes a noun that is not written out, so one must be supplied.</p>
+    <p class="aside-link">Helpful videos: <a href="https://youtu.be/b3JtdIh94v8" target="_blank" rel="noopener">pluperfect active ↗</a> · <a href="https://youtu.be/5wb7R-LJCF4" target="_blank" rel="noopener">pluperfect passive ↗</a></p>
+   </section>
+
+   <section id="ablative-absolute" aria-labelledby="h-abl">
+    <h2 id="h-abl"><span class="sec-no">III.</span> The Ablative Absolute</h2>
+    <figure class="float right small">
+     <img src="img/ch12-ablative-meme.jpg" width="300" height="298" alt="Meme of a glum Roman mosaic face: “Why yes, I would love to learn another ablative case use”">
+     <figcaption>Another use of the ablative.</figcaption>
+    </figure>
+    <p class="first">You might have noticed how many of the Basic Sentences show off an ablative absolute. This is because the ablative absolute is one of the most common constructions in Latin, and it can be read in a lot of ways. Caesar uses it a great deal.</p>
+    <p>English does not have an ablative absolute, so it is sometimes hard to find an English equivalent. (English does have a nominative absolute, which Latin does not.) So the best place to start is with what is meant by “absolute.”</p>
+    <aside class="note-box rule-box"><p class="note-head">If a phrase is absolute</p><p>it has no grammatical connection to the rest of the sentence. The phrase can be removed entirely, and the rest of the sentence will still work.</p></aside>
+    <p>This does not mean the phrase adds no meaning, just that grammatically the sentence will survive without it.</p>
+    <aside class="note-box rule-box"><p class="note-head">Ablative absolute</p><p><strong>noun (or pronoun) + participle</strong><br>all in the ablative case</p></aside>
+    <p>The rule above does NOT mean there cannot be more words in the ablative absolute, just that those two are needed AT LEAST. Often the noun and the participle are the first and last words of the phrase, forming a kind of bracket around it, since Latin didn’t use commas. This often irritates new students, because the noun and participle can be far apart, but you’ll soon see that the pair is serving as punctuation. There is one exception to the rule, which we’ll pick up at the end.</p>
+    <p>The ablative absolute stands in for a whole clause: it describes the time, cause, or circumstances in which the main verb’s action happens. An ablative absolute with a perfect passive participle is very common for showing the cause or time of an action:</p>
+    <aside class="note-box"><p class="note-head">Examples with a PPP</p>
+     <p><i lang="la"><span class="abl">Hīs verbīs dictīs</span>, Caesar discēdit.</i><br>With these words having been said, Caesar departs.</p>
+     <p><i lang="la"><span class="abl">Acceptīs litterīs</span>, Caesar discēdit.</i><br>With the letter having been received, Caesar departs.</p>
+     <p><i lang="la"><span class="abl">Leōne vīsō</span>, fēminae discessērunt.</i><br>With the lion having been seen, the women departed.</p>
+    </aside>
+    <p>Equally common is an ablative absolute with a present active participle:</p>
+    <aside class="note-box"><p class="note-head">Example with a PAP</p>
+     <p><i lang="la"><span class="abl">Leōne adveniente</span>, fēmina discessit.</i><br>With the lion approaching, the woman left.</p>
+    </aside>
+    <p>On occasion, another noun takes the place of the participle. This is the exception mentioned earlier, and you’ll see it in Basic Sentence 12.3:</p>
+    <aside class="note-box"><p class="note-head">The exception: noun + noun</p>
+     <p><i lang="la"><span class="abl">Caesare duce</span> vincēmus.</i><br>With Caesar as leader, we shall conquer.</p>
+    </aside>
+    <aside class="note-box rule-box"><p class="note-head">Note</p><p>The noun (or pronoun) in an ablative absolute is <strong>never</strong> the subject of the sentence.</p></aside>
+    <p>If we want to say “When she was departing, the woman saw the lion,” we cannot use an ablative absolute, because the subject of each clause (“she” and “woman”) is the same. Instead, a simple participle is used: <i lang="la">Fēmina discēdēns leōnem vīdit.</i></p>
+    <p>Here is Basic Sentence 12.4, with the ablative absolute bracketed:</p>
+    <p class="exemplum" lang="la">[<span class="abl">Omnibus rebus</span> ad <span class="acc">profectionem</span> <span class="abl">comparatis</span>] <span class="acc">diem</span> <span class="vb">dicunt</span>.</p>
+    <p class="translation"><span class="abl">With all things having been prepared</span> for <span class="acc">the departure</span>, <span class="vb">they set</span> <span class="acc">a day</span>.</p>
+    <p>Notice how <i lang="la">omnibus rebus</i> and <i lang="la">comparatis</i> form the bracket. Now see if you can find and bracket the ablative absolutes in the other Basic Sentences.</p>
+    <p class="aside-link"><a href="https://youtu.be/1_BUn1zH7IM" target="_blank" rel="noopener">Watch this video ↗</a> for a good explanation of all of these possibilities.</p>
+   </section>
+
+   <section id="vocabulary" aria-labelledby="h-vocab">
+    <h2 id="h-vocab"><span class="sec-no">IV.</span> Vocabulary</h2>
+    <p class="first">Several of these words appear in this chapter’s Basic Sentences. <a href="../latin-flash-cards.html?chapter=12">Study these as flash cards</a></p>
+    <h3 class="vocab-head">Nouns</h3>
+    <dl class="vocab">
+     <div><dt lang="la">arma, armorum <abbr title="neuter">n.</abbr> <abbr title="plural">pl.</abbr></dt><dd>weapons, arms</dd></div>
+     <div><dt lang="la">legio, legionis <abbr title="feminine">f.</abbr></dt><dd>legion</dd></div>
+     <div><dt lang="la">navis, navis <abbr title="feminine">f.</abbr></dt><dd>ship</dd></div>
+     <div><dt lang="la">onus, oneris <abbr title="neuter">n.</abbr></dt><dd>burden</dd></div>
+     <div><dt lang="la">litus, litoris <abbr title="neuter">n.</abbr></dt><dd>shore</dd></div>
+     <div><dt lang="la">vultus, -us <abbr title="masculine">m.</abbr></dt><dd>look, expression, face</dd></div>
+     <div><dt lang="la">os, oris <abbr title="neuter">n.</abbr></dt><dd>mouth, face</dd></div>
+     <div><dt lang="la">ignis, ignis <abbr title="masculine">m.</abbr></dt><dd>fire</dd></div>
+    </dl>
+    <h3 class="vocab-head">Verbs</h3>
+    <dl class="vocab wide">
+     <div><dt lang="la">volo, velle, volui</dt><dd>to want, wish</dd></div>
+     <div><dt lang="la">gero, gerere, gessi, gestum</dt><dd>to bear, manage, wage (war)</dd></div>
+     <div><dt lang="la">abeo, abire, abivi, abitum</dt><dd>to go away</dd></div>
+     <div><dt lang="la">vivo, vivere, vixi, victurus</dt><dd>to live</dd></div>
+    </dl>
+    <h3 class="vocab-head">Adjectives</h3>
+    <dl class="vocab">
+     <div><dt lang="la">totus, -a, -um</dt><dd>whole, entire</dd></div>
+     <div><dt lang="la">miser, misera, miserum</dt><dd>miserable, wretched</dd></div>
+    </dl>
+    <h3 class="vocab-head">Other words</h3>
+    <dl class="vocab">
+     <div><dt lang="la">deinde / dein</dt><dd>then, next</dd></div>
+     <div><dt lang="la">propter + <abbr title="accusative">acc.</abbr></dt><dd>because of</dd></div>
+     <div><dt lang="la">autem</dt><dd>however</dd></div>
+     <div><dt lang="la">quia</dt><dd>because</dd></div>
+     <div><dt lang="la">ergo</dt><dd>therefore</dd></div>
+     <div><dt lang="la">saepe</dt><dd>often</dd></div>
+    </dl>
+   </section>
+
+   <section id="check" class="quiz" aria-labelledby="h-check">
+    <h2 id="h-check"><span class="sec-no">V.</span> Check Your Understanding</h2>
+    <p class="first">Choose the best answer for each question. You’ll see right away whether you’re correct, with a short explanation.</p>
+    <div id="quiz">
+     <div class="q"><fieldset>
+      <legend><b>1.</b>What does <i lang="la">amaverant</i> mean?</legend>
+      <div class="opts">
+       <label class="opt"><input type="radio" name="q1"><span>they have loved</span></label>
+       <label class="opt" data-right><input type="radio" name="q1"><span>they had loved</span></label>
+       <label class="opt"><input type="radio" name="q1"><span>they were loving</span></label>
+       <label class="opt"><input type="radio" name="q1"><span>they had been loved</span></label>
+      </div>
+      <p class="feedback" aria-live="polite" data-why="The perfect stem &lt;i lang=&quot;la&quot;&gt;amav-&lt;/i&gt; + &lt;i lang=&quot;la&quot;&gt;-erant&lt;/i&gt; = pluperfect active: “they HAD loved.” No “been,” because it is active."></p>
+     </fieldset></div>
+     <div class="q"><fieldset>
+      <legend><b>2.</b>How is the pluperfect passive formed?</legend>
+      <div class="opts">
+       <label class="opt"><input type="radio" name="q2"><span>3rd principal part + <i lang="la">-eram, -eras, -erat</i></span></label>
+       <label class="opt"><input type="radio" name="q2"><span>4th principal part + present of <i lang="la">sum</i></span></label>
+       <label class="opt" data-right><input type="radio" name="q2"><span>4th principal part + imperfect of <i lang="la">sum</i></span></label>
+       <label class="opt"><input type="radio" name="q2"><span>present stem + passive endings</span></label>
+      </div>
+      <p class="feedback" aria-live="polite" data-why="&lt;i lang=&quot;la&quot;&gt;Amatus erat&lt;/i&gt; = “he had been loved”: two words, the 4th principal part plus &lt;i lang=&quot;la&quot;&gt;eram, eras, erat…&lt;/i&gt; The present of &lt;i lang=&quot;la&quot;&gt;sum&lt;/i&gt; makes the perfect passive."></p>
+     </fieldset></div>
+     <div class="q"><fieldset>
+      <legend><b>3.</b>What does <i lang="la">Urbe captā, militēs gaudēbant</i> mean?</legend>
+      <div class="opts">
+       <label class="opt"><input type="radio" name="q3"><span>The soldiers captured the city and rejoiced.</span></label>
+       <label class="opt"><input type="radio" name="q3"><span>The city, having captured the soldiers, rejoiced.</span></label>
+       <label class="opt"><input type="radio" name="q3"><span>The soldiers were rejoicing in the captured city.</span></label>
+       <label class="opt" data-right><input type="radio" name="q3"><span>With the city having been captured, the soldiers were rejoicing.</span></label>
+      </div>
+      <p class="feedback" aria-live="polite" data-why="&lt;i lang=&quot;la&quot;&gt;Urbe captā&lt;/i&gt; is a noun + PPP, both ablative: an ablative absolute. A PPP is passive, so the city “has been captured.”"></p>
+     </fieldset></div>
+     <div class="q"><fieldset>
+      <legend><b>4.</b>Which is true of the noun in an ablative absolute?</legend>
+      <div class="opts">
+       <label class="opt" data-right><input type="radio" name="q4"><span>It is never the subject of the sentence.</span></label>
+       <label class="opt"><input type="radio" name="q4"><span>It is always the subject of the sentence.</span></label>
+       <label class="opt"><input type="radio" name="q4"><span>It must come right next to its participle.</span></label>
+       <label class="opt"><input type="radio" name="q4"><span>It must follow a preposition.</span></label>
+      </div>
+      <p class="feedback" aria-live="polite" data-why="The phrase is “absolute”: it has no grammatical tie to the rest of the sentence, so its noun cannot be the subject. The noun and participle are often far apart, bracketing the phrase."></p>
+     </fieldset></div>
+     <div class="q"><fieldset>
+      <legend><b>5.</b>In 12.3, <i lang="la">M. Messala et M. Pisone consulibus</i> is an ablative absolute. What takes the place of the participle?</legend>
+      <div class="opts">
+       <label class="opt"><input type="radio" name="q5"><span>a PAP</span></label>
+       <label class="opt" data-right><input type="radio" name="q5"><span>another noun: <i lang="la">consulibus</i></span></label>
+       <label class="opt"><input type="radio" name="q5"><span>a PPP</span></label>
+       <label class="opt"><input type="radio" name="q5"><span>the verb <i lang="la">fecit</i></span></label>
+      </div>
+      <p class="feedback" aria-live="polite" data-why="This is the exception: noun + noun, like &lt;i lang=&quot;la&quot;&gt;Caesare duce&lt;/i&gt;. “With Messala and Piso (as) consuls,” or “When Messala and Piso were consuls.”"></p>
+     </fieldset></div>
+     <div class="score"><p id="score-text" aria-live="polite">Answer every question to see your score.</p><button type="button" id="retry">Try again</button></div>
+    </div>
+   </section>
+
+   <section id="practice" aria-labelledby="h-practice">
+    <h2 id="h-practice"><span class="sec-no">VI.</span> Practice &amp; Reading</h2>
+    <div class="cards">
+     <a class="card" href="chapter-12-practice-sentences.html"><b>Practice Sentences</b><span>Twenty sentences to translate.</span></a>
+     <a class="card" href="chapter-12-narrative.html"><b>Narrative</b><span><i lang="la">Caesar Flumen Transit</i>: a short reading.</span></a>
+     <a class="card" href="chapter-12-exercises.html"><b>Exercises</b><span>Pluperfect verbs, ablative absolutes, and all five tenses.</span></a>
+     <a class="card" href="../latin-flash-cards.html?chapter=12"><b>Flash Cards</b><span>Study the twenty Chapter 12 vocabulary words.</span></a>
+    </div>
+   </section>
+
+   <nav class="pager" aria-label="Chapter navigation">
+    <a class="prev" href="chapter-11.html"><small>Previous chapter</small>← Chapter 11</a>
+    <a class="next" href="chapter-13.html"><small>Next chapter</small>Chapter 13 →</a>
+   </nav>
+   <p class="colophon">Finis Capitis Duodecimi</p>
+  </article>
+ </div>
+</div>
 </body>
 </html>
