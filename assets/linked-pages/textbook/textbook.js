@@ -96,30 +96,96 @@ $('retry').onclick=()=>{reset();boxes[0].scrollIntoView({block:'start'});boxes[0
 reset();
 })();
 
-// "Annotate these sentences": opens the Basic Sentences in Annotate Text (LatinNotes),
-// using its own #snapshot= link format, so any chapter with an .sententiae list gets the button.
+// Keep citations in LatinNotes' notes field, separate from the words students mark up.
 (()=>{
 const list=document.querySelector('ol.sententiae');
-if(!list||!window.CompressionStream)return;
-const APP='https://qualisartifex1.github.io/LatinNotes/';
-// Each sentence keeps its number ("4.1 Mercurius…") so the sentences stay apart in the annotator.
-const lines=[...list.querySelectorAll('li')].map(li=>{const la=li.querySelector('[lang="la"]'),ref=li.querySelector('.ref');return la?((ref?ref.textContent.trim()+' ':'')+la.textContent).replace(/\s+/g,' ').trim():''}).filter(Boolean);
-if(!lines.length)return;
-const id=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
-// Same split the app uses for typed text: one row per line, words and spaces kept as separate pieces.
-const words=lines.map(l=>l.split(/(\s+)/).filter(w=>w.length).map(text=>({id:id(),text})));
-const session={words,lines:[],translation:'',notes:'',fontSize:innerWidth<640?28:48,lineSpacing:32};
-const data={format:'latin-notes-snapshot',version:1,session};
-const link=document.createElement('a');
-link.className='annotate-btn';link.target='_blank';link.rel='noopener';
-link.innerHTML='<span aria-hidden="true">✎</span> Annotate these sentences';
-link.title='Open the Basic Sentences in Annotate Text, in a new tab';
-link.hidden=true;list.after(link);
-new Response(new Blob([JSON.stringify(data)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer().then(buf=>{
- let bin='';for(const b of new Uint8Array(buf))bin+=String.fromCharCode(b);
- link.href=APP+'#snapshot='+btoa(bin).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
- link.hidden=false;
-}).catch(()=>link.remove());
+if(!list || !window.CompressionStream)return;
+const sentences=[...list.children].map(li=>({
+ ref:li.querySelector('.ref').textContent.trim(),
+ latin:li.querySelector('[lang="la"]').textContent.replace(/\s+/g,' ').trim(),
+ source:li.querySelector('cite').dataset.source
+}));
+const app='https://qualisartifex1.github.io/LatinNotes/#snapshot=';
+const id=()=>crypto.randomUUID?.() || Date.now().toString(36)+Math.random().toString(36).slice(2);
+async function snapshot(selection){
+ const words=selection.map(s=>(s.ref+' '+s.latin).split(/(\s+)/).filter(Boolean).map(text=>({id:id(),text})));
+ const notes=selection.map(s=>s.ref+' · '+s.source).join('\n');
+ const session={words,lines:[],translation:'',notes,fontSize:innerWidth<640?28:48,lineSpacing:32};
+ const data={format:'latin-notes-snapshot',version:1,session};
+ const stream=new Blob([JSON.stringify(data)]).stream().pipeThrough(new CompressionStream('gzip'));
+ const bytes=new Uint8Array(await new Response(stream).arrayBuffer());
+ let bin='';for(const b of bytes)bin+=String.fromCharCode(b);
+ return app+btoa(bin).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+}
+const trigger=document.createElement('button');
+trigger.type='button';
+trigger.className='annotate-btn';
+trigger.setAttribute('aria-haspopup','dialog');
+trigger.innerHTML='<span aria-hidden="true">✎</span> Annotate sentences';
+list.after(trigger);
+const picker=document.createElement('dialog');
+picker.className='sentence-picker';
+picker.setAttribute('aria-labelledby','picker-title');
+picker.innerHTML=`
+ <header><button type="button" aria-label="Close" autofocus>×</button>
+ <h2 id="picker-title">Choose a sentence</h2>
+ <p>Click a sentence to open it in LatinNotes. Check boxes to open several together.</p></header>
+ <div class="picker-list"></div>
+ <footer><label><input type="checkbox"> Select all</label>
+ <a target="_blank" rel="noopener" aria-disabled="true">Open selected</a></footer>
+ <div role="status"></div>`;
+document.body.append(picker);
+const rows=picker.querySelector('.picker-list');
+const links=[];
+const all=picker.querySelector('footer input');
+const open=picker.querySelector('footer a');
+const status=picker.querySelector('[role=status]');
+const error=()=>{status.textContent='Could not prepare the passage. Close and reopen the picker to retry.'};
+const boxes=sentences.map(s=>{
+ const row=document.createElement('div');
+ row.innerHTML='<input type="checkbox"><a target="_blank" rel="noopener"><b></b><span lang="la"></span></a>';
+ const box=row.querySelector('input'),link=row.querySelector('a');
+ box.setAttribute('aria-label','Select sentence '+s.ref);
+ link.querySelector('b').textContent=s.ref;
+ link.querySelector('span').textContent=s.latin;
+ link.title='Open '+s.ref+' in a new tab';
+ links.push(link);
+ rows.append(row);
+ return box;
+});
+let revision=0;
+async function update(){
+ const current=++revision;
+ const selected=sentences.filter((s,i)=>boxes[i].checked);
+ all.checked=selected.length===boxes.length;
+ all.indeterminate=selected.length>0 && !all.checked;
+ open.removeAttribute('href');
+ open.setAttribute('aria-disabled','true');
+ open.textContent=selected.length?'Open selected ('+selected.length+')':'Open selected';
+ if(!selected.length)return;
+ try{
+  const url=await snapshot(selected);
+  if(current!==revision)return;
+  open.href=url;
+  open.removeAttribute('aria-disabled');
+ }catch{if(current===revision)error()}
+}
+rows.onchange=update;
+all.onchange=()=>{boxes.forEach(box=>box.checked=all.checked);update()};
+picker.querySelector('button').onclick=()=>picker.close();
+picker.addEventListener('click',event=>{
+ if(event.target.closest('a[href]'))picker.close();
+});
+trigger.onclick=()=>{
+ status.textContent='';
+ links.forEach((link,i)=>{
+  if(!link.href)snapshot([sentences[i]]).then(url=>link.href=url).catch(error);
+ });
+ boxes.forEach(box=>box.checked=false);
+ update();
+ picker.showModal();
+ rows.scrollTop=0;
+};
 })();
 
 // Point out charts that are wider than the screen.

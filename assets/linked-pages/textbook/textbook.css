@@ -616,3 +616,27 @@ ul.examples strong{color:var(--red);font-style:normal}
  .sheet-vocab{font-size:10.5pt}
  #quiz-block{break-before:page}
 }
+
+/* Sentence links open individually. Checkboxes build a combined LatinNotes passage. */
+button.annotate-btn{cursor:pointer;margin-top:14px}
+.sentence-picker{padding:0;width:min(680px,94vw);max-width:94vw;max-height:88vh;max-height:88dvh;border:1px solid #bca77c;border-radius:14px;background:#fffbf1;color:#272119;box-shadow:0 16px 65px #0005;font:16px/1.45 Georgia,serif}
+.sentence-picker[open]{display:flex;flex-direction:column}
+.sentence-picker::backdrop{background:#08251fd1}
+.sentence-picker header,.sentence-picker footer{padding:16px 20px}
+.sentence-picker h2{font: bold 23px/1.25 Georgia,serif;margin:0;color:#12423e}
+.sentence-picker p{margin:6px 0 0;font-size:16px}
+.sentence-picker button{float:right;font-size:26px;line-height:1;background:none;color:#12423e;border:0;cursor:pointer;padding:4px 8px}
+.picker-list{overflow:auto;overscroll-behavior:contain;border-block:1px solid #d8c9aa}
+.picker-list>div,.sentence-picker footer,.sentence-picker label{display:flex;align-items:center;gap:12px}
+.picker-list>div{padding:0 16px}
+.picker-list>div+div{border-top:1px dotted #d8c9aa}
+.picker-list>div:has(:checked){background:#e7eee4}
+.sentence-picker input{width:20px;height:20px;flex:none;accent-color:#12423e;cursor:pointer}
+.picker-list a{display:flex;align-items:baseline;gap:10px;flex:1;padding:14px 4px;font:19px/1.4 Georgia,serif;color:#272119;text-decoration:none}
+.picker-list b{font-size:15px;color:#82561e;min-width:2em}
+.picker-list a:hover span,.picker-list a:focus-visible span{text-decoration:underline;text-underline-offset:4px}
+.sentence-picker footer{justify-content:space-between;flex-wrap:wrap}
+.sentence-picker footer a{padding:10px 15px;color:#fff8e6;background:#12423e;border-radius:24px;text-decoration:none;font-weight:bold}
+.sentence-picker footer a[aria-disabled]{opacity:.55}
+.sentence-picker [role=status]:not(:empty){padding:8px 16px;color:#8a2816}
+@media(max-width:520px){.sentence-picker header,.sentence-picker footer{padding:12px}.picker-list>div{padding:0 8px;gap:6px}.picker-list a{font-size:17px;gap:4px}.sentence-picker footer{font-size:14px;gap:6px}}
