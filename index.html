@@ -243,7 +243,7 @@ function show(open){
  ambience(open?chosen:-1);
  (open?$(chosen?'topic':'banner'):spines[chosen]).focus({preventScroll:true});
 }
-const bookPlaybackRate=1.32;
+const bookPlaybackRate=1.6;
 document.documentElement.style.setProperty('--book-playback-rate',bookPlaybackRate);
 const filmPairs=[['forward','reverse'],['textbookForward','textbookReverse'],['practiceForward','practiceReverse'],['cornologyForward','cornologyReverse'],['teamsForward','teamsReverse'],['toolsForward','toolsReverse']];
 // Each opening film starts with a few still frames; skip them so the book moves at once.
