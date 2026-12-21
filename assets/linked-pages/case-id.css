@@ -1,6 +1,6 @@
 *,*::before,*::after{box-sizing:border-box}
 .qa-library{
- margin:0;--illustration:url(../../03.webp);--crop:31% 50%;--leather:#761c14;
+ margin:0;--illustration:url(../../art/plates/glad.webp);--crop:17% 50%;--illustration-size:cover;--crop-band:50% 62%;--illustration-band:cover;--leather:#761c14;
  --ivory:#fff9ed;--wash:#fff6df88;--mark:#98551d;--edge:#be9b63;
 }
 .qa-library[data-theme=dark]{

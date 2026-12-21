@@ -1,5 +1,5 @@
 .qa-library{
- --illustration:url(../../03.webp);--crop:31% 50%;--leather:#761c14;
+ --illustration:url(../../art/plates/glad.webp);--crop:17% 50%;--illustration-size:cover;--crop-band:50% 62%;--illustration-band:cover;--leather:#761c14;
  --ink:var(--qa-ink);--crimson:var(--qa-red);--line:var(--qa-line);--ink-soft:var(--qa-muted);
  --gold:#956522;--gold-light:#ffdf9c;--paper:#fff8e8;--navy:#4d2a17;--navy-2:#612619
 }
