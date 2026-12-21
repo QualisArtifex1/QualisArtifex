@@ -349,7 +349,7 @@ section::after{content:"";display:block;clear:both}
 .fig-center img.multiply{mix-blend-mode:multiply}
 .fig-center figcaption{margin-top:6px;font:italic 15px/1.4 Georgia,serif;color:var(--muted)}
 
-@media (max-width:560px){.chart.pron tr.here td,.chart.pron td{font-size:15px;padding-left:3px;padding-right:3px}.chart.pron th[scope=row]{padding-left:6px;padding-right:4px}}
+@media (max-width:560px){.chart.pron tr.here td,.chart.pron td{font-size:14px;padding-left:2px;padding-right:2px}.chart.pron th[scope=row]{padding-left:6px;padding-right:4px}}
 
 ul.examples{margin:.4em 0 1.1em;padding-left:1.4em;font-style:italic}
 ul.examples li{margin:.25em 0}
