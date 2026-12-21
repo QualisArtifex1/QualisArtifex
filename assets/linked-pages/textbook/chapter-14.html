@@ -2,356 +2,324 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chapter 14 | Latin Textbook</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #20201d;
-      --muted: #635f57;
-      --paper: #fffdf8;
-      --line: #ddd6c8;
-      --accent: #8f2f2f;
-      --accent-dark: #6f2222;
-      --gold: #bf8f35;
-      --sage: #566f60;
-      --blue: #295f86;
-      --soft-gold: #fbf4e5;
-      --shadow: 0 20px 50px rgba(55, 43, 28, 0.12);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        linear-gradient(180deg, rgba(255, 253, 248, 0.93), rgba(255, 253, 248, 0.99)),
-        repeating-linear-gradient(90deg, rgba(191, 143, 53, 0.05) 0 1px, transparent 1px 34px);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 18px;
-      line-height: 1.65;
-    }
-    a { color: var(--blue); font-weight: 700; text-underline-offset: 0.18em; }
-    img { display: block; max-width: 100%; height: auto; }
-    .page { width: calc(100% - 32px); max-width: 1180px; margin: 0 auto; padding: 32px 0 64px; }
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(300px, 1.05fr);
-      gap: 28px;
-      align-items: stretch;
-      min-height: 420px;
-      margin-bottom: 28px;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 28px;
-    }
-    .hero-copy { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 28px 0; }
-    .kicker { margin: 0 0 10px; color: var(--accent-dark); font-family: Arial, Helvetica, sans-serif; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
-    h1, h2, h3 { font-family: "Trebuchet MS", Arial, sans-serif; line-height: 1.12; letter-spacing: 0; }
-    .hero h1 { margin: 0; color: #181715; font-size: clamp(3rem, 10vw, 6.5rem); }
-    .subtitle { max-width: 660px; margin: 18px 0 0; color: var(--muted); font-size: 1.2rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--accent); border-radius: 6px; padding: 9px 15px; background: var(--accent); color: #fff; font-family: Arial, Helvetica, sans-serif; font-size: 0.95rem; font-weight: 800; text-decoration: none; cursor: pointer; }
-    .button.secondary { background: transparent; color: var(--accent-dark); }
-    .hero-image { min-width: 0; overflow: hidden; border-radius: 8px; background: #181715; }
-    .hero-image img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; object-position: center; }
-    .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; align-items: start; }
-    .toc { position: sticky; top: 18px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255, 255, 255, 0.84); box-shadow: var(--shadow); padding: 18px; font-family: Arial, Helvetica, sans-serif; }
-    .toc h2 { margin: 0 0 12px; font-size: 1rem; color: var(--accent-dark); }
-    .toc ol { display: grid; gap: 8px; margin: 0; padding-left: 20px; color: var(--muted); }
-    .toc a { color: var(--ink); font-weight: 700; text-decoration: none; }
-    main { min-width: 0; }
-    .doc-content { min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: rgba(255, 255, 255, 0.9); box-shadow: var(--shadow); padding: 28px; overflow: hidden; }
-    .doc-content, .doc-content p, .doc-content li { font-family: Georgia, "Times New Roman", serif; }
-    .doc-content p { margin-top: 0; margin-bottom: 15px; }
-    .doc-content h1, .doc-content h2, .doc-content h3 { font-family: "Trebuchet MS", Arial, sans-serif; line-height: 1.15; letter-spacing: 0; }
-    .doc-content h1 { margin: 32px 0 16px; color: var(--accent-dark); font-size: clamp(2rem, 6vw, 3.2rem); }
-    .doc-content h2 { margin: 26px 0 12px; color: #312c25; font-size: 1.45rem; }
-    .doc-content table {
-      display: block;
-      width: 100%;
-      max-width: 100%;
-      overflow-x: auto;
-      overscroll-behavior-inline: contain;
-      border-collapse: collapse;
-      margin: 18px 0;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 0.97rem;
-      line-height: 1.35;
-    }
-    .doc-content th, .doc-content td { border: 1px solid var(--line); padding: 9px !important; vertical-align: top; }
-    .doc-content img { max-width: 100%; height: auto !important; margin: 18px auto; border-radius: 6px; }
-    .doc-content span[style*="overflow: hidden"][style*="display: inline-block"] {
-      display: block !important;
-      width: 100% !important;
-      max-width: 100%;
-      height: auto !important;
-    }
-    .doc-content span[style*="overflow: hidden"][style*="display: inline-block"] img {
-      width: 100% !important;
-      max-width: 100% !important;
-      height: auto !important;
-      margin: 18px auto !important;
-      transform: none !important;
-      -webkit-transform: none !important;
-    }
-    .doc-content ul, .doc-content ol { padding-left: 28px; }
-    @media (min-width: 641px), print {
-      .doc-content table { display: table; table-layout: fixed; overflow: visible; }
-      .doc-content th, .doc-content td { width: auto !important; overflow-wrap: anywhere; }
-    }
-    @media (max-width: 900px) { .hero, .layout { grid-template-columns: 1fr; } .toc { position: static; } .hero-image img { min-height: 310px; } }
-    @media (max-width: 640px) { body { font-size: 16px; } .page { width: calc(100% - 24px); padding-top: 20px; } .doc-content { padding: 18px; } }
-</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Latin Textbook, Chapter 14: the five infinitives, indirect statement, and relative time.">
+  <meta name="theme-color" content="#0f2a27">
+  <title>Chapter 14 · Latin Textbook · Qualis Artifex</title>
+  <link rel="stylesheet" href="../../theme/artifex.css">
+  <link rel="stylesheet" href="textbook.css?v=2026-12-20-22">
+  <script src="textbook.js?v=2026-12-20-9" defer></script>
 </head>
-<body>
-  <div class="page">
-    <header class="hero">
-      <div class="hero-copy">
-        <p class="kicker">Latin Textbook</p>
-        <h1>Chapter 14</h1>
-        <p class="subtitle">Infinitive forms, indirect statement, relative time, and vocabulary.</p>
-        <div class="hero-actions">
-          <a class="button secondary" href="#vocabulary">Vocabulary</a>
-          <a class="button secondary" href="chapter-14-practice-sentences.html" target="_blank" rel="noopener">Practice Sentences</a>
-          <a class="button secondary" href="chapter-14-narrative.html" target="_blank" rel="noopener">Narrative</a>
-          <a class="button secondary" id="exercisesLink" href="chapter-14-exercises.html" target="_blank" rel="noopener">Exercises</a>
-        </div>
-      </div>
-      <figure class="hero-image" aria-label="Chapter 14 illustration">
-        <img src="chapter-14-image-1.png" alt="Illustration used in Chapter 14">
-      </figure>
-    </header>
-
-    <div class="layout">
-      <nav class="toc" aria-label="Chapter sections">
-        <h2>Chapter Sections</h2>
-        <ol>
-          <li><a href="#infinitive-forms">Infinitive Forms</a></li>
-          <li><a href="#indirect-statement">Indirect Statement</a></li>
-          <li><a href="#vocabulary">Vocabulary</a></li>
-        </ol>
-      </nav>
-      <main>
-        <article class="doc-content">
-
-<h1><span style="text-decoration:underline">Basic Sentences</span></h1>
-<p></p>
-<p><span style="color:#333333;font-size:16pt">14.1 qui sunt adfecti gravioribus morbis quique in proeliis periculisque versantur, aut (Galli) pro victimis homines immolant aut se immolaturos vovent.</span></p>
-<p><span style="font-style:italic;color:#333333;font-size:16pt">(Caesar DBG 6.16 slightly adapted.  Caesar discusses the Gallic custom of human sacrifice.)</span></p>
-<p></p>
-<p><span style="color:#333333;font-size:16pt">14.2 obsides sese daturos quaeque imperasset facturos polliciti sunt. </span></p>
-<p><span style="font-style:italic;color:#333333;font-size:16pt">(Caesar DBG 4.27. Caesar makes arrangements for hostage exchange.)</span></p>
-<p></p>
-<p><span style="color:#333333;font-size:16pt">14.3 Laocoon ardens summa decurrit ab arce,</span></p>
-<p><span style="color:#333333;font-size:16pt">       et procul &#x27;o miseri, quae tanta insania, cives?</span></p>
-<p><span style="color:#333333;font-size:16pt">       creditis avectos hostis? aut ulla putatis</span></p>
-<p><span style="color:#333333;font-size:16pt">       dona carere dolis Danaum?</span></p>
-<p><span style="font-style:italic;color:#333333;font-size:16pt">(Vergil 2.41-44.  Laocoon tries to warn the Trojans)</span></p>
-<p style="text-align:center"><span style="color:#333333;font-size:16pt"><img src="chapter-14-image-1.png" alt="Chapter 14 image"></span></p>
-<p style="text-align:center"><span style="font-style:italic;color:#333333">(Laocoon)</span></p>
-<h1><span style="text-decoration:underline">Topics this Chapter</span></h1>
-<p><span>1. </span><a href="#infinitive-forms"><span style="text-decoration:underline;color:#1155cc">Infinitive Forms</span></a></p>
-<p><span>2. </span><a href="#indirect-statement"><span style="text-decoration:underline;color:#1155cc">Indirect Statement</span></a></p>
-<p><span>3. </span><a href="#vocabulary"><span style="text-decoration:underline;color:#1155cc">Vocabulary</span></a></p>
-<p></p>
-<p style="text-align:center"><span><img src="chapter-14-image-2.png" alt="Chapter 14 image"></span></p>
-<p style="text-align:center"><span style="font-style:italic">(The Gallic Wicker Man)</span></p>
-<p></p>
-<a id="infinitive-forms"></a><h1 style="text-align:center"><span style="text-decoration:underline">Infinitive Forms</span></h1>
-<p></p>
-<p style="text-align:left"><span style="font-size:14pt">In order to learn about indirect statement, you have to learn all of the forms of this infinitive, which we will learn now.  Some of these forms are review from previous chapters (the present active and passive infinitives) and the remaining are new information.</span></p>
-<p></p>
-<p style="text-align:left"><span style="font-size:14pt">In Latin there are a total of five forms of the infinitive.  These forms can be split into three categories: </span><span style="font-weight:700;font-size:14pt">Two forms in the present tense, two forms in the perfect tense, and one in the future</span><span style="font-size:14pt">.</span></p>
-<p style="text-align:center"><span style="font-size:14pt"><img src="chapter-14-image-3.png" alt="Chapter 14 image"></span></p>
-<p></p>
-<p style="text-align:left"><span style="font-size:14pt">The present tense infinitives have already been introduced, but let’s take a quick chance to review them.</span></p>
-<p></p>
-<h1 style="text-align:left"><span style="text-decoration:underline;font-size:14pt">Present Active</span></h1>
-<p style="text-align:left"><span style="font-size:14pt">The present active infinitive can be found in the dictionary entry.  It </span><span style="font-weight:700;font-size:14pt">IS</span><span style="font-size:14pt"> the 2nd principal part of the entry and is translated as “to verb”.</span></p>
-<p></p>
-<p></p>
-<table><tr><td style="background-color:#c9daf8"><p style="text-align:center"></p><p style="text-align:center"><span style="font-weight:700;font-size:14pt">Present active infinitive </span><span style="font-size:14pt">= 2nd principal part</span></p><p style="text-align:center"></p><p style="text-align:center"><span style="font-size:14pt">Ex: amare = to love</span></p></td></tr></table>
-<h1><span style="text-decoration:underline;font-size:14pt">Present Passive</span></h1>
-<p><span style="font-size:14pt">The present passive infinitive can be constructed very easily by removing the final “e” from the active form and adding an “i”.  This form is translated as “to be verbed”.  There is an exception to this rule which occurs in 3rd conjugation verbs.  In 3rd conjugation the whole “ere” is removed instead of just the final “e” before adding the “i”.</span></p>
-<p><span style="font-size:14pt"><br></span></p>
-<p></p>
-<table><tr><td style="background-color:#c9daf8"><p style="text-align:center"></p><p style="text-align:center"><span style="font-weight:700;font-size:14pt">Present passive infinitive</span><span style="font-size:14pt"> = 2nd principal part- “e” + “i”</span></p><p style="text-align:center"></p><p style="text-align:center"><span style="font-size:14pt">Ex: amari = to be loved</span></p><p style="text-align:center"><span style="font-size:14pt">--------------------------------------</span></p><p style="text-align:center"><span style="font-size:14pt">3rd conjugation exception*</span></p><p style="text-align:center"></p><p style="text-align:center"><span style="font-weight:700;font-size:14pt">Present passive infinitive</span><span style="font-size:14pt"> = 2nd principal part- “ere” + “i”</span></p><p style="text-align:center"></p><p style="text-align:center"><span style="font-size:14pt">Ex: regi = to be ruled</span></p></td></tr></table>
-<p></p>
-<p></p>
-<p><span style="font-size:14pt">Let’s move on to the new infinitives.  Two of the last three can be grouped together.  There is the perfect active and the perfect passive infinitive.   At least there are no exceptions to the rule for these infinitives!</span></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<h1><span style="text-decoration:underline;font-size:14pt">Perfect Active</span></h1>
-<p><span style="font-size:14pt">The perfect active infinitive is formed by taking the perfect tense stem (which is the 3rd principal part minus the “i”) and adding the ending “isse”.  The word “have” is going to be used to translate this form just as it was used when you learned the perfect tense a few chapters ago.  It should be read as “to have verbed”</span></p>
-<p></p>
-<p></p>
-<p></p>
-<table><tr><td style="background-color:#c9daf8"><p style="text-align:center"></p><p style="text-align:center"><span style="font-weight:700;font-size:14pt">Perfect active infinitive </span><span style="font-size:14pt">= perfect stem + “isse”</span></p><p style="text-align:center"></p><p style="text-align:center"><span style="font-size:14pt">Ex: amavisse = to have loved</span></p></td></tr></table>
-<p></p>
-<p></p>
-<h1><span style="text-decoration:underline;font-size:14pt">Perfect Passive Infinitive </span></h1>
-<p><span style="font-size:14pt">Just like all perfect verbs that are passive, perfect passive infinitives will be made up of two words.  The first word is the 4th principal part.  The second is the word “esse”, because “esse” is the infinitive of the verb “sum”.  Also, just like when you learned the perfect passive verb system you learned that passive verbs would make sense when “by pirates” was added after.  The same goes here.  Just add the word “been” to your translation from the perfect active form and you’re done!</span></p>
-<p></p>
-<p></p>
-<table><tr><td style="background-color:#c9daf8"><p style="text-align:center"></p><p style="text-align:center"><span style="font-weight:700;font-size:14pt">Perfect passive infinitive </span><span style="font-size:14pt">= 4th part + esse</span></p><p style="text-align:center"></p><p style="text-align:center"><span style="font-size:14pt">Ex: amatum esse = to have been loved</span></p></td></tr></table>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<h1><span style="text-decoration:underline">Future Active Infinitive</span></h1>
-<p><span>The future active infinitive is easily formed.  This form is made up of two words just like the perfect passive.  The only difference is that the 1st word of the pair is now going to be the FAP.  The translation of this form goes as follows: “to be about to verb”.</span></p>
-<p></p>
-<p></p>
-<table><tr><td style="background-color:#c9daf8"><p style="text-align:center"></p><p style="text-align:center"><span style="font-weight:700">Future active infinitive </span><span>= FAP + esse</span></p><p style="text-align:center"></p><p style="text-align:center"><span>Ex: amaturum esse = to be about to love</span></p></td></tr></table>
-<p></p>
-<p></p>
-<p><span>There is technically a future passive infinitive.  In fact it even appears in the AP syllabus lines of Caesar.  However, it is extremely rare, and will not be taught here.</span></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<h1><span>The Complete Story of Infinitives.</span></h1>
-<p></p>
-<p><span>A well made chart always simplifies things for many students so below you will see a verb from each conjugation and an example of each infinitive type for each verb.</span></p>
-<p></p>
-<p></p>
-<table><tr><td><p style="text-align:left"></p></td><td><p style="text-align:left"><span>1st Conj</span></p></td><td><p style="text-align:left"><span>2nd Conj</span></p></td><td><p style="text-align:left"><span>3rd Conj</span></p></td><td><p style="text-align:left"><span>4th Conj</span></p></td></tr><tr><td style="background-color:#c9daf8"><p style="text-align:left"><span>Present Active</span></p></td><td style="background-color:#c9daf8"><p style="text-align:left"><span>amare</span></p></td><td style="background-color:#c9daf8"><p style="text-align:left"><span>videre</span></p></td><td style="background-color:#c9daf8"><p style="text-align:left"><span>regere</span></p></td><td style="background-color:#c9daf8"><p style="text-align:left"><span>punire</span></p></td></tr><tr><td style="background-color:#c9daf8"><p style="text-align:left"><span>Present Passive</span></p></td><td style="background-color:#c9daf8"><p style="text-align:left"><span>amari</span></p></td><td style="background-color:#c9daf8"><p style="text-align:left"><span>videri</span></p></td><td style="background-color:#c9daf8"><p style="text-align:left"><span>regi *</span></p></td><td style="background-color:#c9daf8"><p style="text-align:left"><span>puniri</span></p><p style="text-align:left"></p></td></tr><tr><td style="background-color:#d9ead3"><p style="text-align:left"><span>Perfect Active</span></p></td><td style="background-color:#d9ead3"><p style="text-align:left"><span>amavisse</span></p></td><td style="background-color:#d9ead3"><p style="text-align:left"><span>vidisse</span></p></td><td style="background-color:#d9ead3"><p style="text-align:left"><span>rexisse</span></p></td><td style="background-color:#d9ead3"><p style="text-align:left"><span>punivisse</span></p></td></tr><tr><td style="background-color:#d9ead3"><p style="text-align:left"><span>Perfect Passive</span></p></td><td style="background-color:#d9ead3"><p style="text-align:left"><span>Amatum esse</span></p></td><td style="background-color:#d9ead3"><p style="text-align:left"><span>Visum esse</span></p></td><td style="background-color:#d9ead3"><p style="text-align:left"><span>Rectum esse</span></p></td><td style="background-color:#d9ead3"><p style="text-align:left"><span>Punitum esse</span></p></td></tr><tr><td style="background-color:#fff2cc"><p style="text-align:left"><span>Future Active</span></p></td><td style="background-color:#fff2cc"><p style="text-align:left"><span>Amaturum esse</span></p></td><td style="background-color:#fff2cc"><p style="text-align:left"><span>Visurum esse</span></p></td><td style="background-color:#fff2cc"><p style="text-align:left"><span>Recturum esse</span></p></td><td style="background-color:#fff2cc"><p style="text-align:left"><span>Puniturum esse</span></p></td></tr></table>
-<p></p>
-<p style="text-align:center"><a href="https://youtu.be/O19pYgfzv94" target="_blank" rel="noopener"><span style="text-decoration:underline;color:#1155cc">WATCH THIS VIDEO FOR INFINITIVE REVIEW</span></a></p>
-<p></p>
-<p style="text-align:center"><span><img src="chapter-14-image-4.png" alt="Chapter 14 image"></span></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<a id="indirect-statement"></a><h1 style="text-align:center"><span style="text-decoration:underline">Indirect Statement</span></h1>
-<p><span>Welcome to Latin!  Indirect statement is crucial to understanding and mastering Latin.  Indirect statement finds its way into so many parts of Latin texts that it is hard to count.  It could easily be said that all the information you’ve learned up to this point combined is as important as this section so please, NOTA BENE!!</span></p>
-<p></p>
-<p><span>Direct and indirect speech can be a source of confusion for English learners. Let&#x27;s first define the terms, then look at how to talk about what someone said, and how to convert speech from direct to indirect or vice-versa.</span></p>
-<p><span>You can answer the question What did he say? in two ways:</span></p>
-<p><span>by repeating the words spoken (direct speech using a quotation)</span></p>
-<p><span>by reporting the words spoken (indirect or reported speech).</span></p>
-<p></p>
-<p><span style="text-decoration:underline">EXAMPLES OF DIRECT SPEECH</span></p>
-<p><span>She says, &quot;What time will you be at work?&quot;</span></p>
-<p><span>She said, &quot;What time will you be home?&quot; and I said, &quot;I don&#x27;t know! &quot;</span></p>
-<p><span>&quot;There&#x27;s a fly in my drink!&quot; screamed Simone.</span></p>
-<p><span>John said, &quot;There&#x27;s a giraffe outside of my window.&quot;</span></p>
-<p></p>
-<p><span>Notice, all of these examples use quotations.  Now, in Latin this would be difficult because the Romans didn’t use much if any punctuation (though modern editors have added it) and they for sure don’t use anything like quotations marks.  This does not mean, however, that the Romans didn’t use direct speech, for they surely did.  You will see direct speech used frequently in things like plays.  So, if you ever read any Terence or Plautus, then be prepared for that.  Most of the authors that are covered in a high school curriculum will used indirect speech more frequently.</span></p>
-<p></p>
-<p><span style="text-decoration:underline">INDIRECT SPEECH (Indirect Statement)</span></p>
-<p><span>Reported or indirect speech is usually used to talk about the past, so we normally change the tense of the words spoken. We use reporting verbs like &#x27;say&#x27;, &#x27;tell&#x27;, &#x27;ask&#x27;, and we may use the word &#x27;that&#x27; to introduce the reported words. Quotation marks are not used.</span></p>
-<p></p>
-<p></p>
-<p></p>
-<p><span style="text-decoration:underline">EXAMPLES</span></p>
-<p><span>She said that she had seen him. </span></p>
-<p><span>The reporter said that the criminal was found.</span></p>
-<p><span>The police officer saw that there was no murder weapon.</span></p>
-<p><span>I hear that there is pizza for lunch today.</span></p>
-<p></p>
-<p><span>You may notice that all of these sentences have the word “that” in common.  In English it is common to leave this word out and it will mean the same thing.  Just to keep things simple though every time you see an indirect statement in Latin you SHOULD use the word “that” in your translation.  </span></p>
-<p></p>
-<p><span>Indirect statements are considered noun clauses because the entire clause is acting as the direct object of the main verb.  Think about the first example above: She said that she had seen him.  The subject is “She”, the verb is “said” but what is the object?  The answer is the WHOLE remaining clause “that she had seen him.”</span></p>
-<p></p>
-<p><span style="text-decoration:underline">THE RULES</span></p>
-<p><span>Every indirect statement in Latin will have the following three things:</span></p>
-<p></p>
-<p></p>
-<table><tr><td style="background-color:#ead1dc"><p style="text-align:left"><span style="font-size:18pt">A verb of the head (think, hear, say, tell, imagine, etc.)</span></p><p style="text-align:left"></p><p style="text-align:left"><span style="font-size:18pt">The subject of the indirect statement clause will be in the accusative case</span></p><p style="text-align:left"></p><p style="text-align:left"><span style="font-size:18pt">The verb of the indirect statement clause will be an infinitive</span></p><p style="text-align:left"></p><p style="text-align:left"><span style="font-size:18pt">**Special note: “esse” is sometimes omitted from the infinitive in these forms.  In those cases, depend on the context to alert you to the possibility that you may have an infinitive form.</span></p></td></tr></table>
-<p></p>
-<p><span>The main thing to notice here is there is no word for “that” like there is used in English.  This makes things particularly difficult because it is the word “that” that most readers rely on to know that they are even reading an indirect statement.  It is the subordinating conjunction.  So if there is no Latin word for “that” in these instances what do we do?  The answer is that if you have all three of the things from the table above then you must imply the word “that” in your translation.</span></p>
-<p></p>
-<p><span>Let’s look at an extremely easy example.</span></p>
-<p></p>
-<p><span style="font-weight:700;font-size:18pt">Vir dicit puerum amare puellam.</span></p>
-<p></p>
-<p><span>This sentence above has an indirect statement in it.  Do you see the infinitive?  Do you see the verb of the head and the accusative being used as a subject?</span></p>
-<p></p>
-<p><span style="font-weight:700;color:#ff0000;font-size:18pt">Vir</span><span style="font-weight:700;font-size:18pt"> </span><span style="font-weight:700;text-decoration:underline;font-size:18pt">dicit</span><span style="font-weight:700;font-size:18pt"> </span><span style="font-weight:700;color:#0000ff;font-size:18pt">[puerum</span><span style="font-weight:700;font-size:18pt"> </span><span style="font-weight:700;text-decoration:underline;font-size:18pt">amare</span><span style="font-weight:700;font-size:18pt"> </span><span style="font-weight:700;color:#0000ff;font-size:18pt">puellam</span><span style="font-weight:700;font-size:18pt">.</span><span style="font-weight:700;color:#0000ff;font-size:18pt">]</span></p>
-<p></p>
-<p><span>Now, you’ll notice that in the annotated version above I have bracketed off the indirect statement.  The verb of the head is “dicit”, the word “puerum” is an accusative noun, and “amare” is an infinitive.  With all of these clues you have all the evidence you need.  You might notice that I have highlighted the brackets in a blue color.  This is because the whole clause from end to end is acting as the direct object of the verb “dicit”.  Inside of the brackets you will need a new subject (now in the accusative case), verb, and maybe a direct object.</span></p>
-<p></p>
-<p><span style="color:#ff0000;font-size:18pt">The man</span><span style="font-size:18pt"> </span><span style="text-decoration:underline;font-size:18pt">says</span><span style="font-size:18pt"> </span><span style="color:#0000ff;font-size:18pt">[</span><span style="font-size:18pt">that </span><span style="color:#0000ff;font-size:18pt">the boy</span><span style="font-size:18pt"> </span><span style="text-decoration:underline;font-size:18pt">loves</span><span style="font-size:18pt"> </span><span style="color:#0000ff;font-size:18pt">the girl</span><span style="font-size:18pt">.</span><span style="color:#0000ff;font-size:18pt">]</span></p>
-<p></p>
-<p><span>Note that I have implied the word “that” in my translation.  You might also ask this:  aren’t the subject AND the object inside of this clause in the accusative case?  The answer is YES!  Well, with Latin’s word order flexibility this has the potential to create a lot of ambiguity.  However, in most cases either context will make it very clear which is the subject or you can usually rely on the fact that the first noun in the accusative is the subject.</span></p>
-<p></p>
-<p><span>**A quick note on the word “se”.  If the reflexive pronoun “se” is used in an indirect statement it will alway be referring back to the original subject,  Here’s an example:</span></p>
-<p><span style="font-size:18pt">Puella dicit se in via ambulare.</span></p>
-<p></p>
-<p><span style="font-size:18pt">The girl says that she is walking on the road.</span></p>
-<p></p>
-<p><span>Notice that the word “she” is referring back the girl.</span></p>
-<p></p>
-<h1><span style="text-decoration:underline;font-size:18pt">Relative Time in Indirect Statement</span></h1>
-<p></p>
-<p><span>Now that the basics of indirect statement have been introduced, it is time to complicate things.  Earlier in this chapter you were given the five forms of the infinitives.  Each of these forms can be used in indirect statements and each of them can have a different interpretation depending on what tense the main verb is in.  In all of the examples above, the action of the main verb and the infinitive have happened at the same time as each other.  In that instance the present infinitives will be uses.  This will not always be the case though.  If the action of the infinitive had happened before that of the main verb, Latin would have used a perfect infinitive; if the action was expected, but hadn’t happened yet, Latin would have used a future infinitive.</span></p>
-<p></p>
-<p><span>The pattern showing the relation between the </span><span style="font-style:italic">time</span><span> of the main verb and the </span><span style="font-style:italic">tense</span><span> of the infinitive fits a pattern.</span></p>
-<p></p>
-<table><tr><td style="background-color:#d9ead3"><p style="text-align:center"><span>Time Before</span></p></td><td style="background-color:#cfe2f3"><p style="text-align:center"><span>Same Time</span></p></td><td style="background-color:#fff2cc"><p style="text-align:center"><span>Time After</span></p></td></tr><tr><td style="background-color:#d9ead3"><p style="text-align:center"><span>Perfect Infinitive</span></p></td><td style="background-color:#cfe2f3"><p style="text-align:center"><span>Present Infinitive</span></p></td><td style="background-color:#fff2cc"><p style="text-align:center"><span>Future Infinitive</span></p></td></tr><tr><td style="background-color:#d9ead3"><p style="text-align:center"><span>Ex: amavisse/amatum esse</span></p></td><td style="background-color:#cfe2f3"><p style="text-align:center"><span>Ex: amare/amari</span></p></td><td style="background-color:#fff2cc"><p style="text-align:center"><span>Ex: amaturum esse</span></p></td></tr></table>
-<p></p>
-<p><span style="font-weight:700">Remember, the infinitive that is used doesn’t indicate that actual time of the action, just the relative time of the action compared to the main verb.</span></p>
-<p></p>
-<p></p>
-<p><span>Consider the following examples:</span></p>
-<p></p>
-<p></p>
-<table><tr><td><p style="text-align:left"><span>Time of Main Verb</span></p></td><td><p style="text-align:left"></p></td><td><p style="text-align:left"></p></td><td><p style="text-align:left"><span>Relative Time</span></p></td></tr><tr><td><p style="text-align:left"><span>Present</span></p></td><td style="background-color:#e6b8af"><p style="text-align:left"><span>Dico eum </span><span style="font-weight:700">venisse</span><span>.</span></p></td><td style="background-color:#e6b8af"><p style="text-align:left"><span>I say that he arrived.</span></p></td><td style="background-color:#e6b8af"><p style="text-align:left"><span>Before</span></p></td></tr><tr><td><p style="text-align:left"></p></td><td style="background-color:#d9ead3"><p style="text-align:left"><span>Dico eum </span><span style="font-weight:700">venire</span><span>.</span></p></td><td style="background-color:#d9ead3"><p style="text-align:left"><span>I say that he is arriving.</span></p></td><td style="background-color:#d9ead3"><p style="text-align:left"><span>Same</span></p></td></tr><tr><td><p style="text-align:left"></p></td><td style="background-color:#c9daf8"><p style="text-align:left"><span>Dico eum </span><span style="font-weight:700">venturum esse</span><span>.</span></p></td><td style="background-color:#c9daf8"><p style="text-align:left"><span>I say that he will arrive.</span></p></td><td style="background-color:#c9daf8"><p style="text-align:left"><span>After</span></p></td></tr><tr><td style="background-color:#b7b7b7"><p style="text-align:left"></p></td><td style="background-color:#b7b7b7"><p style="text-align:left"></p></td><td style="background-color:#b7b7b7"><p style="text-align:left"></p></td><td style="background-color:#b7b7b7"><p style="text-align:left"></p></td></tr><tr><td><p style="text-align:left"><span>Past</span></p></td><td style="background-color:#e6b8af"><p style="text-align:left"><span>Dixi eum </span><span style="font-weight:700">venisse</span><span>.</span></p></td><td style="background-color:#e6b8af"><p style="text-align:left"><span>I said that he had arrived.</span></p></td><td style="background-color:#e6b8af"><p style="text-align:left"><span>Before</span></p></td></tr><tr><td><p style="text-align:left"></p></td><td style="background-color:#d9ead3"><p style="text-align:left"><span>Dixi eum </span><span style="font-weight:700">venire</span><span>.</span></p></td><td style="background-color:#d9ead3"><p style="text-align:left"><span>I said that he arrived.</span></p></td><td style="background-color:#d9ead3"><p style="text-align:left"><span>Same</span></p></td></tr><tr><td><p style="text-align:left"></p></td><td style="background-color:#c9daf8"><p style="text-align:left"><span>Dixi eum </span><span style="font-weight:700">venturum esse</span><span>.</span></p></td><td style="background-color:#c9daf8"><p style="text-align:left"><span>I said that he would arrive.</span></p></td><td style="background-color:#c9daf8"><p style="text-align:left"><span>After</span></p></td></tr></table>
-<p></p>
-<p></p>
-<p><span>Let’s take a look at one of the Basic Sentences to see an example in authentic Latin.</span></p>
-<p></p>
-<p><span style="color:#333333;font-size:16pt">14.3 Laocoon ardens summa decurrit ab arce,</span></p>
-<p><span style="color:#333333;font-size:16pt">       et procul &#x27;o miseri, quae tanta insania, cives?</span></p>
-<p><span style="color:#333333;font-size:16pt">       creditis avectos hostis? aut ulla putatis</span></p>
-<p><span style="color:#333333;font-size:16pt">       dona carere dolis Danaum?</span></p>
-<p></p>
-<p></p>
-<p><span>The chunk is long so let’s delve down into just the last actual sentence with the indirect statement.</span></p>
-<p><span>&nbsp;&nbsp;&nbsp;&nbsp;</span></p>
-<p><span>         </span></p>
-<p><span style="color:#333333;font-size:18pt">aut </span><span style="color:#0000ff;font-size:18pt">ulla</span><span style="color:#333333;font-size:18pt"> </span><span style="text-decoration:underline;color:#333333;font-size:18pt">putatis</span><span style="color:#0000ff;font-size:18pt"> [dona</span><span style="color:#333333;font-size:18pt"> </span><span style="text-decoration:underline;color:#333333;font-size:18pt">carere</span><span style="color:#333333;font-size:18pt"> </span><span style="color:#ff00ff;font-size:18pt">dolis</span><span style="color:#333333;font-size:18pt"> </span><span style="color:#00ff00;font-size:18pt">Danaum</span><span style="color:#0000ff;font-size:18pt">]</span><span style="color:#333333;font-size:18pt">?</span></p>
-<p></p>
-<p><span style="font-size:16pt">Or do </span><span style="text-decoration:underline;font-size:16pt">you think</span><span style="font-size:16pt"> [that </span><span style="color:#0000ff;font-size:16pt">any gifts</span><span style="font-size:16pt">  </span><span style="color:#00ff00;font-size:16pt">of the Greeks </span><span style="text-decoration:underline;font-size:16pt">are free</span><span style="font-size:16pt"> </span><span style="color:#ff00ff;font-size:16pt">from tricks</span><span style="font-size:16pt">]</span></p>
-<p><span>There are a couple of things you might notice about this sentence.  The first is that the word “that” is used in English but there is no analogue for it in Latin.  It must be implied based on the fact that indirect statement exists.  The second issue is that the adjective “ulla” has leaked out of the indirect statement.  The is something that would not normally happen in prose authors like Caesar, but in poetry it happens frequency and for a variety of reasons.  It may have happened that the words fit the meter or rhythm of the line or it could have been for emphasis.  Either way, English also does similar things in our own poetry.  The important thing to remember is that there are rules in Latin, but as in any language, the rules can and are often broken.</span></p>
-<p></p>
-<p><span>Let’s try one more Basic Sentence</span></p>
-<p></p>
-<p><span style="color:#333333;font-size:16pt">14.2 </span><span style="color:#0000ff;font-size:16pt">[obsides</span><span style="color:#333333;font-size:16pt"> </span><span style="color:#0000ff;font-size:16pt">sese</span><span style="color:#333333;font-size:16pt"> </span><span style="text-decoration:underline;color:#333333;font-size:16pt">daturos</span><span style="color:#0000ff;font-size:16pt">] [[quae</span><span style="color:#333333;font-size:16pt">que</span><span style="text-decoration:underline;color:#333333;font-size:16pt"> imperasset</span><span style="color:#0000ff;font-size:16pt">]</span><span style="color:#333333;font-size:16pt"> </span><span style="text-decoration:underline;color:#333333;font-size:16pt">facturos</span><span style="color:#0000ff;font-size:16pt">]</span><span style="color:#333333;font-size:16pt"> </span><span style="text-decoration:underline;color:#333333;font-size:16pt">polliciti sunt</span><span style="color:#333333;font-size:16pt">. </span></p>
-<p></p>
-<p><span style="text-decoration:underline;font-size:16pt">They promised</span><span style="font-size:16pt"> </span><span style="color:#0000ff;font-size:16pt">[</span><span style="font-size:16pt">that </span><span style="color:#0000ff;font-size:16pt">they</span><span style="font-size:16pt"> </span><span style="text-decoration:underline;font-size:16pt">would give</span><span style="font-size:16pt"> </span><span style="color:#0000ff;font-size:16pt">hostages]</span><span style="font-size:16pt"> and </span><span style="color:#0000ff;font-size:16pt">[</span><span style="font-size:16pt">that </span><span style="text-decoration:underline;font-size:16pt">they would do</span><span style="font-size:16pt"> </span><span style="color:#0000ff;font-size:16pt">[what</span><span style="font-size:16pt"> </span><span style="text-decoration:underline;font-size:16pt">he had ordered</span><span style="color:#0000ff;font-size:16pt">]]</span><span style="font-size:16pt">.</span></p>
-<p></p>
-<p><span>This sentence is short but FILLED with complicated grammatical information.  Let’s begin with the main verb, “polliciti sunt”.  This verb sets up two separate indirect statements connected by the word “-que”.  Both of these indirect statements act as the direct object of the verb. This is why I have colored the brackets in blue; they are acting like an accusative noun.  Inside of the second indirect statement there is a relative clause started by the word “quae”.  That relative clause is acting as the direct object of the verb “facturos”.  Please also note that both of the infinitives used in these clauses are missing the word “esse” which is relatively common as was noted earlier.</span></p>
-<p></p>
-<p><a href="https://youtu.be/IVuYPgsXHM0" target="_blank" rel="noopener"><span style="text-decoration:underline;color:#1155cc;font-size:20pt">WATCH THIS VIDEO FOR INDIRECT STATEMENT HELP</span></a></p>
-<p></p>
-<p><span><br></span></p>
-<a id="vocabulary"></a><p><span>Vocabulary&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><a href="https://quizlet.com/_3e8lki" target="_blank" rel="noopener"><span style="text-decoration:underline;color:#1155cc">Flash Cards</span></a></p>
-<p></p>
-<table><tr><td><p><span style="font-style:italic;font-size:14pt">Word</span></p></td><td><p><span style="font-style:italic;font-size:14pt">Definition</span></p></td></tr><tr><td><p><span style="font-size:14pt">Morbus, i m</span></p></td><td><p><span style="font-size:14pt">Sickness/disease</span></p></td></tr><tr><td><p><span style="font-size:14pt">Impero, are, avi , atum</span></p></td><td><p><span style="font-size:14pt">To command</span></p></td></tr><tr><td><p><span style="font-size:14pt">Ardeo, ere, arsi , arsum</span></p></td><td><p><span style="font-size:14pt">To burn/be eager</span></p></td></tr><tr><td><p><span style="font-size:14pt">Procul</span></p></td><td><p><span style="font-size:14pt">At a distance</span></p></td></tr><tr><td><p><span style="font-size:14pt">Civis, civis m/f</span></p></td><td><p><span style="font-size:14pt">Citizen </span></p></td></tr><tr><td><p><span style="font-size:14pt">Donum, i n</span></p></td><td><p><span style="font-size:14pt">Gift </span></p></td></tr><tr><td><p><span style="font-size:14pt">Careo, ere, ui</span></p></td><td><p><span style="font-size:14pt">To lack + abl</span></p></td></tr><tr><td><p><span style="font-size:14pt">Dolus, i m </span></p></td><td><p><span style="font-size:14pt">trick</span></p></td></tr><tr><td><p><span style="font-size:14pt">Moneo, monere, monui, monitum</span></p></td><td><p><span style="font-size:14pt">To warn</span></p></td></tr><tr><td><p><span style="font-size:14pt">Nego, are, avi, atum</span></p></td><td><p><span style="font-size:14pt">To deny</span></p></td></tr><tr><td><p><span style="font-size:14pt">Spero, are, avi , atum</span></p></td><td><p><span style="font-size:14pt">To hope</span></p></td></tr><tr><td><p><span style="font-size:14pt">Cognosco, ere, cognovi, cognitum</span></p></td><td><p><span style="font-size:14pt">To learn/understand</span></p></td></tr><tr><td><p><span style="font-size:14pt">Nescio, ire, nescivi, nescitum</span></p></td><td><p><span style="font-size:14pt">To not know</span></p></td></tr><tr><td><p><span style="font-size:14pt">Intellego, ere, intellexi, intellectum</span></p></td><td><p><span style="font-size:14pt">To understand</span></p></td></tr><tr><td><p><span style="font-size:14pt">Sentio, sentire, sensi, sensum</span></p></td><td><p><span style="font-size:14pt">To perceive/feel</span></p></td></tr><tr><td><p><span style="font-size:14pt">Sanguis, sanguinis m</span></p></td><td><p><span style="font-size:14pt">Blood</span></p></td></tr><tr><td><p><span style="font-size:14pt">Vis f (not fully declinable) </span></p></td><td><p><span style="font-size:14pt">Force /power</span></p></td></tr><tr><td><p><span style="font-size:14pt">Genus, generis n</span></p></td><td><p><span style="font-size:14pt">Origin/kind</span></p></td></tr><tr><td><p><span style="font-size:14pt">Mens, mentis f</span></p></td><td><p><span style="font-size:14pt">Mind</span></p></td></tr><tr><td><p><span style="font-size:14pt">Nemo (neminem acc)</span></p></td><td><p><span style="font-size:14pt">No one </span></p></td></tr></table>
-<p></p>
-<p></p>
-        </article>
-      </main>
-    </div>
+<body class="qa-library textbook" data-chapter="14" data-chapters="20">
+<a class="skip" href="#text">Skip to the chapter text</a>
+<div class="qa-volume book">
+ <header class="topbar">
+  <a class="tb-btn" href="../../../index.html">← <span>Library</span></a>
+  <div class="tb-brand"><span class="qa-brand">Qualis Artifex</span><small>Latin Textbook</small></div>
+  <div class="tb-right">
+   <details class="chapters">
+    <summary class="tb-btn">Chapters</summary>
+    <nav aria-label="All chapters"><ol id="chapter-menu"></ol></nav>
+   </details>
+   <button type="button" class="tb-btn contents-btn" id="contents-btn" aria-controls="toc" aria-expanded="false">Contents</button>
   </div>
+ </header>
+ <nav class="chapter-tabs" aria-label="Chapter 14 materials"><a href="chapter-14.html" aria-current="page">Chapter 14</a><a href="chapter-14-practice-sentences.html">Practice Sentences</a><a href="chapter-14-narrative.html">Narrative</a><a href="chapter-14-exercises.html">Exercises</a><a href="../latin-flash-cards.html?chapter=14">Flash Cards</a></nav>
+ <div class="read-progress" aria-hidden="true"><span id="read-progress"></span></div>
 
-  <script>
-    document.getElementById("exercisesLink").addEventListener("click", (event) => {
-      event.preventDefault();
-      const exercisesUrl = new URL("chapter-14-exercises.html", window.location.href).href;
-      const opened = window.open(exercisesUrl, "_blank", "noopener");
-      if (!opened) {
-        window.location.href = exercisesUrl;
-      }
-    });
-  </script>
+ <div class="spread">
+  <aside class="toc" id="toc" aria-label="Chapter contents">
+   <span class="toc-kicker">Caput XIV</span>
+   <strong class="toc-title">Chapter <span class="digits">14</span></strong>
+   <span class="qa-vine" aria-hidden="true"></span>
+   <nav aria-label="Sections in this chapter">
+    <ol id="toc-list">
+     <li><a href="#basic-sentences">Basic Sentences</a></li>
+     <li><a href="#infinitives">The Five Infinitives</a></li>
+     <li><a href="#indirect-statement">Indirect Statement</a></li>
+     <li><a href="#relative-time">Relative Time</a></li>
+     <li><a href="#vocabulary">Vocabulary</a></li>
+     <li><a href="#check">Check Your Understanding</a></li>
+     <li><a href="#practice">Practice &amp; Reading</a></li>
+    </ol>
+   </nav>
+   <div class="toc-resources">
+    <span class="toc-kicker">Also for this chapter</span>
+    <a href="chapter-14-practice-sentences.html">Practice Sentences</a>
+    <a href="chapter-14-narrative.html">Narrative: The Oracle at Delphi</a>
+    <a href="chapter-14-exercises.html">Exercises</a>
+    <a href="../latin-flash-cards.html?chapter=14">Flash Cards</a>
+   </div>
+  </aside>
+
+  <article class="page" id="text">
+   <header class="opener">
+    <span class="running">Latin Textbook</span>
+    <span class="numeral" aria-hidden="true">XIV</span>
+    <p class="opener-kicker">Caput Quartum Decimum</p>
+    <h1>Chapter <span class="digits">14</span></h1>
+    <p class="opener-sub">The five infinitives, indirect statement, and relative time.</p>
+    <span class="qa-vine" aria-hidden="true"></span>
+    <div class="plates">
+     <figure class="plate">
+      <img src="img/ch14-laocoon.jpg" width="512" height="700" alt="The marble Laocoön group: Laocoön and his two sons struggling in the coils of sea serpents">
+      <figcaption>Laocoön.</figcaption>
+     </figure>
+     <figure class="plate">
+      <img src="img/ch14-wicker-man.jpg" width="450" height="700" alt="Old engraving of a giant wicker figure filled with people, with a fire at its feet and druids watching">
+      <figcaption>The Gallic “wicker man.”</figcaption>
+     </figure>
+    </div>
+   </header>
+
+   <section id="basic-sentences" aria-labelledby="h-basic">
+    <h2 id="h-basic"><span class="sec-no">I.</span> Basic Sentences</h2>
+    <ol class="sententiae">
+     <li><span class="ref">14.1</span><span lang="la">qui sunt adfecti gravioribus morbis quique in proeliis periculisque versantur, aut (Galli) pro victimis homines immolant aut se immolaturos vovent.</span><cite>Caesar, <i>De Bello Gallico</i> 6.16, slightly adapted · Caesar discusses the Gallic custom of human sacrifice.</cite></li>
+     <li><span class="ref">14.2</span><span lang="la">obsides sese daturos quaeque imperasset facturos polliciti sunt.</span><cite>Caesar, <i>De Bello Gallico</i> 4.27 · Caesar arranges an exchange of hostages.</cite></li>
+     <li><span class="ref">14.3</span><span lang="la">Laocoon ardens summa decurrit ab arce, <br>et procul “o miseri, quae tanta insania, cives? <br>creditis avectos hostis? aut ulla putatis <br>dona carere dolis Danaum?”</span><cite>Vergil, <i>Aeneid</i> 2.41–44 · Laocoön tries to warn the Trojans.</cite></li>
+    </ol>
+   </section>
+
+   <section id="infinitives" aria-labelledby="h-inf">
+    <h2 id="h-inf"><span class="sec-no">II.</span> The Five Infinitives</h2>
+    <p class="first">To learn indirect statement, you first have to learn all the forms of the infinitive. Some of them are review from earlier chapters (the present active and passive infinitives), and the rest are new.</p>
+    <p>Latin has five infinitives in all, in three groups: two in the present tense, two in the perfect tense, and one in the future.</p>
+
+    <h3 class="sub-head">Present active</h3>
+    <p>The present active infinitive is in the dictionary entry: it IS the 2nd principal part, translated “to verb.”</p>
+    <aside class="note-box rule-box"><p class="note-head">Present active infinitive</p><p>= 2nd principal part<br><i lang="la">amare</i> = to love</p></aside>
+
+    <h3 class="sub-head">Present passive</h3>
+    <p>The present passive infinitive is easy to build: remove the final “e” from the active form and add an “i.” It is translated “to be verbed.” The exception is the 3rd conjugation, where the whole “-ere” is removed before adding the “i.”</p>
+    <div class="pair">
+     <aside class="note-box rule-box"><p class="note-head">Present passive infinitive</p><p>2nd principal part − “e” + “i”<br><i lang="la">amar<span class="hi">i</span></i> = to be loved</p></aside>
+     <aside class="note-box rule-box"><p class="note-head">3rd conjugation exception*</p><p>2nd principal part − “ere” + “i”<br><i lang="la">reg<span class="hi">i</span></i> = to be ruled</p></aside>
+    </div>
+
+    <p>Now for the new infinitives. Two of the last three go together: the perfect active and the perfect passive. At least there are no exceptions to these rules!</p>
+    <h3 class="sub-head">Perfect active</h3>
+    <p>Take the perfect stem (the 3rd principal part minus the “i”) and add <strong>“isse.”</strong> Translate it with “have,” just as you did for the perfect tense: “to have verbed.”</p>
+    <aside class="note-box rule-box"><p class="note-head">Perfect active infinitive</p><p>perfect stem + “isse”<br><i lang="la">amav<span class="hi">isse</span></i> = to have loved</p></aside>
+
+    <h3 class="sub-head">Perfect passive</h3>
+    <p>Like every perfect passive form, the perfect passive infinitive is two words. The first word is the 4th principal part. The second is <i lang="la">esse</i>, the infinitive of <i lang="la">sum</i>. To translate it, just add “been” to the perfect active translation, and you’re done!</p>
+    <aside class="note-box rule-box"><p class="note-head">Perfect passive infinitive</p><p>4th principal part + <i lang="la">esse</i><br><i lang="la">amatum <span class="hi">esse</span></i> = to have been loved</p></aside>
+
+    <h3 class="sub-head">Future active</h3>
+    <p>The future active infinitive is also two words, just like the perfect passive. The only difference is that the first word is now the FAP. It is translated “to be about to verb.”</p>
+    <aside class="note-box rule-box"><p class="note-head">Future active infinitive</p><p>FAP + <i lang="la">esse</i><br><i lang="la">amaturum <span class="hi">esse</span></i> = to be about to love</p></aside>
+    <p>There is technically a future passive infinitive too. It even appears in the AP syllabus lines of Caesar. However, it is extremely rare, and it will not be taught here.</p>
+
+    <h3 class="sub-head">The complete story of infinitives</h3>
+    <p>A well-made chart always simplifies things, so here is a verb from each conjugation with every infinitive.</p>
+    <div class="chart-wrap">
+     <table class="chart small-chart">
+      <caption>All five infinitives</caption>
+      <thead><tr><th scope="col"><span class="sr">Infinitive</span></th><th scope="col">1st conj.</th><th scope="col">2nd conj.</th><th scope="col">3rd conj.</th><th scope="col">4th conj.</th></tr></thead>
+      <tbody class="verb-body">
+       <tr><th scope="row">Present active<small>to verb</small></th><td><i lang="la">amare</i></td><td><i lang="la">videre</i></td><td><i lang="la">regere</i></td><td><i lang="la">punire</i></td></tr>
+       <tr><th scope="row">Present passive<small>to be verbed</small></th><td><i lang="la">amari</i></td><td><i lang="la">videri</i></td><td class="hl"><i lang="la">regi</i>*</td><td><i lang="la">puniri</i></td></tr>
+       <tr><th scope="row">Perfect active<small>to have verbed</small></th><td><i lang="la">amavisse</i></td><td><i lang="la">vidisse</i></td><td><i lang="la">rexisse</i></td><td><i lang="la">punivisse</i></td></tr>
+       <tr><th scope="row">Perfect passive<small>to have been verbed</small></th><td><i lang="la">amatum esse</i></td><td><i lang="la">visum esse</i></td><td><i lang="la">rectum esse</i></td><td><i lang="la">punitum esse</i></td></tr>
+       <tr><th scope="row">Future active<small>to be about to verb</small></th><td><i lang="la">amaturum esse</i></td><td><i lang="la">visurum esse</i></td><td><i lang="la">recturum esse</i></td><td><i lang="la">puniturum esse</i></td></tr>
+      </tbody>
+     </table>
+    </div>
+    <p class="aside-link"><a href="https://youtu.be/O19pYgfzv94" target="_blank" rel="noopener">Watch this video ↗</a> for an infinitive review.</p>
+   </section>
+
+   <section id="indirect-statement" aria-labelledby="h-is">
+    <h2 id="h-is"><span class="sec-no">III.</span> Indirect Statement</h2>
+    <p class="first">Welcome to Latin! Indirect statement is crucial to understanding and mastering Latin. It turns up in so many places in Latin texts that it is hard to count. You could fairly say that it is as important as everything you have learned so far combined, so please, <strong lang="la">NOTA BENE!</strong></p>
+    <p>Direct and indirect speech can confuse English speakers too, so let’s first define the terms. You can answer the question “What did he say?” in two ways:</p>
+    <div class="pair">
+     <aside class="note-box"><p class="note-head">Direct speech</p><p>repeats the words spoken, using a quotation.</p>
+      <ul class="examples">
+       <li>She says, “What time will you be at work?”</li>
+       <li>“There’s a fly in my drink!” screamed Simone.</li>
+       <li>John said, “There’s a giraffe outside my window.”</li>
+      </ul></aside>
+     <aside class="note-box"><p class="note-head">Indirect speech</p><p>reports the words spoken, with no quotation marks.</p>
+      <ul class="examples">
+       <li>She said <strong>that</strong> she had seen him.</li>
+       <li>The police officer saw <strong>that</strong> there was no murder weapon.</li>
+       <li>I hear <strong>that</strong> there is pizza for lunch today.</li>
+      </ul></aside>
+    </div>
+    <p>Direct speech is hard to spot in Latin, because the Romans used little if any punctuation (modern editors have added it), and certainly nothing like quotation marks. That doesn’t mean the Romans didn’t use direct speech; they surely did, especially in plays. If you ever read Terence or Plautus, be prepared for it. But most of the authors in a high school curriculum use indirect speech far more often.</p>
+    <p>You may notice that all of the indirect examples share the word “that.” In English we often leave it out, and the meaning stays the same. To keep things simple, though, every time you see an indirect statement in Latin, you SHOULD use the word “that” in your translation.</p>
+    <p>Indirect statements are <strong>noun clauses</strong>, because the entire clause acts as the direct object of the main verb. In “She said that she had seen him,” the subject is “she” and the verb is “said,” but what is the object? The WHOLE clause “that she had seen him.”</p>
+
+    <aside class="note-box rule-box"><p class="note-head">The rules</p><p>Every indirect statement in Latin has three things:</p>
+     <ol class="rule-list">
+      <li>a <strong>verb of the head</strong> (think, hear, say, tell, imagine, etc.)</li>
+      <li>a subject in the <span class="acc"><strong>accusative</strong></span> case</li>
+      <li>a verb that is an <strong>infinitive</strong></li>
+     </ol>
+     <p><small>Special note: <i lang="la">esse</i> is sometimes left off these infinitives. When that happens, let the context alert you that you may have an infinitive.</small></p>
+    </aside>
+    <p>Notice that Latin has no word for “that” here, the way English does. This makes things hard, because “that” (a subordinating conjunction) is what most readers rely on to know they are reading an indirect statement at all. So what do we do? If you find all three things from the box above, you must supply the word “that” in your translation.</p>
+
+    <h3 class="sub-head">An easy example</h3>
+    <p class="exemplum" lang="la"><span class="nom">Vir</span> <span class="vb">dicit</span> <span class="acc">[</span><span class="acc">puerum</span> amare <span class="acc">puellam</span><span class="acc">]</span>.</p>
+    <p class="translation"><span class="nom">The man</span> <span class="vb">says</span> <span class="acc">[</span>that <span class="acc">the boy</span> loves <span class="acc">the girl</span><span class="acc">]</span>.</p>
+    <p>The verb of the head is <i lang="la">dicit</i>, <i lang="la">puerum</i> is an accusative noun, and <i lang="la">amare</i> is an infinitive: all the evidence you need. The brackets are blue because the whole clause, end to end, acts as the direct object (an accusative) of <i lang="la">dicit</i>. Inside the brackets you have a new subject (now accusative), a verb (now an infinitive), and maybe a direct object. Notice that “that” is supplied in the translation.</p>
+    <p>You might also ask: aren’t the subject AND the object inside this clause both accusative? YES! With Latin’s flexible word order, that could be ambiguous. Usually, though, either the context makes it clear, or you can rely on the first accusative being the subject.</p>
+    <aside class="note-box"><p class="note-head">A quick note on <i lang="la">se</i></p><p>If the reflexive pronoun <i lang="la">se</i> is used in an indirect statement, it always refers back to the subject of the main verb.</p><p><i lang="la"><span class="nom">Puella</span> dicit <span class="acc">se</span> in via ambulare.</i><br>The girl says that <strong>she</strong> (the girl) is walking on the road.</p></aside>
+    <p class="aside-link"><a href="https://youtu.be/IVuYPgsXHM0" target="_blank" rel="noopener">Watch this video ↗</a> for help with indirect statement.</p>
+   </section>
+
+   <section id="relative-time" aria-labelledby="h-rt">
+    <h2 id="h-rt"><span class="sec-no">IV.</span> Relative Time in Indirect Statement</h2>
+    <p class="first">Now that the basics are in place, it’s time to complicate things. Each of the five infinitives can be used in an indirect statement, and each can be read differently depending on the tense of the main verb. In all the examples above, the main verb and the infinitive happen at the same time, so a present infinitive is used. That will not always be the case. If the infinitive’s action happened <em>before</em> the main verb, Latin uses a perfect infinitive; if it is expected but hasn’t happened yet, Latin uses a future infinitive.</p>
+    <div class="chart-wrap">
+     <table class="chart small-chart">
+      <caption>The tense of the infinitive shows relative time</caption>
+      <thead><tr><th scope="col">Time before</th><th scope="col">Same time</th><th scope="col">Time after</th></tr></thead>
+      <tbody class="verb-body">
+       <tr><td><strong>Perfect</strong> infinitive</td><td><strong>Present</strong> infinitive</td><td><strong>Future</strong> infinitive</td></tr>
+       <tr><td><i lang="la">amavisse / amatum esse</i></td><td><i lang="la">amare / amari</i></td><td><i lang="la">amaturum esse</i></td></tr>
+      </tbody>
+     </table>
+    </div>
+    <p class="chart-note">Remember, the infinitive doesn’t show the actual time of the action, only its time <em>relative to</em> the main verb.</p>
+    <div class="chart-wrap">
+     <table class="chart small-chart">
+      <caption>Consider these examples</caption>
+      <thead><tr><th scope="col">Main verb</th><th scope="col">Latin</th><th scope="col">English</th><th scope="col">Relative time</th></tr></thead>
+      <tbody class="verb-body">
+       <tr><th scope="row" rowspan="3">Present</th><td><i lang="la">Dico eum <span class="hi">venisse</span>.</i></td><td>I say that he arrived.</td><td>Before</td></tr>
+       <tr><td><i lang="la">Dico eum <span class="hi">venire</span>.</i></td><td>I say that he is arriving.</td><td>Same</td></tr>
+       <tr><td><i lang="la">Dico eum <span class="hi">venturum esse</span>.</i></td><td>I say that he will arrive.</td><td>After</td></tr>
+       <tr><th scope="row" rowspan="3">Past</th><td><i lang="la">Dixi eum <span class="hi">venisse</span>.</i></td><td>I said that he had arrived.</td><td>Before</td></tr>
+       <tr><td><i lang="la">Dixi eum <span class="hi">venire</span>.</i></td><td>I said that he arrived.</td><td>Same</td></tr>
+       <tr><td><i lang="la">Dixi eum <span class="hi">venturum esse</span>.</i></td><td>I said that he would arrive.</td><td>After</td></tr>
+      </tbody>
+     </table>
+    </div>
+
+    <h3 class="sub-head">Basic Sentence 14.3</h3>
+    <p>The passage is long, so let’s focus on the last sentence, which has the indirect statement.</p>
+    <p class="exemplum" lang="la">aut <span class="acc">ulla</span> <span class="vb">putatis</span> <span class="acc">[</span><span class="acc">dona</span> carere <span class="abl">dolis</span> <span class="gen">Danaum</span><span class="acc">]</span>?</p>
+    <p class="translation">Or <span class="vb">do you think</span> <span class="acc">[</span>that <span class="acc">any gifts</span> <span class="gen">of the Greeks</span> are free <span class="abl">from tricks</span><span class="acc">]</span>?</p>
+    <p>A couple of things to notice. First, “that” is used in English, but there is no word for it in Latin; it must be supplied because there is an indirect statement. Second, the adjective <i lang="la">ulla</i> has leaked out of the indirect statement. That would not normally happen in a prose author like Caesar, but in poetry it happens frequently, for a variety of reasons: the words may have fit the meter better, or the poet wanted emphasis. English poetry does similar things. The important thing to remember is that Latin has rules, but as in any language, the rules can be, and often are, broken.</p>
+
+    <h3 class="sub-head">Basic Sentence 14.2</h3>
+    <p class="exemplum" lang="la"><span class="acc">[</span><span class="acc">obsides</span> <span class="acc">sese</span> daturos<span class="acc">]</span> <span class="acc">[</span>[<span class="acc">quae</span>que imperasset] facturos<span class="acc">]</span> <span class="vb">polliciti sunt</span>.</p>
+    <p class="translation"><span class="vb">They promised</span> <span class="acc">[</span>that <span class="acc">they</span> would give <span class="acc">hostages</span><span class="acc">]</span> and <span class="acc">[</span>that they would do [<span class="acc">what</span> he had ordered]<span class="acc">]</span>.</p>
+    <p>This sentence is short but FILLED with grammar. Start with the main verb, <i lang="la">polliciti sunt</i>. It sets up two separate indirect statements joined by <i lang="la">-que</i>, and both act as its direct object, which is why their brackets are blue: they work like accusative nouns. Inside the second indirect statement is a relative clause beginning with <i lang="la">quae</i>, and that relative clause is the direct object of <i lang="la">facturos</i>. Notice also that both infinitives, <i lang="la">daturos</i> and <i lang="la">facturos</i>, are missing <i lang="la">esse</i>, which is fairly common, as noted earlier.</p>
+   </section>
+
+   <section id="vocabulary" aria-labelledby="h-vocab">
+    <h2 id="h-vocab"><span class="sec-no">V.</span> Vocabulary</h2>
+    <p class="first">Several of these words appear in this chapter’s Basic Sentences, and many are verbs that can introduce an indirect statement. <a href="../latin-flash-cards.html?chapter=14">Study these as flash cards</a></p>
+    <h3 class="vocab-head">Nouns</h3>
+    <dl class="vocab">
+     <div><dt lang="la">morbus, -i <abbr title="masculine">m.</abbr></dt><dd>sickness, disease</dd></div>
+     <div><dt lang="la">civis, civis <abbr title="masculine or feminine">m./f.</abbr></dt><dd>citizen</dd></div>
+     <div><dt lang="la">donum, -i <abbr title="neuter">n.</abbr></dt><dd>gift</dd></div>
+     <div><dt lang="la">dolus, -i <abbr title="masculine">m.</abbr></dt><dd>trick</dd></div>
+     <div><dt lang="la">sanguis, sanguinis <abbr title="masculine">m.</abbr></dt><dd>blood</dd></div>
+     <div><dt lang="la">vis <abbr title="feminine">f.</abbr> (not fully declinable)</dt><dd>force, power</dd></div>
+     <div><dt lang="la">genus, generis <abbr title="neuter">n.</abbr></dt><dd>origin, kind</dd></div>
+     <div><dt lang="la">mens, mentis <abbr title="feminine">f.</abbr></dt><dd>mind</dd></div>
+     <div><dt lang="la">nemo (<abbr title="accusative">acc.</abbr> neminem)</dt><dd>no one</dd></div>
+    </dl>
+    <h3 class="vocab-head">Verbs</h3>
+    <dl class="vocab wide">
+     <div><dt lang="la">impero, -are, -avi, -atum</dt><dd>to command</dd></div>
+     <div><dt lang="la">ardeo, -ere, arsi, arsum</dt><dd>to burn, be eager</dd></div>
+     <div><dt lang="la">careo, -ere, -ui</dt><dd>to lack (+ ablative)</dd></div>
+     <div><dt lang="la">moneo, monere, monui, monitum</dt><dd>to warn</dd></div>
+     <div><dt lang="la">nego, -are, -avi, -atum</dt><dd>to deny</dd></div>
+     <div><dt lang="la">spero, -are, -avi, -atum</dt><dd>to hope</dd></div>
+     <div><dt lang="la">cognosco, -ere, cognovi, cognitum</dt><dd>to learn, understand</dd></div>
+     <div><dt lang="la">nescio, -ire, nescivi, nescitum</dt><dd>to not know</dd></div>
+     <div><dt lang="la">intellego, -ere, intellexi, intellectum</dt><dd>to understand</dd></div>
+     <div><dt lang="la">sentio, sentire, sensi, sensum</dt><dd>to perceive, feel</dd></div>
+    </dl>
+    <h3 class="vocab-head">Other words</h3>
+    <dl class="vocab">
+     <div><dt lang="la">procul</dt><dd>at a distance</dd></div>
+    </dl>
+   </section>
+
+   <section id="check" class="quiz" aria-labelledby="h-check">
+    <h2 id="h-check"><span class="sec-no">VI.</span> Check Your Understanding</h2>
+    <p class="first">Choose the best answer for each question. You’ll see right away whether you’re correct, with a short explanation.</p>
+    <div id="quiz">
+     <div class="q"><fieldset>
+      <legend><b>1.</b>Which is the perfect active infinitive of <i lang="la">amo</i>?</legend>
+      <div class="opts">
+       <label class="opt"><input type="radio" name="q1"><span><i lang="la">amari</i></span></label>
+       <label class="opt" data-right><input type="radio" name="q1"><span><i lang="la">amavisse</i></span></label>
+       <label class="opt"><input type="radio" name="q1"><span><i lang="la">amatum esse</i></span></label>
+       <label class="opt"><input type="radio" name="q1"><span><i lang="la">amaturum esse</i></span></label>
+      </div>
+      <p class="feedback" aria-live="polite" data-why="Perfect stem &lt;i lang=&quot;la&quot;&gt;amav-&lt;/i&gt; + &lt;i lang=&quot;la&quot;&gt;isse&lt;/i&gt; = “to have loved.” &lt;i lang=&quot;la&quot;&gt;Amatum esse&lt;/i&gt; is the perfect passive, “to have been loved.”"></p>
+     </fieldset></div>
+     <div class="q"><fieldset>
+      <legend><b>2.</b>In an indirect statement, what case is the subject of the infinitive?</legend>
+      <div class="opts">
+       <label class="opt"><input type="radio" name="q2"><span>nominative</span></label>
+       <label class="opt"><input type="radio" name="q2"><span>genitive</span></label>
+       <label class="opt" data-right><input type="radio" name="q2"><span>accusative</span></label>
+       <label class="opt"><input type="radio" name="q2"><span>ablative</span></label>
+      </div>
+      <p class="feedback" aria-live="polite" data-why="The three signs: a verb of the head, an accusative subject, and an infinitive. When you see all three, supply “that.”"></p>
+     </fieldset></div>
+     <div class="q"><fieldset>
+      <legend><b>3.</b>What does <i lang="la">Rex dicit nautas venturos esse</i> mean?</legend>
+      <div class="opts">
+       <label class="opt"><input type="radio" name="q3"><span>The king says that the sailors came.</span></label>
+       <label class="opt"><input type="radio" name="q3"><span>The king says that the sailors are coming.</span></label>
+       <label class="opt" data-right><input type="radio" name="q3"><span>The king says that the sailors will come.</span></label>
+       <label class="opt"><input type="radio" name="q3"><span>The king, about to come, speaks to the sailors.</span></label>
+      </div>
+      <p class="feedback" aria-live="polite" data-why="&lt;i lang=&quot;la&quot;&gt;Venturos esse&lt;/i&gt; is a future infinitive, so its action comes AFTER the main verb: “will come.”"></p>
+     </fieldset></div>
+     <div class="q"><fieldset>
+      <legend><b>4.</b>What does <i lang="la">Dixi eum venisse</i> mean?</legend>
+      <div class="opts">
+       <label class="opt" data-right><input type="radio" name="q4"><span>I said that he had arrived.</span></label>
+       <label class="opt"><input type="radio" name="q4"><span>I said that he would arrive.</span></label>
+       <label class="opt"><input type="radio" name="q4"><span>I say that he has arrived.</span></label>
+       <label class="opt"><input type="radio" name="q4"><span>He said that I had arrived.</span></label>
+      </div>
+      <p class="feedback" aria-live="polite" data-why="A perfect infinitive shows time BEFORE the main verb. The main verb &lt;i lang=&quot;la&quot;&gt;dixi&lt;/i&gt; is past, so the arriving happened even earlier: “had arrived.”"></p>
+     </fieldset></div>
+     <div class="q"><fieldset>
+      <legend><b>5.</b>In <i lang="la">Miles putat se fortem esse</i>, who is <i lang="la">se</i>?</legend>
+      <div class="opts">
+       <label class="opt"><input type="radio" name="q5"><span>someone else</span></label>
+       <label class="opt" data-right><input type="radio" name="q5"><span>the soldier himself</span></label>
+       <label class="opt"><input type="radio" name="q5"><span>the listener</span></label>
+       <label class="opt"><input type="radio" name="q5"><span>the enemy</span></label>
+      </div>
+      <p class="feedback" aria-live="polite" data-why="In indirect statement, &lt;i lang=&quot;la&quot;&gt;se&lt;/i&gt; always points back to the subject of the main verb: “The soldier thinks that he (himself) is brave.”"></p>
+     </fieldset></div>
+     <div class="score"><p id="score-text" aria-live="polite">Answer every question to see your score.</p><button type="button" id="retry">Try again</button></div>
+    </div>
+   </section>
+
+   <section id="practice" aria-labelledby="h-practice">
+    <h2 id="h-practice"><span class="sec-no">VII.</span> Practice &amp; Reading</h2>
+    <div class="cards">
+     <a class="card" href="chapter-14-practice-sentences.html"><b>Practice Sentences</b><span>Twenty sentences to translate.</span></a>
+     <a class="card" href="chapter-14-narrative.html"><b>Narrative</b><span><i lang="la">Oraculum Delphicum</i>: a short reading.</span></a>
+     <a class="card" href="chapter-14-exercises.html"><b>Exercises</b><span>Infinitives, relative time, and indirect statement.</span></a>
+     <a class="card" href="../latin-flash-cards.html?chapter=14"><b>Flash Cards</b><span>Study the twenty Chapter 14 vocabulary words.</span></a>
+    </div>
+   </section>
+
+   <nav class="pager" aria-label="Chapter navigation">
+    <a class="prev" href="chapter-13.html"><small>Previous chapter</small>← Chapter 13</a>
+    <a class="next" href="chapter-15.html"><small>Next chapter</small>Chapter 15 →</a>
+   </nav>
+   <p class="colophon">Finis Capitis Quarti Decimi</p>
+  </article>
+ </div>
+</div>
 </body>
 </html>

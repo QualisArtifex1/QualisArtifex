@@ -356,6 +356,10 @@ ul.examples li{margin:.25em 0}
 ul.examples li::marker{color:#b08a4a}
 ul.examples strong{color:var(--red);font-style:normal}
 
+.chart tbody th small{display:block;font:italic 400 12px/1.3 Georgia,serif;color:var(--muted);margin-top:2px}
+.rule-box .rule-list{display:inline-block;text-align:left;margin:.3em auto .5em;padding-left:1.5em}
+.rule-box .rule-list li{margin:.2em 0}
+
 /* Worksheet extras */
 .sheet h3.verb-title{margin:22px 0 0;font:italic 700 20px Georgia,serif;color:#12423e}
 .sheet thead tr+tr th{background:#1d5a53;font-size:13px}
