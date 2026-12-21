@@ -22,6 +22,7 @@ const spines=volumes.map(([title,file,alt],i)=>{
  }
  b.querySelector('[id^=spark]').classList.add('shine');
  b.setAttribute('aria-label','Open '+title);
+ b.onpointerenter=b.onfocus=b.onpointerdown=()=>{if(typeof warm==='function')warm(i)};
  b.onclick=()=>{if(mode!=='home')return;chosen=i;$('scene').src=file+'.webp';$('scene').alt=alt;play(true)};
  return b
 });

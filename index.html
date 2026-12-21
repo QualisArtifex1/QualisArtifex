@@ -243,9 +243,18 @@ function show(open){
  ambience(open?chosen:-1);
  (open?$(chosen?'topic':'banner'):spines[chosen]).focus({preventScroll:true});
 }
-const bookPlaybackRate=1.2;
+const bookPlaybackRate=1.32;
 document.documentElement.style.setProperty('--book-playback-rate',bookPlaybackRate);
 const filmPairs=[['forward','reverse'],['textbookForward','textbookReverse'],['practiceForward','practiceReverse'],['cornologyForward','cornologyReverse'],['teamsForward','teamsReverse'],['toolsForward','toolsReverse']];
+// Each opening film starts with a few still frames; skip them so the book moves at once.
+const filmLeadIn=[.12,.16,.12,.04,.08,.24];
+// Load a book's opening film before it is clicked: on hover, focus or touch, and,
+// once the page is idle, every opening film in turn (not on data-saver or slow links).
+function warm(i){const p=filmPairs[i];if(!p)return;const v=$(p[0]);if(v.preload!=='auto'){v.preload='auto';v.load()}}
+(()=>{const c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType||'')))return;
+ let i=0;const next=()=>{if(i>=filmPairs.length)return;const v=$(filmPairs[i][0]);warm(i++);
+  if(v.readyState>=4)return next();v.addEventListener('canplaythrough',next,{once:true});v.addEventListener('error',next,{once:true})};
+ addEventListener('load',()=>(window.requestIdleCallback||setTimeout)(next,{timeout:1500}),{once:true})})();
 function play(open){
  if(!open)displayIndex(false);
  document.body.classList.add('waiting');
@@ -261,7 +270,7 @@ function play(open){
  const v=$(pair[open?0:1]);running=v;mode=open?'opening':'closing';
  spines.forEach(b=>b.hidden=true);for(const id of ['cue','spine','banner','back','brass','menu'])$(id).hidden=true;
  $('skip').hidden=false;$('skip').focus({preventScroll:true});
- v.muted=!audio||!open;v.volume=.95;v.currentTime=0;
+ v.muted=!audio||!open;v.volume=.95;v.currentTime=open?filmLeadIn[chosen]||0:0;
  v.defaultPlaybackRate=v.playbackRate=bookPlaybackRate;
  const end=()=>{if(running===v)show(open)};
  v.onended=end;v.onerror=end;timer=setTimeout(end,9500);
@@ -286,4 +295,4 @@ function drift(t){
  let light=Math.exp(-15*(x-y*.48)**2);ctx.fillStyle='rgba(255,223,147,'+((.20+.71*light)*(.63+.37*Math.sin(a+t/1400)))+')';if(r>1.33&&light>.32){ctx.globalAlpha=.15;ctx.beginPath();ctx.arc(x*canvas.width,y*canvas.height,r*2.1,0,7);ctx.fill();ctx.globalAlpha=1}
  ctx.beginPath();ctx.arc(x*canvas.width,y*canvas.height,r,0,7);ctx.fill()}
 }
-</script><script src="quotes.js"></script><script src="books.js"></script><script src="artworks.js"></script><script src="gallery.js"></script><script src="library.js"></script><script src="pugio.js"></script></body></html>
+</script><script src="quotes.js"></script><script src="books.js?v=2026-12-20"></script><script src="artworks.js"></script><script src="gallery.js"></script><script src="library.js"></script><script src="pugio.js"></script></body></html>
