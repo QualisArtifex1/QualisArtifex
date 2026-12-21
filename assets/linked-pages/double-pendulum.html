@@ -2,420 +2,607 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#050711" />
 <title>Chaos Lab: Double Pendulum</title>
 <style>
   :root{
-    --bg0:#050711;
-    --bg1:#0c1230;
-    --panel:rgba(12,18,40,.72);
-    --panel2:rgba(255,255,255,.08);
-    --line:rgba(255,255,255,.14);
-    --text:#eef3ff;
-    --muted:#aab7dc;
-    --accent:#78e6ff;
-    --accent2:#f7a7ff;
-    --good:#81f7bd;
-    --warn:#ffd36e;
-    --bad:#ff7a9c;
-    --shadow: 0 18px 55px rgba(0,0,0,.45);
-    --radius:22px;
+    --text:#eef3ff;--muted:#aab7dc;--line:rgba(255,255,255,.14);--panel:rgba(12,18,40,.78);
+    --accent:#78e6ff;--pink:#f7a7ff;--good:#81f7bd;--gold:#ffd36e;--bad:#ff7a9c;
+    --shadow:0 18px 55px rgba(0,0,0,.45);--radius:22px;
   }
   *{box-sizing:border-box}
-  html,body{height:100%;margin:0;overflow:hidden;background:#050711;color:var(--text);font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;}
-  body:before{
-    content:""; position:fixed; inset:0; pointer-events:none;
-    background:
-      radial-gradient(circle at 16% 14%, rgba(120,230,255,.18), transparent 28%),
-      radial-gradient(circle at 78% 18%, rgba(247,167,255,.14), transparent 30%),
-      radial-gradient(circle at 60% 83%, rgba(129,247,189,.10), transparent 34%),
-      linear-gradient(135deg, var(--bg0), var(--bg1) 55%, #130a26);
+  html,body{height:100%;margin:0;overflow:hidden;background:#050711;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+  body{background:radial-gradient(circle at 16% 14%,rgba(120,230,255,.16),transparent 28%),radial-gradient(circle at 78% 18%,rgba(247,167,255,.12),transparent 30%),linear-gradient(135deg,#050711,#0c1230 55%,#130a26)}
+  #app{position:relative;height:100%;height:100dvh;display:grid;grid-template-columns:1fr 370px;gap:14px;padding:14px}
+  .stage{position:relative;min-width:0;min-height:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:rgba(2,6,20,.5);box-shadow:var(--shadow);touch-action:none;user-select:none;-webkit-user-select:none}
+  #sim{position:absolute;inset:0;width:100%;height:100%;display:block}
+  aside{min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px}
+  .card{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(20px);border-radius:var(--radius);box-shadow:var(--shadow);padding:15px}
+  h1{font-size:24px;letter-spacing:-.03em;margin:0 0 4px;line-height:1.05}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:0 0 10px}
+  p{color:var(--muted);line-height:1.4;margin:8px 0 0;font-size:14px}
+  .tiny{font-size:12.5px}
+  .title-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .logo{width:44px;height:44px;border-radius:15px;border:1px solid rgba(255,255,255,.18);background:radial-gradient(circle at 28% 20%,#fff,#78e6ff 22%,#7e67ff 52%,#181b45 80%);box-shadow:0 0 32px rgba(120,230,255,.34);flex:none}
+  button,select{font:inherit;color:var(--text);border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);border-radius:14px;padding:10px 11px;min-height:44px;touch-action:manipulation}
+  button{cursor:pointer;font-weight:750;transition:transform .15s,background .15s,border-color .15s}
+  button:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.26)}button:active{transform:scale(.97)}
+  button:disabled{opacity:.4;cursor:default;transform:none}
+  button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  button.primary{background:linear-gradient(135deg,rgba(120,230,255,.34),rgba(247,167,255,.26));border-color:rgba(120,230,255,.45)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{border-radius:999px;padding:7px 13px;font-size:13px;color:var(--muted);min-height:40px}
+  .chip.active{color:var(--text);border-color:rgba(120,230,255,.6);background:rgba(120,230,255,.16)}
+  .control{display:grid;gap:6px;margin:12px 0 0}
+  .control .label{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px}
+  .control .label b{color:var(--text);font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;accent-color:#78e6ff;height:28px}
+  .note{font-size:12.5px;color:#c9d6ff;background:rgba(120,230,255,.08);border:1px solid rgba(120,230,255,.2);border-radius:12px;padding:8px 10px;margin-top:8px;line-height:1.4}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;margin-top:4px}
+  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.08)}th{color:var(--muted);font-weight:650;font-size:12px}
+  td.empty{color:var(--muted);font-style:italic}
+  .toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;min-height:40px;color:#dfe7ff}.toggle input{width:22px;height:22px;accent-color:#78e6ff}
+  .equation{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d9eaff;background:rgba(0,0,0,.25);padding:10px;border-radius:14px;border:1px solid var(--line);font-size:12.5px;margin-top:10px;line-height:1.5}
+
+  /* On the board */
+  .hud{position:absolute;left:14px;right:14px;top:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none;z-index:3}
+  .hud>*{pointer-events:auto}
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{border:1px solid var(--line);background:rgba(7,11,28,.66);backdrop-filter:blur(14px);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:13px;white-space:nowrap}
+  .pill strong{color:var(--text);font-variant-numeric:tabular-nums}
+  .pill.split strong{color:var(--bad)}
+  .hud-tools{display:flex;gap:6px}
+  .hud-tools button{background:rgba(7,11,28,.7);backdrop-filter:blur(14px);white-space:nowrap}
+  .hud-tools .learn{color:#fff1c9;border-color:rgba(255,211,110,.5)}
+  .graph{position:absolute;left:14px;right:14px;bottom:14px;height:150px;z-index:2;border:1px solid var(--line);background:rgba(7,11,28,.72);backdrop-filter:blur(14px);border-radius:16px;overflow:hidden}
+  .graph[hidden]{display:none}
+  .graph canvas{width:100%;height:100%;display:block}
+  .drag-tip{position:absolute;right:16px;bottom:176px;z-index:2;border:1px solid rgba(120,230,255,.32);color:#d9fbff;background:rgba(7,11,28,.6);backdrop-filter:blur(16px);border-radius:999px;padding:8px 12px;font-size:12px;pointer-events:none}
+  .toast{position:absolute;left:50%;bottom:176px;transform:translateX(-50%);z-index:5;background:rgba(7,11,28,.9);border:1px solid rgba(120,230,255,.3);border-radius:999px;padding:9px 14px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+  .toast.show{opacity:1}
+
+  .lesson{position:absolute;z-index:4;top:66px;left:50%;transform:translateX(-50%);width:min(460px,calc(100% - 28px));background:rgba(9,13,32,.94);border:1px solid rgba(255,211,110,.4);border-radius:20px;padding:12px 16px;box-shadow:0 18px 50px rgba(0,0,0,.5);backdrop-filter:blur(16px);max-height:calc(100% - 250px);min-height:120px;overflow:auto}
+  .lesson[hidden]{display:none}
+  .lesson.compact #lessonBody,.lesson.compact #lessonAsk{display:none}
+  .lesson-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:750}
+  .lesson-top button{min-height:36px;min-width:36px;padding:4px 8px;border:0;background:transparent;color:var(--muted);font-size:16px}
+  .lesson h3{margin:2px 0 6px;font-size:18px;line-height:1.2}
+  .lesson p{margin:0 0 8px;font-size:14.5px;color:#d4ddf7}
+  .lesson .ask{color:#fff1c9;font-weight:650}
+  .lesson .after{background:rgba(129,247,189,.1);border:1px solid rgba(129,247,189,.35);border-radius:12px;padding:8px 10px;color:#eafff4}
+  .lesson b{color:#fff}
+  .lesson-nav{display:grid;grid-template-columns:52px 1fr auto;gap:8px}
+
+  .dock,.sheet-head,.scrim,.mobileOnly{display:none}
+
+  @media (max-width:900px){
+    html,body{height:var(--vh,100dvh)}
+    #app{display:block;padding:0;height:var(--vh,100dvh);overflow:hidden}
+    .stage{position:absolute;inset:0;border-radius:0;border:0;box-shadow:none}
+    .hud{top:max(10px,env(safe-area-inset-top));left:10px;right:10px}
+    .pill{padding:6px 10px;font-size:12px}.pill.desk{display:none}
+    .hud-tools button{padding:8px 10px;min-height:40px}
+    .graph{left:8px;right:8px;bottom:calc(84px + env(safe-area-inset-bottom));height:112px}
+    .drag-tip{display:none}
+    .toast{top:auto;bottom:calc(206px + env(safe-area-inset-bottom))}
+    .lesson{top:calc(max(10px,env(safe-area-inset-top)) + 54px);padding:10px 14px;max-height:calc(100% - 300px)}
+    .lesson h3{font-size:16.5px}.lesson p{font-size:14px;margin-bottom:6px}
+    .mobileOnly{display:block}.desktopOnly{display:none}
+    .dock{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;position:absolute;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;padding:6px;border-radius:20px;background:rgba(9,13,32,.9);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(16px);box-shadow:0 10px 40px rgba(0,0,0,.5)}
+    .dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;padding:4px 2px;border-radius:14px;font-size:18px;line-height:1}
+    .dock button small{font-size:11px;font-weight:700;color:#c6d2f5}
+    .dock button.primary small{color:#fff}
+    .dock button.active{border-color:rgba(120,230,255,.6);background:rgba(120,230,255,.16)}
+    aside{position:absolute;left:0;right:0;bottom:0;z-index:7;max-height:calc(var(--vh,100dvh) * .82);gap:10px;padding:0 12px calc(16px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#0b1130;border-top:1px solid var(--line);transform:translateY(105%);transition:transform .26s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+    aside.open{transform:none;visibility:visible}
+    aside .card{box-shadow:none;padding:13px}
+    .sheet-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1;padding:14px 2px 8px;background:linear-gradient(180deg,#0b1130 80%,rgba(11,17,48,0))}
+    .sheet-head::before{content:"";position:absolute;left:50%;top:6px;width:42px;height:5px;margin-left:-21px;border-radius:3px;background:rgba(255,255,255,.25)}
+    .sheet-head b{font-size:16px}
+    .scrim{display:block;position:absolute;inset:0;z-index:6;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s}
+    .scrim.open{opacity:1;pointer-events:auto}
+    .brand{display:none}
   }
-  #app{position:relative; height:100%; width:100%; display:grid; grid-template-columns: 1fr 360px; gap:14px; padding:14px;}
-  .stage-wrap{position:relative; min-width:0; overflow:hidden; border:1px solid var(--line); border-radius:var(--radius); background:rgba(2,6,20,.44); box-shadow:var(--shadow);}
-  canvas{display:block; width:100%; height:100%;}
-  #bgCanvas{position:absolute; inset:0; opacity:.9;}
-  #simCanvas{position:absolute; inset:0;}
-  #overlayCanvas{position:absolute; inset:0; pointer-events:none;}
-  .hud{position:absolute; left:18px; top:18px; display:flex; flex-wrap:wrap; gap:10px; max-width:calc(100% - 36px); pointer-events:none;}
-  .pill{border:1px solid var(--line); background:rgba(7,11,28,.56); backdrop-filter: blur(14px); border-radius:999px; padding:9px 12px; color:var(--muted); font-size:13px; box-shadow:0 10px 30px rgba(0,0,0,.20)}
-  .pill strong{color:var(--text); font-weight:800}
-  .legend{position:absolute; left:18px; bottom:18px; display:grid; gap:8px; max-width:540px; pointer-events:none;}
-  .lesson{border:1px solid var(--line); background:rgba(7,11,28,.64); backdrop-filter: blur(18px); border-radius:18px; padding:12px 14px; color:var(--muted); font-size:13px; line-height:1.35; box-shadow:0 14px 40px rgba(0,0,0,.25)}
-  .lesson strong{color:var(--text)}
-  .sidebar{position:relative; min-height:0; display:flex; flex-direction:column; gap:12px; overflow:auto; padding-right:2px;}
-  .card{border:1px solid var(--line); background:var(--panel); backdrop-filter: blur(20px); border-radius:var(--radius); box-shadow:var(--shadow); padding:15px;}
-  h1{font-size:25px; letter-spacing:-.04em; margin:0 0 5px; line-height:1;}
-  h2{font-size:13px; text-transform:uppercase; letter-spacing:.14em; color:var(--muted); margin:0 0 12px;}
-  p{color:var(--muted); line-height:1.38; margin:8px 0 0; font-size:14px;}
-  .title-row{display:flex; justify-content:space-between; gap:12px; align-items:flex-start;}
-  .logo{width:44px;height:44px;border-radius:15px;border:1px solid rgba(255,255,255,.18); background: radial-gradient(circle at 28% 20%, #fff, #78e6ff 22%, #7e67ff 52%, #181b45 80%); box-shadow:0 0 32px rgba(120,230,255,.34); flex:none;}
-  button, select, input[type="range"]{font:inherit}
-  .btn-grid{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:13px;}
-  button{border:1px solid rgba(255,255,255,.15); color:var(--text); background:rgba(255,255,255,.08); border-radius:14px; padding:10px 11px; cursor:pointer; transition:.18s transform,.18s background,.18s border; font-weight:750;}
-  button:hover{transform:translateY(-1px); background:rgba(255,255,255,.13); border-color:rgba(255,255,255,.26)}
-  button.primary{background:linear-gradient(135deg, rgba(120,230,255,.28), rgba(247,167,255,.22)); border-color:rgba(120,230,255,.38); box-shadow:0 0 28px rgba(120,230,255,.14)}
-  button.danger{background:rgba(255,122,156,.12); border-color:rgba(255,122,156,.28)}
-  .control{display:grid; gap:7px; margin:11px 0;}
-  .control .label{display:flex; justify-content:space-between; gap:8px; color:var(--muted); font-size:13px;}
-  .control .label b{color:var(--text); font-variant-numeric:tabular-nums;}
-  input[type="range"]{width:100%; accent-color:#78e6ff;}
-  .switch-row{display:flex; gap:8px; flex-wrap:wrap;}
-  .chip{border:1px solid var(--line); background:rgba(255,255,255,.07); color:var(--muted); padding:8px 10px; border-radius:999px; cursor:pointer; font-size:12px; user-select:none;}
-  .chip.active{color:var(--text); border-color:rgba(120,230,255,.5); background:rgba(120,230,255,.14)}
-  select{width:100%; background:rgba(255,255,255,.08); color:var(--text); border:1px solid var(--line); border-radius:13px; padding:10px; outline:none;}
-  option{color:#111}
-  .readouts{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;}
-  .readout{background:rgba(255,255,255,.06); border:1px solid var(--line); border-radius:15px; padding:10px; min-height:58px;}
-  .readout .k{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.12em}
-  .readout .v{font-size:18px; font-weight:850; font-variant-numeric:tabular-nums; margin-top:4px}
-  .bar{height:8px; border-radius:999px; overflow:hidden; background:rgba(255,255,255,.08); border:1px solid var(--line); margin-top:8px;}
-  .bar span{display:block;height:100%; width:0%; background:linear-gradient(90deg, var(--good), var(--warn), var(--bad)); border-radius:999px; transition:width .1s linear}
-  .tiny{font-size:12px; color:var(--muted); line-height:1.35;}
-  .equation{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color:#d9eaff; background:rgba(0,0,0,.25); padding:10px; border-radius:14px; border:1px solid var(--line); font-size:12px; overflow:auto; margin-top:10px;}
-  .drag-tip{position:absolute; right:18px; bottom:18px; border:1px solid rgba(120,230,255,.32); color:#d9fbff; background:rgba(7,11,28,.56); backdrop-filter: blur(16px); border-radius:999px; padding:10px 13px; font-size:12px; pointer-events:none; box-shadow:0 12px 35px rgba(0,0,0,.24)}
-  .footer-note{font-size:11px; color:#8290bd; text-align:center; padding:5px 0 0;}
-  @media (max-width: 900px){
-    body{overflow:auto}.stage-wrap{height:62vh}.sidebar{overflow:visible}.drag-tip{display:none}#app{height:auto; min-height:100%; grid-template-columns:1fr;}.hud{font-size:12px}.legend{display:none}
-  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app">
-  <section class="stage-wrap" id="stage">
-    <canvas id="bgCanvas"></canvas>
-    <canvas id="simCanvas"></canvas>
-    <canvas id="overlayCanvas"></canvas>
+  <section class="stage" id="stage" aria-label="Double pendulum simulation">
+    <canvas id="sim"></canvas>
     <div class="hud">
-      <div class="pill">Mode: <strong id="modeName">Classic Chaos</strong></div>
-      <div class="pill">Time: <strong id="timeRead">0.0s</strong></div>
-      <div class="pill">Energy drift: <strong id="energyRead">0.00%</strong></div>
-      <div class="pill">Separation: <strong id="sepRead">0.000°</strong></div>
+      <div class="pills">
+        <div class="pill">Time <strong id="timeRead">0.0 s</strong></div>
+        <div class="pill" id="apartPill">Tips apart <strong id="apartRead">—</strong></div>
+        <div class="pill desk" id="splitPill" hidden>Split at <strong id="splitRead"></strong></div>
+      </div>
+      <div class="hud-tools">
+        <button id="learnBtn" class="learn" title="Guided lessons on chaos">🎓 Learn</button>
+      </div>
     </div>
-    <div class="legend">
-      <div class="lesson"><strong>Chaos idea:</strong> the ghost pendulum starts almost identical to the main one. Watch how tiny differences become huge. That is sensitive dependence on initial conditions — the famous “butterfly effect,” but with more swinging metal and fewer fragile insects.</div>
-    </div>
-    <div class="drag-tip">Drag either bob to set the starting angle</div>
-  </section>
+    <section class="lesson" id="lesson" hidden aria-live="polite" aria-label="Lesson">
+      <div class="lesson-top"><span id="lessonCount"></span><button id="lessonClose" aria-label="Close lessons">✕</button></div>
+      <h3 id="lessonTitle"></h3>
+      <p id="lessonBody"></p>
+      <p class="ask" id="lessonAsk"></p>
+      <p class="after" id="lessonAfter" hidden></p>
+      <div class="lesson-nav">
+        <button id="lessonPrev" aria-label="Previous lesson">‹</button>
+        <button id="lessonDo" class="primary"></button>
+        <button id="lessonNext">Next ›</button>
+      </div>
+    </section>
+    <div class="graph" id="graph"><canvas id="graphCanvas" aria-label="Graph of how far apart the pendulum tips are over time" role="img"></canvas></div>
+    <div class="drag-tip" id="dragTip">Drag a bob to choose the starting position</div>
+    <div class="toast" id="toast" role="status"></div>
 
-  <aside class="sidebar">
-    <div class="card">
+    <nav class="dock" aria-label="Main controls">
+      <button id="dockPlay" class="primary">▶<small>Play</small></button>
+      <button id="dockReplay">↺<small>Replay</small></button>
+      <button id="dockNew">⚄<small>New start</small></button>
+      <button id="dockGraph" class="active">📈<small>Graph</small></button>
+      <button id="dockMore" aria-expanded="false">☰<small>More</small></button>
+    </nav>
+  </section>
+  <div class="scrim" id="scrim"></div>
+
+  <aside id="panel" aria-label="Controls">
+    <div class="sheet-head"><b>Controls</b><button id="closeSheet">Done</button></div>
+    <div class="card brand">
       <div class="title-row">
-        <div>
-          <h1>Chaos Lab</h1>
-          <p>A colorful double pendulum simulator for showing why deterministic systems can still become wildly unpredictable.</p>
-        </div>
+        <div><h1>Chaos Lab</h1><p>A double pendulum follows exact rules, yet tiny differences in where it starts grow until prediction fails.</p></div>
         <div class="logo" aria-hidden="true"></div>
       </div>
-      <div class="btn-grid">
-        <button id="playBtn" class="primary">Pause</button>
-        <button id="resetBtn">Reset</button>
-        <button id="randomBtn">Randomize</button>
-        <button id="clearBtn" class="danger">Clear Trails</button>
+      <div class="grid2" style="margin-top:13px">
+        <button id="playBtn" class="primary">▶ Play</button>
+        <button id="replayBtn" title="Run again from exactly the same start">↺ Replay</button>
+        <button id="newBtn">⚄ New start</button>
+        <button id="clearBtn">Clear trails</button>
       </div>
     </div>
 
     <div class="card">
-      <h2>Presets</h2>
-      <select id="presetSelect">
-        <option value="classic">Classic Chaos</option>
-        <option value="nearly">Almost Identical Twins</option>
-        <option value="calm">Slow & Graceful</option>
-        <option value="wild">Wild Classroom Demo</option>
-        <option value="energy">High Energy Spinner</option>
-      </select>
-      <p class="tiny">Try “Almost Identical Twins” first. The two systems begin separated by only a hair, then diverge dramatically.</p>
-    </div>
-
-    <div class="card">
-      <h2>Controls</h2>
-      <div class="control"><div class="label"><span>Gravity</span><b id="gVal">1.00</b></div><input id="gravity" type="range" min="0" max="2.5" value="1" step="0.01"></div>
-      <div class="control"><div class="label"><span>Damping / air resistance</span><b id="dVal">0.000</b></div><input id="damping" type="range" min="0" max="0.03" value="0.001" step="0.0005"></div>
-      <div class="control"><div class="label"><span>Simulation speed</span><b id="sVal">1.00×</b></div><input id="speed" type="range" min="0.1" max="3" value="1" step="0.05"></div>
-      <div class="control"><div class="label"><span>Trail length</span><b id="tVal">900</b></div><input id="trail" type="range" min="50" max="3000" value="900" step="50"></div>
-      <div class="control"><div class="label"><span>Ghost offset</span><b id="oVal">0.05°</b></div><input id="offset" type="range" min="0" max="1" value="0.05" step="0.005"></div>
-    </div>
-
-    <div class="card">
-      <h2>Visual Layers</h2>
-      <div class="switch-row">
-        <span class="chip active" data-toggle="trails">Trails</span>
-        <span class="chip active" data-toggle="ghost">Ghost twin</span>
-        <span class="chip active" data-toggle="vectors">Velocity glow</span>
-        <span class="chip active" data-toggle="grid">Phase grid</span>
-        <span class="chip" data-toggle="strobe">Strobe dots</span>
+      <h2>How many pendulums?</h2>
+      <div class="chips" id="countChips">
+        <button class="chip" data-n="1">1</button>
+        <button class="chip active" data-n="2">2 twins</button>
+        <button class="chip" data-n="10">10</button>
+        <button class="chip" data-n="50">50</button>
+        <button class="chip" data-n="200">200</button>
+      </div>
+      <div class="control">
+        <div class="label"><span>Starting difference between them</span><b id="diffVal">0.01°</b></div>
+        <input id="diff" type="range" min="0" max="5" step="1" value="2" aria-describedby="diffNote">
+        <div class="note" id="diffNote"></div>
       </div>
     </div>
 
     <div class="card">
-      <h2>Live Readouts</h2>
-      <div class="readouts">
-        <div class="readout"><div class="k">θ₁</div><div class="v" id="a1Read">0°</div></div>
-        <div class="readout"><div class="k">θ₂</div><div class="v" id="a2Read">0°</div></div>
-        <div class="readout"><div class="k">ω₁</div><div class="v" id="w1Read">0</div></div>
-        <div class="readout"><div class="k">ω₂</div><div class="v" id="w2Read">0</div></div>
+      <h2>Starting position</h2>
+      <div class="chips" id="presetChips">
+        <button class="chip active" data-p="big">Big swing</button>
+        <button class="chip" data-p="high">High drop</button>
+        <button class="chip" data-p="small">Small swing</button>
+        <button class="chip" data-p="top">Nearly upside down</button>
       </div>
-      <div class="bar"><span id="chaosBar"></span></div>
-      <p class="tiny">The bar measures how far the ghost system has separated from the main system. When it grows quickly, students can literally see predictability falling apart.</p>
+      <p class="tiny">Or pause and drag either bob of the bright pendulum to set your own start.</p>
     </div>
 
     <div class="card">
-      <h2>Mini Lesson</h2>
-      <p><strong>Key point:</strong> this pendulum follows precise laws, but long-term prediction becomes difficult because small measurement errors grow.</p>
-      <div class="equation">chaos ≠ randomness<br>chaos = deterministic rules + sensitive initial conditions</div>
-      <p class="tiny">Classroom move: set the ghost offset to 0.005°, pause, drag a bob, then press play. Ask: “Would measuring better solve the prediction problem forever?”</p>
+      <h2>Precision experiment</h2>
+      <table aria-label="Time until the twins split">
+        <thead><tr><th>Start</th><th>Difference</th><th>Split after</th></tr></thead>
+        <tbody id="expRows"><tr><td class="empty" colspan="3">Run twins (or more) until their tips are 10 cm apart. Each run is recorded here.</td></tr></tbody>
+      </table>
+      <p class="tiny">Try 0.1°, 0.01°, 0.001° and 0.0001° from the same start. Each 10× better measurement buys only a little more time.</p>
+      <button id="clearExp" style="margin-top:8px;width:100%">Clear table</button>
     </div>
-    <div class="footer-note">Single-file app. No libraries. Works offline.</div>
+
+    <div class="card">
+      <h2>Settings</h2>
+      <div class="control"><div class="label"><span>Speed</span><b id="sVal">1.00×</b></div><input id="speed" type="range" min="0.1" max="2" value="1" step="0.05"></div>
+      <div class="control"><div class="label"><span>Gravity</span><b id="gVal">9.8 m/s²</b></div><input id="gravity" type="range" min="1" max="25" value="9.81" step="0.01"></div>
+      <div class="control"><div class="label"><span>Friction</span><b id="fVal">none</b></div><input id="friction" type="range" min="0" max="0.5" value="0" step="0.01"></div>
+      <div class="control"><div class="label"><span>Trail length</span><b id="tVal">4 s</b></div><input id="trail" type="range" min="0" max="20" value="4" step="0.5"></div>
+      <label class="toggle"><span>Show the separation graph</span><input id="graphToggle" type="checkbox" checked></label>
+    </div>
+
+    <div class="card">
+      <h2>The big idea</h2>
+      <p><b style="color:#fff">Chaos is not randomness.</b> Replay any run and the pendulum retraces exactly the same path. But no measurement is perfect, and in a chaotic system small errors grow exponentially, roughly 10× every second or two.</p>
+      <div class="equation">chaos = fixed rules + sensitive dependence<br>on the starting conditions</div>
+      <p class="tiny">On the graph the vertical scale goes up by 10× per line, so steady exponential growth looks like a straight climbing line.</p>
+    </div>
   </aside>
 </div>
 
 <script>
 (() => {
-  const simCanvas = document.getElementById('simCanvas');
-  const bgCanvas = document.getElementById('bgCanvas');
-  const overlayCanvas = document.getElementById('overlayCanvas');
-  const sctx = simCanvas.getContext('2d');
-  const bctx = bgCanvas.getContext('2d');
-  const octx = overlayCanvas.getContext('2d');
-  const stage = document.getElementById('stage');
-
-  const TAU = Math.PI * 2;
-  const base = { m1: 1, m2: 1, l1: 180, l2: 180 };
-  let origin = {x:0,y:0}, scale = 1, w=0, h=0;
-  let running = true, last = performance.now(), elapsed = 0, energy0 = null;
-  let dragging = null;
-  const toggles = { trails:true, ghost:true, vectors:true, grid:true, strobe:false };
-  let particles = [];
-
-  function makeState(a1, a2, v1=0, v2=0){ return {a1, a2, v1, v2, trail:[], strobes:[], hue:190}; }
-  let main = makeState(2.16, 1.18, 0, 0);
-  let ghost = makeState(2.16 + deg(.05), 1.18, 0, 0);
-
+  'use strict';
   const $ = id => document.getElementById(id);
-  const controls = {
-    gravity:$('gravity'), damping:$('damping'), speed:$('speed'), trail:$('trail'), offset:$('offset')
+  const canvas = $('sim'), ctx = canvas.getContext('2d'), stage = $('stage');
+  const gcan = $('graphCanvas'), gctx = gcan.getContext('2d');
+  const phone = matchMedia('(max-width:900px)');
+  const D2R = Math.PI/180, TAU = Math.PI*2;
+
+  // ---------- Physics: two 1 m arms, two 1 kg bobs, real gravity ----------
+  // Fixed small time steps keep every run exactly repeatable, whatever the screen's frame rate.
+  const H = 1/480, L1 = 1, L2 = 1, M1 = 1, M2 = 1;
+  let g = 9.81, friction = 0;
+  function deriv(a1, a2, v1, v2, out){
+    const d = a1 - a2, den = 2*M1 + M2 - M2*Math.cos(2*d);
+    out[0] = v1; out[1] = v2;
+    out[2] = (-g*(2*M1+M2)*Math.sin(a1) - M2*g*Math.sin(a1-2*a2) - 2*Math.sin(d)*M2*(v2*v2*L2 + v1*v1*L1*Math.cos(d))) / (L1*den);
+    out[3] = (2*Math.sin(d)*(v1*v1*L1*(M1+M2) + g*(M1+M2)*Math.cos(a1) + v2*v2*L2*M2*Math.cos(d))) / (L2*den);
+  }
+  const k1 = new Float64Array(4), k2 = new Float64Array(4), k3 = new Float64Array(4), k4 = new Float64Array(4);
+  function rk4(p){
+    const h = H;
+    deriv(p.a1, p.a2, p.v1, p.v2, k1);
+    deriv(p.a1+h/2*k1[0], p.a2+h/2*k1[1], p.v1+h/2*k1[2], p.v2+h/2*k1[3], k2);
+    deriv(p.a1+h/2*k2[0], p.a2+h/2*k2[1], p.v1+h/2*k2[2], p.v2+h/2*k2[3], k3);
+    deriv(p.a1+h*k3[0], p.a2+h*k3[1], p.v1+h*k3[2], p.v2+h*k3[3], k4);
+    p.a1 += h/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);
+    p.a2 += h/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);
+    p.v1 += h/6*(k1[2]+2*k2[2]+2*k3[2]+k4[2]);
+    p.v2 += h/6*(k1[3]+2*k2[3]+2*k3[3]+k4[3]);
+    if(friction){ const f = Math.exp(-friction*h); p.v1 *= f; p.v2 *= f; }
+  }
+  const tipX = p => L1*Math.sin(p.a1) + L2*Math.sin(p.a2);
+  const tipY = p => L1*Math.cos(p.a1) + L2*Math.cos(p.a2);
+
+  // ---------- State ----------
+  const PRESETS = {
+    big:{ name:'Big swing', a1:110, a2:140 },
+    high:{ name:'High drop', a1:150, a2:150 },
+    small:{ name:'Small swing', a1:20, a2:20 },
+    top:{ name:'Nearly upside down', a1:179, a2:178 }
   };
-  function deg(x){ return x*Math.PI/180; }
-  function radToDeg(x){ return x*180/Math.PI; }
-  function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+  const DIFFS = [1, 0.1, 0.01, 0.001, 0.0001, 0.00001];
+  const SIZE_NOTES = [
+    'Moves the tip about 1.7 cm, easy to see.',
+    'Moves the tip about 1.7 mm, the thickness of a coin.',
+    'Moves the tip about 0.17 mm, about two hairs wide.',
+    'Moves the tip about 17 µm, a fifth of a hair.',
+    'Moves the tip about 1.7 µm, the size of a bacterium.',
+    'Moves the tip about 0.17 µm, smaller than a wave of visible light.'
+  ];
+  let start = { a1:110*D2R, a2:140*D2R, name:'Big swing' };
+  let count = 2, diffIx = 2;
+  let pends = [], t = 0, acc = 0, running = false, last = performance.now();
+  let trails = [], oldPath = null, path = [];
+  let series = [], splitAt = null, recorded = false;
+  let dragging = null;
 
-  const presets = {
-    classic:{name:'Classic Chaos', a1:124, a2:68, v1:0, v2:0, g:1, d:.001, sp:1, off:.05},
-    nearly:{name:'Almost Identical Twins', a1:119, a2:121, v1:0, v2:0, g:1, d:.0002, sp:1, off:.005},
-    calm:{name:'Slow & Graceful', a1:42, a2:88, v1:0, v2:0, g:.72, d:.002, sp:.75, off:.05},
-    wild:{name:'Wild Classroom Demo', a1:162, a2:-128, v1:.4, v2:-.2, g:1.2, d:.0005, sp:1.15, off:.08},
-    energy:{name:'High Energy Spinner', a1:176, a2:178, v1:0, v2:1.8, g:1, d:0, sp:.9, off:.03}
-  };
-
-  function resize(){
-    const r = stage.getBoundingClientRect();
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    w = Math.max(400, r.width); h = Math.max(320, r.height);
-    [simCanvas,bgCanvas,overlayCanvas].forEach(c=>{c.width=w*dpr;c.height=h*dpr;c.style.width=w+'px';c.style.height=h+'px';c.getContext('2d').setTransform(dpr,0,0,dpr,0,0);});
-    scale = Math.min(w/650, h/560);
-    base.l1 = 155 * scale; base.l2 = 155 * scale;
-    origin = {x:w*0.5, y:h*0.34};
-    makeParticles(); drawBackground();
+  function fmtDeg(d){ return (d >= 1 ? d.toFixed(0) : d.toFixed(-Math.floor(Math.log10(d)))) + '°'; }
+  function fmtDist(m){
+    const n = v => String(Number(v.toPrecision(2)));
+    if(m < 1e-6) return n(m*1e9) + ' nm';
+    if(m < 1e-3) return n(m*1e6) + ' µm';
+    if(m < 0.01) return n(m*1e3) + ' mm';
+    if(m < 1) return n(m*100) + ' cm';
+    return m.toFixed(2) + ' m';
   }
-  window.addEventListener('resize', resize);
-
-  function makeParticles(){
-    particles = Array.from({length:90}, () => ({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.25,v:Math.random()*.18+.03,a:Math.random()*TAU}));
+  function colorFor(i){
+    if(i === 0) return [120,230,255];
+    if(count === 2) return [247,167,255];
+    const h = (i/(count-1))*300, s = .85, l = .66;   // a rainbow from first to last
+    const f = n => { const k = (n + h/30) % 12, a = s*Math.min(l, 1-l); return Math.round(255*(l - a*Math.max(-1, Math.min(k-3, 9-k, 1)))); };
+    return [f(0), f(8), f(4)];
   }
 
-  function drawBackground(){
-    bctx.clearRect(0,0,w,h);
-    const g = bctx.createRadialGradient(w*.5,h*.35,20,w*.5,h*.42,Math.max(w,h)*.7);
-    g.addColorStop(0,'rgba(120,230,255,.10)'); g.addColorStop(.45,'rgba(80,52,160,.12)'); g.addColorStop(1,'rgba(0,0,0,.28)');
-    bctx.fillStyle = g; bctx.fillRect(0,0,w,h);
-    if(toggles.grid){
-      bctx.save();
-      bctx.translate(origin.x, origin.y);
-      bctx.strokeStyle = 'rgba(255,255,255,.055)'; bctx.lineWidth = 1;
-      for(let r=50*scale; r<Math.max(w,h); r+=50*scale){ bctx.beginPath(); bctx.arc(0,0,r,0,TAU); bctx.stroke(); }
-      for(let a=0; a<TAU; a+=Math.PI/12){ bctx.beginPath(); bctx.moveTo(0,0); bctx.lineTo(Math.cos(a)*w, Math.sin(a)*w); bctx.stroke(); }
-      bctx.restore();
+  function build(keepOld = false){
+    const d = DIFFS[diffIx]*D2R;
+    pends = Array.from({ length:count }, (_, i) => ({ a1:start.a1, a2:start.a2 + i*d, v1:0, v2:0 }));
+    oldPath = keepOld && path.length > 1 ? path : null;
+    path = []; trails = pends.map(() => []);
+    t = 0; acc = 0; series = []; splitAt = null; recorded = false;
+    sample(); updateHud(); drawGraph();
+  }
+
+  function spread(){
+    if(pends.length < 2) return 0;
+    const x0 = tipX(pends[0]), y0 = tipY(pends[0]); let m = 0;
+    for(let i=1; i<pends.length; i++){ const dx = tipX(pends[i]) - x0, dy = tipY(pends[i]) - y0; const d = dx*dx + dy*dy; if(d > m) m = d; }
+    return Math.sqrt(m);
+  }
+  function sample(){
+    const s = spread(); series.push([t, s]); if(series.length > 6000) series.splice(0, 1000);
+    const p0 = pends[0];
+    path.push([tipX(p0), tipY(p0)]); if(path.length > 4000) path.shift();
+    const keep = Math.round(+$('trail').value * 60);
+    pends.forEach((p, i) => { if(i < 12 || count <= 12){ const tr = trails[i]; tr.push([tipX(p), tipY(p)]); while(tr.length > keep) tr.shift(); } });
+  }
+
+  // ---------- Drawing ----------
+  let W = 0, Hh = 0, dpr = 1, pivot = { x:0, y:0 }, scale = 100;
+  function layout(){
+    dpr = Math.min(2, devicePixelRatio || 1);
+    const r = stage.getBoundingClientRect(); W = r.width; Hh = r.height;
+    canvas.width = Math.round(W*dpr); canvas.height = Math.round(Hh*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
+    let top = phone.matches ? 60 : 64;
+    if(!$('lesson').hidden) top = Math.max(top, $('lesson').getBoundingClientRect().bottom - r.top + 10);
+    let bottom = phone.matches ? 84 : 14;
+    if(!$('graph').hidden) bottom += (phone.matches ? 112 : 150) + 8;
+    const room = Math.max(160, Hh - top - bottom);
+    scale = Math.min(W*0.46, room*0.47) / (L1 + L2);
+    pivot = { x:W/2, y:top + room/2 };
+    const gr = $('graph').getBoundingClientRect(); gcan.width = Math.round(gr.width*dpr); gcan.height = Math.round(gr.height*dpr); gctx.setTransform(dpr,0,0,dpr,0,0);
+    drawGraph();
+  }
+  const sx = x => pivot.x + x*scale, sy = y => pivot.y + y*scale;
+
+  function drawTrail(pts, rgb, alpha, width){
+    if(pts.length < 2) return;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const n = pts.length, chunks = 8;
+    for(let c=0; c<chunks; c++){
+      const a = Math.floor(c*n/chunks), b = Math.min(n-1, Math.floor((c+1)*n/chunks));
+      if(b <= a) continue;
+      ctx.strokeStyle = `rgba(${rgb},${alpha*(0.12 + 0.88*(c+1)/chunks)})`; ctx.lineWidth = width*(0.4 + 0.6*(c+1)/chunks);
+      ctx.beginPath(); ctx.moveTo(sx(pts[a][0]), sy(pts[a][1]));
+      for(let i=a+1; i<=b; i++) ctx.lineTo(sx(pts[i][0]), sy(pts[i][1]));
+      ctx.stroke();
     }
   }
-
-  function derivatives(st){
-    const {m1,m2,l1,l2}=base;
-    const g = 9.81 * parseFloat(controls.gravity.value) * 34 * scale;
-    let {a1,a2,v1,v2}=st;
-    const den = 2*m1+m2-m2*Math.cos(2*a1-2*a2);
-    const n1 = -g*(2*m1+m2)*Math.sin(a1) - m2*g*Math.sin(a1-2*a2) - 2*Math.sin(a1-a2)*m2*(v2*v2*l2 + v1*v1*l1*Math.cos(a1-a2));
-    const a1acc = n1/(l1*den);
-    const n2 = 2*Math.sin(a1-a2)*(v1*v1*l1*(m1+m2)+g*(m1+m2)*Math.cos(a1)+v2*v2*l2*m2*Math.cos(a1-a2));
-    const a2acc = n2/(l2*den);
-    return {da1:v1, da2:v2, dv1:a1acc, dv2:a2acc};
-  }
-
-  function rk4(st, dt){
-    const damp = parseFloat(controls.damping.value);
-    const k1 = derivatives(st);
-    const s2 = {a1:st.a1+k1.da1*dt/2, a2:st.a2+k1.da2*dt/2, v1:st.v1+k1.dv1*dt/2, v2:st.v2+k1.dv2*dt/2};
-    const k2 = derivatives(s2);
-    const s3 = {a1:st.a1+k2.da1*dt/2, a2:st.a2+k2.da2*dt/2, v1:st.v1+k2.dv1*dt/2, v2:st.v2+k2.dv2*dt/2};
-    const k3 = derivatives(s3);
-    const s4 = {a1:st.a1+k3.da1*dt, a2:st.a2+k3.da2*dt, v1:st.v1+k3.dv1*dt, v2:st.v2+k3.dv2*dt};
-    const k4 = derivatives(s4);
-    st.a1 += dt/6*(k1.da1+2*k2.da1+2*k3.da1+k4.da1);
-    st.a2 += dt/6*(k1.da2+2*k2.da2+2*k3.da2+k4.da2);
-    st.v1 += dt/6*(k1.dv1+2*k2.dv1+2*k3.dv1+k4.dv1);
-    st.v2 += dt/6*(k1.dv2+2*k2.dv2+2*k3.dv2+k4.dv2);
-    st.v1 *= (1-damp); st.v2 *= (1-damp);
-  }
-
-  function points(st){
-    const x1 = origin.x + base.l1*Math.sin(st.a1);
-    const y1 = origin.y + base.l1*Math.cos(st.a1);
-    const x2 = x1 + base.l2*Math.sin(st.a2);
-    const y2 = y1 + base.l2*Math.cos(st.a2);
-    return {x1,y1,x2,y2};
-  }
-
-  function energy(st){
-    const {m1,m2,l1,l2}=base;
-    const g = 9.81 * parseFloat(controls.gravity.value) * 34 * scale;
-    const y1 = -l1*Math.cos(st.a1), y2 = y1 - l2*Math.cos(st.a2);
-    const v1sq = l1*l1*st.v1*st.v1;
-    const v2sq = v1sq + l2*l2*st.v2*st.v2 + 2*l1*l2*st.v1*st.v2*Math.cos(st.a1-st.a2);
-    return .5*m1*v1sq + .5*m2*v2sq + m1*g*y1 + m2*g*y2;
-  }
-
-  function update(dt){
-    const speed = parseFloat(controls.speed.value);
-    const steps = Math.ceil(speed * 4);
-    const stepDt = Math.min(.012, dt*speed/steps);
-    for(let i=0;i<steps;i++){ rk4(main, stepDt); if(toggles.ghost) rk4(ghost, stepDt); }
-    elapsed += dt*speed;
-    const p = points(main), pg = points(ghost);
-    main.trail.push({x:p.x2,y:p.y2,t:elapsed});
-    ghost.trail.push({x:pg.x2,y:pg.y2,t:elapsed});
-    const maxTrail = parseInt(controls.trail.value,10);
-    while(main.trail.length>maxTrail) main.trail.shift();
-    while(ghost.trail.length>maxTrail) ghost.trail.shift();
-    if(toggles.strobe && Math.floor(elapsed*8)!==Math.floor((elapsed-dt)*8)) main.strobes.push({x:p.x2,y:p.y2});
-    if(main.strobes.length>160) main.strobes.shift();
-  }
-
-  function drawTrail(ctx, trail, colorA, colorB, alpha=1){
-    if(!toggles.trails || trail.length<2) return;
-    ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round';
-    for(let i=1;i<trail.length;i++){
-      const t=i/trail.length;
-      ctx.strokeStyle = `rgba(${colorA},${(.04 + t*.72)*alpha})`;
-      ctx.lineWidth = (1 + t*3.2)*scale;
-      ctx.beginPath(); ctx.moveTo(trail[i-1].x, trail[i-1].y); ctx.lineTo(trail[i].x, trail[i].y); ctx.stroke();
-      if(i%11===0){ ctx.strokeStyle = `rgba(${colorB},${(.02 + t*.22)*alpha})`; ctx.lineWidth=(5+t*10)*scale; ctx.beginPath(); ctx.moveTo(trail[i-1].x, trail[i-1].y); ctx.lineTo(trail[i].x, trail[i].y); ctx.stroke(); }
+  function drawPend(p, rgb, main, crowd){
+    const x1 = sx(L1*Math.sin(p.a1)), y1 = sy(L1*Math.cos(p.a1));
+    const x2 = x1 + L2*Math.sin(p.a2)*scale, y2 = y1 + L2*Math.cos(p.a2)*scale;
+    const c = `rgb(${rgb})`;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = main ? 'rgba(220,238,255,.95)' : `rgba(${rgb},${crowd ? .35 : .6})`;
+    ctx.lineWidth = main ? 4 : crowd ? 1.2 : 2.2;
+    ctx.beginPath(); ctx.moveTo(pivot.x, pivot.y); ctx.lineTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const r1 = main ? 11 : crowd ? 3.5 : 7, r2 = main ? 15 : crowd ? 5 : 10;
+    for(const [x, y, r] of [[x1, y1, r1], [x2, y2, r2]]){
+      if(main || !crowd){
+        const gr = ctx.createRadialGradient(x - r*.35, y - r*.45, r*.1, x, y, r*1.3);
+        gr.addColorStop(0, '#fff'); gr.addColorStop(.25, c); gr.addColorStop(1, 'rgba(15,18,42,.95)');
+        ctx.fillStyle = gr;
+      } else ctx.fillStyle = c;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+      if(main){ ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 1.2; ctx.stroke(); }
     }
-    ctx.restore();
+  }
+  function draw(){
+    ctx.clearRect(0, 0, W, Hh);
+    // reach circle and pivot
+    ctx.strokeStyle = 'rgba(255,255,255,.06)'; ctx.lineWidth = 1;
+    for(const r of [1, 2]){ ctx.beginPath(); ctx.arc(pivot.x, pivot.y, r*scale, 0, TAU); ctx.stroke(); }
+    if(oldPath){ ctx.save(); ctx.setLineDash([5, 6]); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 1.6; ctx.beginPath();
+      oldPath.forEach(([x, y], i) => i ? ctx.lineTo(sx(x), sy(y)) : ctx.moveTo(sx(x), sy(y))); ctx.stroke(); ctx.restore(); }
+    const crowd = count > 12;
+    if(+$('trail').value > 0) for(let i = trails.length-1; i >= 0; i--) if(trails[i].length) drawTrail(trails[i], colorFor(i).join(','), i === 0 ? .9 : crowd ? .3 : .65, i === 0 ? 3 : 2);
+    for(let i = pends.length-1; i >= 1; i--) drawPend(pends[i], colorFor(i).join(','), false, crowd);
+    drawPend(pends[0], '120,230,255', true, false);
+    ctx.fillStyle = '#fff'; ctx.shadowColor = '#fff'; ctx.shadowBlur = 14; ctx.beginPath(); ctx.arc(pivot.x, pivot.y, 5, 0, TAU); ctx.fill(); ctx.shadowBlur = 0;
   }
 
-  function drawPendulum(ctx, st, ghosty=false){
-    const p = points(st);
-    const speed = Math.hypot(st.v1, st.v2);
-    const glow = clamp(speed*8, 0, 1);
-    ctx.save();
-    ctx.globalAlpha = ghosty ? .42 : 1;
-    ctx.lineCap='round';
-    ctx.strokeStyle = ghosty ? 'rgba(247,167,255,.75)' : 'rgba(210,235,255,.92)';
-    ctx.lineWidth = ghosty ? 2*scale : 5*scale;
-    ctx.shadowBlur = ghosty ? 16 : (toggles.vectors ? 18 + glow*28 : 10);
-    ctx.shadowColor = ghosty ? '#f7a7ff' : '#78e6ff';
-    ctx.beginPath(); ctx.moveTo(origin.x,origin.y); ctx.lineTo(p.x1,p.y1); ctx.lineTo(p.x2,p.y2); ctx.stroke();
-
-    drawBob(ctx, p.x1,p.y1, ghosty ? 10*scale : 15*scale, ghosty ? '#f7a7ff':'#78e6ff', ghosty);
-    drawBob(ctx, p.x2,p.y2, ghosty ? 13*scale : 21*scale, ghosty ? '#ffd4ff':'#fff2a8', ghosty);
-    ctx.restore();
-  }
-
-  function drawBob(ctx,x,y,r,color,ghosty){
-    const gr = ctx.createRadialGradient(x-r*.35,y-r*.45,r*.1,x,y,r*1.3);
-    gr.addColorStop(0,'#ffffff'); gr.addColorStop(.22,color); gr.addColorStop(1, ghosty ? 'rgba(80,20,95,.15)' : 'rgba(15,18,42,.98)');
-    ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(x,y,r,0,TAU); ctx.fill();
-    ctx.strokeStyle='rgba(255,255,255,.45)'; ctx.lineWidth=1.2; ctx.stroke();
-  }
-
-  function drawParticles(dt){
-    octx.save();
-    for(const p of particles){
-      p.a += .01; p.y += p.v*(1+Math.sin(p.a)); p.x += Math.sin(p.a)*.12;
-      if(p.y>h+6){p.y=-6;p.x=Math.random()*w;}
-      octx.fillStyle = `rgba(180,220,255,${.08 + p.r*.035})`;
-      octx.beginPath(); octx.arc(p.x,p.y,p.r,0,TAU); octx.fill();
+  // Separation graph: a log scale, so exponential growth is a straight line
+  const YMIN = -9, YMAX = 1, THRESH = 0.1;
+  function drawGraph(){
+    if($('graph').hidden) return;
+    const w = gcan.width/dpr, h = gcan.height/dpr; gctx.clearRect(0, 0, w, h);
+    const left = 54, right = 12, top = 22, bottom = 20, pw = w-left-right, ph = h-top-bottom;
+    const tMax = Math.max(10, Math.ceil((t + 1)/5)*5);
+    const X = s => left + s/tMax*pw, Y = d => top + (1 - (Math.log10(Math.max(d, 1e-9)) - YMIN)/(YMAX - YMIN))*ph;
+    gctx.font = '11px system-ui'; gctx.textBaseline = 'middle';
+    // a faint line for every 10×, labels only where there's room
+    const labels = { '-9':'1 nm', '-6':'1 µm', '-3':'1 mm', '0':'1 m' };
+    for(let e = YMIN; e <= YMAX; e++){
+      const y = Y(10**e); gctx.strokeStyle = labels[e] ? 'rgba(255,255,255,.12)' : 'rgba(255,255,255,.05)';
+      gctx.beginPath(); gctx.moveTo(left, y); gctx.lineTo(w-right, y); gctx.stroke();
+      if(labels[e]){ gctx.fillStyle = 'rgba(170,183,220,.85)'; gctx.fillText(labels[e], 6, y); }
     }
-    octx.restore();
+    gctx.setLineDash([4,4]); gctx.strokeStyle = 'rgba(255,122,156,.6)'; gctx.beginPath(); gctx.moveTo(left, Y(THRESH)); gctx.lineTo(w-right, Y(THRESH)); gctx.stroke(); gctx.setLineDash([]);
+    gctx.fillStyle = 'rgba(255,122,156,.85)'; gctx.textAlign = 'right'; gctx.fillText('split: 10 cm apart', w-right-4, Y(THRESH)-8); gctx.textAlign = 'left';
+    gctx.fillStyle = 'rgba(170,183,220,.7)'; for(let s=0; s<=tMax; s+=tMax > 30 ? 10 : 5) gctx.fillText(s + ' s', X(s)-6, h-8);
+    gctx.fillStyle = '#dfe7ff'; gctx.font = '600 12px system-ui';
+    gctx.fillText(count < 2 ? 'Add a second pendulum to see the gap grow' : 'How far apart the tips are', left, 11);
+    if(count < 2 || series.length < 2) return;
+    gctx.strokeStyle = '#78e6ff'; gctx.lineWidth = 2; gctx.beginPath();
+    const stepN = Math.max(1, Math.floor(series.length/600));
+    for(let i=0; i<series.length; i+=stepN){ const [s, d] = series[i]; i ? gctx.lineTo(X(s), Y(d)) : gctx.moveTo(X(s), Y(d)); }
+    gctx.stroke();
+    if(splitAt !== null){ gctx.fillStyle = '#ff7a9c'; gctx.beginPath(); gctx.arc(X(splitAt), Y(THRESH), 4, 0, TAU); gctx.fill(); }
   }
 
-  function render(dt){
-    sctx.clearRect(0,0,w,h); octx.clearRect(0,0,w,h);
-    drawTrail(sctx, ghost.trail, '247,167,255', '255,255,255', toggles.ghost?.75:0);
-    drawTrail(sctx, main.trail, '120,230,255', '255,242,168', 1);
-    if(toggles.strobe){
-      sctx.save(); sctx.fillStyle='rgba(255,255,255,.32)'; for(const p of main.strobes){sctx.beginPath();sctx.arc(p.x,p.y,2.2*scale,0,TAU);sctx.fill();} sctx.restore();
+  // ---------- Loop ----------
+  function stepSim(){
+    for(const p of pends) rk4(p);
+    t += H;
+    if(splitAt === null && count >= 2 && spread() >= THRESH){ splitAt = t; onSplit(); }
+  }
+  function frame(now){
+    const dt = Math.min(0.05, (now - last)/1000); last = now;
+    if(running && !dragging){
+      acc += dt * +$('speed').value;
+      let n = 0; while(acc >= H && n < 1200){ stepSim(); acc -= H; n++; }
+      sample(); updateHud(); graphDirty = true;
+      lessonTick();
     }
-    if(toggles.ghost) drawPendulum(sctx, ghost, true);
-    drawPendulum(sctx, main, false);
-    sctx.save(); sctx.fillStyle='rgba(255,255,255,.85)'; sctx.shadowColor='#fff'; sctx.shadowBlur=18; sctx.beginPath(); sctx.arc(origin.x,origin.y,7*scale,0,TAU); sctx.fill(); sctx.restore();
-    drawParticles(dt);
+    draw();
+    if(graphDirty && now - lastGraph > 80){ drawGraph(); graphDirty = false; lastGraph = now; }
+    requestAnimationFrame(frame);
   }
-
-  function updateReadouts(){
-    const sep = Math.hypot(main.a1-ghost.a1, main.a2-ghost.a2);
-    const sepDeg = Math.abs(radToDeg(sep));
-    if(energy0 === null) energy0 = energy(main);
-    const drift = Math.abs((energy(main)-energy0)/(Math.abs(energy0)||1))*100;
-    $('timeRead').textContent = elapsed.toFixed(1)+'s'; $('energyRead').textContent = drift.toFixed(2)+'%'; $('sepRead').textContent = sepDeg.toFixed(3)+'°';
-    $('a1Read').textContent = radToDeg(main.a1).toFixed(1)+'°'; $('a2Read').textContent = radToDeg(main.a2).toFixed(1)+'°';
-    $('w1Read').textContent = main.v1.toFixed(2); $('w2Read').textContent = main.v2.toFixed(2);
-    $('chaosBar').style.width = clamp(Math.log10(1+sepDeg)*42,0,100)+'%';
-    $('gVal').textContent = parseFloat(controls.gravity.value).toFixed(2);
-    $('dVal').textContent = parseFloat(controls.damping.value).toFixed(3);
-    $('sVal').textContent = parseFloat(controls.speed.value).toFixed(2)+'×';
-    $('tVal').textContent = controls.trail.value;
-    $('oVal').textContent = parseFloat(controls.offset.value).toFixed(3)+'°';
+  let graphDirty = false, lastGraph = 0;
+  function updateHud(){
+    $('timeRead').textContent = t.toFixed(1) + ' s';
+    $('apartPill').hidden = count < 2;
+    $('apartRead').textContent = fmtDist(spread());
+    $('apartPill').classList.toggle('split', splitAt !== null);
+    $('splitPill').hidden = splitAt === null;
+    if(splitAt !== null) $('splitRead').textContent = splitAt.toFixed(1) + ' s';
   }
-
-  function loop(now){
-    let dt = Math.min(.033, (now-last)/1000); last = now;
-    if(running && !dragging) update(dt);
-    render(dt); updateReadouts();
-    requestAnimationFrame(loop);
+  function onSplit(){
+    toast('Split! The tips are 10 cm apart after ' + splitAt.toFixed(1) + ' s');
+    if(!recorded){ recorded = true; addRow(start.name, DIFFS[diffIx], splitAt); }
   }
-
-  function applyPreset(key){
-    const p = presets[key]; if(!p) return;
-    main = makeState(deg(p.a1), deg(p.a2), p.v1, p.v2);
-    ghost = makeState(deg(p.a1)+deg(p.off), deg(p.a2), p.v1, p.v2);
-    controls.gravity.value=p.g; controls.damping.value=p.d; controls.speed.value=p.sp; controls.offset.value=p.off;
-    elapsed=0; energy0=null; $('modeName').textContent=p.name; drawBackground();
+  const rows = [];
+  function addRow(name, d, s){
+    rows.push([name, d, s]);
+    $('expRows').innerHTML = rows.map(([n, dd, ss]) => `<tr><td>${n}</td><td>${fmtDeg(dd)}</td><td>${ss.toFixed(1)} s</td></tr>`).join('');
   }
+  $('clearExp').onclick = () => { rows.length = 0; $('expRows').innerHTML = '<tr><td class="empty" colspan="3">Run twins (or more) until their tips are 10 cm apart. Each run is recorded here.</td></tr>'; };
 
-  function resetGhost(){ ghost = makeState(main.a1 + deg(parseFloat(controls.offset.value)), main.a2, main.v1, main.v2); energy0=null; }
+  function toast(msg){ const el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2600); }
 
-  $('playBtn').onclick = () => { running=!running; $('playBtn').textContent = running ? 'Pause' : 'Play'; $('playBtn').classList.toggle('primary', running); };
-  $('resetBtn').onclick = () => applyPreset($('presetSelect').value);
-  $('randomBtn').onclick = () => { main=makeState((Math.random()*2-1)*Math.PI, (Math.random()*2-1)*Math.PI, (Math.random()*2-1)*.8, (Math.random()*2-1)*.8); resetGhost(); elapsed=0; $('modeName').textContent='Randomized Chaos'; };
-  $('clearBtn').onclick = () => { main.trail=[]; ghost.trail=[]; main.strobes=[]; };
-  $('presetSelect').onchange = e => applyPreset(e.target.value);
-  controls.offset.oninput = resetGhost;
-  controls.gravity.oninput = () => { energy0=null; };
-  document.querySelectorAll('.chip').forEach(chip=>chip.onclick=()=>{ const k=chip.dataset.toggle; toggles[k]=!toggles[k]; chip.classList.toggle('active', toggles[k]); drawBackground(); });
+  // ---------- Controls ----------
+  function setRunning(on){
+    running = on; last = performance.now();
+    $('playBtn').textContent = on ? '⏸ Pause' : '▶ Play';
+    $('dockPlay').innerHTML = on ? '⏸<small>Pause</small>' : '▶<small>Play</small>';
+    $('dragTip').style.opacity = on ? 0 : 1;
+  }
+  function replay(){ build(true); setRunning(true); toast('Same start, same rules: watch it retrace the dashed path'); }
+  function newStart(){
+    start = { a1:(90 + Math.random()*80)*D2R*(Math.random() < .5 ? -1 : 1), a2:(60 + Math.random()*120)*D2R*(Math.random() < .5 ? -1 : 1), name:'Random' };
+    markPreset(null); build(); setRunning(true);
+  }
+  function setCount(n){ count = n; document.querySelectorAll('#countChips .chip').forEach(c => c.classList.toggle('active', +c.dataset.n === n)); build(); }
+  function setDiff(ix){ diffIx = ix; $('diff').value = ix; $('diffVal').textContent = fmtDeg(DIFFS[ix]); $('diffNote').textContent = SIZE_NOTES[ix]; build(); }
+  function setPreset(key){ const p = PRESETS[key]; start = { a1:p.a1*D2R, a2:p.a2*D2R, name:p.name }; markPreset(key); build(); }
+  function markPreset(key){ document.querySelectorAll('#presetChips .chip').forEach(c => c.classList.toggle('active', c.dataset.p === key)); }
 
-  function pointerPos(e){ const r=simCanvas.getBoundingClientRect(); const touch=e.touches?.[0]||e; return {x:touch.clientX-r.left, y:touch.clientY-r.top}; }
-  function nearestBob(pos){ const p=points(main); const d1=Math.hypot(pos.x-p.x1,pos.y-p.y1), d2=Math.hypot(pos.x-p.x2,pos.y-p.y2); if(d1<45*scale) return 'bob1'; if(d2<55*scale) return 'bob2'; return null; }
-  simCanvas.addEventListener('pointerdown', e=>{ const pos=pointerPos(e); dragging=nearestBob(pos); if(dragging){ simCanvas.setPointerCapture(e.pointerId); running=false; $('playBtn').textContent='Play'; $('playBtn').classList.remove('primary'); }});
-  simCanvas.addEventListener('pointermove', e=>{
-    if(!dragging) return; const pos=pointerPos(e);
-    if(dragging==='bob1'){ main.a1 = Math.atan2(pos.x-origin.x, pos.y-origin.y); main.v1=0; }
-    if(dragging==='bob2'){ const p=points(main); main.a2 = Math.atan2(pos.x-p.x1, pos.y-p.y1); main.v2=0; }
-    main.trail=[]; ghost.trail=[]; resetGhost();
+  $('playBtn').onclick = $('dockPlay').onclick = () => setRunning(!running);
+  $('replayBtn').onclick = $('dockReplay').onclick = replay;
+  $('newBtn').onclick = $('dockNew').onclick = () => { newStart(); closeSheet(); };
+  $('clearBtn').onclick = () => { trails = pends.map(() => []); oldPath = null; path = []; };
+  $('countChips').onclick = e => { const c = e.target.closest('[data-n]'); if(c) setCount(+c.dataset.n); };
+  $('presetChips').onclick = e => { const c = e.target.closest('[data-p]'); if(c) setPreset(c.dataset.p); };
+  $('diff').oninput = () => setDiff(+$('diff').value);
+  $('speed').oninput = () => $('sVal').textContent = (+$('speed').value).toFixed(2) + '×';
+  $('gravity').oninput = () => { g = +$('gravity').value; $('gVal').textContent = g.toFixed(1) + ' m/s²'; };
+  $('friction').oninput = () => { friction = +$('friction').value; $('fVal').textContent = friction ? friction.toFixed(2) : 'none'; };
+  $('trail').oninput = () => $('tVal').textContent = +$('trail').value ? $('trail').value + ' s' : 'off';
+  function setGraph(on){ $('graph').hidden = !on; $('graphToggle').checked = on; $('dockGraph').classList.toggle('active', on); layout(); }
+  $('graphToggle').onchange = () => setGraph($('graphToggle').checked);
+  $('dockGraph').onclick = () => setGraph($('graph').hidden);
+  function openSheet(){ $('panel').classList.add('open'); $('scrim').classList.add('open'); $('dockMore').setAttribute('aria-expanded', 'true'); $('panel').scrollTop = 0; }
+  function closeSheet(){ $('panel').classList.remove('open'); $('scrim').classList.remove('open'); $('dockMore').setAttribute('aria-expanded', 'false'); }
+  $('dockMore').onclick = openSheet; $('closeSheet').onclick = $('scrim').onclick = closeSheet;
+
+  // Drag a bob of the bright pendulum to choose the start
+  const local = e => { const r = stage.getBoundingClientRect(); return { x:e.clientX - r.left, y:e.clientY - r.top }; };
+  stage.addEventListener('pointerdown', e => {
+    if(e.target.closest('.hud, .lesson, .dock, .graph')) return;
+    const p = local(e), q = pends[0];
+    const x1 = sx(L1*Math.sin(q.a1)), y1 = sy(L1*Math.cos(q.a1)), x2 = x1 + L2*Math.sin(q.a2)*scale, y2 = y1 + L2*Math.cos(q.a2)*scale;
+    const reach = e.pointerType === 'touch' ? 44 : 30;
+    const d1 = Math.hypot(p.x-x1, p.y-y1), d2 = Math.hypot(p.x-x2, p.y-y2);
+    dragging = d2 < reach && d2 <= d1 ? 'b2' : d1 < reach ? 'b1' : null;
+    if(!dragging) return;
+    try{ stage.setPointerCapture(e.pointerId); }catch{}
+    setRunning(false); markPreset(null);
+    oldPath = null;
   });
-  simCanvas.addEventListener('pointerup', e=>{ dragging=null; });
-  simCanvas.addEventListener('pointercancel', e=>{ dragging=null; });
+  stage.addEventListener('pointermove', e => {
+    if(!dragging) return;
+    const p = local(e);
+    if(dragging === 'b1') start.a1 = Math.atan2(p.x - pivot.x, p.y - pivot.y);
+    else { const x1 = sx(L1*Math.sin(start.a1)), y1 = sy(L1*Math.cos(start.a1)); start.a2 = Math.atan2(p.x - x1, p.y - y1); }
+    start.name = 'Your start';
+    build();
+  });
+  const endDrag = () => { if(dragging){ dragging = null; toast('Press Play to release it'); } };
+  stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
+  for(const ev of ['gesturestart','gesturechange']) document.addEventListener(ev, e => e.preventDefault());
 
-  resize(); applyPreset('classic'); requestAnimationFrame(loop);
+  addEventListener('keydown', e => {
+    if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if(e.code === 'Space' && document.activeElement.tagName !== 'BUTTON'){ e.preventDefault(); setRunning(!running); }
+    else if(e.key.toLowerCase() === 'r') replay();
+    else if(e.key === 'Escape'){ closeSheet(); closeLesson(); }
+  });
+
+  // ---------- Lessons ----------
+  // The split times quoted below come from running this same simulation.
+  let ix = 0, L = null, phase = 0, firstSplit = null;
+  const LESSONS = [
+    { title:'Two nearly identical pendulums',
+      body:'The pink pendulum starts just <b>0.01°</b> away from the blue one. Its tip is about two hairs’ widths away, much closer than you could ever measure by eye.',
+      ask:'Predict: how long will they swing together before they split apart?',
+      setup(){ go({ preset:'big', n:2, diff:2 }); }, act:'Release them',
+      tick(){ return splitAt !== null && (firstSplit = splitAt, `They split after only <b>${splitAt.toFixed(1)} seconds</b>. Watch the graph: the gap grew from about 0.2 mm to 10 cm, getting about 10× bigger every second or so.`); } },
+    { title:'Measure 100× better',
+      body:'Now the difference is <b>0.0001°</b>, 100 times more precise. Its tip is about the size of a bacterium away.',
+      ask:'Predict: if they stayed together 5 seconds before, will 100× better precision keep them together 100× longer?',
+      setup(){ go({ preset:'big', n:2, diff:4 }); }, act:'Release them',
+      tick(){ return splitAt !== null && `They split after <b>${splitAt.toFixed(1)} seconds</b>${firstSplit ? `, only about ${(splitAt - firstSplit).toFixed(1)} s longer than before` : ''}. Because errors grow exponentially, each 10× better measurement buys only a second or two. That is why weather can’t be forecast a month ahead.`; } },
+    { title:'A crowd of pendulums',
+      body:'Here are <b>100 pendulums</b>, each 0.0001° from the next. Together they start as one thin line.',
+      ask:'Predict: what will the crowd look like after 15 seconds?',
+      setup(){ go({ preset:'big', n:100, diff:4 }); }, act:'Release the crowd',
+      tick(){ return t >= 15 && 'The line stretched, folded, and scattered across every possible position. After a few seconds, knowing roughly where they started tells you almost nothing about where they are.'; } },
+    { title:'Small swings stay predictable',
+      body:'The same 100 pendulums, now released from a <b>small swing</b> with a 0.01° difference.',
+      ask:'Predict: will they scatter like last time?',
+      setup(){ go({ preset:'small', n:100, diff:2 }); }, act:'Release the crowd',
+      tick(){ return t >= 15 && `Still together after 15 seconds. The first and last tips are ${fmtDist(spread())} apart, no more than when they started. Chaos needs enough energy. Gentle swings are predictable, which is why ordinary pendulum clocks work.`; } },
+    { title:'Chaos is not random',
+      body:'One pendulum. Watch where it goes, then send it again from <b>exactly</b> the same start.',
+      ask:'Predict: on the replay, will it take a different path?',
+      setup(){ go({ preset:'high', n:1, diff:2 }); phase = 0; }, act:'Release it',
+      tick(){
+        if(phase === 0 && t >= 6){ setRunning(false); phase = 1; $('lessonDo').textContent = '↺ Replay the same start'; $('lessonDo').disabled = false; }
+        return phase === 2 && t >= 6 && 'It retraced the dashed path exactly. The rules are fixed and there is no randomness at all. The only problem is that in real life we can never know the start perfectly.';
+      } },
+    { title:'Your turn',
+      body:'Pause, drag a bob to make your own start, and choose how many pendulums and how far apart.',
+      ask:'Fill in the precision experiment table (under More on a phone). From one start, record split times for 0.1°, 0.01°, 0.001° and 0.0001°. What pattern do you see?',
+      setup(){ go({ n:2 }); }, act:'Open the controls', open:true }
+  ];
+  function go({ preset, n, diff }){
+    setRunning(false);
+    if(preset){ const p = PRESETS[preset]; start = { a1:p.a1*D2R, a2:p.a2*D2R, name:p.name }; markPreset(preset); }
+    if(n){ count = n; document.querySelectorAll('#countChips .chip').forEach(c => c.classList.toggle('active', +c.dataset.n === n)); }
+    if(diff !== undefined){ diffIx = diff; $('diff').value = diff; $('diffVal').textContent = fmtDeg(DIFFS[diff]); $('diffNote').textContent = SIZE_NOTES[diff]; }
+    if(count > 1 && $('graph').hidden) setGraph(true);
+    build();
+  }
+  function showLesson(i){
+    ix = Math.max(0, Math.min(LESSONS.length-1, i)); L = LESSONS[ix];
+    closeSheet(); $('lesson').hidden = false;
+    $('lessonCount').textContent = 'Lesson ' + (ix+1) + ' of ' + LESSONS.length;
+    $('lessonTitle').textContent = L.title; $('lessonBody').innerHTML = L.body; $('lessonAsk').innerHTML = L.ask;
+    $('lessonAfter').hidden = true; $('lesson').classList.remove('compact');
+    $('lessonDo').textContent = L.act; $('lessonDo').disabled = false;
+    $('lessonPrev').disabled = ix === 0;
+    $('lessonNext').textContent = ix === LESSONS.length-1 ? 'Finish' : 'Next ›';
+    L.setup(); requestAnimationFrame(layout);
+  }
+  function lessonTick(){
+    if(!L || $('lesson').hidden || !L.tick || !$('lessonAfter').hidden) return;
+    const r = L.tick(); if(r){ $('lessonAfter').innerHTML = r; $('lessonAfter').hidden = false; $('lessonDo').disabled = false; $('lessonDo').textContent = '↺ Try it again'; }
+  }
+  $('lessonDo').onclick = () => {
+    if(L.open){ openSheet(); return; }
+    if(L === LESSONS[4] && phase === 1){ phase = 2; replay(); $('lessonDo').disabled = true; return; }
+    if(!$('lessonAfter').hidden){ showLesson(ix); return; }
+    if(L === LESSONS[4]) phase = 0;
+    build(); setRunning(true); $('lessonDo').disabled = true; $('lesson').classList.add('compact');
+  };
+  function closeLesson(){ $('lesson').hidden = true; L = null; requestAnimationFrame(layout); }
+  $('learnBtn').onclick = () => $('lesson').hidden ? showLesson(ix) : closeLesson();
+  $('lessonClose').onclick = closeLesson;
+  $('lessonPrev').onclick = () => showLesson(ix - 1);
+  $('lessonNext').onclick = () => ix === LESSONS.length-1 ? closeLesson() : showLesson(ix + 1);
+
+  // ---------- Start-up ----------
+  function fitViewport(){ document.documentElement.style.setProperty('--vh', Math.round(window.visualViewport ? visualViewport.height : innerHeight) + 'px'); }
+  fitViewport();
+  // Keep the pendulum clear of the lesson card as the card grows and shrinks.
+  if(window.ResizeObserver) new ResizeObserver(() => layout()).observe($('lesson'));
+  window.visualViewport?.addEventListener('resize', () => { fitViewport(); layout(); });
+  addEventListener('resize', () => { fitViewport(); layout(); });
+  addEventListener('orientationchange', () => setTimeout(() => { fitViewport(); layout(); }, 300));
+
+  setDiff(2); layout(); build(); setRunning(true);
+  let seen = false; try{ seen = localStorage.getItem('pend-learn-seen'); localStorage.setItem('pend-learn-seen','1'); }catch{}
+  if(!seen) setTimeout(() => toast('New here? Tap 🎓 Learn for a guided tour of chaos'), 900);
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
