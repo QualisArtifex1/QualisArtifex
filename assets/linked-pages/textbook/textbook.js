@@ -105,7 +105,7 @@ const sentences=[...list.children].map(li=>({
  latin:li.querySelector('[lang="la"]').textContent.replace(/\s+/g,' ').trim(),
  source:li.querySelector('cite').dataset.source
 }));
-const app='https://qualisartifex1.github.io/LatinNotes/#snapshot=';
+const app='https://notes.qualisartifex.com/#snapshot=';
 const id=()=>crypto.randomUUID?.() || Date.now().toString(36)+Math.random().toString(36).slice(2);
 async function snapshot(selection){
  const words=selection.map(s=>(s.ref+' '+s.latin).split(/(\s+)/).filter(Boolean).map(text=>({id:id(),text})));
