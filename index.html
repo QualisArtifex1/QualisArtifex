@@ -97,9 +97,8 @@ body:not(.home) header{opacity:0;transform:translateY(-20px)}
 <video id="cornologyReverse" class="media" playsinline muted preload="none" src="cornology-close-1080.mp4?v=masked1"></video>
 <video id="teamsForward" class="media" playsinline muted preload="none" src="teams-open-1080.mp4?v=masked1"></video>
 <video id="teamsReverse" class="media" playsinline muted preload="none" src="teams-close-1080.mp4?v=masked1"></video>
-<!-- Retake Book 6 later to correct the spine orientation in both clips. -->
-<video id="toolsForward" class="media" playsinline muted preload="none" src="tools-open-1080.mp4?v=masked1"></video>
-<video id="toolsReverse" class="media" playsinline muted preload="none" src="tools-close-1080.mp4?v=masked1"></video>
+<video id="toolsForward" class="media" playsinline muted preload="none" src="tools-open-1080.mp4?v=2"></video>
+<video id="toolsReverse" class="media" playsinline muted preload="none" src="tools-close-1080.mp4?v=2"></video>
 <video id="mythologyForward" class="media" playsinline muted preload="none" src="mythology-open-1080.mp4?v=1"></video>
 <video id="mythologyReverse" class="media" playsinline muted preload="none" src="mythology-close-1080.mp4?v=1"></video>
 <video id="forward" class="media" playsinline muted preload="auto" src="annotate-open-1080.mp4?v=masked1"></video>
@@ -249,7 +248,7 @@ const bookPlaybackRate=1.6;
 document.documentElement.style.setProperty('--book-playback-rate',bookPlaybackRate);
 const filmPairs=[['forward','reverse'],['textbookForward','textbookReverse'],['practiceForward','practiceReverse'],['cornologyForward','cornologyReverse'],['teamsForward','teamsReverse'],['toolsForward','toolsReverse'],['mythologyForward','mythologyReverse']];
 // Each opening film starts with a few still frames; skip them so the book moves at once.
-const filmLeadIn=[.12,.16,.12,.04,.08,.24,.16];
+const filmLeadIn=[.12,.16,.12,.04,.08,.2,.16];
 // Load a book's opening film before it is clicked: on hover, focus or touch, and,
 // once the page is idle, every opening film in turn (not on data-saver or slow links).
 function warm(i){const p=filmPairs[i];if(!p)return;const v=$(p[0]);if(v.preload!=='auto'){v.preload='auto';v.load()}}
