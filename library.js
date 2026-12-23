@@ -29,8 +29,8 @@ volumes.forEach(([name,,,entries],i)=>{
  const box=group(name);
  if(i===1)box.className='numbers';
  (entries||[['Annotate Text',$('banner').href]]).forEach(([label,path],n)=>{
-  const a=document.createElement('a');a.href=new URL(path,pages);a.target='_blank';a.rel='noopener';a.textContent=label;
-  if(i===1&&label.startsWith('Chapter ')){a.textContent=n+1;a.setAttribute('aria-label',label)}
+  const a=document.createElement('a');linkTo(a,label,path);a.textContent=label;
+  if(i===1&&label.startsWith('Chapter '))a.textContent=n+1;
   else a.className='wide';
   box.append(a)
  })
@@ -146,3 +146,19 @@ function wordToday(){
  displayDrawer('Latin word of the day')
 }
 $('daily').onclick=wordToday;
+
+// The Continue button: the last of our pages opened in this browser.
+function refreshResume(){
+ let last;try{last=JSON.parse(readPref('last'))}catch{}
+ let ok=false;try{ok=!!last.label&&ours(new URL(last.url))}catch{}
+ $('resume').hidden=!ok;
+ if(ok){$('resume').href=last.url;$('resumeName').textContent=last.label;$('resume').title='Continue: '+last.label}
+}
+refreshResume();
+addEventListener('pageshow',refreshResume);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshResume()});
+linkTo($('banner'),'Annotate Text',$('banner').href,0);
+// Coming back with the browser's Back button: reopen the book the page was chosen from.
+if(volumes[history.state?.book]&&performance.getEntriesByType('navigation')[0]?.type==='back_forward'){
+ chosen=history.state.book;$('scene').src=volumes[chosen][1]+'.webp';$('scene').alt=volumes[chosen][2];show(true)
+}

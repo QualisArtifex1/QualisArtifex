@@ -40,8 +40,9 @@ body.indexed #stage{
 #list{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a5763e transparent;padding:1px 5px 4px}
 #list h3{font:700 12px Roman,Georgia,serif;color:var(--binding);letter-spacing:.12em;text-transform:uppercase;margin:13px 0 3px}
 #list a,#list button{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;gap:6px;min-height:44px;font:normal clamp(17px,1.29vw,21px)/1.2 Georgia,serif;border-bottom:1px solid #8a541837;padding:6px 5px;transition:background .16s,color .16s}
-#list section a:after{content:'↗';font:17px Georgia;color:#885526}
+#list section a:after{content:'→';font:17px Georgia;color:#885526}
 #links :is(a,button):focus-visible{outline:2px solid var(--binding);outline-offset:-2px}
+#list section a.outside:after{content:'↗'}
 #list :is(a,button):is(:hover,:focus-visible){background:#ad692326;color:var(--binding)}
 #list p{font:18px/1.45 Georgia,serif;margin:10px 0}
 #list [role=status]{font-size:16px;font-style:italic}
@@ -89,7 +90,7 @@ body.indexed #stage{
 .book #back:hover,#exit:hover{filter:brightness(1.14)}
 #links #exit:focus-visible{outline-offset:2px}
 #list.chapters .flashcards{grid-column:1/-1;font-size:16px;background:#23534f12;color:#143d39}
-#list.chapters .flashcards:after{content:'↗';font:17px Georgia}
+#list.chapters .flashcards:after{content:'→';font:17px Georgia}
 #list.chapters .flashcards:hover{background:var(--binding);color:#fff1cb}
 @media(max-width:550px){
  .book #back{left:2%;padding:0 11px;font-size:15px;gap:4px}

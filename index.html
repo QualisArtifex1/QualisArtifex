@@ -30,7 +30,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffe8ac;outline-offset:4p
 #sound{right:2.7%;bottom:max(4%,env(safe-area-inset-bottom));width:44px;border:1px solid #d7a34f77;border-radius:50%;background:#13090166}
 #back{top:max(3%,env(safe-area-inset-top));left:3%;padding:0 12px}
 #banner{bottom:max(3.7%,env(safe-area-inset-bottom));background:linear-gradient(90deg,#10281f,#27523a 48%,#10281f);padding:12px 38px;border:1px solid #edc279;box-shadow:inset 0 0 0 4px #122b20,inset 0 0 0 5px #b99759,0 5px 16px #100800;animation:rise .52s ease-out;font-variant:small-caps;font-size:clamp(20px,1.9vw,32px)}
-#banner:after{content:'↗';font:18px Georgia}
+#banner:after{content:'→';font:18px Georgia}
 #banner:hover{filter:brightness(1.2)}
 @keyframes rise{from{transform:translateY(20px);opacity:0}}
 [hidden]{display:none!important}
@@ -84,7 +84,7 @@ body:not(.home) header{opacity:0;transform:translateY(-20px)}
 @keyframes flame{0%,66%{transform:rotate(-6deg) scaleY(.92)}18%,100%{transform:rotate(4deg) scaleY(1.1)}42%{transform:rotate(-2deg) scaleY(1)}}
 @keyframes flicker{0%,60%,100%{opacity:.48}13%,64%,85%{opacity:.82}26%,73%{opacity:.59}45%,92%{opacity:.95}}
 @media(prefers-reduced-motion:reduce){.air,.air:before,.air:after,.spine:after{animation:none;transition:none}}
-</style><link rel="stylesheet" href="gallery.css"><link rel="stylesheet" href="contents.css"><link rel="stylesheet" href="library.css"></head>
+</style><link rel="stylesheet" href="gallery.css"><link rel="stylesheet" href="contents.css?v=2026-12-23"><link rel="stylesheet" href="library.css?v=2026-12-23"></head>
 <body class="home"><main>
 <div id="stage">
 <img id="shelf" class="media active" src="library.webp" alt="Seven leather volumes between a marble bust and an oil lamp">
@@ -101,8 +101,14 @@ body:not(.home) header{opacity:0;transform:translateY(-20px)}
 <video id="toolsReverse" class="media" playsinline muted preload="none" src="tools-close-1080.mp4?v=2"></video>
 <video id="mythologyForward" class="media" playsinline muted preload="none" src="mythology-open-1080.mp4?v=1"></video>
 <video id="mythologyReverse" class="media" playsinline muted preload="none" src="mythology-close-1080.mp4?v=1"></video>
-<video id="forward" class="media" playsinline muted preload="auto" src="annotate-open-1080.mp4?v=original-cab7963"></video>
+<video id="forward" class="media" playsinline muted preload="none" src="annotate-open-1080.mp4?v=original-cab7963"></video>
 <video id="reverse" class="media" playsinline muted preload="none" src="annotate-close-1080.mp4?v=original-cab7963"></video>
+<script>
+// Phones, and anyone saving data, get the 720p films (about a quarter of the size).
+{const c=navigator.connection,small=Math.min(screen.width,screen.height)<=600||c&&c.saveData;
+ if(small)for(const v of document.querySelectorAll('#stage video'))v.src=v.getAttribute('src').replace('-1080.','-720.');
+ if(!(c&&c.saveData))document.getElementById('forward').preload='auto'}
+</script>
 <canvas id="mist" aria-hidden="true" width="400" height="500" style="filter:blur(.24cqw)"></canvas><div class="penumbra" aria-hidden="true"></div><div class="air" aria-hidden="true"><i class="rays"></i><i class="halo"></i><i class="reflection"></i></div>
 <div id="wick" aria-hidden="true"></div>
 <button class="secret" id="bust" aria-label="Stoic wisdom" title="Stoic wisdom"></button>
@@ -142,6 +148,7 @@ body:not(.home) header{opacity:0;transform:translateY(-20px)}
 <g clip-path="url(#giltClip)"><g class="sweep"><rect width="1000" height="900" transform="skewX(-23)" fill="url(#reflection)"/></g></g>
 </svg></h1>
 <p class="subtitle"><svg aria-hidden="true" viewBox="0 0 250 35"><use href="#vine"/></svg>A Latin Classroom<svg aria-hidden="true" viewBox="0 0 250 35"><use href="#vine" transform="translate(250) scale(-1 1)"/></svg></p>
+<a id="resume" hidden><small>Continue</small><span id="resumeName"></span></a>
 </header>
 <!-- Foreground in original photo coordinates. Keep it independent of the zooming stage. -->
 <svg id="pugio" aria-hidden="true" focusable="false" viewBox="44 756 326 195">
@@ -206,7 +213,7 @@ body:not(.home) header{opacity:0;transform:translateY(-20px)}
 <button id="cue" aria-pressed="false"></button>
 <button id="skip" class="control" hidden>Skip animation ›</button>
 <button id="back" class="control" hidden><span aria-hidden="true">←</span> Back to Library</button>
-<a id="banner" class="control" href="https://qualisartifex1.github.io/LatinNotes/" target="_blank" rel="noopener" hidden>Annotate Text</a>
+<a id="banner" class="control" href="https://qualisartifex1.github.io/LatinNotes/" hidden>Annotate Text</a>
 <button id="sound" class="control" aria-label="Enable sound" title="Enable sound"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H7L12 5V19L7 15H3Z"/><path id="waves" d="M16 10L21 15M21 10L16 15"/></svg></button>
 <button id="brass" class="control" aria-label="Art notes" title="See the original painting and read the notes" aria-haspopup="dialog" hidden><i aria-hidden="true">i</i> Art notes</button>
 <audio id="room" src="library.mp3" loop preload="none"></audio>
@@ -235,6 +242,7 @@ const $=id=>document.getElementById(id), reduced=matchMedia('(prefers-reduced-mo
 let mode='home',audio=false,running,timer;
 function show(open){
  clearTimeout(timer);mode=open?'book':'home';document.body.className=mode;
+ if(!open&&history.state)history.replaceState(null,'');
  if(running){running.pause();running.classList.remove('active');running=null}
  $('scene').classList.toggle('active',open);$('shelf').classList.toggle('active',!open);
  spines.forEach(b=>b.hidden=open);$('cue').hidden=open;$('brass').hidden=!open;$('banner').hidden=!open||chosen!==0;
@@ -296,4 +304,4 @@ function drift(t){
  let light=Math.exp(-15*(x-y*.48)**2);ctx.fillStyle='rgba(255,223,147,'+((.20+.71*light)*(.63+.37*Math.sin(a+t/1400)))+')';if(r>1.33&&light>.32){ctx.globalAlpha=.15;ctx.beginPath();ctx.arc(x*canvas.width,y*canvas.height,r*2.1,0,7);ctx.fill();ctx.globalAlpha=1}
  ctx.beginPath();ctx.arc(x*canvas.width,y*canvas.height,r,0,7);ctx.fill()}
 }
-</script><script src="quotes.js"></script><script src="books.js?v=2026-12-20"></script><script src="artworks.js"></script><script src="gallery.js"></script><script src="library.js"></script><script src="pugio.js"></script></body></html>
+</script><script src="quotes.js"></script><script src="books.js?v=2026-12-23"></script><script src="artworks.js"></script><script src="gallery.js"></script><script src="library.js?v=2026-12-23"></script><script src="pugio.js"></script></body></html>

@@ -1,5 +1,7 @@
 let chosen=0;
-const base='https://qualisartifex1.github.io/',pages=base+'QualisArtifex/assets/linked-pages/';
+const base='https://qualisartifex1.github.io/',pages=new URL('assets/linked-pages/',location.href).href;
+// Our own pages open in this tab; other sites open in a new one.
+const ours=url=>url.origin===new URL(base).origin||url.origin===location.origin;
 const volumes=[
  ['Annotate Text','cicero','Cicero denounces Catiline'],
  ['Textbook','02','The School of Athens',[...Array.from({length:20},(_,j)=>['Chapter '+(j+1),'textbook/chapter-'+(j+1)+'.html']),['Textbook Flashcards','latin-flash-cards.html']]],
@@ -61,13 +63,22 @@ const sections={
  5:[['Study tools',[5,3,4]],['AP Reading',[1,2]],['Maps',[0]]],
  6:[['Lectures',[0]],['Art',[1]]]
 };
+function linkTo(a,label,path,book){
+ const url=new URL(path,pages),own=ours(url),name=label.split(' · ').pop();
+ a.href=url;a.setAttribute('aria-label',own?label:label+' (opens in a new tab)');
+ if(!own){a.target='_blank';a.rel='noopener';a.classList.add('outside');return}
+ a.addEventListener('click',e=>{
+  writePref('last',JSON.stringify({url:url.href,label:name}));
+  // Remember the open book, so the browser's Back button returns to it.
+  if(book!=null&&!(e.metaKey||e.ctrlKey||e.shiftKey))history.replaceState({book},'')
+ })
+}
 function addEntry(parent,i){
  const [label,url]=volumes[chosen][3][i],a=document.createElement('a');
  const chapter=chosen===1 && label.startsWith('Chapter ');
  a.textContent=chapter?label.slice(8):label.split(' · ').pop();
  if(chosen===1&&!chapter)a.className='flashcards';
- a.setAttribute('aria-label',label+' (opens in a new tab)');
- a.href=new URL(url,pages);a.target='_blank';a.rel='noopener';
+ linkTo(a,label,url,chosen);
  parent.append(a);
 }
 function buildIndex(){

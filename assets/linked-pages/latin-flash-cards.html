@@ -121,7 +121,52 @@ h1{font-size:clamp(27px,7.7vw,35px)}
 .pad{padding:16px 10px}
 }
 @media(prefers-reduced-motion:reduce){#leaf{transition:none}}
-</style></head>
+
+/* Links back to the textbook */
+.to-chapter{color:var(--red);font:bold 16px Georgia,serif;text-underline-offset:4px;display:inline-block;padding:10px 6px}
+a.cap{padding:6px 0;text-underline-offset:4px}
+.closing{text-align:center;margin:18px 0 0}
+#readIn{text-align:center;margin:4px 0 0;font:15px/1.5 Georgia,serif;color:#644531}
+#readIn a{color:var(--red);font-weight:bold;text-underline-offset:4px;display:inline-block;padding:6px 4px}
+
+/* Opened from a chapter (?chapter=N): the cards become that chapter's Flash Cards page.
+   The bar and tabs match textbook.css. */
+.in-chapter{padding-bottom:40px}
+.in-chapter .shell{position:sticky;top:0;z-index:20;width:100%;max-width:1240px;border:1px solid #d39344;border-bottom:0;border-radius:10px 10px 0 0;overflow:hidden;box-shadow:0 4px 14px #0007}
+.topbar{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid #d39344;box-shadow:inset 0 -2px 0 #0a1f1c;
+ background:linear-gradient(110deg,#fff2,transparent 10%,#0003 40%,transparent 75%),linear-gradient(#174f49,#0d2f2b)}
+.tb-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid #eabb6e;border-radius:4px;background:#0b2421cc;color:#ffe9b8;font:700 15px Georgia,serif;text-decoration:none;white-space:nowrap}
+.tb-btn:hover{background:#1d5a53}
+.tb-brand{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;line-height:1}
+.tb-brand .qa-brand{font-size:clamp(20px,2.3vw,28px)}
+.tb-brand small{font:12px Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#e6c995;margin-top:4px}
+.chapter-tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:8px 12px 0;background:linear-gradient(#0d2f2b,#0b2421);border-bottom:1px solid #8f5e26}
+.chapter-tabs::-webkit-scrollbar{display:none}
+.chapter-tabs a{flex:none;display:flex;align-items:center;min-height:42px;padding:0 16px;border:1px solid #4d7a6e;border-bottom:0;border-radius:6px 6px 0 0;background:#174f49;color:#e6d6b0;font:700 15px Georgia,serif;text-decoration:none;white-space:nowrap}
+.chapter-tabs a:hover{background:#1d5a53;color:#fff3d0}
+.chapter-tabs a[aria-current]{background:#f6ead0;color:#7b261b;border-color:#c9ae80;position:relative;top:1px}
+.chapter-tabs a:focus-visible{outline:3px solid #bd7715;outline-offset:-3px}
+.in-chapter .qa-volume,.in-chapter #desk{margin:0 auto;max-width:1240px;padding:0;border-top:0;border-radius:0 0 10px 10px}
+.in-chapter .qa-spread{display:block}
+.in-chapter .qa-plate,.in-chapter .bar .qa-brand,.in-chapter #home{display:none}
+.in-chapter .qa-folio{box-shadow:none}
+.in-chapter .qa-folio>*,.in-chapter .pad>*,.in-chapter #finish>*{max-width:46rem;margin-left:auto;margin-right:auto}
+.in-chapter #card{max-width:46rem}
+.in-chapter #settings :is(.line,.foot){width:100%;margin-left:auto;margin-right:auto}
+.in-chapter .bar{background:none;border:0;padding:12px 20px 0;justify-content:flex-end;max-width:calc(46rem + 40px);margin:0 auto}
+.in-chapter .bar button{background:#fff8e6;color:#532a1b;border-color:#bf975e}
+.in-chapter .pad{padding-top:10px}
+@media(max-width:620px){
+ .in-chapter{padding:0}
+ .in-chapter .shell{border:0;border-radius:0}
+ .in-chapter .qa-volume,.in-chapter #desk{border:0;border-radius:0}
+ .in-chapter .qa-volume>main{min-height:calc(100svh - 108px)}
+ .topbar{padding:8px 10px;gap:8px}.tb-btn{padding:0 11px;font-size:14px}.tb-brand small{display:none}
+ .chapter-tabs{padding:6px 8px 0}.chapter-tabs a{padding:0 12px;font-size:14px;min-height:40px}
+ .in-chapter .bar{padding:8px 10px 0}
+}
+</style><script defer src="../visited.js"></script>
+</head>
 <body class="qa-library">
 <div id="warning" hidden role="alert">Browser storage is unavailable. Progress lasts only for this visit.</div>
 <div class="qa-volume" id="book"><main class="qa-spread">
@@ -137,7 +182,7 @@ h1{font-size:clamp(27px,7.7vw,35px)}
 </section>
 <form class="qa-folio" id="settings" hidden>
 <h1>Study setup</h1><span class="qa-vine"></span>
-<p class="sub" id="deckTitle"></p>
+<p class="sub" id="deckTitle"></p><p id="readIn" hidden></p>
 <div class="line"><strong id="practice">Practice mode</strong></div>
 <div id="modes" class="pairs" role="group" aria-labelledby="practice"></div>
 <div id="limit" hidden><label for="matching-count">Words to match </label><input id="matching-count" type="number" min="1" step="1" placeholder="All"><small id="max"></small></div>
@@ -149,7 +194,7 @@ h1{font-size:clamp(27px,7.7vw,35px)}
 <div class="qa-volume" id="desk" hidden><main>
 <header class="bar"><button id="home">← Chapters</button><span class="qa-brand">Qualis Artifex</span><button id="change">Settings</button></header>
 <section id="study" class="pad" hidden>
-<div class="row"><span class="cap" id="chapter"></span><span id="position"></span></div>
+<div class="row"><a class="cap" id="chapter"></a><span id="position"></span></div>
 <progress class="track" id="progress" aria-label="Deck progress"></progress>
 <button id="card" aria-pressed="false"><span id="leaf">
 <span class="face" id="obverse"><span class="label"><span id="frontLang"></span><span class="qa-vine"></span></span><span class="word" id="front"></span><span class="caption">Tap to reveal</span></span>
@@ -165,8 +210,9 @@ h1{font-size:clamp(27px,7.7vw,35px)}
 <form id="quiz-form"><input id="quiz-answer" aria-label="Your answer" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Your answer"><button class="qa-action">Check answer</button></form>
 <p id="quiz-feedback" role="status"></p>
 <div class="center"><button id="quiz-next" class="qa-action">Next →</button><button id="retry" hidden>Review missed</button><button id="quiz-restart" hidden>Try again</button></div>
+<p class="closing" id="quizBack" hidden><a class="to-chapter"></a></p>
 </section>
-<section id="finish" hidden><h1>Deck complete</h1><span class="qa-vine"></span><p id="result"></p><div class="center"><button id="repeat">Study again</button><button id="marked">Review starred</button><button class="qa-action" id="missed">Review difficult</button></div></section>
+<section id="finish" hidden><h1>Deck complete</h1><span class="qa-vine"></span><p id="result"></p><div class="center"><button id="repeat">Study again</button><button id="marked">Review starred</button><button class="qa-action" id="missed">Review difficult</button></div><p class="closing" id="finishBack"><a class="to-chapter"></a></p></section>
 </main></div>
 <script>
 'use strict';
@@ -231,7 +277,10 @@ function go(name){
  $('book').hidden=!['menu','settings'].includes(name);$('desk').hidden=!$('book').hidden;
  window.scrollTo(0,0);
 }
-function home(){go('menu');stats();refresh()}
+// Set when the page was opened from a chapter: latin-flash-cards.html?chapter=N
+const own=(c=>c&&chapters[c]?c:'')(new URLSearchParams(location.search).get('chapter'));
+const chapterPage=ch=>'textbook/chapter-'+ch+'.html';
+function home(){if(own)return go('settings');go('menu');stats();refresh()}
 function refresh(){
  const mastered=bank.filter(c=>record(c).stage>=3).length;
  $('master').textContent=mastered+' of '+bank.length+' cards';
@@ -284,7 +333,18 @@ function setup(group,label){
  $('deckTitle').textContent=label+' · '+group.length+(group.length===1?' card':' cards');
  matchingCount.max=uniquePracticeCards().length;matchingCount.value='';
  $('max').textContent=' of '+matchingCount.max+' words';
+ linkBack(group,label);
  settings();go('settings');
+}
+// Ways back to the textbook for the chapters in this deck.
+function linkBack(group,label){
+ const list=[...new Set(group.map(c=>c.ch))],one=list.length===1?list[0]:'';
+ for(const id of ['quizBack','finishBack']){
+  const a=$(id).firstElementChild;a.hidden=!one;
+  if(one){a.href=chapterPage(one);a.textContent='← Back to Chapter '+one}
+ }
+ $('readIn').hidden=!!own||!!decks[label]||list.length===20;
+ $('readIn').innerHTML=(one?'':'Read in the textbook: ')+list.map(ch=>'<a href="'+chapterPage(ch)+'" aria-label="Open Chapter '+ch+' in the textbook">'+(one?'Open Chapter '+ch+' in the textbook →':roman[ch])+'</a>').join(' ');
 }
 $('settings').onchange=settings;
 $('settings').onsubmit=e=>{
@@ -326,7 +386,8 @@ function render(){
   $(id).textContent=value;$(id).classList.toggle('long',value.length>24);
  }
  void $('leaf').offsetWidth;$('leaf').style.transition='';
- $('chapter').textContent='Chapter '+roman[c.ch];
+ $('chapter').textContent='Chapter '+roman[c.ch]+(own?'':' →');
+ if(!own){$('chapter').href=chapterPage(c.ch);$('chapter').title='Open Chapter '+c.ch+' in the textbook'}
  $('position').textContent='Card '+(pos+1)+' of '+round.length;
  $('progress').max=round.length;$('progress').value=pos+1;
  $('prev').disabled=!pos;$('next').textContent=pos===round.length-1?'Finish →':'Next →';mark();
@@ -496,6 +557,7 @@ function renderQuizRound(){
   quizNext.disabled = true;
   quizNext.textContent = quiz.index === quiz.rounds.length - 1 ? 'See results' : 'Next →';
   quizRestart.hidden = true;
+  $('quizBack').hidden = true;
   setQuizFeedback('');
   quizOptions.replaceChildren();
   quizForm.hidden = quiz.mode !== 'blank';
@@ -666,6 +728,7 @@ quizNext.addEventListener('click', () => {
   quizNext.disabled = true;
   quizNext.hidden = true;
   quizRestart.hidden = false;
+  $('quizBack').hidden = false;
   $('retry').hidden=!errors.size;
   $('retry').textContent='Review missed ('+errors.size+')';
   if(!quizForm.hidden)quizAnswer.focus();else quizPrompt.focus();
@@ -676,9 +739,25 @@ quizRestart.addEventListener('click', () => startQuiz(quiz.mode));
 $('retry').onclick=()=>study(quiz.cards.filter(c=>errors.has(c.id)));
 home();
 // Deep link from a textbook chapter: latin-flash-cards.html?chapter=N opens that chapter's study setup.
-{const ch=new URLSearchParams(location.search).get('chapter');
- if(ch&&chapters[ch]){
-  for(const el of document.querySelectorAll('#chapters input'))el.checked=el.value===ch;
-  $('continue').click();
- }}
+// It wears the chapter's own bar and tabs, with Flash Cards as the open tab.
+if(own){
+ document.body.classList.add('in-chapter');
+ document.title='Flash Cards · Chapter '+own+' · Latin Textbook · Qualis Artifex';
+ const shell=document.createElement('div');shell.className='shell';
+ shell.innerHTML='<header class="topbar"><a class="tb-btn" id="toChapter" href="'+chapterPage(own)+'">← Chapter '+own+'</a>'+
+  '<div class="tb-brand"><span class="qa-brand">Qualis Artifex</span><small>Latin Textbook</small></div>'+
+  '<a class="tb-btn" href="../../index.html">Library</a></header>'+
+  '<nav class="chapter-tabs" aria-label="Chapter '+own+' materials">'+
+  [['','Chapter '+own],['-practice-sentences','Practice Sentences'],['-narrative','Narrative'],['-exercises','Exercises']].map(([part,name])=>'<a href="textbook/chapter-'+own+part+'.html">'+name+'</a>').join('')+
+  '<a href="latin-flash-cards.html?chapter='+own+'" aria-current="page">Flash Cards</a></nav>';
+ $('book').before(shell);
+ const tabs=shell.querySelector('.chapter-tabs');tabs.scrollLeft=tabs.scrollWidth;
+ $('settings').querySelector('h1').textContent='Chapter '+own+' Flash Cards';
+ $('back').textContent='All flashcards';$('back').onclick=()=>{location.href='latin-flash-cards.html'};
+ // If they came straight from the chapter, go back to the spot they were reading.
+ let from='';try{from=new URL(document.referrer).pathname}catch{}
+ if(from.endsWith('/'+chapterPage(own)))for(const a of document.querySelectorAll('#toChapter,.to-chapter,.chapter-tabs a:first-child'))
+  a.addEventListener('click',e=>{if(!(e.metaKey||e.ctrlKey||e.shiftKey)&&history.length>1){e.preventDefault();history.back()}});
+ setup(bank.filter(c=>c.ch===own),'Chapter '+own);
+}
 </script></body></html>
