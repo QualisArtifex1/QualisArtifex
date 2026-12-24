@@ -112,15 +112,22 @@
       .brand,.desktopOnly{display:none}
       .shapes{grid-template-columns:repeat(4,1fr)}
     }
+    .qa-masthead{margin-bottom:16px}h1{font-size:1.55rem}
+    .hud .qa-home.mobileOnly{display:none}
+    @media (max-width:900px){.hud .qa-home.mobileOnly{display:inline-flex;min-height:40px;padding:0 10px}.hud{gap:6px}.hud-card{margin-right:auto}}
+    @media (max-width:430px){.hud .hud-tools{gap:3px}.hud .hud-tools button{min-width:34px;padding:8px 5px}.hud .hud-tools button.learn{font-size:.78rem;padding:8px 7px}.hud .hud-card{padding:7px 8px}.hud .hud-card .mini{font-size:.66rem}}
+    @media (max-width:350px){.hud #fitBtn2{display:none}}
     @media (max-width:380px){.shapes{grid-template-columns:repeat(3,1fr)}}
     @media (prefers-reduced-motion:reduce){*{transition:none!important}}
   </style>
+<link rel="stylesheet" href="../theme/cornology.css">
 <script defer src="../visited.js"></script>
 </head>
 <body>
   <div class="app">
     <aside id="panel" aria-label="Controls">
       <div class="sheet-head"><b id="sheetTitle">Controls</b><button id="closeSheet" type="button">Done</button></div>
+      <div class="qa-masthead desktopOnly"><a class="qa-home" href="../../index.html">← Library</a><span class="qa-name">Qualis Artifex</span></div>
       <div class="brand">
         <div class="mark" aria-hidden="true"></div>
         <div><h1>Life Pattern Studio</h1><p class="subtitle">Conway's Game of Life, built for tinkering.</p></div>
@@ -212,6 +219,7 @@
     <main id="stage" aria-label="Game of Life board">
       <canvas id="life"></canvas>
       <div class="hud">
+        <a class="qa-home mobileOnly" href="../../index.html" aria-label="Back to the Library">←</a>
         <div class="hud-card"><b id="modeLabel">Draw</b><span class="mini mobileOnly" id="miniStats">Gen 0 · 0 alive</span><span class="mini desk" id="coordLabel"><br>x: 0, y: 0</span></div>
         <div class="hud-tools">
           <button id="undoBtn" title="Undo (Ctrl Z)" aria-label="Undo" disabled>↶</button>
@@ -504,7 +512,7 @@
     gesture = { d:Math.hypot(a.x-b.x, a.y-b.y) || 1, mx:(a.x+b.x)/2, my:(a.y+b.y)/2, size:cellSize, camX, camY };
   }
   stage.addEventListener('pointerdown', e => {
-    if(e.target.closest('.hud-tools, .hud-card, .lesson')) return;
+    if(e.target.closest('.hud-tools, .hud-card, .qa-home, .lesson')) return;
     try{ stage.setPointerCapture(e.pointerId); }catch{}
     const p = local(e); pointers.set(e.pointerId, p);
     if(pointers.size === 2){

@@ -31,6 +31,10 @@ body:not(.home) :is(.desk,.secret,#wick),.waiting :is(.desk,.secret,#wick){displ
 #choices :is(a,button){display:grid;align-items:center;text-align:left;font:16px Georgia;min-height:44px;border-bottom:1px solid #9b682555;padding:6px}
 #choices .numbers a{text-align:center;border:1px solid #9b682566}
 #choices .numbers .wide{grid-column:1/-1}
+#choices .topics{grid-template-columns:1fr}
+#choices .topics a{align-content:center;gap:1px}
+#choices .topics small{font-size:14px;color:#765033}
+#choices .topics .allTopics{color:#792e18;font-style:italic;border-bottom:0}
 #choices :is(a,button):hover{background:#98603921}
 #drawer :focus-visible{outline:2px solid #884521;outline-offset:-2px}
 #reading{text-align:center;padding:5% 2%;font:18px/1.4 Georgia}

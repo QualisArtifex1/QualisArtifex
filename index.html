@@ -84,7 +84,7 @@ body:not(.home) header{opacity:0;transform:translateY(-20px)}
 @keyframes flame{0%,66%{transform:rotate(-6deg) scaleY(.92)}18%,100%{transform:rotate(4deg) scaleY(1.1)}42%{transform:rotate(-2deg) scaleY(1)}}
 @keyframes flicker{0%,60%,100%{opacity:.48}13%,64%,85%{opacity:.82}26%,73%{opacity:.59}45%,92%{opacity:.95}}
 @media(prefers-reduced-motion:reduce){.air,.air:before,.air:after,.spine:after{animation:none;transition:none}}
-</style><link rel="stylesheet" href="gallery.css"><link rel="stylesheet" href="contents.css?v=2026-12-23"><link rel="stylesheet" href="library.css?v=2026-12-23"></head>
+</style><link rel="stylesheet" href="gallery.css"><link rel="stylesheet" href="contents.css?v=2026-12-23"><link rel="stylesheet" href="library.css?v=topics-1"></head>
 <body class="home"><main>
 <div id="stage">
 <img id="shelf" class="media active" src="library.webp" alt="Seven leather volumes between a marble bust and an oil lamp">
@@ -205,7 +205,7 @@ body:not(.home) header{opacity:0;transform:translateY(-20px)}
 <div class="drawerHead"><h2 id="drawerHeading"></h2><button id="shut">× Close</button></div>
 <div id="directory">
 <label class="preference"><input type="checkbox" id="instant"> Skip book animations</label>
-<input id="searchLinks" type="search" aria-label="Search resources" placeholder="Find a resource or chapter…">
+<input id="searchLinks" type="search" aria-label="Search topics, chapters and resources" placeholder="Try “ablative absolute” or a chapter number…" autocomplete="off">
 <div id="choices"></div>
 </div>
 <div id="reading" hidden><h3 id="lemma"></h3><p id="meaning"></p><p id="example"></p><p id="translation"></p></div>
@@ -304,4 +304,4 @@ function drift(t){
  let light=Math.exp(-15*(x-y*.48)**2);ctx.fillStyle='rgba(255,223,147,'+((.20+.71*light)*(.63+.37*Math.sin(a+t/1400)))+')';if(r>1.33&&light>.32){ctx.globalAlpha=.15;ctx.beginPath();ctx.arc(x*canvas.width,y*canvas.height,r*2.1,0,7);ctx.fill();ctx.globalAlpha=1}
  ctx.beginPath();ctx.arc(x*canvas.width,y*canvas.height,r,0,7);ctx.fill()}
 }
-</script><script src="quotes.js"></script><script src="books.js?v=library-domains-2"></script><script src="artworks.js"></script><script src="gallery.js"></script><script src="library.js?v=library-domains-2"></script><script src="pugio.js"></script></body></html>
+</script><script src="quotes.js"></script><script src="books.js?v=topics-1"></script><script src="artworks.js"></script><script src="gallery.js"></script><script src="library.js?v=topics-1"></script><script src="pugio.js"></script></body></html>

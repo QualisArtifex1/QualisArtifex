@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Alegreya+Sans:wght@400;500;700&family=Alegreya:ital@1&display=swap">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
 <style>
 /* Layout: night sky over Olympus. Wheel on the left as the hero with its record of results beneath; a bronze-tablet editor on the right; stacks on phones. Big-screen mode hides the editor for projecting. Single committed dark look. */
 :root {
@@ -115,6 +115,13 @@ h1 {
   -webkit-background-clip: text; background-clip: text;
   color: transparent;
 }
+header { position: relative; }
+header .qa-home { position: absolute; left: 0; top: 0; }
+header .qa-name { justify-self: center; }
+:root[data-skin="olympus"] header .qa-name { background-image: linear-gradient(#a8741d, #6b480d); }
+body.big header .qa-name { display: none; }
+@media (max-width: 860px) { header .qa-home { position: static; justify-self: start; margin-bottom: 6px; } }
+@media (max-width: 860px) { header { margin-top: -12px; } }
 .meander {
   height: 14px;
   margin: 14px auto 0;
@@ -509,6 +516,7 @@ body.big .status { font-size: 1.3rem; }
   .hub.ready:not(:disabled) { animation: none; }
 }
 </style>
+<link rel="stylesheet" href="../theme/cornology.css">
 <script defer src="../visited.js"></script>
 </head>
 <body>
@@ -519,6 +527,8 @@ body.big .status { font-size: 1.3rem; }
 </div>
 <div class="page">
   <header>
+    <a class="qa-home" href="../../index.html">← Library</a>
+    <div class="qa-name">Qualis Artifex</div>
     <div class="eyebrow" id="skinEyebrow">Clotho spins · Lachesis measures · Atropos cuts</div>
     <h1>Wheel of the Fates</h1>
     <div class="meander" aria-hidden="true"></div>

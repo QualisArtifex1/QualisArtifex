@@ -105,8 +105,12 @@
     .scrim.open{opacity:1;pointer-events:auto}
     .brand{display:none}
   }
+  .qa-masthead{margin-bottom:14px}h1{font-size:28px;letter-spacing:.015em}
+  .hud .qa-home.mobileOnly{display:none}
+  @media (max-width:900px){.hud .qa-home.mobileOnly{display:inline-flex;min-height:40px;padding:0 12px}.pills{margin-right:auto}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="../theme/cornology.css">
 <script defer src="../visited.js"></script>
 </head>
 <body>
@@ -114,6 +118,7 @@
   <section class="stage" id="stage" aria-label="Double pendulum simulation">
     <canvas id="sim"></canvas>
     <div class="hud">
+      <a class="qa-home mobileOnly" href="../../index.html" aria-label="Back to the Library">←</a>
       <div class="pills">
         <div class="pill">Time <strong id="timeRead">0.0 s</strong></div>
         <div class="pill" id="apartPill">Tips apart <strong id="apartRead">—</strong></div>
@@ -152,6 +157,7 @@
   <aside id="panel" aria-label="Controls">
     <div class="sheet-head"><b>Controls</b><button id="closeSheet">Done</button></div>
     <div class="card brand">
+      <div class="qa-masthead"><a class="qa-home" href="../../index.html">← Library</a><span class="qa-name">Qualis Artifex</span></div>
       <div class="title-row">
         <div><h1>Chaos Lab</h1><p>A double pendulum follows exact rules, yet tiny differences in where it starts grow until prediction fails.</p></div>
         <div class="logo" aria-hidden="true"></div>

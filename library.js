@@ -39,11 +39,53 @@ const extras=group('In the library');
 command(extras,'Latin word of the day',wordToday);
 command(extras,'Stoic wisdom',wisdom);
 const lampChoice=command(extras,'',()=>{drawer.close();toggleLamp()});
-const empty=document.createElement('p');empty.textContent='No matches. Try a chapter number or a shorter word.';choices.append(empty);
+const empty=document.createElement('p');empty.textContent='No matches. Try a grammar topic, a chapter number or a shorter word.';choices.append(empty);
+
+// Grammar topics come from the textbook's own Index of Topics, so the search always matches it.
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const topicBox=group('Textbook topics');topicBox.className='topics';topicBox.hidden=true;choices.prepend(topicBox);
+const allTopics=document.createElement('a');allTopics.className='allTopics';
+linkTo(allTopics,'Index of Topics','textbook/topics.html');allTopics.textContent='See the full Index of Topics';topicBox.append(allTopics);
+let topics,topicsAsked=false;
+async function loadTopics(){
+ if(topicsAsked)return;topicsAsked=true;
+ try{
+  const index=new URL('textbook/topics.html',pages),reply=await fetch(index);
+  if(!reply.ok)throw Error(reply.status);
+  const page=new DOMParser().parseFromString(await reply.text(),'text/html');
+  topics=[...page.querySelectorAll('#topic-list a')].map(link=>{
+   const term=link.closest('.topics>li').querySelector('.term').textContent,item=link.closest('.sub>li');
+   const use=item?item.firstChild.textContent.replace(/:\s*$/,'').trim():'';
+   const chapter=link.querySelector('.ch').textContent,title=link.lastChild.textContent;
+   const a=document.createElement('a'),small=document.createElement('small'),name=term+(use?': '+use:'');
+   linkTo(a,name+' · Chapter '+chapter,new URL(link.getAttribute('href'),index).href);
+   small.textContent='Chapter '+chapter+' · '+title;a.append(name,small);
+   return{a,name:plain(name),key:plain(name+' '+title)}
+  });
+  filterLinks()
+ }catch{topicsAsked=false}
+}
+function filterTopics(){
+ const words=plain(searchLinks.value),found=[];
+ // A bare number means a chapter, not a topic.
+ if(topics&&/[a-z]{2}/.test(words)&&!/^ch(apter)?( \d*)?$/.test(words)){
+  const list=words.split(' ');
+  for(const topic of topics){
+   if(!list.every(w=>(' '+topic.key).includes(' '+w)))continue;
+   topic.rank=topic.name===words?0:topic.name.startsWith(words)?1:list.every(w=>(' '+topic.name).includes(' '+w))?2:3;
+   found.push(topic)
+  }
+  found.sort((x,y)=>x.rank-y.rank)
+ }
+ topicBox.querySelectorAll('a:not(.allTopics)').forEach(a=>a.remove());
+ allTopics.before(...found.map(t=>t.a));
+ topicBox.hidden=!found.length;
+ return found.length
+}
 function filterLinks(){
  const q=searchLinks.value.trim().toLowerCase().replace(/\s/g,'');
- let matches=0;
- for(const section of choices.querySelectorAll('section')){
+ let matches=filterTopics();
+ for(const section of choices.querySelectorAll('section:not(.topics)')){
   let count=0;
   for(const el of section.querySelectorAll('button,a')){
    const key=section.firstChild.textContent+' '+(el.getAttribute('aria-label')||el.textContent);
@@ -55,7 +97,12 @@ function filterLinks(){
  empty.hidden=!!matches;choices.scrollTop=0
 }
 searchLinks.oninput=filterLinks;
-$('quick').onclick=()=>{searchLinks.value='';filterLinks();displayDrawer('Quick Access',true);choices.scrollTop=0};
+searchLinks.onkeydown=e=>{
+ if(e.key!=='Enter'||!searchLinks.value.trim())return;
+ e.preventDefault();
+ [...choices.querySelectorAll('section:not([hidden]) :is(a,button):not([hidden])')][0]?.click()
+};
+$('quick').onclick=()=>{loadTopics();searchLinks.value='';filterLinks();displayDrawer('Quick Access',true);choices.scrollTop=0};
 function setNight(on){
  document.documentElement.classList.toggle('night',on);
  const title=on?'Relight lamp':'Extinguish lamp';

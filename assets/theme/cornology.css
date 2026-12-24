@@ -1,0 +1,16 @@
+/* Library button and Qualis Artifex lettering for the Cornology apps, which keep their own looks. */
+@font-face{font-family:Artifex;src:url(../../roman.ttf) format("truetype");font-weight:700;font-display:swap}
+.qa-home{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-height:44px;padding:0 14px;
+ border:1px solid #edc373;border-radius:5px;background:#261207e6;color:#ffdf9e;
+ font:700 16px/1 Georgia,serif;text-decoration:none;white-space:nowrap;box-shadow:0 2px 8px #1f0b0359
+}
+.qa-home:hover{background:#4b2012;color:#fff}
+.qa-home:focus-visible{outline:3px solid #ffdf88;outline-offset:2px}
+.qa-name{
+ font:700 25px/1.1 Artifex,Georgia,serif;font-variant:small-caps;letter-spacing:.02em;white-space:nowrap;
+ background:linear-gradient(#fff2ba 5%,#e5ae51 35%,#fff3b4 50%,#d69948 62%,#ffdc88 85%);
+ background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent
+}
+.qa-masthead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+body h1{font-family:Artifex,Georgia,serif;font-weight:700;letter-spacing:.015em}

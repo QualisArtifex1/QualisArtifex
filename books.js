@@ -58,9 +58,9 @@ const indexPanel=$('links'),list=$('list'),reveal=$('menu');
 const numerals=['I','II','III','IV','V','VI','VII'];
 const sections={
  2:[['Games',[0,2,6]],['Grammar',[7,1,3,4,5]]],
- 3:[['Simulations',[0,1,2,3]],['Daily reading & puzzles',[4,5,6,7]],['Maps',[8]]],
+ 3:[['Simulations',[0,1,2,3]],['Daily reading & puzzles',[4,5,6]],['Maps',[7]]],
  4:[['Quiz Bowl',[0,1,2]],['Finance Club',[3]]],
- 5:[['Study tools',[5,3,4]],['AP Reading',[1,2]],['Maps',[0]]],
+ 5:[['Study tools',[5,3,4,6]],['AP Reading',[2]],['Maps',[0,1]]],
  6:[['Lectures',[0]],['Art',[1]]]
 };
 function linkTo(a,label,path,book){
@@ -74,7 +74,9 @@ function linkTo(a,label,path,book){
  })
 }
 function addEntry(parent,i){
- const [label,url]=volumes[chosen][3][i],a=document.createElement('a');
+ const entry=volumes[chosen][3][i];
+ if(!entry)return; // A number left over from a removed link must not break the menu.
+ const [label,url]=entry,a=document.createElement('a');
  const chapter=chosen===1 && label.startsWith('Chapter ');
  a.textContent=chapter?label.slice(8):label.split(' · ').pop();
  if(chosen===1&&!chapter)a.className='flashcards';
