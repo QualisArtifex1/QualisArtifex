@@ -153,13 +153,26 @@ function refreshResume(){
  let ok=false;
  try{
   const url=new URL(last.url);
-  // Continue links saved before Quiz Bowl practice moved to its own domains.
-  if(url.origin==='https://qualisartifex1.github.io'){
-   const match=url.pathname.match(/^\/(QBPractice|QBStudy)(?:\/|$)/i);
-   if(match){
-    url.hostname=match[1].toLowerCase()==='qbpractice'?'practiceqb.qualisartifex.com':'studyqb.qualisartifex.com';
-    url.pathname='/'+url.pathname.slice(match[0].length);
-    last.url=url.href;
+  // Migrate shortcuts stored before the library moved to its own domains.
+  if(url.hostname==='qualisartifex1.github.io'){
+   const [,project,...rest]=url.pathname.split('/');
+   const domains=new Map([
+    ['qualisartifex',''],['latinnotes','notes.'],['conjugationid','verbs.'],
+    ['flashcardsallsubjects','flashcards.'],['financeclubholdings','finance.'],
+    ['naqt','quizbowl.'],['qbpractice','practiceqb.'],['qbstudy','studyqb.'],
+    ['daily-stoic-website','stoicism.'],['stoicism','stoicism.'],
+    ['radix','radix.'],['mononoaware','mono.']
+   ]);
+   const prefix=domains.get(project.toLowerCase());
+   if(prefix!==undefined){
+    const target=new URL('https://'+prefix+'qualisartifex.com/');
+    target.pathname='/'+rest.join('/');
+    target.search=url.search;
+    target.hash=url.hash;
+    last.url=target.href;
+    if(project.toLowerCase()==='stoicism')last.label='Daily Stoic';
+    writePref('last',JSON.stringify(last));
+    url.href=target.href;
    }
   }
   ok=!!last.label&&ours(url)
