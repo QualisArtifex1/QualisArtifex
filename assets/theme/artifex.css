@@ -1,5 +1,5 @@
 /* Shared library frame. Set --illustration, --crop and --leather per book. */
-@font-face{font-family:Artifex;src:url(../../roman.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Artifex;src:url(../../roman.woff2) format("woff2"),url(../../roman.ttf) format("truetype");font-weight:700;font-display:swap}
 .qa-library{
  --qa-ink:#321f16;--qa-muted:#664b37;--qa-line:#c9ae80;--qa-red:#7b261b;
  --leaf:linear-gradient(#fff2ba 5%,#e5ae51 35%,#fff3b4 50%,#d69948 62%,#ffdc88 85%);

@@ -2,7 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Qualis Artifex</title>
 <style>
-@font-face{font-family:Roman;src:url(roman.ttf);font-display:swap;font-weight:700}
+@font-face{font-family:Roman;src:url(roman.woff2) format("woff2"),url(roman.ttf) format("truetype");font-display:swap;font-weight:700}
 *{box-sizing:border-box}body{margin:0;background:#0c0603;color:#ffe4a6;font:700 18px Roman,Georgia,serif;overflow:hidden}
 main{height:100vh;height:100dvh;display:grid;place-items:center;isolation:isolate;position:relative;overflow:hidden}
 main:before{content:"";position:absolute;inset:-10%;background:center/cover url(library.webp);filter:blur(42px) brightness(.42);z-index:-2}
@@ -87,27 +87,26 @@ body:not(.home) header{opacity:0;transform:translateY(-20px)}
 </style><link rel="stylesheet" href="gallery.css"><link rel="stylesheet" href="contents.css?v=2026-12-23"><link rel="stylesheet" href="library.css?v=topics-1"></head>
 <body class="home"><main>
 <div id="stage">
-<img id="shelf" class="media active" src="library.webp" alt="Seven leather volumes between a marble bust and an oil lamp">
-<img id="scene" class="media" src="cicero.webp" alt="Cicero addressing the Senate, with Catiline seated alone">
-<video id="textbookForward" class="media" playsinline muted preload="none" src="textbook-open-1080.mp4?v=original-cab7963"></video>
-<video id="textbookReverse" class="media" playsinline muted preload="none" src="textbook-close-1080.mp4?v=original-cab7963"></video>
-<video id="practiceForward" class="media" playsinline muted preload="none" src="practice-open-1080.mp4?v=original-cab7963"></video>
-<video id="practiceReverse" class="media" playsinline muted preload="none" src="practice-close-1080.mp4?v=original-cab7963"></video>
-<video id="cornologyForward" class="media" playsinline muted preload="none" src="cornology-open-1080.mp4?v=original-cab7963"></video>
-<video id="cornologyReverse" class="media" playsinline muted preload="none" src="cornology-close-1080.mp4?v=original-cab7963"></video>
-<video id="teamsForward" class="media" playsinline muted preload="none" src="teams-open-1080.mp4?v=original-cab7963"></video>
-<video id="teamsReverse" class="media" playsinline muted preload="none" src="teams-close-1080.mp4?v=original-cab7963"></video>
-<video id="toolsForward" class="media" playsinline muted preload="none" src="tools-open-1080.mp4?v=2"></video>
-<video id="toolsReverse" class="media" playsinline muted preload="none" src="tools-close-1080.mp4?v=2"></video>
-<video id="mythologyForward" class="media" playsinline muted preload="none" src="mythology-open-1080.mp4?v=1"></video>
-<video id="mythologyReverse" class="media" playsinline muted preload="none" src="mythology-close-1080.mp4?v=1"></video>
-<video id="forward" class="media" playsinline muted preload="none" src="annotate-open-1080.mp4?v=original-cab7963"></video>
-<video id="reverse" class="media" playsinline muted preload="none" src="annotate-close-1080.mp4?v=original-cab7963"></video>
+<img id="shelf" fetchpriority="high" class="media active" src="library.webp" alt="Seven leather volumes between a marble bust and an oil lamp">
+<img id="scene" fetchpriority="low" class="media" src="cicero.webp" alt="Cicero addressing the Senate, with Catiline seated alone">
+<video id="textbookForward" class="media" playsinline muted preload="none" src="textbook-open-1080.mp4?v=light-1"></video>
+<video id="textbookReverse" class="media" playsinline muted preload="none" src="textbook-close-1080.mp4?v=light-1"></video>
+<video id="practiceForward" class="media" playsinline muted preload="none" src="practice-open-1080.mp4?v=light-1"></video>
+<video id="practiceReverse" class="media" playsinline muted preload="none" src="practice-close-1080.mp4?v=light-1"></video>
+<video id="cornologyForward" class="media" playsinline muted preload="none" src="cornology-open-1080.mp4?v=light-1"></video>
+<video id="cornologyReverse" class="media" playsinline muted preload="none" src="cornology-close-1080.mp4?v=light-1"></video>
+<video id="teamsForward" class="media" playsinline muted preload="none" src="teams-open-1080.mp4?v=light-1"></video>
+<video id="teamsReverse" class="media" playsinline muted preload="none" src="teams-close-1080.mp4?v=light-1"></video>
+<video id="toolsForward" class="media" playsinline muted preload="none" src="tools-open-1080.mp4?v=light-1"></video>
+<video id="toolsReverse" class="media" playsinline muted preload="none" src="tools-close-1080.mp4?v=light-1"></video>
+<video id="mythologyForward" class="media" playsinline muted preload="none" src="mythology-open-1080.mp4?v=light-1"></video>
+<video id="mythologyReverse" class="media" playsinline muted preload="none" src="mythology-close-1080.mp4?v=light-1"></video>
+<video id="forward" class="media" playsinline muted preload="none" src="annotate-open-1080.mp4?v=light-1"></video>
+<video id="reverse" class="media" playsinline muted preload="none" src="annotate-close-1080.mp4?v=light-1"></video>
 <script>
 // Phones, and anyone saving data, get the 720p films (about a quarter of the size).
 {const c=navigator.connection,small=Math.min(screen.width,screen.height)<=600||c&&c.saveData;
- if(small)for(const v of document.querySelectorAll('#stage video'))v.src=v.getAttribute('src').replace('-1080.','-720.');
- if(!(c&&c.saveData))document.getElementById('forward').preload='auto'}
+ if(small)for(const v of document.querySelectorAll('#stage video'))v.src=v.getAttribute('src').replace('-1080.','-720.')}
 </script>
 <canvas id="mist" aria-hidden="true" width="400" height="500" style="filter:blur(.24cqw)"></canvas><div class="penumbra" aria-hidden="true"></div><div class="air" aria-hidden="true"><i class="rays"></i><i class="halo"></i><i class="reflection"></i></div>
 <div id="wick" aria-hidden="true"></div>
@@ -251,19 +250,47 @@ function show(open){
  displayIndex(open&&chosen!==0);
  ambience(open?chosen:-1);
  (open?$(chosen?'topic':'banner'):spines[chosen]).focus({preventScroll:true});
+ loadNext();
 }
 const bookPlaybackRate=1.6;
 document.documentElement.style.setProperty('--book-playback-rate',bookPlaybackRate);
 const filmPairs=[['forward','reverse'],['textbookForward','textbookReverse'],['practiceForward','practiceReverse'],['cornologyForward','cornologyReverse'],['teamsForward','teamsReverse'],['toolsForward','toolsReverse'],['mythologyForward','mythologyReverse']];
 // Each opening film starts with a few still frames; skip them so the book moves at once.
 const filmLeadIn=[.12,.16,.12,.04,.08,.2,.16];
-// Load a book's opening film before it is clicked: on hover, focus or touch, and,
-// once the page is idle, every opening film in turn (not on data-saver or slow links).
-function warm(i){const p=filmPairs[i];if(!p)return;const v=$(p[0]);if(v.preload!=='auto'){v.preload='auto';v.load()}}
-(()=>{const c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType||'')))return;
- let i=0;const next=()=>{if(i>=filmPairs.length)return;const v=$(filmPairs[i][0]);warm(i++);
-  if(v.readyState>=4)return next();v.addEventListener('canplaythrough',next,{once:true});v.addEventListener('error',next,{once:true})};
- addEventListener('load',()=>(window.requestIdleCallback||setTimeout)(next,{timeout:1500}),{once:true})})();
+// Load a book's opening film (and its painting) before it is clicked: on hover, focus or
+// touch, and, once the page has loaded, every opening film one at a time (not on
+// data-saver or slow links). While a film plays, nothing else may use the connection.
+const films=filmPairs.map(p=>p.map($)),pictures={};
+let loadAhead=false,pace=0; // pace: seconds of 1080p film arriving per second
+const large=v=>v.getAttribute('src').includes('-1080.');
+function useLight(v){v.src=v.getAttribute('src').replace('-1080.','-720.')}
+function fetchFilm(v){
+ if(v.preload==='auto')return;
+ if(pace&&pace<.8&&large(v))useLight(v);
+ v.asked=performance.now();v.preload='auto';v.load()
+}
+function warm(i){
+ if(!films[i])return;fetchFilm(films[i][0]);
+ const file=volumes[i][1]+'.webp';if(!pictures[file])(pictures[file]=new Image()).src=file;
+}
+function loadNext(){
+ if(!loadAhead||running)return;
+ const wanted=films.map(p=>p[0]);if(mode==='book'&&films[chosen])wanted.unshift(films[chosen][1]);
+ const v=wanted.find(v=>!v.ready);if(v)fetchFilm(v);
+}
+// A film is ready once all of it has arrived, or the browser has stopped fetching more.
+function check(e){
+ const v=e.target,got=v.buffered.length?v.buffered.end(v.buffered.length-1):0;
+ if(v.ready)return;
+ if(large(v)&&v.asked&&got>.5)pace=got/(performance.now()-v.asked)*1000;
+ if(e.type==='error'||got&&got>=v.duration-.25||e.type==='suspend'&&v.readyState>3){
+  v.ready=true;running===v&&mode==='opening'?fetchFilm(films[chosen][1]):loadNext()
+ }
+}
+for(const v of films.flat())for(const e of ['progress','canplaythrough','suspend','error'])v.addEventListener(e,check);
+function pauseOthers(v){for(const o of films.flat())if(o!==v&&!o.ready&&o.preload==='auto'){o.preload='none';o.load()}}
+addEventListener('load',()=>{const c=navigator.connection;loadAhead=!(c&&(c.saveData||/2g|3g/.test(c.effectiveType||'')));
+ (window.requestIdleCallback||setTimeout)(loadNext,{timeout:1500})},{once:true});
 function play(open){
  if(!open)displayIndex(false);
  document.body.classList.add('waiting');
@@ -279,12 +306,18 @@ function play(open){
  const v=$(pair[open?0:1]);running=v;mode=open?'opening':'closing';
  spines.forEach(b=>b.hidden=true);for(const id of ['cue','spine','banner','back','brass','menu'])$(id).hidden=true;
  $('skip').hidden=false;$('skip').focus({preventScroll:true});
- v.muted=!audio||!open;v.volume=.95;v.currentTime=open?filmLeadIn[chosen]||0:0;
- v.defaultPlaybackRate=v.playbackRate=bookPlaybackRate;
+ v.muted=!audio||!open;v.volume=.95;
+ const start=()=>{v.currentTime=open?filmLeadIn[chosen]||0:0;v.defaultPlaybackRate=v.playbackRate=bookPlaybackRate;
+  v.play().catch(e=>{if(e.name!=='AbortError')end()})};
  const end=()=>{if(running===v)show(open)};
  v.onended=end;v.onerror=end;timer=setTimeout(end,9500);
- v.onplaying=()=>{if(running!==v)return;v.classList.add('active');document.body.className='moving';if(open)$(pair[1]).preload='auto'};
- v.play().catch(end)
+ v.onplaying=()=>{if(running!==v)return;clearTimeout(lighter);v.classList.add('active');document.body.className='moving';if(open&&v.ready)fetchFilm(films[chosen][1])};
+ pauseOthers(v);
+ // Too slow a connection for 1080p, or still not moving after a moment? Play the 720p film.
+ if(!v.ready&&pace&&pace<bookPlaybackRate*1.1&&large(v))useLight(v);
+ const lighter=setTimeout(()=>{if(running===v&&v.readyState<3&&large(v)){useLight(v);start()}},700);
+ v.asked??=performance.now();v.preload='auto';
+ start()
 }
 
 $('skip').onclick=()=>show(mode==='opening');

@@ -221,7 +221,7 @@ footer p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
-@font-face{font-family:Artifex;src:url(../../../roman.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Artifex;src:url(../../../roman.woff2) format("woff2"),url(../../../roman.ttf) format("truetype");font-weight:700;font-display:swap}
 :root{--wine:#742519;--muted:#705439;--gold:#bf8f49;--border:#c6a573;--page:linear-gradient(95deg,#81400d20,transparent 7%,transparent 93%,#aa6f2214),radial-gradient(ellipse at top,#fff9e9,#efdeba);--maroon:linear-gradient(#902f22,#65180f)}
 body{background:linear-gradient(#15090482,#140804ac),url(../../../library.webp) center/cover fixed #231408}
 .site-shell{width:min(1110px,93%);margin:auto;display:flex;flex-direction:column;min-height:100svh;padding:3vh 0}
