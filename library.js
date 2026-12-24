@@ -150,7 +150,20 @@ $('daily').onclick=wordToday;
 // The Continue button: the last of our pages opened in this browser.
 function refreshResume(){
  let last;try{last=JSON.parse(readPref('last'))}catch{}
- let ok=false;try{ok=!!last.label&&ours(new URL(last.url))}catch{}
+ let ok=false;
+ try{
+  const url=new URL(last.url);
+  // Continue links saved before Quiz Bowl practice moved to its own domains.
+  if(url.origin==='https://qualisartifex1.github.io'){
+   const match=url.pathname.match(/^\/(QBPractice|QBStudy)(?:\/|$)/i);
+   if(match){
+    url.hostname=match[1].toLowerCase()==='qbpractice'?'practiceqb.qualisartifex.com':'studyqb.qualisartifex.com';
+    url.pathname='/'+url.pathname.slice(match[0].length);
+    last.url=url.href;
+   }
+  }
+  ok=!!last.label&&ours(url)
+ }catch{}
  $('resume').hidden=!ok;
  if(ok){$('resume').href=last.url;$('resumeName').textContent=last.label;$('resume').title='Continue: '+last.label}
 }
