@@ -259,7 +259,8 @@ const filmPairs=[['forward','reverse'],['textbookForward','textbookReverse'],['p
 const filmLeadIn=[.12,.16,.12,.04,.08,.2,.16];
 // Load a book's opening film (and its painting) before it is clicked: on hover, focus or
 // touch, and, once the page has loaded, every opening film one at a time (not on
-// data-saver or slow links). While a film plays, nothing else may use the connection.
+// data-saver, or once the films prove slow to arrive; the browser's own "3g" guess is
+// often wrong on fast connections, so it is not used). While a film plays, nothing else may use the connection.
 const films=filmPairs.map(p=>p.map($)),pictures={};
 let loadAhead=false,pace=0; // pace: seconds of 1080p film arriving per second
 const large=v=>v.getAttribute('src').includes('-1080.');
@@ -274,7 +275,7 @@ function warm(i){
  const file=volumes[i][1]+'.webp';if(!pictures[file])(pictures[file]=new Image()).src=file;
 }
 function loadNext(){
- if(!loadAhead||running)return;
+ if(!loadAhead||running||pace&&pace<.3)return;
  const wanted=films.map(p=>p[0]);if(mode==='book'&&films[chosen])wanted.unshift(films[chosen][1]);
  const v=wanted.find(v=>!v.ready);if(v)fetchFilm(v);
 }
@@ -289,7 +290,7 @@ function check(e){
 }
 for(const v of films.flat())for(const e of ['progress','canplaythrough','suspend','error'])v.addEventListener(e,check);
 function pauseOthers(v){for(const o of films.flat())if(o!==v&&!o.ready&&o.preload==='auto'){o.preload='none';o.load()}}
-addEventListener('load',()=>{const c=navigator.connection;loadAhead=!(c&&(c.saveData||/2g|3g/.test(c.effectiveType||'')));
+addEventListener('load',()=>{const c=navigator.connection;loadAhead=!(c&&(c.saveData||/2g/.test(c.effectiveType||'')));
  (window.requestIdleCallback||setTimeout)(loadNext,{timeout:1500})},{once:true});
 function play(open){
  if(!open)displayIndex(false);
@@ -315,7 +316,7 @@ function play(open){
  pauseOthers(v);
  // Too slow a connection for 1080p, or still not moving after a moment? Play the 720p film.
  if(!v.ready&&pace&&pace<bookPlaybackRate*1.1&&large(v))useLight(v);
- const lighter=setTimeout(()=>{if(running===v&&v.readyState<3&&large(v)){useLight(v);start()}},700);
+ const lighter=setTimeout(()=>{if(running===v&&v.readyState<3&&large(v)&&!(pace>bookPlaybackRate*1.1)){useLight(v);start()}},1100);
  v.asked??=performance.now();v.preload='auto';
  start()
 }
