@@ -84,7 +84,7 @@ body:not(.home) header{opacity:0;transform:translateY(-20px)}
 @keyframes flame{0%,66%{transform:rotate(-6deg) scaleY(.92)}18%,100%{transform:rotate(4deg) scaleY(1.1)}42%{transform:rotate(-2deg) scaleY(1)}}
 @keyframes flicker{0%,60%,100%{opacity:.48}13%,64%,85%{opacity:.82}26%,73%{opacity:.59}45%,92%{opacity:.95}}
 @media(prefers-reduced-motion:reduce){.air,.air:before,.air:after,.spine:after{animation:none;transition:none}}
-</style><link rel="stylesheet" href="gallery.css"><link rel="stylesheet" href="contents.css?v=2026-12-23"><link rel="stylesheet" href="library.css?v=topics-1"></head>
+</style><link rel="stylesheet" href="gallery.css"><link rel="stylesheet" href="contents.css?v=lewis-5"><link rel="stylesheet" href="library.css?v=topics-1"></head>
 <body class="home"><main>
 <div id="stage">
 <img id="shelf" fetchpriority="high" class="media active" src="library.webp" alt="Seven leather volumes between a marble bust and an oil lamp">
@@ -235,7 +235,11 @@ body:not(.home) header{opacity:0;transform:translateY(-20px)}
  </div>
  <div id="list"></div>
  <button id="exit" aria-controls="links"><span aria-hidden="true">×</span><span id="exitLabel">Hide links</span></button>
-</aside></main>
+</aside>
+<figure id="epigraph" tabindex="0" aria-label="C. S. Lewis on myth" hidden>
+<blockquote><p><em>The value of the myth is that it takes all the things we know</em> and restores to them the rich significance which has been hidden by ‘the veil of familiarity.’ The child enjoys his cold meat (otherwise dull to him) by pretending it is buffalo, just killed with his own bow and arrow. And the child is wise. The real meat comes back to him more savoury for having been dipped in a story; you might say that only then is it the real meat. If you are tired of the real landscape, look at it in a mirror. By putting bread, gold, horse, apple, or the very roads into a myth, we do not retreat from reality: we rediscover it. As long as the story lingers in our mind, the real things are more themselves. This book applies the treatment not only to bread or apple but to good and evil, to our endless perils, our anguish, and our joys. By dipping them in myth we see them more clearly. I do not think he could have done it in any other way.</p>
+<footer>C. S. Lewis<small>“On Tolkien’s <cite>The Lord of the Rings</cite>”</small></footer></blockquote>
+</figure></main>
 <script>
 const $=id=>document.getElementById(id), reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let mode='home',audio=false,running,timer;
@@ -338,4 +342,4 @@ function drift(t){
  let light=Math.exp(-15*(x-y*.48)**2);ctx.fillStyle='rgba(255,223,147,'+((.20+.71*light)*(.63+.37*Math.sin(a+t/1400)))+')';if(r>1.33&&light>.32){ctx.globalAlpha=.15;ctx.beginPath();ctx.arc(x*canvas.width,y*canvas.height,r*2.1,0,7);ctx.fill();ctx.globalAlpha=1}
  ctx.beginPath();ctx.arc(x*canvas.width,y*canvas.height,r,0,7);ctx.fill()}
 }
-</script><script src="quotes.js"></script><script src="books.js?v=videos-1"></script><script src="artworks.js"></script><script src="gallery.js"></script><script src="library.js?v=topics-1"></script><script src="pugio.js"></script></body></html>
+</script><script src="quotes.js"></script><script src="books.js?v=lewis-3"></script><script src="artworks.js"></script><script src="gallery.js"></script><script src="library.js?v=topics-1"></script><script src="pugio.js"></script></body></html>

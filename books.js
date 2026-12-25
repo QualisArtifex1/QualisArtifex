@@ -104,8 +104,20 @@ function displayIndex(visible){
  indexPanel.hidden=!visible;
  reveal.hidden=visible||mode!=='book'||chosen===0;
  reveal.setAttribute('aria-expanded',String(visible));
- if(visible)list.scrollTop=0
+ if(visible)list.scrollTop=0;
+ placeEpigraph()
 }
+// The Lewis passage under the open Mythology book. In the tall layout it starts where the links end.
+function placeEpigraph(){
+ const quote=$('epigraph'),on=!indexPanel.hidden&&chosen===6;
+ document.body.classList.toggle('quoted',on);quote.hidden=!on;
+ if(!on){document.querySelector('main').scrollTop=0;return}
+ quote.style.setProperty('--under',indexPanel.offsetTop+indexPanel.offsetHeight+'px');
+ quote.classList.toggle('more',quote.scrollTop+quote.clientHeight<quote.scrollHeight-4)
+}
+new ResizeObserver(placeEpigraph).observe(indexPanel);
+addEventListener('resize',placeEpigraph);
+$('epigraph').addEventListener('scroll',placeEpigraph,{passive:true});
 function tuckIndex(){
  displayIndex(false);reveal.focus({preventScroll:true})
 }
