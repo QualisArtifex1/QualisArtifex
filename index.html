@@ -326,13 +326,14 @@ function play(open){
  // Never leave the book hanging: a film that has not begun in 1.8 s, or whose picture stops
  // for half a second or falls nearly a second behind, fades straight to the finished page.
  const clicked=performance.now(),frames=!!v.requestVideoFrameCallback;
+ // Count painted frames only while the browser is drawing the page (last: its latest redraw).
  let moved=0,at=-1,painted=0,swapped=false,since=0,from=0;
  const frame=()=>{painted++;if(running===v)v.requestVideoFrameCallback(frame)};
  if(frames)v.requestVideoFrameCallback(frame);
  clearInterval(watch);
  watch=setInterval(()=>{
   if(running!==v)return;
-  const now=performance.now(),sign=frames?painted:v.currentTime,begun=v.classList.contains('active');
+  const now=performance.now(),sign=frames&&now-last<200?painted:v.currentTime,begun=v.classList.contains('active');
   if(sign!==at){at=sign;moved=now}
   if(!begun||!since){since=now;from=v.currentTime}
   if(!begun){
