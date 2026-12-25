@@ -8,7 +8,7 @@ main{height:100vh;height:100dvh;display:grid;place-items:center;isolation:isolat
 main:before{content:"";position:absolute;inset:-10%;background:center/cover url(library.webp);filter:blur(42px) brightness(.42);z-index:-2}
 #stage{position:absolute;width:min(100vw,197dvh);aspect-ratio:16/9;container-type:inline-size;transition:width .55s ease;mask-image:linear-gradient(transparent,#000 9%,#000 90%,transparent)}
 .media,canvas,.shade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.media{opacity:0}.active{opacity:1}
+.media{opacity:0}.active{opacity:1}.leaving{transition:opacity .4s ease}
 .shade{background:linear-gradient(#080300a8,transparent 24%,transparent 75%,#080300bd),radial-gradient(ellipse at center,transparent 55%,#10050050);z-index:1}
 canvas{z-index:2}header{position:absolute;z-index:3;top:max(2.6%,env(safe-area-inset-top));width:100%;text-align:center;pointer-events:none;transition:.45s}
 h1{margin:0 auto;width:min(53vw,88dvh);line-height:0;filter:drop-shadow(0 3px 4px #120600)}
@@ -242,9 +242,9 @@ body:not(.home) header{opacity:0;transform:translateY(-20px)}
 </figure></main>
 <script>
 const $=id=>document.getElementById(id), reduced=matchMedia('(prefers-reduced-motion:reduce)');
-let mode='home',audio=false,running,timer;
+let mode='home',audio=false,running,timer,watch;
 function show(open){
- clearTimeout(timer);mode=open?'book':'home';document.body.className=mode;
+ clearTimeout(timer);clearInterval(watch);mode=open?'book':'home';document.body.className=mode;
  if(!open&&history.state)history.replaceState(null,'');
  if(running){running.pause();running.classList.remove('active');running=null}
  $('scene').classList.toggle('active',open);$('shelf').classList.toggle('active',!open);
@@ -266,7 +266,7 @@ const filmLeadIn=[.12,.16,.12,.04,.08,.2,.16];
 // data-saver, or once the films prove slow to arrive; the browser's own "3g" guess is
 // often wrong on fast connections, so it is not used). While a film plays, nothing else may use the connection.
 const films=filmPairs.map(p=>p.map($)),pictures={};
-let loadAhead=false,pace=0; // pace: seconds of 1080p film arriving per second
+let loadAhead=false,pace=0; // pace: seconds of 1080p film arriving per second (720p films are half the size)
 const large=v=>v.getAttribute('src').includes('-1080.');
 function useLight(v){v.src=v.getAttribute('src').replace('-1080.','-720.')}
 function fetchFilm(v){
@@ -279,7 +279,7 @@ function warm(i){
  const file=volumes[i][1]+'.webp';if(!pictures[file])(pictures[file]=new Image()).src=file;
 }
 function loadNext(){
- if(!loadAhead||running||pace&&pace<.3)return;
+ if(!loadAhead||running||pace&&pace<.12)return;
  const wanted=films.map(p=>p[0]);if(mode==='book'&&films[chosen])wanted.unshift(films[chosen][1]);
  const v=wanted.find(v=>!v.ready);if(v)fetchFilm(v);
 }
@@ -287,13 +287,16 @@ function loadNext(){
 function check(e){
  const v=e.target,got=v.buffered.length?v.buffered.end(v.buffered.length-1):0;
  if(v.ready)return;
- if(large(v)&&v.asked&&got>.5)pace=got/(performance.now()-v.asked)*1000;
+ // Time only what arrives after the first report, which may come from the browser's own cache.
+ const now=performance.now(),f=v.first;
+ if(!f||f.asked!==v.asked||got<f.got||f.src!==v.currentSrc)v.first={asked:v.asked,src:v.currentSrc,got,now};
+ else if(got>f.got+.3&&now-f.now>150)pace=(got-f.got)/(now-f.now)*1000*(large(v)?1:.5);
  if(e.type==='error'||got&&got>=v.duration-.25||e.type==='suspend'&&v.readyState>3){
   v.ready=true;running===v&&mode==='opening'?fetchFilm(films[chosen][1]):loadNext()
  }
 }
 for(const v of films.flat())for(const e of ['progress','canplaythrough','suspend','error'])v.addEventListener(e,check);
-function pauseOthers(v){for(const o of films.flat())if(o!==v&&!o.ready&&o.preload==='auto'){o.preload='none';o.load()}}
+function pauseOthers(v){for(const o of films.flat())if(o!==v&&!o.ready&&o.preload==='auto'){o.asked=0;o.preload='none';o.load()}}
 addEventListener('load',()=>{const c=navigator.connection;loadAhead=!(c&&(c.saveData||/2g/.test(c.effectiveType||'')));
  (window.requestIdleCallback||setTimeout)(loadNext,{timeout:1500})},{once:true});
 function play(open){
@@ -315,13 +318,34 @@ function play(open){
  const start=()=>{v.currentTime=open?filmLeadIn[chosen]||0:0;v.defaultPlaybackRate=v.playbackRate=bookPlaybackRate;
   v.play().catch(e=>{if(e.name!=='AbortError')end()})};
  const end=()=>{if(running===v)show(open)};
- v.onended=end;v.onerror=end;timer=setTimeout(end,9500);
- v.onplaying=()=>{if(running!==v)return;clearTimeout(lighter);v.classList.add('active');document.body.className='moving';if(open&&v.ready)fetchFilm(films[chosen][1])};
+ v.onended=end;v.onerror=end;timer=setTimeout(end,9500);v.classList.remove('leaving');
+ v.onplaying=()=>{if(running!==v)return;v.classList.add('active');document.body.className='moving';if(open&&v.ready)fetchFilm(films[chosen][1])};
  pauseOthers(v);
  // Too slow a connection for 1080p, or still not moving after a moment? Play the 720p film.
  if(!v.ready&&pace&&pace<bookPlaybackRate*1.1&&large(v))useLight(v);
- const lighter=setTimeout(()=>{if(running===v&&v.readyState<3&&large(v)&&!(pace>bookPlaybackRate*1.1)){useLight(v);start()}},1100);
- v.asked??=performance.now();v.preload='auto';
+ // Never leave the book hanging: a film that has not begun in 1.8 s, or whose picture stops
+ // for half a second or falls nearly a second behind, fades straight to the finished page.
+ const clicked=performance.now(),frames=!!v.requestVideoFrameCallback;
+ let moved=0,at=-1,painted=0,swapped=false,since=0,from=0;
+ const frame=()=>{painted++;if(running===v)v.requestVideoFrameCallback(frame)};
+ if(frames)v.requestVideoFrameCallback(frame);
+ clearInterval(watch);
+ watch=setInterval(()=>{
+  if(running!==v)return;
+  const now=performance.now(),sign=frames?painted:v.currentTime,begun=v.classList.contains('active');
+  if(sign!==at){at=sign;moved=now}
+  if(!begun||!since){since=now;from=v.currentTime}
+  if(!begun){
+   moved=now;
+   if(!swapped&&now-clicked>700&&v.readyState<3&&large(v)&&!(pace>bookPlaybackRate*1.1)){swapped=true;useLight(v);start()}
+   if(now-clicked<1800)return
+  }else if(v.ended||now-moved<500&&now-since-(v.currentTime-from)/bookPlaybackRate*1000<900)return;
+  if(begun){v.classList.add('leaving');return end()}
+  clearInterval(watch);clearTimeout(timer);running=null;v.pause();document.body.className='turn';
+  $('scene').classList.toggle('active',open);$('shelf').classList.toggle('active',!open);
+  timer=setTimeout(()=>show(open),350)
+ },100);
+ if(!v.asked||v.preload!=='auto')v.asked=performance.now();v.preload='auto';
  start()
 }
 
