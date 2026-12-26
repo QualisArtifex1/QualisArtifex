@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Ordo · Qualis Artifex</title>
+ <meta name="theme-color" content="#12423e">
+ <link rel="stylesheet" href="../theme/artifex.css">
+ <link rel="stylesheet" href="ordo/ordo.css">
+ <script defer src="../visited.js"></script>
+ <script defer src="ordo/bank.js"></script>
+ <script defer src="ordo/ordo.js"></script>
+</head>
+<body class="qa-library">
+<div class="qa-volume">
+ <main class="qa-spread" id="spread">
+  <header class="qa-plate">
+   <a class="qa-back" href="../../index.html">← Library</a>
+   <div class="qa-brand">Qualis Artifex</div><span class="qa-vine" aria-hidden="true"></span>
+  </header>
+  <div class="qa-folio">
+
+   <section id="setup">
+    <h1>Ordo</h1><span class="qa-vine" aria-hidden="true"></span>
+    <p class="intro">Endings, not position, tell you what each word does. Mark the case of every noun, underline the verb, and watch the Latin become English.</p>
+    <fieldset><legend>Cases</legend><div class="chips" id="cases"></div></fieldset>
+    <fieldset><legend>Declensions</legend><div class="chips" id="decls"></div></fieldset>
+    <fieldset><legend>Extras</legend><div class="extras" id="extras"></div></fieldset>
+    <p id="setupNote" role="status"></p>
+    <div class="row"><button class="btn" id="copy" type="button">Copy link to these settings</button>
+    <button class="qa-action" id="start" type="button">Start 10 sentences <span aria-hidden="true">→</span></button></div>
+   </section>
+
+   <section id="game" hidden>
+    <div class="bar"><button class="btn small" id="quit" type="button">← Settings</button>
+     <div id="dots" role="img"></div><span id="count"></span></div>
+    <div id="stage">
+     <svg id="threads" aria-hidden="true"></svg><canvas id="dust" aria-hidden="true"></canvas>
+     <div id="latin" lang="la" role="group" aria-label="Latin sentence"></div>
+     <div id="middle"><div id="palette"></div></div>
+     <div id="english" aria-live="polite"></div>
+    </div>
+    <div id="foot"><div id="hint" role="status"></div><button class="btn" id="chart" type="button" hidden>Charts</button><button class="qa-action" id="go" type="button"></button></div>
+   </section>
+
+   <dialog id="charts" aria-label="Ending charts">
+    <div class="tabs" role="tablist"><button type="button" role="tab" id="tab-nouns">Noun endings</button><button type="button" role="tab" id="tab-verbs">Verb endings</button></div>
+    <div id="chartBody"></div>
+    <button class="qa-action" id="closeChart" type="button">Back to the sentence</button>
+   </dialog>
+
+   <section id="finish" hidden>
+    <h2>Round complete</h2><span class="qa-vine" aria-hidden="true"></span>
+    <label class="name">Name <input id="name" autocomplete="off" maxlength="60" placeholder="Type your name"></label>
+    <div id="stats"></div><p id="worst"></p><p id="used"></p>
+    <div id="review"></div>
+    <div class="row"><button class="btn" id="change" type="button">Change settings</button><button class="btn" id="weak" type="button"></button>
+    <button class="qa-action" id="again" type="button">New round <span aria-hidden="true">→</span></button></div>
+   </section>
+  </div>
+ </main>
+</div>
+</body>
+</html>
