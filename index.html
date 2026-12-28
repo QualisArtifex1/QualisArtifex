@@ -1,9 +1,9 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Qualis Artifex</title>
-<link rel="icon" href="/favicon.ico?v=temple" sizes="32x32">
-<link rel="icon" href="/logo/temple-tab.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-temple.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/logo/tab-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 @font-face{font-family:Roman;src:url(roman.woff2) format("woff2"),url(roman.ttf) format("truetype");font-display:swap;font-weight:700}
 *{box-sizing:border-box}body{margin:0;background:#0c0603;color:#ffe4a6;font:700 18px Roman,Georgia,serif;overflow:hidden}
@@ -20,6 +20,8 @@ h1 svg{width:100%;overflow:visible}
 .emblem{width:min(8.4vw,14dvh);height:auto;filter:drop-shadow(0 3px 5px #120600)}
 .sweep{animation:polish 10s ease-in-out infinite}
 @keyframes polish{0%,12%{transform:translateX(-20%)}60%,100%{transform:translateX(110%)}}
+.subtitle{display:flex;align-items:center;justify-content:center;gap:.8em;margin:-.16em 0 0;color:#ffe2a1;text-transform:uppercase;font:700 clamp(14px,min(1.45vw,2.65dvh),32px)/1.2 Roman,Georgia,serif;letter-spacing:.22em;text-shadow:0 2px 4px #100500,0 1px 6px black}
+.subtitle svg{width:min(11vw,17dvh);fill:#efc374;filter:drop-shadow(0 1px 2px #1d0900)}
 button,a{color:inherit;cursor:pointer;font:inherit;background:none;border:0;padding:0;text-decoration:none;touch-action:manipulation}
 button:focus-visible,a:focus-visible{outline:2px solid #ffe8ac;outline-offset:4px}
 .spine{position:absolute;top:24.5%;height:52.7%;left:25.8%;width:7.24%;border-radius:10% / 4%;transition:box-shadow .3s}
@@ -38,8 +40,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffe8ac;outline-offset:4p
 @keyframes rise{from{transform:translateY(20px);opacity:0}}
 [hidden]{display:none!important}
 body:not(.home) header{opacity:0;transform:translateY(-20px)}
-@media(max-aspect-ratio: 5/4){#stage{width:118vw}body:not(.home) #stage{width:126vw}header{top:7%}h1{width:69vw}#cue,#skip,#banner,#sound{bottom:9%}}
-@media(max-aspect-ratio: 4/5){#stage{width:181vw}body:not(.home) #stage{width:132vw}header{top:auto;bottom:calc(50% + 26vw + 10px)}.lockup{flex-direction:column;gap:12px}.emblem{width:clamp(0px,50dvh - 45vw - 90px,21vw)}h1{width:91vw}.spine span{font-size:1.43cqw}#sound{bottom:2%;right:4%}#cue,#banner,#skip{bottom:12%}}
+@media(max-aspect-ratio: 5/4){#stage{width:118vw}body:not(.home) #stage{width:126vw}header{top:7%}h1{width:69vw}.subtitle{font-size:2.2vw}#cue,#skip,#banner,#sound{bottom:9%}}
+@media(max-aspect-ratio: 4/5){#stage{width:181vw}body:not(.home) #stage{width:132vw}header{top:auto;bottom:calc(50% + 26vw + 10px)}.lockup{flex-direction:column;gap:12px}.emblem{width:clamp(0px,50dvh - 45vw - 90px,21vw)}h1{width:91vw}.subtitle{font-size:3.55vw;margin-top:.35em}.spine span{font-size:1.43cqw}#sound{bottom:2%;right:4%}#cue,#banner,#skip{bottom:12%}}
 @media(max-height:520px) and (orientation:landscape){#cue,#skip,#sound,#banner{bottom:1%}#banner{padding:7px 28px}#back{top:0}header{top:1%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -130,7 +132,7 @@ body:not(.home) header{opacity:0;transform:translateY(-20px)}
 </div>
 <div class="shade"></div><canvas aria-hidden="true"></canvas>
 <header>
-<div class="lockup"><img class="emblem" src="logo/qa-temple.svg" alt="" width="512" height="512"><div>
+<div class="lockup"><img class="emblem" src="logo/emblem.svg" alt="" width="512" height="512"><div>
 <h1 aria-label="Qualis Artifex">
 <svg aria-hidden="true" viewBox="0 0 7224 900">
 <defs>
@@ -150,6 +152,7 @@ body:not(.home) header{opacity:0;transform:translateY(-20px)}
 </g>
 <g clip-path="url(#giltClip)"><g class="sweep"><rect width="1000" height="900" transform="skewX(-23)" fill="url(#reflection)"/></g></g>
 </svg></h1>
+<p class="subtitle"><svg aria-hidden="true" viewBox="0 0 250 35"><use href="#vine"/></svg>A Latin Classroom<svg aria-hidden="true" viewBox="0 0 250 35"><use href="#vine" transform="translate(250) scale(-1 1)"/></svg></p>
 </div></div>
 <a id="resume" hidden><small>Continue</small><span id="resumeName"></span></a>
 </header>
