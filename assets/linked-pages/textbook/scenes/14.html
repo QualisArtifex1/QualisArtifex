@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../../../../logo/tab-icon.svg" />
+    <link rel="stylesheet" href="scenes.css" />
+    <script defer src="../../../visited.js"></script>
+    <title>Chapter 14 Vocabulary Scene · The herbalist’s shop | Qualis Artifex</title>
+  </head>
+  <body style="--count: 20">
+    <header>
+      <a href="../chapter-14.html#vocabulary">← Chapter 14</a>
+      <strong><img src="../../../../logo/emblem.svg" alt="" />Qualis Artifex</strong>
+      <a href="index.html#scene-14">All scenes</a>
+    </header>
+    <main>
+      <aside>
+        <h1>Vocabulary</h1>
+        <nav aria-label="Chapter 14 words"></nav>
+      </aside>
+      <section>
+        <svg
+          style="background-image: url(14.webp)"
+          viewBox="0 0 1200 800"
+          role="img"
+          aria-label="A Roman herbalist’s shop"
+        >
+          <defs>
+            <filter id="grain">
+              <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch" />
+              <feColorMatrix type="saturate" values="0" />
+              <feComposite in2="SourceGraphic" operator="in" />
+              <feBlend in2="SourceGraphic" mode="soft-light" />
+            </filter>
+          </defs>
+          <g id="stage"></g>
+          <g id="fx" class="paper"></g>
+        </svg>
+        <footer>
+          <div id="entry" aria-live="polite">Choose a word</div>
+          <div id="story">Select a Latin word to see its meaning come to life.</div>
+          <button id="again" disabled><b>↻</b> Replay</button>
+        </footer>
+      </section>
+    </main>
+    <script>
+      const words = [
+        ['morbus, -i m.', 'sickness, disease'],
+        ['civis, civis m./f.', 'citizen'],
+        ['donum, -i n.', 'gift'],
+        ['dolus, -i m.', 'trick'],
+        ['sanguis, sanguinis m.', 'blood'],
+        ['vis f. (not fully declinable)', 'force, power'],
+        ['genus, generis n.', 'origin, kind'],
+        ['mens, mentis f.', 'mind'],
+        ['nemo (acc. neminem)', 'no one'],
+        ['impero, -are, -avi, -atum', 'to command'],
+        ['ardeo, -ere, arsi, arsum', 'to burn, be eager'],
+        ['careo, -ere, -ui', 'to lack (+ ablative)'],
+        ['moneo, monere, monui, monitum', 'to warn'],
+        ['nego, -are, -avi, -atum', 'to deny'],
+        ['spero, -are, -avi, -atum', 'to hope'],
+        ['cognosco, -ere, cognovi, cognitum', 'to learn, understand'],
+        ['nescio, -ire, nescivi, nescitum', 'to not know'],
+        ['intellego, -ere, intellexi, intellectum', 'to understand'],
+        ['sentio, sentire, sensi, sensum', 'to perceive, feel'],
+        ['procul', 'at a distance']
+      ];
+      const chapter = 14,
+        roles = ['mother', 'boy', 'man'],
+        initial = 'cup 687 523 .77;leaf 761 515 .76;lamp 110 555 .86',
+        notes = [
+          ['Puer [morbo] laborat.', 'The boy is ill.', 'shake 1;sad 1'],
+          ['[Civis] auxilium petit.', 'A citizen asks for help.', 'say 2 Auxilium!;wave 2'],
+          [
+            'Mater filio [donum] dat.',
+            'The mother gives her son a gift.',
+            'fly gift 316 527 140 76 2000 .69;nod 1 1860'
+          ],
+          ['Hic [dolus] est!', 'This is a trick!', 'fade 0 920;show coin 687 523 1 1460;say 1 Quid? 1900'],
+          [
+            '[Sanguis] e manu fluit.',
+            'Blood flows from the hand.',
+            'fly drop 552 612 0 87 2200 .27;ring 552 612 27'
+          ],
+          [
+            '[Vis] venti magna est.',
+            'The force of the wind is great.',
+            'take 1 516 -187 1000;fly leaf 107 387 1190 -75 1430 .68'
+          ],
+          [
+            'Duo [genera] herbarum sunt.',
+            'There are two kinds of herbs.',
+            'show leaf 512 267;show flower 740 222 .83 1050'
+          ],
+          [
+            'Medicus in [mente] herbam videt.',
+            'The doctor pictures an herb in his mind.',
+            'show cloud 915 210 1.01;show leaf 915 202 .79 500;look 2'
+          ],
+          ['[Nemo] adest.', 'No one is here.', 'hide 0;hide 1;hide 2'],
+          [
+            'Medicus puero [imperat].',
+            'The doctor gives the boy an order.',
+            'say 2 Bibe!;reach 2;nod 1 1070'
+          ],
+          ['Lucerna [ardet].', 'The lamp burns.', 'glow 2;spin flame 110 533 .88'],
+          ['Puer aqua [caret].', 'The boy lacks water.', 'fade 0;say 1 Aqua?;show cross 687 511 .77 1020'],
+          ['Mater filium [monet].', 'Mother warns her son.', 'say 0 Cave!;wave 0;glow 2'],
+          ['Puer se aegrotare [negat].', 'The boy denies he is sick.', 'say 1 Non_aegroto!;turn 1'],
+          [
+            'Mater filium valere [sperat].',
+            'The mother hopes her son is well.',
+            'spin heart 366 285 .77;reach 0;jump 1 1800 1'
+          ],
+          [
+            'Puer nomen herbae [cognoscit].',
+            'The boy learns the herb\u2019s name.',
+            'glow 1;say 2 Menta!;say 1 Menta! 1300'
+          ],
+          ['Puer nomen [nescit].', 'The boy does not know the name.', 'say 1 Quid_est?;point 765 470'],
+          [
+            'Puer nunc [intellegit].',
+            'Now the boy understands.',
+            'say 2 Menta!;nod 1 960;show star 514 346 .85 1300'
+          ],
+          ['Puer dolorem [sentit].', 'The boy feels pain.', 'sad 1;show bolt 548 594 .37'],
+          ['Templum [procul] est.', 'The temple is far away.', 'ring 1085 215 69;look 1']
+        ];
+    </script>
+    <script src="stage.js"></script>
+  </body>
+</html>

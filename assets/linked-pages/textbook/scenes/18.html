@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../../../../logo/tab-icon.svg" />
+    <link rel="stylesheet" href="scenes.css" />
+    <script defer src="../../../visited.js"></script>
+    <title>Chapter 18 Vocabulary Scene · The river crossing | Qualis Artifex</title>
+  </head>
+  <body style="--count: 20">
+    <header>
+      <a href="../chapter-18.html#vocabulary">← Chapter 18</a>
+      <strong><img src="../../../../logo/emblem.svg" alt="" />Qualis Artifex</strong>
+      <a href="index.html#scene-18">All scenes</a>
+    </header>
+    <main>
+      <aside>
+        <h1>Vocabulary</h1>
+        <nav aria-label="Chapter 18 words"></nav>
+      </aside>
+      <section>
+        <svg
+          style="background-image: url(18.webp)"
+          viewBox="0 0 1200 800"
+          role="img"
+          aria-label="A family beside a river bridge"
+        >
+          <defs>
+            <filter id="grain">
+              <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch" />
+              <feColorMatrix type="saturate" values="0" />
+              <feComposite in2="SourceGraphic" operator="in" />
+              <feBlend in2="SourceGraphic" mode="soft-light" />
+            </filter>
+          </defs>
+          <g id="stage"></g>
+          <g id="fx" class="paper"></g>
+        </svg>
+        <footer>
+          <div id="entry" aria-live="polite">Choose a word</div>
+          <div id="story">Select a Latin word to see its meaning come to life.</div>
+          <button id="again" disabled><b>↻</b> Replay</button>
+        </footer>
+      </section>
+    </main>
+    <script>
+      const words = [
+        ['carmen, carminis n.', 'song'],
+        ['castrum, -i n.', 'fortress; (plural) camp'],
+        ['coniunx, coniugis m./f.', 'husband, wife, spouse'],
+        ['dolor, doloris m.', 'pain, grief'],
+        ['impetus, -us m.', 'attack'],
+        ['natus, -i m.', 'son'],
+        ['accedo, accedere, accessi, accessum', 'to approach'],
+        ['cedo, cedere, cessi, cessum', 'to go, move, yield'],
+        ['dimitto, dimittere, dimisi, dimissum', 'to send away'],
+        ['iaceo, iacere, iacui', 'to lie'],
+        ['traho, trahere, traxi, tractum', 'to drag'],
+        ['transeo, transire, transii, transitum', 'to go across'],
+        ['apud', '(+ acc.) near, in the presence of'],
+        ['interim', 'meanwhile'],
+        ['itaque', 'and so, therefore'],
+        ['levis, leve', 'light'],
+        ['quam', 'how'],
+        ['quando', 'when'],
+        ['quisque, quaeque, quidque', 'each one, everyone'],
+        ['quo', 'for which reason; to / in what place']
+      ];
+      const chapter = 18,
+        roles = ['man', 'boy', 'mother'],
+        initial = 'boat 687 394 .74;box 376 681 .85;leaf 799 724 .53',
+        notes = [
+          ['Mater [carmen] canit.', 'Mother sings a song.', 'song;nod 2'],
+          ['[Castra] prope flumen sunt.', 'The camp is near the river.', 'many tent 3 490 154 385 .65'],
+          ['Vir [coniugem] salutat.', 'The man greets his wife.', 'wave 0;wave 2 1000'],
+          ['Puer [dolorem] sentit.', 'The boy feels pain.', 'sad 1;show bolt 550 602 .32'],
+          ['Lupus [impetum] facit.', 'The wolf attacks.', 'fly wolf -125 734 512 -9 1230;shake 1 1020'],
+          ['Mater [natum] vocat.', 'Mother calls her son.', 'say 2 Marce!;wave 1 1030'],
+          ['Puer ad matrem [accedit].', 'The boy approaches his mother.', 'walk 1 263 -42;wave 2'],
+          [
+            'Puer patri [cedit].',
+            'The boy makes way for his father.',
+            'walk 1 159 66 1200;walk 0 288 -39 2500 700'
+          ],
+          ['Mater puerum [dimittit].', 'Mother sends the boy away.', 'say 2 Abi!;walk 1 -624 69 3040 850'],
+          ['Folium in terra [iacet].', 'A leaf lies on the ground.', 'point 799 689;glow 2'],
+          ['Puer arcam [trahit].', 'The boy drags the box.', 'walk 1 299 0;take 1 299 0 2800'],
+          ['Puer flumen [transit].', 'The boy crosses the river.', 'crossing'],
+          ['Puer [apud] matrem manet.', 'The boy stays with his mother.', 'walk 1 302 -56;nod 2 2140'],
+          [
+            'Mater canit. Puer [interim] ludit.',
+            'Mother sings. Meanwhile the boy plays.',
+            'song;jump 1 190 3'
+          ],
+          [
+            'Pluit. [Itaque] discedunt.',
+            'It rains. And so they leave.',
+            'rain;walk 0 -414 50 2600 800;walk 1 -642 51 2900 955;walk 2 450 0 2200 1000'
+          ],
+          ['Folium [leve] est.', 'The leaf is light.', 'take 2 -432 -496 4100'],
+          [
+            '[Quam] pulchrum est flumen!',
+            'How beautiful the river is!',
+            'many star 6 318 103 382 .53;look 1'
+          ],
+          ['[Quando] venis?', 'When are you coming?', 'say 0 Quando?;say 2 Mox! 1350'],
+          [
+            '[Quisque] donum habet.',
+            'Each person has a gift.',
+            'show gift 317 536 .62;show gift 552 606 .62 600;show gift 848 524 .62 1200'
+          ],
+          ['[Quo] is?', 'Where are you going?', 'say 0 Quo?;say 1 Ad_pontem! 1160;crossing']
+        ];
+    </script>
+    <script src="stage.js"></script>
+  </body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../../../../logo/tab-icon.svg" />
+    <link rel="stylesheet" href="scenes.css" />
+    <script defer src="../../../visited.js"></script>
+    <title>Chapter 8 Vocabulary Scene · The lighthouse | Qualis Artifex</title>
+  </head>
+  <body style="--count: 20">
+    <header>
+      <a href="../chapter-8.html#vocabulary">← Chapter 8</a>
+      <strong><img src="../../../../logo/emblem.svg" alt="" />Qualis Artifex</strong>
+      <a href="index.html#scene-8">All scenes</a>
+    </header>
+    <main>
+      <aside>
+        <h1>Vocabulary</h1>
+        <nav aria-label="Chapter 8 words"></nav>
+      </aside>
+      <section>
+        <svg
+          style="background-image: url(8.webp)"
+          viewBox="0 0 1200 800"
+          role="img"
+          aria-label="Moonlit lighthouse lookout"
+        >
+          <defs>
+            <filter id="grain">
+              <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch" />
+              <feColorMatrix type="saturate" values="0" />
+              <feComposite in2="SourceGraphic" operator="in" />
+              <feBlend in2="SourceGraphic" mode="soft-light" />
+            </filter>
+          </defs>
+          <g id="stage"></g>
+          <g id="fx" class="paper"></g>
+        </svg>
+        <footer>
+          <div id="entry" aria-live="polite">Choose a word</div>
+          <div id="story">Select a Latin word to see its meaning come to life.</div>
+          <button id="again" disabled><b>↻</b> Replay</button>
+        </footer>
+      </section>
+    </main>
+    <script>
+      const words = [
+        ['hic, haec, hoc', 'this, the latter'],
+        ['is, ea, id', 'he, she, it; this'],
+        ['ille, illa, illud', 'that, the former'],
+        ['ipse, ipsa, ipsum', 'himself, herself, itself'],
+        ['se', 'himself, herself, itself, themselves'],
+        ['ego / nos', 'I / we'],
+        ['tu / vos', 'you / you all'],
+        ['nox, noctis f.', 'night'],
+        ['dux, ducis m.', 'leader'],
+        ['mare, maris n.', 'sea'],
+        ['notus, -a, -um', 'well-known'],
+        ['omnis, omne', 'all, every'],
+        ['possum, posse, potui', 'to be able'],
+        ['pono, ponere, posui, positum', 'to place'],
+        ['teneo, tenere, tenui, tentum', 'to hold, keep'],
+        ['capio, capere, cepi, captum', 'to capture'],
+        ['eo, ire, ivi, itum', 'to go'],
+        ['aut … aut', 'either … or'],
+        ['atque', 'and'],
+        ['tamen', 'nevertheless']
+      ];
+      const chapter = 8,
+        roles = ['man', 'boy', 'girl'],
+        initial = 'torch 316 427 .85;ball 688 687 .8;flag 1055 496 1',
+        notes = [
+          ['[Hic] puer adest.', 'This boy is here.', 'point 505 444;wave 1'],
+          ['[Is] pilam habet.', 'He has a ball.', 'take 1 -135 -76;mark 1'],
+          ['[Ille] vir lucem tenet.', 'That man holds a light.', 'point 255 320;glow 0'],
+          ['Dux [ipse] adest.', 'The leader himself is here.', 'mark 0;nod 0'],
+          ['Puer [se] videt.', 'The boy sees himself.', 'show mirror 684 492 .94;nod 1'],
+          [
+            '[Ego] venio. [Nos] venimus.',
+            'I come. We come.',
+            'say 1 Ego;wave 1;label Nos 710 179 1150;wave 2 1150'
+          ],
+          [
+            '[Tu] ades. [Vos] adestis.',
+            'You are here. You all are here.',
+            'reach 0;point 505 435;point 907 352 1300'
+          ],
+          ['[Nox] est.', 'It is night.', 'night;many star 8 390 88 130 .53'],
+          ['[Dux] viam monstrat.', 'The leader points out the way.', 'reach 0;line 363 721 1000 721'],
+          [
+            '[Mare] movetur.',
+            'The sea moves.',
+            'fly wave 704 365 340 0 3400 .56;fly boat 611 352 417 0 3400 .55'
+          ],
+          ['Dux [notus] est.', 'The leader is well known.', 'crowd;wave 0;say 1 Dux!'],
+          ['[Omnes] salutant.', 'Everyone waves.', 'all'],
+          ['Puer salire [potest].', 'The boy can jump.', 'jump 1;wave 1'],
+          [
+            'Puer pilam [ponit].',
+            'The boy puts down the ball.',
+            'fade 1;fly ball 552 609 40 93 1500 .75;reach 1'
+          ],
+          ['Dux facem [tenet].', 'The leader holds a torch.', 'glow 0;ring 316 524 34'],
+          ['Puer pilam [capit].', 'The boy catches the ball.', 'take 1 -136 -78 1100;mark 1'],
+          ['Puer ad puellam [it].', 'The boy goes to the girl.', 'walk 1 302 -44'],
+          ['[Aut] pila [aut] fax.', 'Either the ball or the torch.', 'ring 685 688 45;ring 316 463 92 1300'],
+          ['Puer [atque] puella salutant.', 'The boy and the girl wave.', 'wave 1;wave 2'],
+          [
+            'Nox est. Dux [tamen] vigilat.',
+            'It is night. Nevertheless, the leader keeps watch.',
+            'night;glow 0;look 0'
+          ]
+        ];
+    </script>
+    <script src="stage.js"></script>
+  </body>
+</html>

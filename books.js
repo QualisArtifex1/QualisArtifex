@@ -4,7 +4,7 @@ const pages=new URL('assets/linked-pages/',location.href).href;
 const ours=url=>url.origin===location.origin||url.origin==='https://qualisartifex.com'||(url.protocol==='https:'&&url.hostname.endsWith('.qualisartifex.com'));
 const volumes=[
  ['Annotate Text','cicero','Cicero denounces Catiline'],
- ['Textbook','02','The School of Athens',[...Array.from({length:20},(_,j)=>['Chapter '+(j+1),'textbook/chapter-'+(j+1)+'.html']),['Textbook Flashcards','latin-flash-cards.html']]],
+ ['Textbook','02','The School of Athens',[...Array.from({length:20},(_,j)=>['Chapter '+(j+1),'textbook/chapter-'+(j+1)+'.html']),['Vocabulary Scenes','textbook/scenes/index.html'],['Textbook Flashcards','latin-flash-cards.html']]],
  ['Practice','03','Pollice Verso',[['Frog Game','frog-game.html'],['Declension Chart','declension-architect.html'],['Declension Racer','declension-chart-game.html'],['Verb ID','verb-id-hard-mode.html'],['Case ID','noun-id-game.html'],['Conjugation ID','https://verbs.qualisartifex.com/'],['Declension Dash','https://declension-dash-latin-arcade.qualisartifex.chatgpt.site/'],['Latin Quick Reference','latin-quick-reference.html'],['Ordo','ordo.html']]],
  ['Cornology','04','The Oath of the Horatii',[['Game of Life','conways-game-of-life.html'],['Double Pendulum','double-pendulum.html'],['Plinko','plinko.html'],['Wheel of the Fates','wheel-of-the-fates.html'],['Daily Stoic','https://stoicism.qualisartifex.com/'],['Radix Daily','https://radix.qualisartifex.com/'],['Mono No Aware','https://mono.qualisartifex.com/']]],
  ['Teams / Clubs','05','The Course of Empire · Destruction',[['Quiz Bowl · Tournament scoring','https://quizbowl.qualisartifex.com/'],['Quiz Bowl · Practice scoring','https://practiceQB.qualisartifex.com/'],['Quiz Bowl · Practice notes','https://StudyQB.qualisartifex.com/'],['Finance Club · Portfolio','https://finance.qualisartifex.com/']]],
@@ -87,7 +87,7 @@ function buildIndex(){
  $('topic').textContent=volumes[chosen][0];
  $('folio').textContent=numerals[chosen];
  $('exitLabel').textContent='Hide links';
- reveal.textContent=chosen===1?'Chapters & flashcards':chosen===6?'Lectures, art & videos':volumes[chosen][0]+' links';
+ reveal.textContent=chosen===1?'Chapters & resources':chosen===6?'Lectures, art & videos':volumes[chosen][0]+' links';
  indexPanel.dataset.volume=chosen;
  list.replaceChildren();list.className='';
  if(chosen===1){

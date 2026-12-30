@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../../../../logo/tab-icon.svg" />
+    <link rel="stylesheet" href="scenes.css" />
+    <script defer src="../../../visited.js"></script>
+    <title>Chapter 11 Vocabulary Scene · The bedroom | Qualis Artifex</title>
+  </head>
+  <body style="--count: 20">
+    <header>
+      <a href="../chapter-11.html#vocabulary">← Chapter 11</a>
+      <strong><img src="../../../../logo/emblem.svg" alt="" />Qualis Artifex</strong>
+      <a href="index.html#scene-11">All scenes</a>
+    </header>
+    <main>
+      <aside>
+        <h1>Vocabulary</h1>
+        <nav aria-label="Chapter 11 words"></nav>
+      </aside>
+      <section>
+        <svg
+          style="background-image: url(11.webp)"
+          viewBox="0 0 1200 800"
+          role="img"
+          aria-label="Dawn in a Roman bedroom"
+        >
+          <defs>
+            <filter id="grain">
+              <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch" />
+              <feColorMatrix type="saturate" values="0" />
+              <feComposite in2="SourceGraphic" operator="in" />
+              <feBlend in2="SourceGraphic" mode="soft-light" />
+            </filter>
+          </defs>
+          <g id="stage"></g>
+          <g id="fx" class="paper"></g>
+        </svg>
+        <footer>
+          <div id="entry" aria-live="polite">Choose a word</div>
+          <div id="story">Select a Latin word to see its meaning come to life.</div>
+          <button id="again" disabled><b>↻</b> Replay</button>
+        </footer>
+      </section>
+    </main>
+    <script>
+      const words = [
+        ['pax, pacis f.', 'peace'],
+        ['lux, lucis f.', 'light'],
+        ['cubitum, -i n.', 'elbow'],
+        ['torus, -i m.', 'couch, bed'],
+        ['virtus, virtutis f.', 'virtue, valor, manliness'],
+        ['amor, amoris m.', 'love'],
+        ['erro, errare, erravi, erratus', 'to wander'],
+        ['tollo, tollere, sustuli, sublatus', 'to raise up, destroy'],
+        ['volvo, volvere, volvi, volutus', 'to roll'],
+        ['facio, facere, feci, factus', 'to make, do'],
+        ['fero, ferre, tuli, latus', 'to bear, carry'],
+        ['accipio, accipere, accepi, acceptus', 'to receive'],
+        ['idem, eadem, idem', 'the very same'],
+        ['suus, -a, -um', 'his / her own'],
+        ['meus, -a, -um', 'my'],
+        ['semel, bis, ter, quater', 'once, twice, three times, four times'],
+        ['nihil', 'nothing'],
+        ['nam', 'for, indeed'],
+        ['etiam', 'even, also'],
+        ['at', 'but, yet']
+      ];
+      const chapter = 11,
+        roles = ['mother', 'boy', 'man'],
+        initial = 'book 707 675 .82;ball 373 685 .8;lamp 1084 626 .75',
+        notes = [
+          ['[Pax] est.', 'There is peace.', 'fly leaf 1068 147 -815 80 4190;nod 0'],
+          ['[Lux] intrat.', 'Light enters.', 'dim;spin sun 603 174'],
+          ['Puer [cubitum] movet.', 'The boy moves his elbow.', 'reach 1;ring 558 556 23 730'],
+          ['Puer ad [torum] it.', 'The boy goes to the bed.', 'walk 1 -119 -181;ring 269 371 121'],
+          ['[Virtus] timorem vincit.', 'Courage conquers fear.', 'shake 1;show shield 505 576 .86 1700'],
+          [
+            '[Amor] matris magnus est.',
+            'A mother\u2019s love is great.',
+            'spin heart 381 349;reach 0;turn 1'
+          ],
+          ['Puer [errat].', 'The boy wanders.', 'walk 1 378 51 4050;turn 1'],
+          ['Puer pilam [tollit].', 'The boy raises the ball.', 'take 1 179 -165;wave 1'],
+          ['Pila [volvitur].', 'The ball rolls.', 'fade 0;take 1 673 39 3500;look 1'],
+          ['Pater torum [facit].', 'Father makes a bed.', 'fade 0;show book 707 675 .82 1180;reach 2'],
+          ['Pater donum [fert].', 'Father carries a gift.', 'walk 2 -172 0;fly gift 847 521 -172 0 2800 .72'],
+          [
+            'Puer donum [accipit].',
+            'The boy receives a gift.',
+            'fly gift 847 521 -294 90 2350 .75;nod 1 2220'
+          ],
+          ['[Eadem] pila est.', 'It is the very same ball.', 'take 1 181 -76;glow 1'],
+          ['Puer pilam [suam] habet.', 'The boy has his own ball.', 'take 1 180 -77;mark 1'],
+          ['Haec est pila [mea].', 'This ball is mine.', 'say 1 Mea!;point 373 636'],
+          ['Puer [semel] salit.', 'The boy jumps once.', 'jump 1 0 1;label I 505 302'],
+          ['[Nihil] manet.', 'Nothing remains.', 'hide 0;hide 1;hide 2;fade 0;fade 1;fade 2'],
+          [
+            'Puer dormit, [nam] nox est.',
+            'The boy sleeps, for it is night.',
+            'night;nod 1;label Zzz 515 342'
+          ],
+          ['Puer salit. Pater [etiam] salit.', 'The boy jumps. Father jumps too.', 'jump 1 0 1;jump 2 920 1'],
+          ['Puer salit, [at] pater stat.', 'The boy jumps, but Father stands.', 'jump 1;mark 2 960']
+        ];
+    </script>
+    <script src="stage.js"></script>
+  </body>
+</html>

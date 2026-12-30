@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../../../../logo/tab-icon.svg" />
+    <link rel="stylesheet" href="scenes.css" />
+    <script defer src="../../../visited.js"></script>
+    <title>Chapter 16 Vocabulary Scene · The observatory | Qualis Artifex</title>
+  </head>
+  <body style="--count: 20">
+    <header>
+      <a href="../chapter-16.html#vocabulary">← Chapter 16</a>
+      <strong><img src="../../../../logo/emblem.svg" alt="" />Qualis Artifex</strong>
+      <a href="index.html#scene-16">All scenes</a>
+    </header>
+    <main>
+      <aside>
+        <h1>Vocabulary</h1>
+        <nav aria-label="Chapter 16 words"></nav>
+      </aside>
+      <section>
+        <svg
+          style="background-image: url(16.webp)"
+          viewBox="0 0 1200 800"
+          role="img"
+          aria-label="An astronomer’s terrace"
+        >
+          <defs>
+            <filter id="grain">
+              <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch" />
+              <feColorMatrix type="saturate" values="0" />
+              <feComposite in2="SourceGraphic" operator="in" />
+              <feBlend in2="SourceGraphic" mode="soft-light" />
+            </filter>
+          </defs>
+          <g id="stage"></g>
+          <g id="fx" class="paper"></g>
+        </svg>
+        <footer>
+          <div id="entry" aria-live="polite">Choose a word</div>
+          <div id="story">Select a Latin word to see its meaning come to life.</div>
+          <button id="again" disabled><b>↻</b> Replay</button>
+        </footer>
+      </section>
+    </main>
+    <script>
+      const words = [
+        ['beneficium, beneficii n.', 'kindness, service'],
+        ['luna, -ae f.', 'moon'],
+        ['accido, accidere, accidi', 'to fall, happen'],
+        ['deficio, deficere, defeci, defectum', 'to fail, revolt from'],
+        ['fio, fieri, factus sum', 'to become, happen, be done'],
+        ['metuo, metuere, metui', 'to fear'],
+        ['pendo, pendere, pependi, pensum', 'to weigh, hang, pay'],
+        ['prohibeo, prohibere, prohibui, prohibitum', 'to restrain, keep away'],
+        ['refero, referre, rettuli, relatum', 'to bring back, report'],
+        ['vereor, vereri, veritus sum', 'to fear'],
+        ['alius, -a, -ud', 'other, another'],
+        ['pauci, -ae, -a', 'few'],
+        ['plenus, -a, -um', 'full'],
+        ['adeo', 'so, to such a degree'],
+        ['celeriter', 'quickly'],
+        ['magis', 'more (with quam: more than)'],
+        ['modo', 'just, only'],
+        ['sic', 'thus, in this manner; yes'],
+        ['tam', 'so, so much'],
+        ['tot', 'so many']
+      ];
+      const chapter = 16,
+        roles = ['man', 'boy', 'girl'],
+        initial = 'book 566 607 .64;lamp 136 585 .92;scales 708 580 .99',
+        notes = [
+          [
+            'Pater filio [beneficium] dat.',
+            'The father does his son a kindness.',
+            'fly gift 313 521 147 82 2300 .72;nod 1 2100'
+          ],
+          ['[Luna] lucet.', 'The moon shines.', 'look 1;ring 1083 90 84'],
+          ['Quid [accidit]?', 'What happens?', 'say 1 Quid?;fly star 757 48 -160 560 1940 .7'],
+          ['Lux [deficit].', 'The light fails.', 'fade 1;night'],
+          ['Nox [fit].', 'It becomes night.', 'night;many star 9 126 94 144 .59'],
+          ['Puer tenebras [metuit].', 'The boy fears the darkness.', 'night;shake 1'],
+          ['Vir aurum [pendit].', 'The man weighs gold.', 'glow 2;fly coin 303 523 326 59 2000 .65'],
+          [
+            'Pater puerum ab igne [prohibet].',
+            'The father keeps the boy away from the fire.',
+            'reach 0;say 0 Mane!;glow 1'
+          ],
+          [
+            'Puer librum [refert].',
+            'The boy brings the book back.',
+            'take 0 -249 -78 2800;walk 1 -138 -55;nod 0 2510'
+          ],
+          [
+            'Puella tempestatem [veretur].',
+            'The girl fears the storm.',
+            'rain;show cloud 888 174;shake 2 500'
+          ],
+          ['[Alius] puer venit.', 'Another boy comes.', 'visitor;wave 1'],
+          ['[Pauca] astra apparent.', 'A few stars appear.', 'many star 3 350 144 184 .79'],
+          [
+            'Vas aqua [plenum] est.',
+            'The vessel is full of water.',
+            'show cup 537 227 1.97;ring 537 161 68 1200'
+          ],
+          ['[Adeo] timet ut tremat.', 'He is so afraid that he trembles.', 'show bolt 712 241;shake 1 570'],
+          ['Puer [celeriter] currit.', 'The boy runs quickly.', 'walk 1 813 34 1040;take 0 813 34 1040'],
+          [
+            'Puer [magis] timet quam puella.',
+            'The boy is more afraid than the girl.',
+            'shake 1;mark 1;nod 2'
+          ],
+          ['Unum [modo] astrum video.', 'I see only one star.', 'spin star 554 161 1.32;look 1'],
+          ['[Sic] librum tene.', 'Hold the book like this.', 'take 0 0 -66;reach 1;glow 0'],
+          ['Luna [tam] clara est!', 'The moon is so bright!', 'dim;look 1;ring 1083 90 84'],
+          [
+            '[Tot] astra video!',
+            'I see so many stars!',
+            'many star 12 99 86 189 .63;many star 10 141 87 84 .47'
+          ]
+        ];
+    </script>
+    <script src="stage.js"></script>
+  </body>
+</html>

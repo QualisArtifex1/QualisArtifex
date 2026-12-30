@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../../../../logo/tab-icon.svg" />
+    <link rel="stylesheet" href="scenes.css" />
+    <script defer src="../../../visited.js"></script>
+    <title>Chapter 17 Vocabulary Scene · The Circus Maximus | Qualis Artifex</title>
+  </head>
+  <body style="--count: 20">
+    <header>
+      <a href="../chapter-17.html#vocabulary">← Chapter 17</a>
+      <strong><img src="../../../../logo/emblem.svg" alt="" />Qualis Artifex</strong>
+      <a href="index.html#scene-17">All scenes</a>
+    </header>
+    <main>
+      <aside>
+        <h1>Vocabulary</h1>
+        <nav aria-label="Chapter 17 words"></nav>
+      </aside>
+      <section>
+        <svg
+          style="background-image: url(17.webp)"
+          viewBox="0 0 1200 800"
+          role="img"
+          aria-label="A rider in the Circus Maximus"
+        >
+          <defs>
+            <filter id="grain">
+              <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch" />
+              <feColorMatrix type="saturate" values="0" />
+              <feComposite in2="SourceGraphic" operator="in" />
+              <feBlend in2="SourceGraphic" mode="soft-light" />
+            </filter>
+          </defs>
+          <g id="stage"></g>
+          <g id="fx" class="paper"></g>
+        </svg>
+        <footer>
+          <div id="entry" aria-live="polite">Choose a word</div>
+          <div id="story">Select a Latin word to see its meaning come to life.</div>
+          <button id="again" disabled><b>↻</b> Replay</button>
+        </footer>
+      </section>
+    </main>
+    <script>
+      const words = [
+        ['ars, artis f.', 'skill'],
+        ['eques, equitis m.', 'knight, horseman'],
+        ['fax, facis f.', 'torch'],
+        ['furor, furoris m.', 'fury, rage'],
+        ['ius, iuris n.', 'right, law, justice'],
+        ['multitudo, multitudinis f.', 'multitude, number'],
+        ['saxum, -i n.', 'rock, cliff, crag'],
+        ['signum, -i n.', 'sign, standard, mark'],
+        ['vulgus, -i n.', 'the common people'],
+        ['ascendo, ascendere, ascendi, ascensum', 'to climb up, ascend'],
+        ['cogo, cogere, coegi, coactum', 'to drive together, compel'],
+        ['respicio, respicere, respexi, respectum', 'to look back, regard, consider'],
+        ['soleo, solere, solitus sum', 'to be accustomed to'],
+        ['cum', '(conjunction) when, since, although'],
+        ['durus, -a, -um', 'hard, tough, harsh'],
+        ['ne … quidem', 'not … even'],
+        ['ob', '(+ acc.) against, on account of'],
+        ['paene', 'almost'],
+        ['quisquam, quidquam', 'anyone, anything'],
+        ['velut(i)', 'just as']
+      ];
+      const chapter = 17,
+        roles = ['man', 'boy', 'guard'],
+        initial = 'rock 700 692 .83;flag 1053 474 1.15;torch 573 529 .78',
+        notes = [
+          ['Eques [artem] suam ostendit.', 'The rider shows his skill.', 'ride 331;wave 0'],
+          ['[Eques] adest.', 'The horseman is here.', 'point 255 241;ride 93'],
+          ['Puer [facem] tenet.', 'The boy holds a torch.', 'glow 2;ring 573 529 74'],
+          ['Eques [furore] ardet.', 'The rider burns with rage.', 'shake 0;show bolt 382 205 .71'],
+          ['[Ius] omnes defendit.', 'The law protects everyone.', 'show scales 632 206 1.3;crowd'],
+          ['[Multitudo] clamat.', 'The multitude shouts.', 'crowd;label Io! 617 182;wave 1'],
+          ['[Saxum] in via est.', 'A rock is in the way.', 'ring 699 689 72;turnprop 0 48'],
+          ['Miles [signum] tollit.', 'The soldier raises the standard.', 'take 1 0 -149;glow 1'],
+          ['[Vulgus] spectat.', 'The common people watch.', 'crowd;ring 602 391 181'],
+          [
+            'Puer saxum [ascendit].',
+            'The boy climbs onto the rock.',
+            'walk 1 196 -33 1620;take 2 196 -33 1620'
+          ],
+          [
+            'Miles pueros convenire [cogit].',
+            'The soldier compels the boys to gather.',
+            'say 2 Venite!;visitor;walk 1 86 -39;take 2 86 -39 2800'
+          ],
+          ['Eques [respicit].', 'The rider looks back.', 'turn 0;mark 0'],
+          ['Eques hic currere [solet].', 'The rider usually races here.', 'ride 530;label Iterum! 472 140'],
+          [
+            '[Cum] eques venit, puer salutat.',
+            'When the rider comes, the boy waves.',
+            'enter 0 -488;wave 1 1740'
+          ],
+          ['Saxum [durum] est.', 'The rock is hard.', 'glow 0;fly ball 700 389 0 238 1050 .6'],
+          [
+            '[Ne] eques [quidem] movetur.',
+            'Not even the rider moves.',
+            'point 255 219;show cross 252 625 .68'
+          ],
+          ['[Ob] saxum eques stat.', 'The rider stops because of the rock.', 'ride 243;glow 0'],
+          ['Eques [paene] cadit.', 'The rider almost falls.', 'lean;shake 0 1740'],
+          ['Estne [quisquam] hic?', 'Is anyone here?', 'hide 0;hide 2;fade 2;say 1 Quis?'],
+          [
+            'Eques [velut] ventus currit.',
+            'The rider races like the wind.',
+            'ride 1071;fly leaf 19 194 1220 0 1540 .75'
+          ]
+        ];
+    </script>
+    <script src="stage.js"></script>
+  </body>
+</html>

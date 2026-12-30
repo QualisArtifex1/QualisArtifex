@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../../../../logo/tab-icon.svg" />
+    <link rel="stylesheet" href="scenes.css" />
+    <script defer src="../../../visited.js"></script>
+    <title>Chapter 10 Vocabulary Scene · The atrium | Qualis Artifex</title>
+  </head>
+  <body style="--count: 20">
+    <header>
+      <a href="../chapter-10.html#vocabulary">← Chapter 10</a>
+      <strong><img src="../../../../logo/emblem.svg" alt="" />Qualis Artifex</strong>
+      <a href="index.html#scene-10">All scenes</a>
+    </header>
+    <main>
+      <aside>
+        <h1>Vocabulary</h1>
+        <nav aria-label="Chapter 10 words"></nav>
+      </aside>
+      <section>
+        <svg
+          style="background-image: url(10.webp)"
+          viewBox="0 0 1200 800"
+          role="img"
+          aria-label="Morning in a Roman atrium"
+        >
+          <defs>
+            <filter id="grain">
+              <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch" />
+              <feColorMatrix type="saturate" values="0" />
+              <feComposite in2="SourceGraphic" operator="in" />
+              <feBlend in2="SourceGraphic" mode="soft-light" />
+            </filter>
+          </defs>
+          <g id="stage"></g>
+          <g id="fx" class="paper"></g>
+        </svg>
+        <footer>
+          <div id="entry" aria-live="polite">Choose a word</div>
+          <div id="story">Select a Latin word to see its meaning come to life.</div>
+          <button id="again" disabled><b>↻</b> Replay</button>
+        </footer>
+      </section>
+    </main>
+    <script>
+      const words = [
+        ['manus, manūs f.', 'band, hand'],
+        ['domus, domūs f.', 'home'],
+        ['cornu, cornūs n.', 'horn'],
+        ['res, rei f.', 'thing, situation'],
+        ['dies, diei m./f.', 'day'],
+        ['spes, spei f.', 'hope'],
+        ['sequor, sequi, secutus sum', 'to follow'],
+        ['patior, pati, passus sum', 'to suffer, endure, allow, permit'],
+        ['morior, mori, mortuus sum', 'to die'],
+        ['loquor, loqui, locutus sum', 'to speak'],
+        ['utor, uti, usus sum + abl.', 'to use'],
+        ['orior, oriri, ortus sum', 'to arise, begin'],
+        ['for, fari, fatus sum', 'to say, report'],
+        ['ingredior, ingredi, ingressus sum', 'to enter'],
+        ['hortor, hortari, hortatus sum', 'to urge'],
+        ['conor, conari, conatus sum', 'to try, attempt'],
+        ['irascor, irasci, iratus sum', 'to grow angry'],
+        ['proficiscor, proficisci, profectus sum', 'to set forth, go'],
+        ['premo, premere, pressi, pressum', 'to press'],
+        ['undique', 'on all sides']
+      ];
+      const chapter = 10,
+        roles = ['man', 'boy', 'mother'],
+        initial = 'horn 721 526 .69;box 133 648 1;flower 1033 556 .8',
+        notes = [
+          ['Puer [manum] tollit.', 'The boy raises his hand.', 'wave 1;show hand 612 357 .65'],
+          ['Haec est [domus] mea.', 'This is my home.', 'show house 627 193 1.25;reach 0'],
+          ['Puer [cornu] tenet.', 'The boy holds a horn.', 'blow'],
+          ['Quae [res] est haec?', 'What is this thing?', 'point 725 414;glow 0;say 1 Quid?'],
+          ['[Dies] incipit.', 'Day begins.', 'dim;fly sun 611 330 0 -220 2900 .91'],
+          ['[Spes] manet.', 'Hope remains.', 'dim;spin star 552 223;look 1'],
+          [
+            'Puer patrem [sequitur].',
+            'The boy follows his father.',
+            'walk 0 -239 -44;walk 1 -259 -79 2400 500'
+          ],
+          ['Puer dolorem [patitur].', 'The boy suffers pain.', 'sad 1;show bolt 552 595 .32'],
+          ['Flos [moritur].', 'The flower dies.', 'turnprop 2 84 1900;fade 2 2200'],
+          ['Mater [loquitur].', 'The mother speaks.', 'say 2 Salvete!;wave 2'],
+          ['Puer cornu [utitur].', 'The boy uses a horn.', 'blow'],
+          ['Sol [oritur].', 'The sun rises.', 'fly sun 610 340 0 -227 3100;look 1'],
+          ['Pater ita [fatur].', 'The father speaks as follows.', 'say 0 Salve!;nod 0'],
+          ['Puer domum [ingreditur].', 'The boy enters the house.', 'enter 1 -680;wave 2'],
+          ['Mater filium [hortatur].', 'The mother encourages her son.', 'say 2 Age!;wave 2;jump 1 1100'],
+          [
+            'Puer saxum tollere [conatur].',
+            'The boy tries to lift a rock.',
+            'fly rock 575 672 0 -28 1900 .78;shake 1'
+          ],
+          ['Pater [irascitur].', 'The father grows angry.', 'shake 0;say 0 Heus!;show bolt 362 279 .63'],
+          ['Pater [proficiscitur].', 'The father sets out.', 'walk 0 -400 49'],
+          ['Puer pilam [premit].', 'The boy presses down on the ball.', 'fly ball 560 566 0 72 1600;nod 1'],
+          ['Homines [undique] veniunt.', 'People come from all sides.', 'enter 0 -462;enter 2 398;crowd']
+        ];
+    </script>
+    <script src="stage.js"></script>
+  </body>
+</html>

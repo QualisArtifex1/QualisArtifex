@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../../../../logo/tab-icon.svg" />
+    <link rel="stylesheet" href="scenes.css" />
+    <script defer src="../../../visited.js"></script>
+    <title>Chapter 19 Vocabulary Scene · The law court | Qualis Artifex</title>
+  </head>
+  <body style="--count: 20">
+    <header>
+      <a href="../chapter-19.html#vocabulary">← Chapter 19</a>
+      <strong><img src="../../../../logo/emblem.svg" alt="" />Qualis Artifex</strong>
+      <a href="index.html#scene-19">All scenes</a>
+    </header>
+    <main>
+      <aside>
+        <h1>Vocabulary</h1>
+        <nav aria-label="Chapter 19 words"></nav>
+      </aside>
+      <section>
+        <svg
+          style="background-image: url(19.webp)"
+          viewBox="0 0 1200 800"
+          role="img"
+          aria-label="A hearing in a Roman basilica"
+        >
+          <defs>
+            <filter id="grain">
+              <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch" />
+              <feColorMatrix type="saturate" values="0" />
+              <feComposite in2="SourceGraphic" operator="in" />
+              <feBlend in2="SourceGraphic" mode="soft-light" />
+            </filter>
+          </defs>
+          <g id="stage"></g>
+          <g id="fx" class="paper"></g>
+        </svg>
+        <footer>
+          <div id="entry" aria-live="polite">Choose a word</div>
+          <div id="story">Select a Latin word to see its meaning come to life.</div>
+          <button id="again" disabled><b>↻</b> Replay</button>
+        </footer>
+      </section>
+    </main>
+    <script>
+      const words = [
+        ['auctoritas, auctoritatis f.', 'influence, authority'],
+        ['auris, auris f.', 'ear'],
+        ['caedes, caedis f.', 'slaughter, killing'],
+        ['facinus, facinoris n.', 'crime'],
+        ['praemium, -i n.', 'reward, bounty'],
+        ['tempestas, tempestatis f.', 'storm'],
+        ['adduco, adducere, adduxi, adductum', 'to lead to, induce'],
+        ['comparo, comparare, comparavi, comparatum', 'to get ready, provide, compare'],
+        ['constituo, constituere, constitui, constitutum', 'to establish, put together'],
+        ['decerno, decernere, decrevi, decretum', 'to determine, decide'],
+        ['pertineo, pertinere, pertinui', 'to extend over, reach, pertain to'],
+        [
+          'aliquis, aliquid',
+          'someone, something; after si, nisi, num, ne: quis, quid, “anyone, anything” (“lose ali” rule)'
+        ],
+        ['contra', '(adv., or prep. + acc.) against, opposite'],
+        ['dum', 'while (+ indic.); until (+ subj.)'],
+        ['forte', 'by chance'],
+        ['igitur', 'therefore'],
+        ['nisi', 'if not, unless'],
+        ['numquam', 'never'],
+        ['si', 'if'],
+        ['ullus, -a, -um', 'any, anyone']
+      ];
+      const chapter = 19,
+        roles = ['guard', 'man', 'judge'],
+        initial = 'scales 904 487 .86;scroll 569 595 1;coin 1046 607 1',
+        notes = [
+          ['Iudex [auctoritatem] habet.', 'The judge has authority.', 'say 2 Audite!;mark 2;nod 1 950'],
+          ['Vir [aurem] tangit.', 'The man touches his ear.', 'ring 487 446 19;show hand 455 458 .45'],
+          ['Miles de [caede] narrat.', 'The soldier tells of a killing.', 'testimony'],
+          ['Furtum [facinus] est.', 'Theft is a crime.', 'take 2 -481 -16;show cross 565 592 .89 1750'],
+          ['Iudex [praemium] dat.', 'The judge gives a reward.', 'take 2 -480 -21;nod 1 1840'],
+          ['[Tempestas] venit.', 'A storm comes.', 'night;rain;show cloud 607 145;show bolt 612 256 .76 930'],
+          [
+            'Miles virum ad iudicem [adducit].',
+            'The soldier brings the man to the judge.',
+            'walk 0 253 11;walk 1 179 -29 2800 260;take 1 179 -29 2800 260'
+          ],
+          [
+            'Iudex nummos [comparat].',
+            'The judge compares coins.',
+            'show coin 801 291 1.2;show coin 1005 291 .74 580;look 2'
+          ],
+          ['Iudex statuam [constituit].', 'The judge sets up a statue.', 'statue;reach 2'],
+          ['Iudex [decernit].', 'The judge decides.', 'say 2 Absolvo!;nod 2;wave 1 1460'],
+          ['Res ad militem [pertinet].', 'The matter concerns the soldier.', 'take 1 -256 -81;point 255 290'],
+          ['[Aliquis] venit.', 'Someone arrives.', 'visitor;turn 1'],
+          [
+            'Vir [contra] iudicem stat.',
+            'The man stands opposite the judge.',
+            'line 553 709 860 709;mark 1;mark 2'
+          ],
+          [
+            '[Dum] iudex loquitur, vir audit.',
+            'While the judge speaks, the man listens.',
+            'say 2 Audi!;nod 1 570'
+          ],
+          [
+            'Vir [forte] nummum invenit.',
+            'The man finds a coin by chance.',
+            'show coin 614 712;ring 614 712 53 1170;nod 1'
+          ],
+          [
+            'Iudex venit. [Igitur] omnes surgunt.',
+            'The judge arrives. Therefore everyone rises.',
+            'enter 2 447;crowd'
+          ],
+          [
+            '[Nisi] pluit, miles exit.',
+            'Unless it rains, the soldier leaves.',
+            'show sun 570 178;walk 0 -465 56 2400 1030'
+          ],
+          ['Miles [numquam] dormit.', 'The soldier never sleeps.', 'night;mark 0;turn 0'],
+          ['[Si] pluit, vir manet.', 'If it rains, the man stays.', 'rain;mark 1'],
+          ['Estne [ullus] testis?', 'Is there any witness?', 'say 2 Quis?;wave 0 1450']
+        ];
+    </script>
+    <script src="stage.js"></script>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../../../../logo/tab-icon.svg" />
+    <link rel="stylesheet" href="scenes.css" />
+    <script defer src="../../../visited.js"></script>
+    <title>Chapter 3 Vocabulary Scene · The palace | Qualis Artifex</title>
+  </head>
+  <body style="--count: 20">
+    <header>
+      <a href="../chapter-3.html#vocabulary">← Chapter 3</a>
+      <strong><img src="../../../../logo/emblem.svg" alt="" />Qualis Artifex</strong>
+      <a href="index.html#scene-3">All scenes</a>
+    </header>
+    <main>
+      <aside>
+        <h1>Vocabulary</h1>
+        <nav aria-label="Chapter 3 words"></nav>
+      </aside>
+      <section>
+        <svg
+          style="background-image: url(3.webp)"
+          viewBox="0 0 1200 800"
+          role="img"
+          aria-label="A king, an enslaved man, a boy and a cat in a palace overlooking the sea at dusk"
+        >
+          <defs>
+            <filter id="grain">
+              <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch" />
+              <feColorMatrix type="saturate" values="0" />
+              <feComposite in2="SourceGraphic" operator="in" />
+              <feBlend in2="SourceGraphic" mode="soft-light" />
+            </filter>
+          </defs>
+          <g id="stage"></g>
+          <g id="fx" class="paper"></g>
+        </svg>
+        <footer>
+          <div id="entry" aria-live="polite">Choose a word</div>
+          <div id="story">Select a Latin word to see its meaning come to life.</div>
+          <button id="again" disabled><b>↻</b> Replay</button>
+        </footer>
+      </section>
+    </main>
+    <script>
+      const words = [
+        ['in + abl.', 'in, on'],
+        ['in + acc.', 'into'],
+        ['e / ex + abl.', 'from, out of'],
+        ['a / ab + abl.', 'by, from'],
+        ['cum + abl.', 'with (along with), not by means of'],
+        ['de + abl.', 'down from, about'],
+        ['ad + acc.', 'to, toward'],
+        ['per + acc.', 'through'],
+        ['natura, -ae f.', 'nature'],
+        ['ira, -ae f.', 'anger'],
+        ['nodus, -i m.', 'knot'],
+        ['servus, -i m.', 'slave'],
+        ['umerus, -i m.', 'shoulder'],
+        ['regnum, -i n.', 'kingdom'],
+        ['telum, -i n.', 'spear'],
+        ['voco, vocare, vocavi, vocatum', 'to call'],
+        ['et', 'and'],
+        ['sed', 'but'],
+        ['nunc', 'now'],
+        ['subito', 'suddenly']
+      ];
+    </script>
+    <script src="stage-3.js"></script>
+  </body>
+</html>

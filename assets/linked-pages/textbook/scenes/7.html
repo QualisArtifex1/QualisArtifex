@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../../../../logo/tab-icon.svg" />
+    <link rel="stylesheet" href="scenes.css" />
+    <script defer src="../../../visited.js"></script>
+    <title>Chapter 7 Vocabulary Scene · The marketplace | Qualis Artifex</title>
+  </head>
+  <body style="--count: 20">
+    <header>
+      <a href="../chapter-7.html#vocabulary">← Chapter 7</a>
+      <strong><img src="../../../../logo/emblem.svg" alt="" />Qualis Artifex</strong>
+      <a href="index.html#scene-7">All scenes</a>
+    </header>
+    <main>
+      <aside>
+        <h1>Vocabulary</h1>
+        <nav aria-label="Chapter 7 words"></nav>
+      </aside>
+      <section>
+        <svg
+          style="background-image: url(7.webp)"
+          viewBox="0 0 1200 800"
+          role="img"
+          aria-label="A Pompeian market with a fountain, a father, two children, a cat and a brazier"
+        >
+          <defs>
+            <filter id="grain">
+              <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch" />
+              <feColorMatrix type="saturate" values="0" />
+              <feComposite in2="SourceGraphic" operator="in" />
+              <feBlend in2="SourceGraphic" mode="soft-light" />
+            </filter>
+          </defs>
+          <g id="stage"></g>
+          <g id="fx" class="paper"></g>
+        </svg>
+        <footer>
+          <div id="entry" aria-live="polite">Choose a word</div>
+          <div id="story">Select a Latin word to see its meaning come to life.</div>
+          <button id="again" disabled><b>↻</b> Replay</button>
+        </footer>
+      </section>
+    </main>
+    <script>
+      const words = [
+        ['umbra, -ae f.', 'shadow, shade'],
+        ['aqua, -ae f.', 'water'],
+        ['flamma, -ae f.', 'fire'],
+        ['fama, -ae f.', 'rumor, fame'],
+        ['turba, -ae f.', 'crowd, uproar'],
+        ['socius, socii m.', 'ally, comrade'],
+        ['timor, timoris m.', 'fear'],
+        ['homo, hominis m.', 'man (vs. animal)'],
+        ['mors, mortis f.', 'death'],
+        ['iter, itineris n.', 'journey, path'],
+        ['cupio, cupere, cupivi, cupitum', 'to wish, desire'],
+        ['do, dare, dedi, datum', 'to give'],
+        ['habeo, habere, habui, habitum', 'to have'],
+        ['iubeo, iubere, iussi, iussum', 'to order'],
+        ['pius, -a, -um', 'loyal, dutiful, pious'],
+        ['quamquam', 'although'],
+        ['tamen', 'nevertheless'],
+        ['neque', 'and not, neither, nor'],
+        ['enim', 'for, indeed'],
+        ['inter + acc.', 'between, among']
+      ];
+    </script>
+    <script src="stage-7.js"></script>
+  </body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../../../../logo/tab-icon.svg" />
+    <link rel="stylesheet" href="scenes.css" />
+    <script defer src="../../../visited.js"></script>
+    <title>Chapter 2 Vocabulary Scene · The fort | Qualis Artifex</title>
+  </head>
+  <body style="--count: 18">
+    <header>
+      <a href="../chapter-2.html#vocabulary">← Chapter 2</a>
+      <strong><img src="../../../../logo/emblem.svg" alt="" />Qualis Artifex</strong>
+      <a href="index.html#scene-2">All scenes</a>
+    </header>
+    <main>
+      <aside>
+        <h1>Vocabulary</h1>
+        <nav aria-label="Chapter 2 words"></nav>
+      </aside>
+      <section>
+        <svg
+          style="background-image: url(2.webp)"
+          viewBox="0 0 1200 800"
+          role="img"
+          aria-label="Two children, Caesar and Roman soldiers on a road between a wheat field and a fort"
+        >
+          <defs>
+            <filter id="grain">
+              <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch" />
+              <feColorMatrix type="saturate" values="0" />
+              <feComposite in2="SourceGraphic" operator="in" />
+              <feBlend in2="SourceGraphic" mode="soft-light" />
+            </filter>
+          </defs>
+          <g id="stage"></g>
+          <g id="fx" class="paper"></g>
+        </svg>
+        <footer>
+          <div id="entry" aria-live="polite">Choose a word</div>
+          <div id="story">Select a Latin word to see its meaning come to life.</div>
+          <button id="again" disabled><b>↻</b> Replay</button>
+        </footer>
+      </section>
+    </main>
+    <script>
+      const words = [
+        ['amo, amare, amavi, amatum', 'to love'],
+        ['paro, parare, paravi, paratum', 'to prepare'],
+        ['do, dare, dedi, datum', 'to give'],
+        ['specto, spectare, spectavi, spectatum', 'to watch'],
+        ['video, videre, vidi, visum', 'to see'],
+        ['habeo, habere, habui, habitum', 'to have'],
+        ['maneo, manere, mansi, mansum', 'to remain'],
+        ['ambulo, ambulare, ambulavi, ambulatum', 'to walk'],
+        ['via, -ae f.', 'road, way'],
+        ['verbum, -i n.', 'word'],
+        ['oculus, -i m.', 'eye'],
+        ['annus, -i m.', 'year'],
+        ['ager, agri m.', 'field'],
+        ['imperium, -i n.', 'power'],
+        ['exercitus, -us m.', 'army <small class="decl">(4th declension)</small>'],
+        ['iam', 'now, already'],
+        ['semper', 'always'],
+        ['non', 'not']
+      ];
+    </script>
+    <script src="stage-2.js"></script>
+  </body>
+</html>

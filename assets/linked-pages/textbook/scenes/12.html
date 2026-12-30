@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../../../../logo/tab-icon.svg" />
+    <link rel="stylesheet" href="scenes.css" />
+    <script defer src="../../../visited.js"></script>
+    <title>Chapter 12 Vocabulary Scene · The shipyard | Qualis Artifex</title>
+  </head>
+  <body style="--count: 20">
+    <header>
+      <a href="../chapter-12.html#vocabulary">← Chapter 12</a>
+      <strong><img src="../../../../logo/emblem.svg" alt="" />Qualis Artifex</strong>
+      <a href="index.html#scene-12">All scenes</a>
+    </header>
+    <main>
+      <aside>
+        <h1>Vocabulary</h1>
+        <nav aria-label="Chapter 12 words"></nav>
+      </aside>
+      <section>
+        <svg
+          style="background-image: url(12.webp)"
+          viewBox="0 0 1200 800"
+          role="img"
+          aria-label="The shipyard and the legion"
+        >
+          <defs>
+            <filter id="grain">
+              <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch" />
+              <feColorMatrix type="saturate" values="0" />
+              <feComposite in2="SourceGraphic" operator="in" />
+              <feBlend in2="SourceGraphic" mode="soft-light" />
+            </filter>
+          </defs>
+          <g id="stage"></g>
+          <g id="fx" class="paper"></g>
+        </svg>
+        <footer>
+          <div id="entry" aria-live="polite">Choose a word</div>
+          <div id="story">Select a Latin word to see its meaning come to life.</div>
+          <button id="again" disabled><b>↻</b> Replay</button>
+        </footer>
+      </section>
+    </main>
+    <script>
+      const words = [
+        ['arma, armorum n. pl.', 'weapons, arms'],
+        ['legio, legionis f.', 'legion'],
+        ['navis, navis f.', 'ship'],
+        ['onus, oneris n.', 'burden'],
+        ['litus, litoris n.', 'shore'],
+        ['vultus, -us m.', 'look, expression, face'],
+        ['os, oris n.', 'mouth, face'],
+        ['ignis, ignis m.', 'fire'],
+        ['volo, velle, volui', 'to want, wish'],
+        ['gero, gerere, gessi, gestum', 'to bear, manage, wage (war)'],
+        ['abeo, abire, abivi, abitum', 'to go away'],
+        ['vivo, vivere, vixi, victurus', 'to live'],
+        ['totus, -a, -um', 'whole, entire'],
+        ['miser, misera, miserum', 'miserable, wretched'],
+        ['deinde / dein', 'then, next'],
+        ['propter + acc.', 'because of'],
+        ['autem', 'however'],
+        ['quia', 'because'],
+        ['ergo', 'therefore'],
+        ['saepe', 'often']
+      ];
+      const chapter = 12,
+        roles = ['guard', 'man', 'boy'],
+        initial = 'box 686 651 1.15;boat 714 311 1.31;sword 1062 598 1',
+        notes = [
+          ['[Arma] adsunt.', 'The weapons are here.', 'glow 2;ring 213 523 75'],
+          [
+            '[Legio] venit.',
+            'The legion arrives.',
+            'many helm 7 220 123 300 .74;many shield 7 220 123 370 .71'
+          ],
+          ['[Navis] movetur.', 'The ship moves.', 'take 1 257 -13 3900'],
+          ['[Onus] grave est.', 'The load is heavy.', 'take 0 -116 -57 1700;shake 1'],
+          ['Puer in [litore] stat.', 'The boy stands on the shore.', 'line 129 712 1088 712;mark 2'],
+          ['[Vultus] pueri tristis est.', 'The boy\u2019s expression is sad.', 'sad 2;ring 908 431 51'],
+          ['Puer [os] aperit.', 'The boy opens his mouth.', 'show mouth 889 444 .8;ring 889 444 20'],
+          ['[Ignis] ardet.', 'Fire burns.', 'spin flame 362 578;show flame 417 574 .8'],
+          ['Puer navigare [vult].', 'The boy wants to sail.', 'look 2;say 2 Navigare!;glow 1'],
+          ['Miles scutum [gerit].', 'The soldier bears a shield.', 'ring 215 521 70;walk 0 119 23'],
+          ['Puer [abit].', 'The boy goes away.', 'walk 2 452 57'],
+          ['Puer [vivit].', 'The boy is alive.', 'spin heart 908 497 .56;jump 2'],
+          ['[Totam] navem video.', 'I see the whole ship.', 'ring 714 252 163;glow 1'],
+          ['Puer [miser] plorat.', 'The miserable boy weeps.', 'sad 2;mark 2'],
+          ['Puer salutat, [deinde] abit.', 'The boy waves, then leaves.', 'wave 2;walk 2 460 29 1900 2500'],
+          [
+            '[Propter ignem] puer fugit.',
+            'The boy runs away because of the fire.',
+            'spin flame 758 535;walk 2 415 10 1200 750'
+          ],
+          [
+            'Puer abit. Miles [autem] manet.',
+            'The boy leaves. The soldier, however, stays.',
+            'walk 2 437 9;mark 0 1300'
+          ],
+          [
+            'Puer tremit [quia] ignis ardet.',
+            'The boy trembles because fire is burning.',
+            'spin flame 775 539;shake 2'
+          ],
+          [
+            'Ignis ardet. Puer [ergo] fugit.',
+            'Fire is burning. Therefore the boy runs away.',
+            'spin flame 763 562;walk 2 490 41 1300 1330'
+          ],
+          ['Puer [saepe] salit.', 'The boy jumps often.', 'jump 2 0 5']
+        ];
+    </script>
+    <script src="stage.js"></script>
+  </body>
+</html>

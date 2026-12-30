@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../../../../logo/tab-icon.svg" />
+    <link rel="stylesheet" href="scenes.css" />
+    <script defer src="../../../visited.js"></script>
+    <title>Chapter 9 Vocabulary Scene · The camp | Qualis Artifex</title>
+  </head>
+  <body style="--count: 20">
+    <header>
+      <a href="../chapter-9.html#vocabulary">← Chapter 9</a>
+      <strong><img src="../../../../logo/emblem.svg" alt="" />Qualis Artifex</strong>
+      <a href="index.html#scene-9">All scenes</a>
+    </header>
+    <main>
+      <aside>
+        <h1>Vocabulary</h1>
+        <nav aria-label="Chapter 9 words"></nav>
+      </aside>
+      <section>
+        <svg
+          style="background-image: url(9.webp)"
+          viewBox="0 0 1200 800"
+          role="img"
+          aria-label="Legionary camp at dawn"
+        >
+          <defs>
+            <filter id="grain">
+              <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch" />
+              <feColorMatrix type="saturate" values="0" />
+              <feComposite in2="SourceGraphic" operator="in" />
+              <feBlend in2="SourceGraphic" mode="soft-light" />
+            </filter>
+          </defs>
+          <g id="stage"></g>
+          <g id="fx" class="paper"></g>
+        </svg>
+        <footer>
+          <div id="entry" aria-live="polite">Choose a word</div>
+          <div id="story">Select a Latin word to see its meaning come to life.</div>
+          <button id="again" disabled><b>↻</b> Replay</button>
+        </footer>
+      </section>
+    </main>
+    <script>
+      const words = [
+        ['copia, -ae f.', 'abundance (plural = troops)'],
+        ['consilium, -i n.', 'plan'],
+        ['castrum, -i n.', 'fortress (usually plural, meaning camp)'],
+        ['ferrum, -i n.', 'iron (weapon)'],
+        ['finis, finis m.', 'end, boundary'],
+        ['mater, matris f.', 'mother'],
+        ['nomen, nominis n.', 'name'],
+        ['miles, militis m.', 'soldier'],
+        ['vox, vocis f.', 'voice'],
+        ['invenio, invenire, inveni, inventum', 'to find'],
+        ['quaero, quaerere, quaesivi, quaesitum', 'to ask, seek, inquire'],
+        ['duco, ducere, duxi, ductum', 'to lead'],
+        ['relinquo, relinquere, reliqui, relictum', 'to abandon'],
+        ['timeo, timere, timui, —', 'to fear'],
+        ['debeo, debere, debui, debitum', 'to owe (ought to), be obliged'],
+        ['sto, stare, steti, statum', 'to stand'],
+        ['exeo, exire, exivi (exii), exitum', 'to go out'],
+        ['qui, quae, quod', 'who, whom, whose, which, that'],
+        ['quoque', 'also'],
+        ['omnino', 'entirely']
+      ];
+      const chapter = 9,
+        roles = ['guard', 'boy', 'mother'],
+        initial = 'flag 137 474 1.2;shield 695 660 .87;sword 777 640 .8',
+        notes = [
+          ['[Copia] armorum est.', 'There are plenty of weapons.', 'many sword 7 216 120 709 .59'],
+          ['Dux [consilium] habet.', 'The leader has a plan.', 'show roll 542 233 1.7;reach 0'],
+          ['[Castra] patent.', 'The camp is open.', 'point 425 281;line 428 387 650 499'],
+          ['Miles [ferrum] tenet.', 'The soldier holds a weapon.', 'take 2 -463 -148;mark 0'],
+          ['Hic est [finis] castrorum.', 'Here is the boundary of the camp.', 'line 50 415 1130 415'],
+          ['[Mater] filium salutat.', 'The mother greets her son.', 'wave 2;nod 1'],
+          ['[Nomen] pueri est Marcus.', 'The boy\u2019s name is Marcus.', 'say 1 Marcus;wave 1'],
+          ['[Miles] scutum habet.', 'The soldier has a shield.', 'mark 0;ring 215 520 76'],
+          ['[Vox] matris auditur.', 'The mother\u2019s voice is heard.', 'say 2 Marce!;turn 1'],
+          ['Puer gladium [invenit].', 'The boy finds a sword.', 'walk 1 163 0;glow 2'],
+          ['Puer matrem [quaerit].', 'The boy looks for his mother.', 'turn 1;say 1 Ubi?;enter 2 350'],
+          [
+            'Miles puerum [ducit].',
+            'The soldier leads the boy.',
+            'walk 0 -234 -87;walk 1 -283 -134 2800 450'
+          ],
+          ['Puer scutum [relinquit].', 'The boy leaves the shield behind.', 'walk 1 550 -68;glow 1'],
+          ['Puer gladium [timet].', 'The boy fears the sword.', 'glow 2;shake 1'],
+          ['Puer nummum [debet].', 'The boy owes a coin.', 'fly coin 558 602 -244 -72 2300;nod 0'],
+          ['Miles [stat].', 'The soldier stands.', 'mark 0;line 188 641 315 641'],
+          ['Puer e castris [exit].', 'The boy leaves camp.', 'walk 1 840 35 3900'],
+          ['Mater [quae] salutat adest.', 'The mother who is waving is here.', 'wave 2;point 908 315'],
+          [
+            'Mater salutat. Puer [quoque] salutat.',
+            'The mother waves. The boy waves too.',
+            'wave 2;wave 1 1280'
+          ],
+          ['Castra [omnino] vacua sunt.', 'The camp is entirely empty.', 'hide 0;hide 1;hide 2']
+        ];
+    </script>
+    <script src="stage.js"></script>
+  </body>
+</html>

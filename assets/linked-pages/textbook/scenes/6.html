@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../../../../logo/tab-icon.svg" />
+    <link rel="stylesheet" href="scenes.css" />
+    <script defer src="../../../visited.js"></script>
+    <title>Chapter 6 Vocabulary Scene · The gates of Troy | Qualis Artifex</title>
+  </head>
+  <body style="--count: 20">
+    <header>
+      <a href="../chapter-6.html#vocabulary">← Chapter 6</a>
+      <strong><img src="../../../../logo/emblem.svg" alt="" />Qualis Artifex</strong>
+      <a href="index.html#scene-6">All scenes</a>
+    </header>
+    <main>
+      <aside>
+        <h1>Vocabulary</h1>
+        <nav aria-label="Chapter 6 words"></nav>
+      </aside>
+      <section>
+        <svg
+          style="background-image: url(6.webp)"
+          viewBox="0 0 1200 800"
+          role="img"
+          aria-label="A wooden horse on the beach outside Troy with King Priam, a father and his son"
+        >
+          <defs>
+            <filter id="grain">
+              <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch" />
+              <feColorMatrix type="saturate" values="0" />
+              <feComposite in2="SourceGraphic" operator="in" />
+              <feBlend in2="SourceGraphic" mode="soft-light" />
+            </filter>
+          </defs>
+          <g id="stage"></g>
+          <g id="fx" class="paper"></g>
+        </svg>
+        <footer>
+          <div id="entry" aria-live="polite">Choose a word</div>
+          <div id="story">Select a Latin word to see its meaning come to life.</div>
+          <button id="again" disabled><b>↻</b> Replay</button>
+        </footer>
+      </section>
+    </main>
+    <script>
+      const words = [
+        ['rex, regis m.', 'king'],
+        ['pater, patris m.', 'father'],
+        ['hostis, hostis m./f.', 'enemy'],
+        ['urbs, urbis f.', 'city'],
+        ['pars, partis f.', 'part'],
+        ['aequor, aequoris n.', 'level surface, ocean'],
+        ['corpus, corporis n.', 'body'],
+        ['tempus, temporis n.', 'time'],
+        ['omnis, omne', 'all, every'],
+        ['caelestis, caeleste', 'heavenly'],
+        ['gravis, grave', 'heavy'],
+        ['tristis, triste', 'sad'],
+        ['fortis, forte', 'brave'],
+        ['ingens, ingentis', 'huge <span class="decl">one termination</span>'],
+        ['porto, portare, portavi, portatum', 'to carry'],
+        ['-ne', 'starts a yes or no question'],
+        ['quis, quid', 'who, what'],
+        ['cur', 'why'],
+        ['quomodo', 'how'],
+        ['ita', 'thus, yes']
+      ];
+    </script>
+    <script src="stage-6.js"></script>
+  </body>
+</html>

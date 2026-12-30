@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../../../../logo/tab-icon.svg" />
+    <link rel="stylesheet" href="scenes.css" />
+    <script defer src="../../../visited.js"></script>
+    <title>Chapter 13 Vocabulary Scene · The mountain pass | Qualis Artifex</title>
+  </head>
+  <body style="--count: 20">
+    <header>
+      <a href="../chapter-13.html#vocabulary">← Chapter 13</a>
+      <strong><img src="../../../../logo/emblem.svg" alt="" />Qualis Artifex</strong>
+      <a href="index.html#scene-13">All scenes</a>
+    </header>
+    <main>
+      <aside>
+        <h1>Vocabulary</h1>
+        <nav aria-label="Chapter 13 words"></nav>
+      </aside>
+      <section>
+        <svg
+          style="background-image: url(13.webp)"
+          viewBox="0 0 1200 800"
+          role="img"
+          aria-label="A mountain crossing"
+        >
+          <defs>
+            <filter id="grain">
+              <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch" />
+              <feColorMatrix type="saturate" values="0" />
+              <feComposite in2="SourceGraphic" operator="in" />
+              <feBlend in2="SourceGraphic" mode="soft-light" />
+            </filter>
+          </defs>
+          <g id="stage"></g>
+          <g id="fx" class="paper"></g>
+        </svg>
+        <footer>
+          <div id="entry" aria-live="polite">Choose a word</div>
+          <div id="story">Select a Latin word to see its meaning come to life.</div>
+          <button id="again" disabled><b>↻</b> Replay</button>
+        </footer>
+      </section>
+    </main>
+    <script>
+      const words = [
+        ['civitas, civitatis f.', 'citizenship, state'],
+        ['mons, montis m.', 'mountain'],
+        ['flumen, fluminis n.', 'river'],
+        ['pietas, pietatis f.', 'sense of duty to family, gods, and state'],
+        ['scelus, sceleris n.', 'crime, sin'],
+        ['vulnus, vulneris n.', 'wound'],
+        ['opus, operis n.', 'work'],
+        ['coepi, coepisse, coeptus sum', 'to begin (has only perfect forms)'],
+        ['persuadeo, -ere, persuasi, persuasum', 'to persuade (+ dative)'],
+        ['puto, putare, putavi, putatum', 'to think'],
+        ['facilis, facile', 'easy'],
+        ['maestus, -a, -um', 'sad, sorrowful'],
+        ['iustus, -a, -um', 'right, just, fair'],
+        ['amicus, -a, -um', 'friendly'],
+        ['ferus, -a, -um', 'wild'],
+        ['saevus, -a, -um', 'fierce'],
+        ['durus, -a, -um', 'hard, tough'],
+        ['vel … vel', 'either … or'],
+        ['post', 'after (adverb, or preposition + acc.)'],
+        ['inde', 'then']
+      ];
+      const chapter = 13,
+        roles = ['man', 'girl', 'mother'],
+        initial = 'rock 675 651 1.2;tree 1091 503 1.3;box 114 657 .82',
+        notes = [
+          [
+            '[Civitas] cives defendit.',
+            'The state protects its citizens.',
+            'crowd;show shield 609 426 1.2 660'
+          ],
+          ['[Mons] altus est.', 'The mountain is high.', 'show mountain 605 211 1.3;line 628 334 628 105'],
+          [
+            '[Flumen] fluit.',
+            'The river flows.',
+            'fly wave -129 720 1520 0 4200 1;fly wave -426 720 1520 0 4200 1'
+          ],
+          [
+            'Puella matri aquam dat. Haec est [pietas].',
+            'The girl gives her mother water. This is devotion to family.',
+            'fly cup 556 601 293 -79 2200;nod 2 1550'
+          ],
+          [
+            'Pecuniam furari [scelus] est.',
+            'Stealing money is a crime.',
+            'fly coin 849 512 -542 20 2200;show cross 308 532 1 2200'
+          ],
+          ['Vir [vulnus] habet.', 'The man has a wound.', 'show drop 315 528 .28;ring 315 528 32'],
+          ['Vir [opus] facit.', 'The man works.', 'take 2 302 -121 2800;walk 0 98 0 1500 1300'],
+          ['Puella ambulare [coepit].', 'The girl began to walk.', 'walk 1 270 32 3000 710'],
+          [
+            'Mater filiae [persuadet].',
+            'The mother persuades her daughter.',
+            'say 2 Veni!;nod 1 1000;walk 1 252 59 2040 2100'
+          ],
+          [
+            '[Putat] se montem videre.',
+            'She thinks she sees a mountain.',
+            'show mountain 524 220 .87;look 1'
+          ],
+          ['Hoc opus [facile] est.', 'This job is easy.', 'fly leaf 560 591 0 -161 800 .61;wave 1'],
+          ['Puella [maesta] est.', 'The girl is sad.', 'sad 1'],
+          [
+            'Pater [iustus] est.',
+            'The father is fair.',
+            'show scales 259 223;fly coin 256 234 -76 14 1850 .55;fly coin 256 234 76 14 1850 .55'
+          ],
+          ['Vir [amicus] salutat.', 'A friendly man waves.', 'wave 0;nod 1'],
+          ['Lupus [ferus] venit.', 'A wild wolf comes.', 'fly wolf -96 717 443 0 2550'],
+          [
+            'Lupus [saevus] impetum facit.',
+            'A fierce wolf attacks.',
+            'fly wolf -96 653 498 0 1130;shake 1 980'
+          ],
+          ['Saxum [durum] est.', 'The rock is hard.', 'glow 0;fly ball 675 281 0 279 930 .75'],
+          [
+            '[Vel] saxum [vel] arbor.',
+            'Either the rock or the tree.',
+            'ring 675 648 89;ring 1088 499 135 1300'
+          ],
+          [
+            '[Post] laborem vir quiescit.',
+            'After work the man rests.',
+            'take 2 197 -120;nod 0 2130;label Zzz 255 231 3160'
+          ],
+          [
+            'Puella salutat. [Inde] abit.',
+            'The girl waves. Then she leaves.',
+            'wave 1;walk 1 817 64 2800 2530'
+          ]
+        ];
+    </script>
+    <script src="stage.js"></script>
+  </body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../../../../logo/tab-icon.svg" />
+    <link rel="stylesheet" href="scenes.css" />
+    <script defer src="../../../visited.js"></script>
+    <title>Chapter 20 Vocabulary Scene · The harbor | Qualis Artifex</title>
+  </head>
+  <body style="--count: 20">
+    <header>
+      <a href="../chapter-20.html#vocabulary">← Chapter 20</a>
+      <strong><img src="../../../../logo/emblem.svg" alt="" />Qualis Artifex</strong>
+      <a href="index.html#scene-20">All scenes</a>
+    </header>
+    <main>
+      <aside>
+        <h1>Vocabulary</h1>
+        <nav aria-label="Chapter 20 words"></nav>
+      </aside>
+      <section>
+        <svg
+          style="background-image: url(20.webp)"
+          viewBox="0 0 1200 800"
+          role="img"
+          aria-label="Sea gate at the harbor"
+        >
+          <defs>
+            <filter id="grain">
+              <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch" />
+              <feColorMatrix type="saturate" values="0" />
+              <feComposite in2="SourceGraphic" operator="in" />
+              <feBlend in2="SourceGraphic" mode="soft-light" />
+            </filter>
+          </defs>
+          <g id="stage"></g>
+          <g id="fx" class="paper"></g>
+        </svg>
+        <footer>
+          <div id="entry" aria-live="polite">Choose a word</div>
+          <div id="story">Select a Latin word to see its meaning come to life.</div>
+          <button id="again" disabled><b>↻</b> Replay</button>
+        </footer>
+      </section>
+    </main>
+    <script>
+      const words = [
+        ['classis, classis f.', 'fleet'],
+        ['consuetudo, consuetudinis f.', 'custom, habit'],
+        ['crimen, criminis n.', 'verdict, accusation'],
+        ['fluctus, -us m.', 'flood, surf, wave'],
+        ['lingua, -ae f.', 'tongue, language'],
+        ['parens, parentis m./f.', 'parent'],
+        ['pes, pedis m.', 'foot'],
+        ['porta, -ae f.', 'gate'],
+        ['soror, sororis f.', 'sister'],
+        ['tergum, -i n.', 'back, rear'],
+        ['appello, appellare, appellavi, appellatum', 'to call, address, name'],
+        ['aspicio, aspicere, aspexi, aspectum', 'to look at, behold'],
+        ['cerno, cernere, crevi, cretum', 'to discern, separate'],
+        ['misceo, miscere, miscui, mixtum', 'to mix'],
+        ['rumpo, rumpere, rupi, ruptum', 'to break, rupture'],
+        ['sono, sonare, sonavi, sonatum', 'to sound, resound'],
+        ['celer, celeris, celere', 'swift'],
+        ['extremus, -a, -um', 'farthest, extreme'],
+        ['mox', 'soon'],
+        ['tot … quot', 'as many … as']
+      ];
+      const chapter = 20,
+        roles = ['man', 'boy', 'girl'],
+        initial = 'box 153 664 1.09;cup 746 591 .69;bowls 671 584 .67;horn 1087 556 .65',
+        notes = [
+          ['[Classis] appropinquat.', 'The fleet approaches.', 'many boat 4 481 91 363 .44'],
+          ['Haec est [consuetudo] nostra.', 'This is our custom.', 'nod 0;nod 1 540;nod 2 1080'],
+          [
+            'Vir [crimen] negat.',
+            'The man denies the accusation.',
+            'say 0 Non_ego!;turn 0;show scroll 367 508'
+          ],
+          [
+            '[Fluctus] surgunt.',
+            'Waves rise.',
+            'fly wave 448 407 258 0 2700 .67;fly wave 347 435 258 0 2900 .59'
+          ],
+          ['Haec est [lingua] Latina.', 'This is the Latin language.', 'say 0 Salve!;say 1 Salve! 1370'],
+          ['[Parens] liberos vocat.', 'The parent calls the children.', 'say 0 Venite!;wave 0;turn 1'],
+          ['Puer [pedem] tollit.', 'The boy raises his foot.', 'foot;ring 523 656 31'],
+          ['[Porta] patet.', 'The gate is open.', 'ring 616 276 202;point 614 310'],
+          ['[Soror] fratrem salutat.', 'The sister greets her brother.', 'wave 2;turn 1'],
+          ['Arca post [tergum] viri est.', 'The box is behind the man\u2019s back.', 'glow 0;point 213 452'],
+          ['Puella fratrem [appellat].', 'The girl calls to her brother.', 'say 2 Marce!;turn 1;wave 1 1200'],
+          ['Puer naves [aspicit].', 'The boy looks at the ships.', 'look 1;ring 602 345 91'],
+          [
+            'Puer unam navem [cernit].',
+            'The boy spots one ship.',
+            'look 1;ring 621 339 22;show boat 671 192 .58 1250'
+          ],
+          ['Puella aquam et vinum [miscet].', 'The girl mixes water and wine.', 'pour;reach 2'],
+          ['Puer funem [rumpit].', 'The boy breaks the rope.', 'breakrope;reach 1'],
+          ['Cornu [sonat].', 'The horn sounds.', 'blow'],
+          ['Puer [celer] currit.', 'The swift boy runs.', 'walk 1 829 42 1420'],
+          [
+            'Navis [extrema] parva est.',
+            'The farthest ship is small.',
+            'many boat 3 468 113 357 .46;ring 696 329 61 1330'
+          ],
+          ['Soror [mox] veniet.', 'The sister will come soon.', 'say 1 Mox!;enter 2 422 1540'],
+          [
+            '[Tot] nummi sunt [quot] naves.',
+            'There are as many coins as ships.',
+            'many boat 3 451 138 351 .51;many coin 3 451 138 174 .88'
+          ]
+        ];
+    </script>
+    <script src="stage.js"></script>
+  </body>
+</html>

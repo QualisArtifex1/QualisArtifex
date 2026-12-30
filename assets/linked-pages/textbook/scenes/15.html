@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../../../../logo/tab-icon.svg" />
+    <link rel="stylesheet" href="scenes.css" />
+    <script defer src="../../../visited.js"></script>
+    <title>Chapter 15 Vocabulary Scene · The shrine | Qualis Artifex</title>
+  </head>
+  <body style="--count: 20">
+    <header>
+      <a href="../chapter-15.html#vocabulary">← Chapter 15</a>
+      <strong><img src="../../../../logo/emblem.svg" alt="" />Qualis Artifex</strong>
+      <a href="index.html#scene-15">All scenes</a>
+    </header>
+    <main>
+      <aside>
+        <h1>Vocabulary</h1>
+        <nav aria-label="Chapter 15 words"></nav>
+      </aside>
+      <section>
+        <svg
+          style="background-image: url(15.webp)"
+          viewBox="0 0 1200 800"
+          role="img"
+          aria-label="A family at a woodland shrine"
+        >
+          <defs>
+            <filter id="grain">
+              <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch" />
+              <feColorMatrix type="saturate" values="0" />
+              <feComposite in2="SourceGraphic" operator="in" />
+              <feBlend in2="SourceGraphic" mode="soft-light" />
+            </filter>
+          </defs>
+          <g id="stage"></g>
+          <g id="fx" class="paper"></g>
+        </svg>
+        <footer>
+          <div id="entry" aria-live="polite">Choose a word</div>
+          <div id="story">Select a Latin word to see its meaning come to life.</div>
+          <button id="again" disabled><b>↻</b> Replay</button>
+        </footer>
+      </section>
+    </main>
+    <script>
+      const words = [
+        ['mos, moris m.', 'custom, habit; (pl.) character'],
+        ['pectus, pectoris n.', 'chest'],
+        ['fides, fidei f.', 'trust, faith'],
+        ['gens, gentis f.', 'family, clan'],
+        ['labor, laboris m.', 'toil, exertion'],
+        ['appareo, apparere, apparui', 'to appear, become visible'],
+        ['prodo, prodere, prodidi, proditum', 'to publish, hand over, betray'],
+        ['oro, orare, oravi, oratum', 'to pray, beg'],
+        ['surgo, surgere, surrexi, surrectum', 'to rise'],
+        ['deduco, deducere, deduxi, deductum', 'to launch, lead away'],
+        ['licet, licere, licuit', 'it is permitted (+ dat. + inf.)'],
+        ['fugio, fugere, fugi, fugitum', 'to flee, escape'],
+        ['moveo, movere, movi, motum', 'to move'],
+        ['antiquus, -a, -um', 'ancient, former'],
+        ['pulcher, pulchra, pulchrum', 'beautiful'],
+        ['uterque, utraque, utrumque', 'each of two (“-que” is a suffix)'],
+        ['medius, -a, -um', 'middle, central'],
+        ['talis, tale', 'such'],
+        ['vero', 'in fact, truly'],
+        ['prope', 'near, next']
+      ];
+      const chapter = 15,
+        roles = ['man', 'girl', 'mother'],
+        initial = 'flower 117 564 .98;box 715 649 1;lamp 1060 565 .78',
+        notes = [
+          [
+            'Hic [mos] est.',
+            'This is the custom.',
+            'nod 0;nod 1 550;nod 2 1100;fly gift 555 593 85 -280 3000 .54'
+          ],
+          ['Cor in [pectore] est.', 'The heart is in the chest.', 'spin heart 256 456 .38;ring 256 456 48'],
+          ['Puella patri [fidem] habet.', 'The girl trusts her father.', 'turn 1;walk 1 -142 -18;reach 0'],
+          ['Tota [gens] adest.', 'The whole family is here.', 'all'],
+          ['Magnus est [labor].', 'The work takes great effort.', 'take 1 -153 -87 2700;shake 1'],
+          ['Lux [apparet].', 'A light appears.', 'dim;show star 615 237 1.67 870'],
+          [
+            'Pater arcanum [prodit].',
+            'The father reveals a secret.',
+            'fly scroll 312 535 143 65 2200;nod 1 1990'
+          ],
+          ['Puella deos [orat].', 'The girl prays to the gods.', 'look 1;reach 1;say 1 O_di!'],
+          ['Sol [surgit].', 'The sun rises.', 'fly sun 413 338 0 -246 3300;dim'],
+          [
+            'Mater filiam [deducit].',
+            'The mother leads her daughter away.',
+            'walk 2 387 15;walk 1 806 38 4300 360'
+          ],
+          [
+            'Puellae ludere [licet].',
+            'The girl is allowed to play.',
+            'nod 0;jump 1 1000;fly ball 333 690 474 15 2300'
+          ],
+          ['Puella [fugit].', 'The girl flees.', 'fly wolf -114 720 418 0 2200;walk 1 793 28 1710 850'],
+          ['Puella arcam [movet].', 'The girl moves the box.', 'walk 1 101 0;take 1 101 0 2800;reach 1'],
+          ['Templum [antiquum] est.', 'The temple is ancient.', 'ring 633 205 211;look 1'],
+          ['Flos [pulcher] est.', 'The flower is beautiful.', 'glow 0;show star 159 505 .49'],
+          ['[Uterque] parens salutat.', 'Each parent waves.', 'wave 0;wave 2 1120'],
+          [
+            'Puella [media] stat.',
+            'The girl stands in the middle.',
+            'point 505 428;line 259 713 904 713;mark 1'
+          ],
+          ['[Tale] donum cupio.', 'I want a gift like that.', 'show gift 542 289 .94;reach 1'],
+          [
+            'Templum [vero] pulchrum est.',
+            'The temple is beautiful indeed.',
+            'many star 5 445 91 140 .68;look 1'
+          ],
+          ['Puella [prope] patrem stat.', 'The girl stands near her father.', 'walk 1 -143 -32;mark 0 1990']
+        ];
+    </script>
+    <script src="stage.js"></script>
+  </body>
+</html>

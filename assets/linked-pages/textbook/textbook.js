@@ -13,10 +13,10 @@ if(menu)for(let n=1;n<=count;n++){
  if(n===current)a.setAttribute('aria-current','page');
  li.append(a);menu.append(li);
 }
-// The index and the four reviews, after the chapter numbers.
+// Textbook resources follow the chapter numbers.
 if(menu){
  const here=location.pathname.split('/').pop();
- [['topics.html','Index of Topics'],['review-1.html','Review I · Ch 1–5'],['review-2.html','Review II · Ch 6–10'],['review-3.html','Review III · Ch 11–15'],['review-4.html','Review IV · Ch 16–20'],['build-review.html','Build a Review']].forEach(([h,t],i)=>{
+ [['scenes/index.html','Vocabulary Scenes'],['topics.html','Index of Topics'],['review-1.html','Review I · Ch 1–5'],['review-2.html','Review II · Ch 6–10'],['review-3.html','Review III · Ch 11–15'],['review-4.html','Review IV · Ch 16–20'],['build-review.html','Build a Review']].forEach(([h,t],i)=>{
   const li=document.createElement('li'),a=document.createElement('a');
   li.className='menu-extra'+(i===0?' first':'');a.href=h;a.textContent=t;
   if(h===here)a.setAttribute('aria-current','page');

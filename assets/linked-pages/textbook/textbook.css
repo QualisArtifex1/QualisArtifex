@@ -25,9 +25,10 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 .tb-brand{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;line-height:1}
 .tb-brand .qa-brand{font-size:clamp(20px,2.3vw,28px)}
 .tb-brand small{font:12px Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#e6c995;margin-top:4px}
-.tb-right{display:flex;gap:8px}
+.tb-right{display:flex;gap:8px;position:relative}
 .contents-btn{display:none}
 .chapters{position:relative}
+.tb-right .chapters{position:static}
 .chapters nav{position:absolute;right:0;top:calc(100% + 8px);width:min(300px,86vw);padding:12px;border:1px solid #8f5e26;border-radius:4px;
  background:var(--paper);box-shadow:0 12px 30px #000a}
 .chapters ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
@@ -640,3 +641,23 @@ button.annotate-btn{cursor:pointer;margin-top:14px}
 .sentence-picker footer a[aria-disabled]{opacity:.55}
 .sentence-picker [role=status]:not(:empty){padding:8px 16px;color:#8a2816}
 @media(max-width:520px){.sentence-picker header,.sentence-picker footer{padding:12px}.picker-list>div{padding:0 8px;gap:6px}.picker-list a{font-size:17px;gap:4px}.sentence-picker footer{font-size:14px;gap:6px}}
+
+/* Keep the vocabulary list available without loading the interactive scene. */
+.page .scene-link {
+ display:flex; align-items:center; gap:clamp(12px,2vw,22px); margin:1em 0;
+ border:1px solid var(--rule); border-radius:5px; overflow:hidden;
+ background:#fff8e6; text-decoration:none; color:var(--leather); text-align:left;
+}
+.scene-link img {width:clamp(100px,24%,158px);height:auto;align-self:stretch;object-fit:cover}
+.scene-link strong {font:700 clamp(19px,2.1vw,25px)/1.12 Artifex,Georgia,serif;display:block}
+.scene-link span {padding:10px 0;font:16px/1.35 Georgia,serif}
+.scene-link small {display:block;margin-top:5px;color:var(--muted);font-size:15px}
+.scene-link::after {content:"→";margin-left:auto;padding-right:14px;font-size:24px}
+.page .scene-link:hover,.page .scene-link:focus-visible {border-color:var(--leather);background:#fff3cd}
+.chapters nav {max-height:calc(100dvh - 100px);overflow-y:auto}
+@media(max-width:520px){
+ .scene-link::after {display:none}
+ .scene-link span {padding-right:8px}
+ .scene-link small {font-size:14px}
+}
+@media print { .page .scene-link {display:none} }
