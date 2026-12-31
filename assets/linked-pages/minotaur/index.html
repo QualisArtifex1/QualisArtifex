@@ -1,0 +1,608 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Minotaur • The Athenian Tribute</title>
+<style>
+@font-face{font-family:v;src:url(vt323.woff2)}
+@font-face{font-family:p;src:url(press-start-2p.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:black;color:#37ff39;font:clamp(22px,2.9vw,28px)/1.06 v,monospace;text-shadow:0 0 6px #15fe183b}
+body:after{content:'';position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#0002 2px 3px)}
+main{max-width:840px;margin:auto;padding:clamp(14px,3vh,32px) 16px}
+h1,h2{display:flex;align-items:center;gap:16px;font:clamp(23px,5.7vw,51px) p;text-align:center;margin:0 0 18px}
+h1:before,h1:after,h2:before,h2:after{content:'';flex:1;background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 9px);height:18px;border-block:3px solid;padding:3px 0;background-clip:content-box}
+h2{font:normal 1.13em v;text-transform:uppercase;margin:12px 0;letter-spacing:2px}
+h2:before,h2:after{height:0;padding:0;border:1px solid}
+figure{margin:0;aspect-ratio:3.12;background-size:100% auto;background-repeat:no-repeat;filter:drop-shadow(0 0 3px #12ff112d)}
+p{margin:.45em 0;color:#99ff94}
+button{color:inherit;background:black;font:inherit;text-align:left;cursor:pointer;border:0;padding:6px 8px;display:flex;gap:12px;width:100%;align-items:baseline}
+button:hover,button:focus-visible{background:#38ff36;color:#000;outline:none}
+nav{border:3px solid;border-radius:9px;padding:5px;margin:18px 0 10px}
+nav button+button{border-top:1px dashed #21852a}
+aside,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#5cde60;font-size:.83em;text-transform:uppercase}
+aside{border-bottom:2px solid;padding-bottom:6px}
+footer button{width:auto;padding:3px}
+@media(max-width:540px){main{padding:16px 12px}h2{font-size:1em}button{padding:8px 4px;gap:8px}figure{margin:0 -6px}}
+#medicine button{border:2px solid #74ff76;background:#103711;color:#b4ffad;justify-content:center;margin-top:12px}
+#medicine button:hover,#medicine button:focus-visible{color:black;background:#74ff76}
+#medicine{font-size:.94em}
+#tools{display:flex;align-items:baseline;gap:8px 20px;flex-wrap:wrap;font-size:.92em}
+#tools button,summary{width:auto;cursor:pointer;text-decoration:underline;padding:6px 0}
+details[open]{color:#a3ffa4}
+#award{border:5px double #61ff58;margin:12px 0;padding:12px 6px;text-align:center;background:#031706;color:#89ff85}
+#award strong{font:clamp(13px,3.5vw,22px)/1.5 p;display:block;margin:6px 0;color:#4eff40}
+#award small{letter-spacing:2px}
+#award:not([hidden]){animation:reveal .55s ease-out}
+@keyframes reveal{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){#award{animation:none!important}}
+</style>
+<main><h1>MINOTAUR</h1><div id="award" role="status" hidden></div><figure role=img></figure><section aria-live=polite></section><div id="medicine"></div><div id="tools"></div><nav></nav><footer></footer></main>
+<script>
+const art=['cage.png','maze.png','bull.png','dark.png']
+const pictures=['The descending cage','Three stone arches','The carved map','The archer above the shaft','The Minotaur and his key','Bones and a broken sword','A ship beyond the sea gate','Two captives in the torchlight','The falling gate','The underground river']
+const panels=[["count","Myrto, young Greek woman, giving a coil of cord to a man beside shattered cage planks"],
+["drop","Athenian man sliding down vertical rope, arrow striking rope above him"],
+["steal","Athenian grabs sword from guard’s belt at edge of shaft, arrow sticking out of his thigh"],
+["pit","shrouded body on stone floor at feet of departing captives, three dark arches"],
+["shout","furious huge Minotaur ramming a wooden cage, splinters flying"],
+["graze","Athenian parrying bull horns with sword, horn grazes his shoulder"],
+["crowd","Myrto, young Greek woman, kneeling beside brother with wounded calf"],
+["help","close view Myrto whispering secret in man’s ear, bandaged boy behind"],
+["man","ambush from behind, Greek man holds other man in chokehold"],
+["fight","fallen man by stone wall, another man stooping to pick up sword"],
+["strangled","lone fleeing man leaving motionless victim behind as bull shadow approaches"],
+["flee","Greek man clutching mouth running from pursuer, two teeth flying"],
+["black","hand feeling broken torch bracket over black chasm, water below"],
+["river","dead man slumped against barred drain, ocean beyond iron bars"],
+["drown","underwater silhouette of drowning man tunic snagged on bolt of iron grate, bubbles"],
+["alone","fisherman reaching down from small ancient fishing boat to rescue swimmer at dawn"],
+["safe","Athenian crouching on lip of open pit looking down at spikes and sword"],
+["spikes","Athenian climbs stone wall out of spike pit, wounded upper arm, sword in belt"],
+["breakfast","giant bull snout pressed against cage bars, trapped terrified man inside"],
+["lure","enormous minotaur kneeling trapped inside iron cage, key hanging through bars"],
+["hand","close up bleeding bandaged hand gripping large key with three fingers, cage bars behind"],
+["stolen","sword tip snapping key necklace through cage bars, flying key"],
+["beast","huge seated minotaur seen from behind picking teeth, turns his bull head over shoulder"],
+["bronze","sword blade crumpling against bronze ribs of standing minotaur"],
+["gored","minotaur throws man up with horns, sandals scattered underneath"],
+["kill","fallen decapitated Minotaur with severed bull head beside a bronze key, Greek sword"],
+["son","sorrowful minotaur gently offering key on chain to human, facing each other"],
+["betray","minotaur grabbing shoulder of fleeing man holding key"],
+["palace","giant horned Minotaur sitting among Greek passengers on ancient sailing ship at sunrise"],
+["gate","close-up human hand holding ornate key toward small keyhole in cracked stone wall, sliver of sunlight"],
+["home","Greek survivors gathered before the sea at dawn as a man calls roll, ship behind"],
+["signal","Greek woman leading group on hands and knees through low secret tunnel above bull"],
+["lost","lone man blocking charging minotaur while others flee through open gate"],
+["blood","wounded man collapsed against stone wall clutching two wounds, pool of blood"],
+["duel","Greek man with sword, attacker collapsing onto his blade"],
+["descent","rope tied to broken torch bracket, Greek man descending ledge to underground river"]]
+panels.push(['split','Cracked pillar'],['well','A bucket over a well'],['dolphin','A dolphin mosaic'],['fallen','The fallen column'],['stairs','Painted fish above a stairwell'],['sandals','Discarded sandals'],['soot','Three soot-stained arches'],['fountain','A bull’s head fountain'],['columns','Chain among columns'],['plaster','Waves painted on plaster'],['print','A bloody handprint'],['mirror','A bronze mirror'])
+panels.push(['rail','Sophastes points out a distant headland while you lean over the rail'],['supper','Four Athenians sharing supper on deck'],['dice','Myrto catches her brother hiding a die'],['bread','Kleon breaks a loaf in two'],['landfall','Sophastes and a friend watching Crete appear at dawn'],['mercy','Kleon offers his sword hilt first'])
+panels.push(['catchBelt','You catch Sophastes around the waist'],['remind','Sophastes turns toward you at the bars'],['sit','Myrto and you sit with Sophastes'],['winch','The winch keeps turning above the shaft'],['torch','Sophastes holds a torch by the three arches'],['kiln','Sophastes and his father embrace outside the pottery'])
+panels.push(['reflection','A well reflected in the bronze'],['knot','A band of cloth tied to two sandals'],['ledge','Three lost Athenians on a ledge in the well'],['haul','The captives pull one another to safety'],['gather','The Athenians gather by the torchlight'],['fourteen','The ship returns to Athens with all fourteen captives'])
+const sheets=['scenes0.png','scenes1.png','scenes2.png','scenes3.png','scenes4.png','scenes5.png','scenes6.png','scenes7.png','scenes8.png','scenes9.png','scenes10.png']
+const initial=Object.freeze({at:'start',w:0})
+function restart(){
+  try{localStorage.removeItem('minotaur_v1')}catch{}
+  return {...initial}
+}
+// Exits are in clockwise order. The last door you used is now behind you.
+const rooms={
+ split:['The split pillar','A crack runs right through the pillar. You can put your hand in up to the wrist. There’s a scrap of somebody’s sleeve caught in there.',
+ [['well','Follow the creak of a rope'],['fallen','Climb the slope of loose stones'],['cross','Take the passage with the deep scratches'],['print','Follow the trail of red smudges']]],
+ well:['The well','You lean over the rim. Far below, a little circle of light trembles on the water. The bucket swings against your cheek. Who’s pulling the rope?',
+ [['split','Step over the broken marble'],['dolphin','Follow the blue tiles'],['fountain','Go toward the running water']]],
+ dolphin:['The mosaic','A dolphin leaps over a row of waves. Back home the fishmonger has one just like it on his floor. For a moment you can smell his shop.',
+ [['well','Walk toward the creaking noise'],['stairs','Follow the painted fish'],['mirror','Go toward a glint of daylight']]],
+ fallen:['The fallen column','Something’s crawled through the gap under the column. Two clean tracks run through the dust, about as far apart as your elbows.',
+ [['split','Scramble over the rubble'],['stairs','Crawl under the column toward the fish tiles'],['columns','Squeeze past the base toward the iron rattle']]],
+ stairs:['The fish stairs','You count the steps to keep your bearings. At twenty you hear someone whisper “twenty” below you. At the landing, a school of painted fish swims up the wall.',
+ [['dolphin','Climb toward the blue tiles'],['plaster','Follow the band of waves'],['fallen','Duck into the gap under the marble']]],
+ sandals:['The sandals','You round the corner and tread on a sandal. There are dozens here. Someone took the trouble to put them in pairs.|Under the smallest pair you find a bit of advice scratched into the floor. “When he lowers his head, go for the neck.”',
+ [['columns','Pick your way back past the shoes']]],
+ soot:['The smoke stains','Three arches, just like the ones by the cage. You almost call out to the others. Then you notice the black streaks across the ceiling. Those weren’t there before.',
+ [['cross','Follow the gouges in the stone'],['print','Take the passage streaked with red'],['well','Go toward the hollow knocking sound']]],
+ fountain:['The fountain','Water spills out of a stone bull’s mouth. You drink from your cupped hands. There’s a sound like somebody drinking on the other side of the wall.',
+ [['well','Follow the channel in the floor'],['columns','Go toward the clink of metal'],['print','Follow a row of bloody fingerprints']]],
+ columns:['The colonnade','You pass a dozen columns before you realize you can still see the first one. The passage bends in a tight horseshoe. A chain hangs down through a hole in the ceiling.',
+ [['fallen','Head for the heap of marble'],['sandals','Follow the little bare footprints'],['cross','Take the passage that smells of meat'],['fountain','Go toward the splashing water']]],
+ plaster:['The painted waves','There’s a patch of sunlight on the plaster. You stand in it with your eyes closed until you hear a gull on the other side of the wall.',
+ [['stairs','Go back along the painted waves']]],
+ print:['The handprint','Somebody steadied a bloody hand against this wall. The fingers point toward a narrow recess where the torchlight picks out a tangle of fine lines.',
+ [['fountain','Walk toward the sound of pouring water'],['soot','Take the smoke-blackened passage'],['split','Follow the seam of cracked marble']]],
+ mirror:['The bronze mirror','A man steps into your path. You both flinch.|It takes you an embarrassingly long time to recognize your own face. In the bronze you can just make out the words cut backwards above your head. “Follow the fish to the sea.”',
+ [['dolphin','Turn around and follow your own tracks']]],
+ cross:['The horn marks','Two grooves run along the wall, far too high for you to reach. At the end of the passage they turn sharply into a low doorway.',
+ [['columns','Follow the row of pillars'],['soot','Walk toward the smell of smoke'],['split','Take the passage with the cracked floor']]]
+}
+rooms.well[2].push(['soot','Follow the smell of smoke'])
+const guide='From the handprint, look for cracked marble. At the split pillar, cross the rubble. Crawl under the fallen column. On the fish stairs, follow the waves. The lock is under the third wave.'
+function junction(s,c,page){
+ const {at,from,key,map,slain}=s
+ const [title,description,ports]=rooms[at]
+ const back=ports.findIndex(([id])=>id===from)
+ const order=ports.slice(back+1).concat(ports.slice(0,back+1))
+ const labels=back<0?[]:[[],[''],['Ahead','Back'],['Left','Right','Back'],['Left','Ahead','Right','Back']][ports.length]
+ const actions=order.map(([id,text],i)=>c((labels[i]?labels[i]+' — ':'')+text,id))
+ let story=description
+ if(s.tracks?.[at]>1)story=({
+ split:'You recognize the bit of sleeve. You’ve come round to the cracked pillar again.',
+ well:'The bucket knocks twice against the rim. You were sure you’d left that sound behind.',
+ dolphin:'The fishmonger’s dolphin. Even the broken tile in its eye is the same.',
+ fallen:'Your own tracks crisscross the dust by the fallen column.',
+ stairs:'You’re back on the landing. One of the fish has a chipped tail. You remember it now.',
+ sandals:'The little sandals are still there. You step around them this time.',
+ soot:'For a moment you think you’ve made it back to the cage. Then you see the soot.',
+ fountain:'You hear the water before you see the stone bull. Your throat’s dry again already.',
+ columns:'You’ve come out among the columns again. The chain swings a little as you go by.',
+ print:'The blood on the wall has dried brown at the edges. The carving is still there.',
+ mirror:'You give your reflection a nod this time.',
+ cross:'There are the twin grooves again. They disappear through the low doorway.'
+ })[at]||story
+ if(s.friend&&s.sophAlive&&!s.reunited){
+   if(at==='sandals'&&!s.knot){
+     story+='|One pair is tied together with a strip of fresh linen.'
+     actions.push(c('Turn over the tied sandals','knot',{knot:true}))
+   }
+   if(at==='mirror'&&!s.reflection){
+     story+='|There’s a patch of green on the bronze where your shoulder ought to be.'
+     actions.push(c('Hold your torch above the tarnished patch','reflection',{reflection:true}))
+   }
+   if(at==='well'&&s.knot&&s.reflection){
+     story+='|The bucket knocks against the stone. Twice, then once.'
+     actions.push(c('Knock twice, pause, then knock once','ledge'))
+   }
+ }
+ if(at==='cross'){
+   if(!key)actions.push(c('Slip through the low doorway','beast'))
+   else story+=slain?' The headless body lies just beyond the door.':' He’ll be looking for his key. You keep clear of the doorway.'
+ }
+ if(at==='columns'&&!key)actions.push(c('Trace the chain to the next room','chain'))
+ if(at==='print'&&!map)actions.push(c('Study the lines in the recess','tablet'))
+ if(at==='stairs')actions.push(c('Feel your way down the unlit steps','black'))
+ if(at==='plaster'){
+   if(map&&key)actions.push(c('Scrape the plaster off the third wave','gate'))
+   else if(map)story+='|You find the lock under the third wave. You still need the key around the bull’s neck.'
+   else story+='|You search for a handle until your nails hurt. If there’s a door here, you’ll need to find out how the mason hid it.'
+ }
+ if(!s.walked&&!s.marks)story+='|You take a burnt stick from a torch. You could mark a passage with it.'
+ if(s.marks?.[at])story+='|Your charcoal cross is beside the passage marked × below.'
+ for(const choice of actions)if(s.marks?.[at]===choice[1])choice[0]='× '+choice[0]
+ if(!slain){
+ const danger=Math.max((s.steps||0)-20,Math.max(0,...Object.values(s.tracks||{}))-2)
+ if(danger>=5)story+='|Hot breath stirs the hair on your neck. He knows where you’ll turn before you do.'
+ else if(danger>=3)story+='|You stop. A hoof scuffs the floor just around the corner.'
+ else if(danger>=1)story+='|Far behind you, something heavy has picked up your pace.'
+ }
+ return page(1,title,story,...actions)
+}
+
+function scene(s){
+const {at,role,w,sword,map,key,friend,kit,cord,trap}=s
+const warrior=role==='Warrior'
+const c=(label,to,effect={})=>[label,to,effect]
+const page=(pic,title,story,...choices)=>({pic,title,story,choices:choices.filter(Boolean)})
+const dead=(title,story)=>page(5,title,story)
+if(rooms[at])return junction(s,c,page)
+const maze=c('Follow the passage beyond the bend',({safe:'print',spikes:'print',chain:'columns',hand:'columns',stolen:'columns',kill:'cross',betray:'cross',duel:'soot',fight:'soot',flee:'soot',graze:'well',help:'split'})[at]||'split')
+const pit=c('Step off the cage','pit')
+const climb=c('Climb the rope toward the light','climb')
+const brace=c('Stay in the cage and brace for the landing','count',{cord:true})
+const river=c('Climb down to the river','river')
+switch(at){
+case 'knot':return page(1,'The missing pair','You know those sandals. Kleon kept taking them off at supper to rub his heels. Cut into the soles are two short strokes, a gap, then one more.|Someone has scratched a little dolphin beside them. Its tail curls around a circle of polished bronze.',c('Remember the marks and retrace your steps','columns'))
+case 'reflection':return page(1,'Behind the silvering','You lift the torch. There’s a drawing under the tarnish. A well, a bucket and a ledge halfway down the shaft. Three little figures stand on it.|Underneath, someone has scratched a pair of sandals.'+(s.knot?' The cuts in the soles must be a signal.':''),c('Go back to the dolphin','dolphin'))
+case 'ledge':return page(1,'An answer from below','Two knocks. A pause. One more.|“For the love of the gods,” says Kleon, “stop hitting the bucket and get us out of here.”|He’s on a ledge with two girls from the ship. The bucket rope falls a few feet short.'+(cord?' The cord from the cage ought to reach.':' You think of the cord you could have used to extend it.'),
+cord&&c('Tie your cord to the bucket rope','haul',{cord:false}),c('Back away from the well','well'))
+case 'haul':return page(1,'One at a time','The first girl is so light you almost pull her over your head. She turns straight around to help with her sister. It takes all three of you to get Kleon up.|He sits on the rim rubbing his bare feet. “Did anybody happen to see a pair of sandals?”',c('Take them to Sophastes’ torch','gather'))
+case 'gather':return page(1,'The head count','Sophastes points to each of you in turn. He counts thirteen, gets worried, then remembers to count himself.|“Right,” he says. “Nobody wanders off again.”|You leave them with the torch. Kleon walks you back to the well before you go on alone.',c('Return to the search for a way out','well',{reunited:true}))
+case 'fourteen':return page(6,'All hands home',
+(s.escape==='palace'?'Myrto sings the queen’s song. Asterion takes you up the palace stairs and all the way down to the harbor. He sits in the stern, his horns tangled in the rigging.':s.escape==='signal'?'Myrto leads you through the laundry passage. Kleon carries Niko the last few yards to the boat.':'With the bull dead, you lead the others through the painted wall and down to the beach.')+
+'|At the docks in Athens, the clerk unrolls the same list your mother made you read twice. He calls the first name. Somebody answers. By the seventh, the families are calling the names out with him.|Sophastes is last. His father answers for him. He’s got both arms around his son and he won’t let go.')
+case 'start':return page(4,'The Athenian Tribute',
+'Your mother makes you read the list twice. There’s another family in Athens with your name, she says. Then she sees your father’s name beside it.|Every nine years, King Minos demands fourteen young Athenians in return for peace. Tomorrow you and thirteen others sail for Crete. Beneath his palace lies the Labyrinth, where the Minotaur feeds on the people Athens sends him.|At the docks, an old sailor pulls you aside. “I used to bring the masons their supper. There’s a gate down there that opens onto the beach. Find it, and I’ll get you home.”',
+c('Warrior — fight unarmed and dodge traps','rail',{role:'Warrior'}),c('Medic — one dressing for yourself or someone else','rail',{role:'Medic',kit:true}))
+case 'rail':return page(0,'Off the coast of Attica',
+'You’ve been sick over the side three times before somebody thinks to hold your belt.|“See that little white temple? Keep your eyes on it. My father taught me that.”|His name’s Sophastes. He stays with you until the temple disappears. Then he leans over the rail and loses his breakfast too.',
+c('Grab his belt. “Some sailor you are.”','supper',{teased:true}),c('Hold him steady and tell him about the sea gate','supper',{confided:true}))
+case 'supper':return page(0,'Supper on deck',
+(s.confided?'Sophastes saves you a place beside him. “I told them about the boat,” he whispers. “Just these three. I thought we could use the help.”':'“My father’s a potter,” Sophastes admits over supper. “He gets sick on the ferry.”')+
+'|Across the deck, Myrto’s little brother Niko is coaxing her into one last game of dice. She says he owes her a house, two goats and half of Athens.|Kleon, the baker with the split lip, catches your eye. He’s been saving a loaf under his cloak.',
+c('Sit down between Myrto and Niko','dice'),c('Go halves with Kleon','bread'))
+case 'dice':return page(0,'Half of Athens',
+'You’ve just lost your sandals when Myrto says, “Niko. Other hand.”|He opens it. There’s a third die in his palm.|“How do you always know?” he asks her. “You’re my brother. You’ve been making that stupid face since you were three.”|He hands back your sandals and offers a spare lace. “Best of three when we get home?”',
+c('“You’re on.” Take his spare sandal lace as a stake.','landfall',{dice:true,lace:true}),c('Let him keep the lace. Ask Myrto how she knows Crete.','landfall',{dice:true,laundry:true}))
+case 'bread':return page(0,'The heel of the loaf',
+'Kleon gives you the bigger piece. A row of small dents runs around the crust.|“My daughter does that with her thumb. She’s four. If I let her, she’d put her mark on every loaf in the shop.”|He picks at the crust. “I told her I’d be back before she lost that loose tooth. What the hell was I supposed to tell her?”',
+c('“What’s her name?”','landfall',{baker:true}),c('Tell him what your mother did when she saw the list.','landfall',{baker:true,mother:true}))
+case 'landfall':return page(0,'Land at dawn',
+(s.baker?(s.mother?'Kleon listens until the watch changes. Before he goes he says, “Thaleia. That’s my little girl.”':'“Thaleia.” By the time you fall asleep you know which songs she likes and exactly how she takes her bread.'):(s.laundry?'Myrto spent a summer washing linen in the palace. “I can still find my way to the laundry with my eyes shut,” she says. “Below that, I don’t know.”':'Niko makes you shake on it. Myrto insists on checking both his hands first.'))+
+'|At dawn Sophastes nudges you awake. Crete fills the horizon.|“If you see my father before I do, tell him I’m sorry about the kiln. He thinks the wind blew the door open. I left it unlatched.”',
+c('“I’ll tell him.”','cage',{promise:true}),c('“You can tell him yourself. Stay close to me.”','cage',{stay:true}))
+case 'cage':return page(0,'Beneath the palace',
+'The guards pack all fourteen of you into a wooden cage. The floor jerks beneath your feet as they lower you into the shaft.|'+
+(s.stay?'Sophastes is close enough that you can feel his hand trembling on your belt. Then he lets go.':'Through the crush of shoulders you see Sophastes testing a loose bar on the far side of the cage.')+
+'|“I can’t let it eat me,” he says. He gets one leg through the gap.',
+s.stay&&c('Catch him by the belt, the way he caught you on the ship.','catchBelt',{sophAlive:true}),
+s.confided&&c('“Sophastes! Where did I tell you the boat would be?”','remind',{sophAlive:true}),
+c('Call Myrto over. Stay with him all the way down.','sit',{sophAlive:true}),
+c('Shout to the guards to stop the winch.','winch',{sophAlive:false}))
+case 'catchBelt':return page(0,'Hold on',
+'Your fingers catch in his belt. He comes back hard against your chest, and the two of you go down in a heap.|“You can let go now,” he says after a while.|You loosen your grip. He takes your hand and puts it back.',
+c('Ask Myrto to sit with him while you climb.','climb'),brace)
+case 'remind':return page(0,'The little white temple',
+'“Where’s the boat, Sophastes?”|“On the beach,” he says at last. “By the gate.”|You ask him to look at you the way he told you to look at the temple. He gets his leg back inside. By the time Myrto reaches you, he’s telling her how to find the sailor.',
+c('Leave him with Myrto and climb the rope.','climb'),brace)
+case 'sit':return page(0,'On the floorboards',
+'Myrto gets between Sophastes and the gap. You make room on the floor and sit down with him.|“What do you make in that kiln?” she asks.|“Oil jars, mostly.” He wipes his face on his sleeve. “My father won’t let me do the handles yet.”|She asks him how you put a handle on a jar. He’s still explaining when the cage hits bottom.',
+c('Help him up. Take the cord Myrto pulls from the broken floor.','pit',{cord:true}))
+case 'winch':return page(0,'Six turns',
+'You look up and shout until your throat hurts. A guard leans over the rim. “What?”|When you turn back, Myrto’s arm is through the gap, reaching for him. The winch turns six times before you hear him hit.|The guard goes back to work.',
+climb,brace)
+case 'count':return page(0,'Hold fast',
+'“Hold on to something!”|Everybody grabs for the bars just before the cage hits. One of the floorboards splits down the middle.|Myrto works a length of cord free from the splintered wood. “Here. You seem to think we’re getting out.”',pit)
+case 'climb':return page(3,'The wager',
+'Halfway up, you realize what the guards are arguing about. They’re betting on you. By the time you reach the lip, one of them has drawn a bow. Another leans over to watch, his sword hanging loose in its sheath.|“A silver piece says he misses.”',
+c('Dodge the arrow and drop back onto the cage','drop'),c('Take the hit and grab the sword','steal',{w:1,sword:true}))
+case 'drop':return page(0,'The fall','The arrow shaves a curl from the rope. You slide the last few yards and land hard on the roof of the cage. Both palms are raw.|Somebody up there wants his silver. The cage jolts to a stop at the bottom.',pit)
+case 'steal':return page(3,'A fair exchange','The arrow goes through your thigh. You wrench the sword free and fall onto the cage roof. You can hear somebody laughing. You’re still trying to work out who it is when you feel it in your own throat.|The cage hits bottom. You try to stand. The shaft of the arrow catches on a bar, and for a moment the whole world goes white.',pit)
+case 'pit':return page(1,'The landing',
+(s.sophAlive?'Sophastes takes a torch off the wall and holds it up. Three arches lead away from the cage.|“I’ll keep a light here,” he says. “I’ll gather the others. Come back for us, will you?”':
+'The cage door swings open. Sophastes lies at the foot of three arches. You kneel beside him and cover his face with the hem of his tunic.|'+(s.promise?'You try to remember his exact words about the kiln. You didn’t think you’d actually have to tell his father.':'Your hand goes to the spot on your belt where he held on.'))+'|Myrto calls for Niko down the left passage. Most of the others follow her. Kleon waits until they’re gone, then takes the middle arch. To the right, a torch burns in what looks like a dead end.',
+c('Go left after Myrto and Niko','crowd'),c('Follow Kleon down the middle passage','man'),c('Investigate the dead end','print'),c('Shout up the shaft for help','shout'))
+case 'shout':return page(4,'An answer','There’s no answer from above. You hear your own voice echo three times down the passage. The fourth time, it’s too deep to be yours.|The bull bursts through the middle arch. A horn catches the edge of the cage and tears a bar clean out.',
+sword&&c('Turn the horns aside with your sword','graze',{w:w+1}),c('Run for the nearest arch','gored'))
+case 'graze':return page(1,'First blood','You catch one horn on the flat of your sword. The other tears into your shoulder. You crawl through a gap too narrow for his skull.',maze)
+case 'crowd':return page(7,'A trail of blood',
+'You find Myrto behind a pillar, pressing a wad of cloth against a deep cut in Niko’s calf. Blood runs between her fingers.|'+
+(s.dice?'“We’re still playing,” he says when he sees you. “Best of three.” He tries to grin. There’s that stupid face again.':'“Go on,” Niko tells her. “You can come back for me.” Myrto doesn’t even look up.')+
+'|You can follow the drops all the way back to the cage. So can the bull.',
+s.lace&&c('Tie the pad in place with Niko’s sandal lace','help',{lace:false,friend:true}),
+kit&&c('Use your only dressing on Niko','help',{kit:false,friend:true}),cord&&c('Bind his leg with the cord','help',{cord:false,friend:true}),c('Leave them and follow the draft','well',{leftBehind:true}),c('Go on alone toward the torchlit arches','soot',{leftBehind:true}))
+case 'help':return page(7,'A name',
+'“Hold still,” Myrto tells him. “You’re going to owe me the other half of Athens.” The bleeding slows. Niko lets his head rest against her knee.|'+
+(s.laundry?'“There’s something I didn’t tell you about the laundry,” she says.':'“I used to wash linen in the palace,” she tells you.')+
+' “At night the queen would sit by the grating and sing to him. Once I heard him try to sing it back.”|“She called him Asterion.”'+(s.sophAlive?'|Niko tugs your sleeve. “Kleon went looking for the sisters. I saw his sandals past the pillars. He never came back.”':'')+'',
+c('Promise to meet them at the cage. Follow the draft.','well'),c('Agree to meet at the cage. Take the bend.','split'))
+case 'man':return page(7,'The decoy','Kleon lets you pass, then slips his arm around your throat and pulls you off your feet.|“I just need it to stop and feed,” he whispers. “Ten minutes. That’s all I need.”|'+(s.baker?'His sleeve still smells of bread.':'You can hear his teeth chattering against your ear.'),
+s.baker&&c('Get one word out. “Thaleia.”','mercy',{spared:true,sword:true,spareBlade:!!sword}),(warrior||sword)&&c('Break his hold and strike',sword?'duel':'fight',{sword:true,kleonDead:true}),c('Drive your thumb into his split lip and flee','flee',{w:w+1}),c('Try to reason with him','strangled'))
+case 'mercy':return page(7,'The baker',
+'Kleon lets go. You both end up on the floor, you coughing and him trying to say something.|He pulls a short sword from under his tunic. You scramble back. Then he turns it around and holds the hilt out to you.|“Take it. Please.”'+(s.spareBlade?' You keep your own blade and leave his on the stones.':' You take it before he can change his mind.'),
+c('Send him back to the others. Go on alone.','soot'))
+case 'duel':return page(5,'At sword’s point','He falls on your blade. You have to put a foot on his chest to pull it free. Behind you, something sniffs. You can feel its breath on the back of your neck.',maze)
+case 'fight':return page(5,'The hidden blade','You throw him against the wall. The crack is small, like a knuckle popping. A short sword slides out from under his tunic. You pick it up. Kleon’s eyes are still open.',maze)
+case 'strangled':return dead('Ten minutes','He gets his ten minutes. The Minotaur finds him eleven minutes later.')
+case 'flee':return page(1,'Loose teeth','His fist catches you in the mouth as you twist away. You spit out two teeth. He’s running the other way when you hear hooves behind you.',maze)
+case 'black':return page(9,'The blind passage','You feel a draft around your ankles and get down on your knees. Good thing, too. Another step and you’d have gone right over the edge. There’s a broken torch bracket just within reach.|You drop a pebble. Two heartbeats later you hear it splash.',
+c('Lower yourself over the edge','river',{w:w+1}),cord&&c('Tie the cord to the bracket and climb down','descent',{cord:false}),c('Follow the wall uphill','stairs'))
+case 'descent':return page(9,'The way down','You give the cord a good hard tug. The bracket holds. Halfway down you feel the fibers start to give, but by then your feet are in the water.',c('Wade downstream','river'))
+case 'river':return page(9,'The drain','There’s a man slumped against the grate. You have to pry his fingers off the bars to get a look outside.|That’s the sea out there.|One bar has worked loose at the base. You could lever it out with a blade. You reckon you could just about get your head through.',
+sword&&c('Break the sword to pry the bar free','alone',{sword:false}),c('Dive under the grate','drown'),c('Climb the wet steps beside the well','well'))
+case 'drown':return dead('Low tide','You feel along the bottom for a gap, but the bars go right into the rock. You kick for the surface. A bolt catches the back of your tunic. Twice a day the sea withdraws far enough to leave your face in the sun.')
+case 'alone':return page(6,'The sole survivor','You scrape through sideways, leaving a strip of scalp on the bronze. At dawn the old sailor hauls you aboard by the scruff of your neck. “I said the beach,” he tells you.|In Athens they give you a wreath.'+(s.sophAlive?' Sophastes’ father asks where you last saw his son. You tell him about the torch. He wants to know how long it would have burned.':s.promise?' Sophastes’ father waits for the crowd to go. You’ve rehearsed the part about the kiln all the way home. You still don’t know how to start.':' For the rest of your life, strangers ask what the monster looked like. You tell each of them something different.'))
+case 'hunted':return dead('Once too often','You turn the corner and run straight into him. He’s been standing there, waiting for you to come around again.|You duck under his arm. For half a step you think you’ve made it. Then he takes you by the back of the neck.')
+case 'tablet':return page(2,'The mason’s warning','Someone’s scratched a map into the wall. You trace the route from the bloody handprint to a hidden door by the sea, then copy it in charcoal on a strip of your tunic. Below the map, you make out three lines of Greek.|THE BULL WEARS THE KEY. HIS RIBS ARE BRONZE. CUT AT THE NECK.|The slab beneath your heels tips forward.',
+warrior&&c('Spring clear of the pit','safe',{map:true}),c('Fall toward the sword among the spikes','spikes',{map:true,w:w+1,sword:true}))
+case 'safe':return page(2,'The lip of the pit','You throw yourself sideways. The slab swings back up and would have taken your fingers off if you’d been a moment slower. When you look down into the pit, you see a sword among the spikes, just beyond a dead man’s reach.',
+!sword&&c('Risk the spikes for the sword','spikes',{sword:true,w:w+1}),maze)
+case 'spikes':return page(2,'The price of iron','You land with one arm pinned on a spike. To lift yourself off it you have to stand on the dead man’s chest. You feel a rib give under your heel.|You climb out with a sword tucked in your belt.',maze)
+case 'chain':return page(8,'The counterweight','A cage hangs above a pale square of floor. The chain runs to a catch beside you. Pull it when the bull steps on the square and the cage should come down on him. Someone has scratched fourteen little strokes into the wall at eye level.|The bottom of the cage is thick with old hair.',
+c('Stand on the square and test the chain','breakfast'),c('Stay behind the catch and call the bull','lure',{trap:true}),maze)
+case 'breakfast':return dead('Breakfast','The cage drops. You spend the night trying to reach the catch between the bars. At dawn you learn why the gaps are wide enough for an arm.')
+case 'lure':return page(8,'The catch','You pull the catch the instant his hoof touches the square. The cage comes down hard enough to drive him to his knees. His key swings out between the bars.|You might have time to grab it. He’s already bending the bars apart.',
+c('Reach in for the key','hand',{w:w+1,key:true}),sword&&c('Cut the necklace from a safe distance','stolen',{key:true}),c('Wait for the cage to crush him','gored'))
+case 'hand':return page(8,'Three fingers','You’ve got the key, but when you look down, the last two fingers of your left hand are gone. By the time he breaks the cage you are halfway down the passage.',maze)
+case 'stolen':return page(8,'The broken chain','You hook the chain on your blade and twist until a link parts. The key skitters across the stones. You snatch it up and run. Behind you the bars begin to give.',maze)
+case 'beast':return page(4,'The feeding hall','He’s sitting with his back to you, picking wool out of his teeth. You recognize the cloth. Every one of you wore a tunic just like it on the boat.|He shifts a little and you catch sight of the key. It’s as long as your hand.|His ears turn toward you first.',
+friend&&c('Say his name. “Asterion.”','son'),sword&&c('Strike at the neck','kill',{key:true,slain:true,w:w+(warrior?0:1)}),sword&&c('Drive the point between his ribs','bronze'),!trap&&c('Retreat toward the hanging chain','chain'),c('Sprint past him','gored'))
+case 'bronze':return dead('Bronze','The point buckles against his ribs. He looks down at the ruined blade, then up at you. He takes his time.')
+case 'gored':return dead('The horns','One horn slides under your ribs. For a moment you are high enough to see over his shoulder. There are sandals piled against the wall. Hundreds of them.')
+case 'kill':return page(5,'The son of Crete',(warrior?'You let him lower his head to charge and step aside as you were taught.':'His horn tears your side as you swing.')+' The blade goes through the neck. His head rolls to a stop against your foot.|The lips move once. In the sudden quiet you hear him say “Mother.” You take the key.',maze)
+case 'son':return page(4,'Asterion','“Is she there?” You can barely hear him over his breathing. He’s looking past you, up at the grating.|You shake your head. He works the chain over one horn, then the other, and holds the key out to you.|“Then take me to her.” He points to a locked door behind him. “Those stairs go up to the palace.”',
+c('Promise to lead him up to the palace','palace',{key:true}),c('Take the key and bolt','betray',{key:true,w:w+1}))
+case 'betray':return page(1,'A broken promise','You’ve barely turned around when he grabs you. Your shoulder comes out of its socket. The second you scream, he lets go.|All the way down the passage you hear him calling for her.',maze)
+case 'palace':return page(6,'The queen’s son','Back at the cage, everyone scatters except Myrto. She hums a little of the song she heard through the grating. Asterion finishes it for her.|By the time you get the stair door open, the others have crept back. The guards upstairs take one look at the queen’s son and run. You search the palace together. Her rooms are empty. Asterion opens every door twice before he’ll let Myrto lead him down to the harbor.|At the harbor you count heads twice. '+(s.sophAlive?'Eleven Athenians. Sophastes is at the rail, still looking for Kleon and the two sisters.':'Ten Athenians. You lost Sophastes. Kleon and the sisters never reached the cage.')+' Then the whole boat tips to one side. Asterion sits down beside you, blinking in the sun.|“Where do you think she went?”')
+case 'gate':return page(8,'The sea gate','The third wave flakes away under your thumbnail. There’s the keyhole, just where the mason said it would be.|You put your eye to it. White sand, a few yards away.|'+(s.slain?'The passages behind you are quiet.':'Somewhere behind you a hoof strikes stone.')+' '+(s.sophAlive?'Sophastes is still waiting at the landing with his torch.':s.friend?'Myrto and Niko will be waiting by the cage. You gave them your word.':s.spared?'You wonder whether Kleon made it back to the others.':s.kleonDead?'You’ll have to step over Kleon again if you go back.':s.leftBehind?'You can still see Myrto’s hands, red to the wrists.':'You could be out of here before the others even know you’ve found the door.'),
+c('Open the gate and go alone','shore'),c('Go back for the others',s.slain?'home':friend?'signal':'lost'))
+case 'shore':return page(6,'The open door','You turn the key. There’s the old sailor’s boat, just where he promised. You leave the door open and scratch arrows in the sand all the way to the boat.|When the tide comes in, you’re still the only one aboard.'+(s.sophAlive?'|The sailor asks if he should wait for the boy who kept you company at the rail. You can’t bring yourself to answer.':s.dice?'|You catch yourself rolling an olive pit between your fingers the way Niko rolled his dice.':s.baker?'|The sailor hands you a piece of bread. You turn it over to look for the little thumbprints.':''))
+case 'home':if(s.sophAlive)return page(6,'The potter’s son',
+'Back at the landing, Sophastes has burned through three torches. He holds the fourth one high and brings up the rear all the way to the beach. Two sisters from the ship never made it back.'+
+(s.spared?' Kleon stands in the surf and lifts Niko into the boat.':s.kleonDead?' When he asks about Kleon, you tell him what happened.':'')+
+'|In Athens you walk him home. His father comes out of the workshop with wet clay up to his elbows.|“Father, about the kiln…”|“Oh, I knew it was you.” He gets clay all over the back of his son’s tunic.')
+return page(6,'The roll call','The Minotaur’s dead. You go back to the landing and lead the others out through the gate.|Down on the beach you ask the others to help you remember the names of everyone you lost. Somebody back in Athens will be waiting to hear what happened to each of them.|Sophastes is the first. '+(s.spared?'Kleon stands beside you, alive. When your voice gives out he takes over. ':s.kleonDead?'You have to say Kleon’s name twice before anyone hears you. ':'')+(s.promise?'|In Athens his father hears you out. “I knew about the kiln,” he says. “Did he have anybody with him?”':'|You pick a point on the horizon and keep your eyes on it until you can say the rest.'))
+case 'signal':return page(6,'The laundry stairs','You go back to the landing as you promised. Myrto puts a finger to her lips and points to a gap in the wall. It’s the old laundry passage. You crawl through on hands and knees, close enough to the bull below to hear him chewing.|'+(s.sophAlive?'Sophastes goes last. He counts eleven on the boat. He keeps counting until the shore disappears.|':'')+'As the boat pulls away, Niko washes the blood off his leg.'+(s.dice?' Then two dice rattle onto the deck between you.|“Other hand,” you tell him.':' The water is clear by the time you lose sight of Crete.'))
+case 'lost':return dead('The last crossing','You find the others and bring them as far as the feeding hall. He is waiting. You toss Myrto the key and stand in his way. '+(s.sophAlive?'Sophastes holds the torch up for her. The last thing you see is the two of them slipping through the gate into the sun.':'Just before he hits you, you hear the lock turn behind you.'))
+case 'blood':return dead('Two wounds',s.cause+'|You press down hard to stop the bleeding. Then you feel the first wound open up again. You haven’t got enough hands.')
+default:throw Error(at)
+}}
+function move(s,[label,at,effect]){
+const next={...s,at,...effect}
+if(['palace','signal','home'].includes(at)&&s.sophAlive&&s.friend&&s.reunited&&!s.kleonDead){
+ return {...next,at:'fourteen',escape:at}
+}
+if(rooms[at]){
+ const progress=['map','sword','friend','key','reflection','knot','reunited'].map(k=>Number(!!next[k])).join('')
+ const changed=s.progress!==progress
+ next.progress=progress
+ next.from=rooms[s.at]?s.at:null
+ next.tracks=changed?{}:{...s.tracks}
+ next.tracks[at]=(next.tracks[at]||0)+1
+ next.steps=changed?1:(s.steps||0)+1
+ next.walked=!!s.tracks
+ if(!next.slain&&(next.tracks[at]>=8||next.steps>=26))next.at='hunted'
+}
+if(next.w>=2)return {...s,w:2,at:'blood',cause:({
+graze:'The second horn opens your shoulder.',
+river:'You land badly. A broken bone juts through the skin above your ankle.',
+spikes:'A spike punches through the meat of your arm.',
+hand:'The bull bites down on your hand. You tear it free, two fingers short.',
+kill:'You take his head, but the tip of his horn tears your side.',
+betray:'He catches your arm and wrenches it out of its socket.',
+flee:'You wrench free. His fist knocks two of your teeth down your throat.'
+})[at]}
+return next
+}
+const $=x=>document.querySelector(x)
+let state={...initial}
+try{const saved=JSON.parse(localStorage.minotaur_v1);if(saved&&scene(saved))state=saved}catch{}
+let earned=false
+try{earned=localStorage.getItem('minotaur_all14')==='yes'}catch{}
+let marking=false
+function render(){
+const s=state,{pic,title,story,choices}=scene(s)
+const award=$('#award')
+const perfect=s.at==='fourteen'&&s.reunited&&s.sophAlive&&s.friend&&!s.kleonDead
+if(perfect){
+ earned=true
+ try{localStorage.setItem('minotaur_all14','yes')}catch{}
+}
+award.hidden=!(perfect||s.at==='start'&&earned)
+award.innerHTML=award.hidden?'':perfect?'<small>ACHIEVEMENT UNLOCKED</small><strong>✦ NO ONE LEFT BEHIND ✦</strong>14 / 14 Athenians returned home':'✦ No One Left Behind &nbsp; 14 / 14'
+const fig=$('figure'),sheet=Math.ceil(pic/3),row=(pic-1)%3
+const illustration=s.sophAlive?({pit:'torch',home:'kiln'}[s.at]||s.at):s.at
+const panel=panels.findIndex(([id])=>id===illustration)
+if(s.at==='hunted'){
+ fig.style.backgroundImage='url(hunted.png)'
+ fig.style.backgroundSize='100% auto'
+ fig.style.backgroundPosition='center'
+ fig.setAttribute('aria-label','The Minotaur catches you under the arches.')
+}else if(panel>=0){
+ const slot=panel%6
+ fig.style.backgroundImage='url('+sheets[Math.floor(panel/6)]+')'
+ fig.style.backgroundSize='200% 312%'
+ fig.style.backgroundPosition=(slot%2*100)+'% '+[.94,50,99.06][Math.floor(slot/2)]+'%'
+ fig.setAttribute('aria-label',panels[panel][1])
+}else{
+fig.style.backgroundImage='url('+art[sheet]+')'
+fig.style.backgroundPosition='center '+(!pic?50:sheet===3?[0,52,100][row]:[.6,50,99.4][row])+'%'
+fig.style.backgroundSize=sheet===3?'auto '+[310,270,390][row]+'%':'100% auto'
+fig.setAttribute('aria-label',pictures[pic])
+}
+const items=['sword','cord','lace','map','key'].filter(x=>s[x])
+if(s.kit)items.push('dressing')
+const done=!choices.length
+$('section').innerHTML=(s.role?'<aside><span>'+s.role+' &nbsp; Wounds '+s.w+'/2</span><span>'+(items.join(' + ')||'Empty hands')+'</span></aside>':'')+'<h2>'+title+'</h2>'+story.split('|').map(p=>'<p>'+p+'</p>').join('')
+$('nav').replaceChildren()
+$('footer').replaceChildren();$('#medicine').replaceChildren()
+function add(where,label,action){
+const b=document.createElement('button');b.textContent=label;b.onclick=()=>{state=action();marking=false;render();window.scrollTo(0,0)};$(where).append(b)}
+if(done)add('nav',(pic===5?'YOU HAVE DIED':'YOU ESCAPED')+'  /  Play again',restart)
+choices.forEach((choice,i)=>add('nav','['+(i+1)+'] '+choice[0],()=>{
+ if(!marking)return move(s,choice)
+ const marks={...s.marks}
+ if(marks[s.at]===choice[1])delete marks[s.at]
+ else marks[s.at]=choice[1]
+ return {...s,marks}
+}))
+const tools=$('#tools')
+tools.replaceChildren()
+if(!done&&rooms[s.at]){
+ const mark=document.createElement('button')
+ mark.textContent=marking?'Cancel mark':'× Mark a passage'
+ mark.onclick=()=>{marking=!marking;render()}
+ tools.append(mark)
+ if(marking)tools.append('Pick a passage to mark it without moving. Pick the same one to erase.')
+}
+if(!done&&s.map){
+ const map=document.createElement('details')
+ map.innerHTML='<summary>Read the map</summary>'+guide
+ tools.append(map)
+}
+if(!done&&s.kit&&s.w)add('#medicine','[H] Heal yourself now — use your only dressing',()=>({...s,kit:false,w:0}))
+$('footer').textContent=done?'':!s.role?'Choose your profession. Two wounds will kill you.':s.kit?'Press H when wounded to heal once.':s.role==='Medic'?'Dressing used. Two wounds mean death.':'Two wounds mean death.'
+if(!done&&s.role)add('footer','Restart',()=>confirm('Abandon this run?')?restart():s)
+try{if(s.at!=='start')localStorage.minotaur_v1=JSON.stringify(s)}catch{}
+}
+document.onkeydown=e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
+if(/^[1-9]$/.test(e.key))$('nav').children[+e.key-1]?.click()
+if(e.key.toLowerCase()==='h'&&state.w&&state.kit&&scene(state).choices.length)$('#medicine button')?.click()}
+render()
+</script></html>
+
+<!--
+Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net), with Reserved Font Name "Press Start 2P".
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2011, The VT323 Project Authors (peter.hull@oikoi.com)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
